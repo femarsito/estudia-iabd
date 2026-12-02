@@ -54,7 +54,8 @@
         "sbd-ud02-q006",
         "sbd-ud02-q007",
         "sbd-ud02-q008",
-        "sbd-ud02-q009"
+        "sbd-ud02-q009",
+        "sbd-ud02-q094"
       ]
     },
     {
@@ -100,9 +101,7 @@
         "sbd-ud02-q012",
         "sbd-ud02-q013",
         "sbd-ud02-q014",
-        "sbd-ud02-q015",
-        "sbd-ud02-q016",
-        "sbd-ud02-q017"
+        "sbd-ud02-q015"
       ]
     },
     {
@@ -141,11 +140,9 @@
       "questionIds": [
         "sbd-ud02-q018",
         "sbd-ud02-q019",
-        "sbd-ud02-q020",
         "sbd-ud02-q021",
         "sbd-ud02-q022",
         "sbd-ud02-q023",
-        "sbd-ud02-q024",
         "sbd-ud02-q025"
       ]
     },
@@ -241,8 +238,7 @@
         "sbd-ud02-q041",
         "sbd-ud02-q042",
         "sbd-ud02-q043",
-        "sbd-ud02-q044",
-        "sbd-ud02-q045"
+        "sbd-ud02-q044"
       ]
     },
     {
@@ -281,8 +277,7 @@
         "sbd-ud02-q049",
         "sbd-ud02-q050",
         "sbd-ud02-q051",
-        "sbd-ud02-q052",
-        "sbd-ud02-q053"
+        "sbd-ud02-q052"
       ]
     },
     {
@@ -313,7 +308,7 @@
         },
         {
           "title": "Sharding con replicación",
-          "body": "Cada shard se **replica en varios nodos**: tolerancia a fallos, disponibilidad y escalabilidad a la vez. Un nodo puede guardar **réplicas de varios shards**.\n- **Maestro-esclavo**: un maestro por shard, que es **punto único de fallo de ese shard**.\n- **Par a par**: réplicas al mismo nivel, **sin punto único de fallo**."
+          "body": "Sharding y replicación pueden **funcionar a la vez**. Cada shard se **replica en varios nodos** y así se consigue tolerancia a fallos, disponibilidad y escalabilidad. Un nodo puede guardar **réplicas de varios shards**.\n- **Maestro-esclavo**: un maestro por shard, que es **punto único de fallo de ese shard**.\n- **Par a par**: réplicas al mismo nivel, **sin punto único de fallo**."
         }
       ]
     },
@@ -332,7 +327,20 @@
         "sbd-ud02-q060",
         "sbd-ud02-q061",
         "sbd-ud02-q062",
-        "sbd-ud02-q063"
+        "sbd-ud02-q095"
+      ]
+    },
+    {
+      "id": "sbd-ud02-l22",
+      "kind": "practice",
+      "title": "Sharding con replicación",
+      "section": "2.1.3. Sharding con replicación",
+      "questionIds": [
+        "sbd-ud02-q063",
+        "sbd-ud02-q096",
+        "sbd-ud02-q097",
+        "sbd-ud02-q098",
+        "sbd-ud02-q099"
       ]
     },
     {
@@ -351,7 +359,7 @@
         },
         {
           "title": "Ventajas documentales",
-          "body": "- Gran **flexibilidad**: los documentos pueden ser heterogéneos.\n- Van muy bien con **sharding y replicación**.\n- Admiten **índices** sobre partes de los documentos.\n- Guardar información desnormalizada evita muchas veces el **JOIN**.\n- Algunas cumplen ACID en ciertos casos. Los apuntes dicen que **MongoDB** lo hace en **un único documento**, no en transacciones multidocumento (las versiones actuales ya las admiten)."
+          "body": "- Gran **flexibilidad**: los documentos pueden ser heterogéneos.\n- Van muy bien con **sharding y replicación**.\n- Admiten **índices** sobre partes de los documentos.\n- Guardar información desnormalizada evita muchas veces el **JOIN**.\n- Algunas cumplen ACID en ciertos casos. Los apuntes dicen que **MongoDB** lo hace en **un único documento**, no en transacciones multidocumento."
         },
         {
           "title": "Inconvenientes documentales",
@@ -452,6 +460,10 @@
         {
           "title": "Comandos básicos",
           "body": "- `use <base_de_datos>` **cambia de base de datos**.\n- `db.<colección>.find({...})` **busca documentos** en una colección.\n- `{ $gt: 100 }` significa **mayor que 100**.\n- Con un punto entras en un campo que está dentro de otro: `\"premios.victorias\"` es el campo victorias **dentro de** premios."
+        },
+        {
+          "title": "Más comandos",
+          "body": "- `{ $lt: 1930 }`: **menor que** 1930.\n- `$or: [ {...}, {...} ]`: cumple **alguna** de las condiciones.\n- `$regex` con `$options: \"i\"`: busca texto **sin distinguir mayúsculas**.\n- `insertOne` e `insertMany`: insertan uno o varios documentos.\n- `updateOne(filtro, { $set: {...} })`: cambia campos.\n- `drop()` borra la colección y `dropDatabase()`, la base de datos en uso."
         }
       ]
     },
@@ -499,6 +511,12 @@
         },
         {
           "where": "mongosh",
+          "text": "Muestra las cinco primeras películas posteriores a 2014 ordenadas por año de menor a mayor. Con 1 el orden es ascendente.",
+          "code": "db.movies.find({ year: { $gt: 2014 } }, { title: 1, year: 1, _id: 0 }).sort({ year: 1 }).limit(5)",
+          "expected": "Salen como mucho cinco documentos con solo title y year, con el año de menor a mayor."
+        },
+        {
+          "where": "mongosh",
           "text": "Cuenta las películas con más de 70 premios en las que USA esté entre sus países. Fíjate en el punto para entrar en el campo wins, que está dentro de awards.",
           "code": "db.movies.countDocuments({ \"awards.wins\": { $gt: 70 }, countries: \"USA\" })",
           "expected": "Sale un número, el que te salga."
@@ -529,7 +547,19 @@
         },
         {
           "where": "mongosh",
-          "text": "Borra la colección y después la base de datos de pruebas. dropDatabase() borra la base de datos en la que estás, así que haz antes use de la correcta.",
+          "text": "En la misma base de datos, crea una colección nueva insertando varios documentos de golpe con insertMany. El campo de fecha se crea con new Date().",
+          "code": "db.cursos.insertMany([\n  { nombre: \"SBD\", inicio: new Date(\"2024-09-16\") },\n  { nombre: \"BDA\", inicio: new Date(\"2024-09-17\") }\n])\ndb.cursos.find()",
+          "expected": "insertMany responde con acknowledged: true y los _id de los dos documentos. En find, el campo inicio sale como una fecha ISODate."
+        },
+        {
+          "where": "mongosh",
+          "text": "Añade con $set un campo que sea un array a uno de los documentos y consulta el resultado.",
+          "code": "db.cursos.updateOne({ nombre: \"SBD\" }, { $set: { temas: [\"HDFS\", \"NoSQL\", \"MongoDB\"] } })\ndb.cursos.find({ nombre: \"SBD\" })",
+          "expected": "updateOne responde con matchedCount: 1 y modifiedCount: 1 (si lo repites con el mismo array, modifiedCount sale 0). El documento de SBD tiene ahora un campo temas con una lista de tres textos."
+        },
+        {
+          "where": "mongosh",
+          "text": "Borra la colección notas y después la base de datos de pruebas, que se lleva también la colección cursos. dropDatabase() borra la base de datos en la que estás, así que haz antes use de la correcta.",
           "code": "use pruebas\ndb.notas.drop()\ndb.dropDatabase()",
           "expected": "drop() devuelve true y dropDatabase() responde con ok: 1."
         }
@@ -547,10 +577,25 @@
         "sbd-ud02-q087",
         "sbd-ud02-q088",
         "sbd-ud02-q089",
-        "sbd-ud02-q090",
         "sbd-ud02-q091",
         "sbd-ud02-q092",
         "sbd-ud02-q093"
+      ]
+    },
+    {
+      "id": "sbd-ud02-l23",
+      "kind": "practice",
+      "title": "Comandos de MongoDB",
+      "section": "3. Primeros pasos con MongoDB (tarea con Atlas y mongosh)",
+      "questionIds": [
+        "sbd-ud02-q100",
+        "sbd-ud02-q101",
+        "sbd-ud02-q102",
+        "sbd-ud02-q103",
+        "sbd-ud02-q104",
+        "sbd-ud02-q105",
+        "sbd-ud02-q106",
+        "sbd-ud02-q107"
       ]
     }
   ],
@@ -764,42 +809,6 @@
       "difficulty": 3
     },
     {
-      "id": "sbd-ud02-q016",
-      "type": "match",
-      "prompt": "Relaciona cada sistema con lo que dicen de él los apuntes.",
-      "pairs": [
-        [
-          "HDFS",
-          "Sistema de ficheros distribuido de Apache Hadoop"
-        ],
-        [
-          "GFS",
-          "Sistema de Google precursor de HDFS"
-        ],
-        [
-          "Amazon S3",
-          "El más conocido dentro del mundo cloud"
-        ]
-      ],
-      "explanation": "HDFS es el de Hadoop y se basa en GFS, de Google. En la nube, el más conocido es Amazon S3, junto a Google Cloud Storage y Azure Blob Storage.",
-      "source": "SBD UD2, apartado 1.2",
-      "difficulty": 1
-    },
-    {
-      "id": "sbd-ud02-q017",
-      "type": "order",
-      "prompt": "Ordena qué pasa con los ficheros pequeños que llegan de las fuentes hasta quedar en el sistema distribuido.",
-      "steps": [
-        "Las fuentes generan muchos ficheros pequeños",
-        "Se combinan en ficheros grandes durante el ETL",
-        "El sistema distribuido parte cada fichero grande en bloques",
-        "Los bloques se reparten y se replican por los nodos del clúster"
-      ],
-      "explanation": "Primero se juntan los ficheros pequeños en el ETL, porque el sistema trabaja mejor con ficheros grandes. Después se guardan y el sistema los parte en bloques que reparte por los nodos.",
-      "source": "SBD UD2, apartado 1.2",
-      "difficulty": 2
-    },
-    {
       "id": "sbd-ud02-q018",
       "type": "choice",
       "prompt": "Según los apuntes, ¿cuánto tarda más o menos una lectura secuencial de 1 MB desde memoria RAM?",
@@ -826,15 +835,6 @@
       ],
       "answer": 0,
       "explanation": "La RAM quita la latencia de entrada-salida y el tiempo de transferencia del disco. La durabilidad, en cambio, es justo lo que no aporta por sí misma.",
-      "source": "SBD UD2, apartado 1.2.1",
-      "difficulty": 2
-    },
-    {
-      "id": "sbd-ud02-q020",
-      "type": "truefalse",
-      "prompt": "Un almacenamiento en memoria es buena opción cuando necesitas trabajar con grandes cantidades de datos.",
-      "answer": false,
-      "explanation": "Es uno de los casos en que no es adecuado, igual que el procesamiento por lotes o un presupuesto limitado. Ampliar la memoria obliga a añadir nodos completos y sale caro.",
       "source": "SBD UD2, apartado 1.2.1",
       "difficulty": 2
     },
@@ -882,15 +882,6 @@
       "explanation": "El procesamiento por lotes es uno de los casos en que no conviene. Las consultas interactivas, la visualización en tiempo real y los algoritmos de grafos aparecen entre los casos apropiados.",
       "source": "SBD UD2, apartado 1.2.1",
       "difficulty": 3
-    },
-    {
-      "id": "sbd-ud02-q024",
-      "type": "truefalse",
-      "prompt": "Un almacenamiento en memoria es apropiado cuando el mismo conjunto de datos se usa a la vez para varias tareas.",
-      "answer": true,
-      "explanation": "Es uno de los casos que dan los apuntes, igual que acceder de forma iterativa al mismo conjunto sin cargarlo cada vez desde disco.",
-      "source": "SBD UD2, apartado 1.2.1",
-      "difficulty": 2
     },
     {
       "id": "sbd-ud02-q025",
@@ -1205,20 +1196,6 @@
       "difficulty": 3
     },
     {
-      "id": "sbd-ud02-q045",
-      "type": "order",
-      "prompt": "Ordena los pasos de un script de Snakebite que lista la raíz de HDFS.",
-      "steps": [
-        "Importar Client desde snakebite.client",
-        "Crear el cliente con Client('localhost', 9000)",
-        "Llamar a client.ls(['/'])",
-        "Recorrer los resultados con un for e imprimirlos"
-      ],
-      "explanation": "Primero importas la clase, luego te conectas al Namenode creando el cliente, después pides el listado y al final recorres lo que devuelve.",
-      "source": "SBD UD2, apartado 1.3.3",
-      "difficulty": 2
-    },
-    {
       "id": "sbd-ud02-q046",
       "type": "choice",
       "prompt": "¿Qué te obliga a hacer una base de datos schema-on-write?",
@@ -1248,12 +1225,12 @@
       "prompt": "¿Qué significa NoSQL?",
       "options": [
         "«No sólo SQL» o «no relacionales»",
-        "«Nunca SQL» o «sin consultas»",
         "«Nuevo SQL» o «SQL distribuido»",
-        "«Nodos sin SQL» o «sin clúster»"
+        "«Sin SQL», porque ninguna lo usa",
+        "«No estructuradas» o «sin esquema fijo»"
       ],
       "answer": 0,
-      "explanation": "Son bases de datos que se salen de la denominación de relacional. Se habla de «no sólo SQL» porque algunas sí usan lenguajes de tipo SQL.",
+      "explanation": "Son bases de datos que se salen de la denominación de relacional. Se habla de «no sólo SQL» porque algunas sí usan lenguajes de tipo SQL, así que «ninguna lo usa» es falso.",
       "source": "SBD UD2, apartado 2",
       "difficulty": 1
     },
@@ -1310,21 +1287,6 @@
       "answer": false,
       "explanation": "No son exclusivas de NoSQL: se usan en muchos otros sistemas. Y tampoco todas las NoSQL las tienen, aunque la mayoría sí.",
       "source": "SBD UD2, apartado 2.1",
-      "difficulty": 1
-    },
-    {
-      "id": "sbd-ud02-q053",
-      "type": "choice",
-      "prompt": "¿Cómo se llaman los subconjuntos en que el sharding divide un conjunto de datos?",
-      "options": [
-        "Shards",
-        "Réplicas",
-        "Bloques",
-        "Peers"
-      ],
-      "answer": 0,
-      "explanation": "El sharding parte los datos en shards que se reparten por los nodos. Las réplicas son copias, y los peers, los nodos de la replicación par a par.",
-      "source": "SBD UD2, apartado 2.1.1",
       "difficulty": 1
     },
     {
@@ -1473,7 +1435,7 @@
         "Un punto único de fallo para el shard 1",
         "Un punto único de fallo para todos los shards",
         "Nada especial, porque el shard 1 tiene réplicas",
-        "Un punto único de fallo solo para el shard 2"
+        "Un nodo de solo lectura para el shard 1"
       ],
       "answer": 0,
       "explanation": "Cada shard tiene su propio maestro, y el nodo que lo contiene es punto único de fallo para ese shard, no para los demás. Las escrituras del shard 1 pasan por él.",
@@ -1632,15 +1594,15 @@
     {
       "id": "sbd-ud02-q074",
       "type": "choice",
-      "prompt": "¿En qué sistema de Google se inspiran las bases de datos columnares?",
+      "prompt": "¿En qué sistema se inspiran las bases de datos columnares?",
       "options": [
-        "BigTable",
-        "GFS",
-        "Google Cloud Storage",
-        "Snakebite"
+        "BigTable, de Google",
+        "GFS, de Google",
+        "HDFS, de Apache Hadoop",
+        "Amazon S3"
       ],
       "answer": 0,
-      "explanation": "Las columnares se inspiran en BigTable. GFS es el sistema de ficheros en el que se basa HDFS.",
+      "explanation": "Las columnares se inspiran en BigTable. GFS es el sistema de ficheros en el que se basa HDFS, y HDFS y Amazon S3 son sistemas de ficheros distribuidos, no bases de datos.",
       "source": "SBD UD2, apartado 2.2.3",
       "difficulty": 1
     },
@@ -1873,15 +1835,6 @@
       "difficulty": 2
     },
     {
-      "id": "sbd-ud02-q090",
-      "type": "truefalse",
-      "prompt": "El intérprete de comandos de MongoDB permite administrar la base de datos desde un terminal sin crear ningún programa.",
-      "answer": true,
-      "explanation": "Esa es su ventaja, y además es una forma sencilla de aprender a usar la base de datos.",
-      "source": "SBD UD2, apartado 3",
-      "difficulty": 1
-    },
-    {
       "id": "sbd-ud02-q091",
       "type": "choice",
       "prompt": "Una asociación quiere guardar de cada niño información muy heterogénea (pruebas, tratamientos, actividades) y recuperarla toda junta por su identificador. ¿Qué encaja mejor?",
@@ -1918,6 +1871,218 @@
       "explanation": "MongoDB es documental y schema-on-read: los documentos de una colección suelen ser de tipo parecido, pero su estructura puede ser heterogénea.",
       "source": "SBD UD2, apartados 2.2.1 y 3",
       "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q094",
+      "type": "choice",
+      "prompt": "Tienes tres discos de 2 TB. Quieres la mayor capacidad posible y que el sistema aguante el fallo de un disco. ¿Qué eliges?",
+      "options": [
+        "RAID 5, que ofrece 4 TB",
+        "RAID 5, que ofrece 6 TB",
+        "RAID 0, que ofrece 6 TB",
+        "RAID 1, que ofrece 2 TB"
+      ],
+      "answer": 0,
+      "explanation": "RAID 5 necesita como mínimo 3 discos y aguanta el fallo de uno. Igual que tres discos de 1 TB se ven como uno de 2 TB, tres de 2 TB se ven como uno de 4 TB. RAID 0 daría 6 TB, pero sin redundancia.",
+      "source": "SBD UD2, apartado 1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q095",
+      "type": "choice",
+      "prompt": "En un clúster con replicación, un nodo deja de responder. ¿Qué pasa con los datos que guardaba?",
+      "options": [
+        "Siguen disponibles en otro nodo con su réplica",
+        "Se pierden hasta que ese nodo vuelva a funcionar",
+        "Se recuperan del RAID que tiene ese mismo nodo",
+        "Se reparten en shards entre los nodos que quedan"
+      ],
+      "answer": 0,
+      "explanation": "Con replicación, cada dato tiene copias en distintos nodos, así que si uno no está accesible su información sigue disponible en otro. El RAID da redundancia dentro de una sola máquina, no en el clúster, y repartir en shards es el sharding.",
+      "source": "SBD UD2, apartado 2.1.2",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q096",
+      "type": "truefalse",
+      "prompt": "Una base de datos distribuida puede usar sharding y replicación funcionando a la vez.",
+      "answer": true,
+      "explanation": "Es el sharding con replicación: cada shard se replica en varios nodos y así se consigue tolerancia a fallos junto a disponibilidad y escalabilidad. No hace falta activar una antes que la otra.",
+      "source": "SBD UD2, apartado 2.1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q097",
+      "type": "choice",
+      "prompt": "En un clúster con sharding y replicación maestro-esclavo, ¿puede un nodo guardar el maestro del shard 1 y un esclavo del shard 2?",
+      "options": [
+        "Sí, un nodo puede tener réplicas de varios shards",
+        "No, cada nodo solo puede guardar un único shard",
+        "Solo si la replicación es par a par, sin maestros",
+        "No, el maestro de un shard no guarda otros datos"
+      ],
+      "answer": 0,
+      "explanation": "Los apuntes lo ponen como ejemplo: un nodo puede contener la réplica maestra del shard 1 y una réplica esclava del shard 2. En cada nodo puede haber más de una réplica de shard.",
+      "source": "SBD UD2, apartado 2.1.3",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q098",
+      "type": "choice",
+      "prompt": "¿Qué ventaja tiene el sharding con replicación par a par frente al de maestro-esclavo?",
+      "options": [
+        "No hay ningún punto único de fallo",
+        "No puede haber inconsistencias de escritura",
+        "Las escrituras de un shard van a un solo nodo",
+        "Cada shard se guarda en un único nodo"
+      ],
+      "answer": 0,
+      "explanation": "Sin maestros, ninguna réplica es punto único de fallo. A cambio, como se lee y escribe en cualquier réplica, aparecen los mismos problemas de inconsistencia que en la replicación par a par.",
+      "source": "SBD UD2, apartado 2.1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q099",
+      "type": "choice",
+      "prompt": "En sharding con replicación maestro-esclavo, llega una escritura que afecta al shard 2. ¿Dónde se hace?",
+      "options": [
+        "En el maestro del shard 2 y luego en sus esclavos",
+        "En cualquier réplica del shard 2, sin jerarquía",
+        "En el maestro de todos los shards del clúster",
+        "En todos los nodos del clúster a la vez, con bloqueo"
+      ],
+      "answer": 0,
+      "explanation": "Cada shard tiene su propio maestro: las escrituras de ese shard se hacen en él y después se propagan a sus esclavos. Escribir en cualquier réplica es lo que pasa con par a par.",
+      "source": "SBD UD2, apartado 2.1.3",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q100",
+      "type": "choice",
+      "prompt": "¿Qué hace la primera línea?",
+      "code": "use sample_mflix\ndb.movies.find({ year: 1999 })",
+      "options": [
+        "Cambia a la base de datos sample_mflix",
+        "Crea una colección llamada sample_mflix",
+        "Abre el fichero sample_mflix del disco local",
+        "Conecta mongosh con el clúster sample_mflix"
+      ],
+      "answer": 0,
+      "explanation": "use cambia de base de datos en el intérprete. A partir de ahí, db apunta a sample_mflix y db.movies es su colección movies.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q101",
+      "type": "choice",
+      "prompt": "¿Qué cuenta esta instrucción?",
+      "code": "db.movies.countDocuments({ year: { $lt: 1930 } })",
+      "options": [
+        "Las películas anteriores a 1930",
+        "Las películas de 1930 en adelante",
+        "Las películas posteriores a 1930",
+        "Las 1930 primeras películas de la colección"
+      ],
+      "answer": 0,
+      "explanation": "$lt significa menor que, así que cuenta las películas cuyo año es menor que 1930. Para posteriores usarías $gt.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q102",
+      "type": "choice",
+      "prompt": "¿Qué películas cuenta esta instrucción?",
+      "code": "db.movies.countDocuments({ $or: [ { runtime: { $lt: 60 } }, { runtime: { $gt: 180 } } ] })",
+      "options": [
+        "Las que duran menos de 60 o más de 180 minutos",
+        "Las que duran entre 60 y 180 minutos",
+        "Ninguna, porque no puede cumplir las dos a la vez",
+        "Las que duran menos de 60 y más de 180 a la vez"
+      ],
+      "answer": 0,
+      "explanation": "$or devuelve los documentos que cumplen al menos una de las condiciones de su array. No hace falta que cumplan las dos.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q103",
+      "type": "choice",
+      "prompt": "¿Qué títulos devuelve esta consulta?",
+      "code": "db.movies.find({ title: { $regex: \"ocean\", $options: \"i\" } }, { title: 1, _id: 0 })",
+      "options": [
+        "Los que contienen ocean, sin distinguir mayúsculas",
+        "Solo los que valen exactamente ocean, en minúsculas",
+        "Los que contienen ocean, pero solo en minúsculas",
+        "Los que no contienen ocean en ninguna parte"
+      ],
+      "answer": 0,
+      "explanation": "$regex busca el texto dentro del campo y la opción \"i\" hace que no se distingan mayúsculas y minúsculas. Sin \"i\", Ocean y ocean serían distintos.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q104",
+      "type": "choice",
+      "prompt": "¿Qué hace la segunda línea?",
+      "code": "use pruebas\ndb.notas.insertOne({ alumno: \"Luis\", nota: 7 })",
+      "options": [
+        "Inserta un documento en la colección notas",
+        "Crea una tabla notas con columnas alumno y nota",
+        "Cambia la nota de Luis a 7 si ya existe",
+        "Busca el documento de Luis con nota 7"
+      ],
+      "answer": 0,
+      "explanation": "insertOne es la C de CRUD: inserta un documento en la colección. En MongoDB no hay tablas con columnas fijas, sino colecciones de documentos.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q105",
+      "type": "choice",
+      "prompt": "¿Qué hace esta instrucción?",
+      "code": "db.notas.updateOne({ alumno: \"Ana\" }, { $set: { nota: 8 } })",
+      "options": [
+        "Cambia a 8 la nota de un documento de Ana",
+        "Pone a 8 la nota de todos los alumnos",
+        "Inserta otro documento de Ana con nota 8",
+        "Deja en el documento de Ana solo la nota, a 8"
+      ],
+      "answer": 0,
+      "explanation": "El primer argumento filtra el documento que se modifica y $set cambia solo los campos indicados; el resto del documento se queda igual. updateOne modifica un único documento.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q106",
+      "type": "choice",
+      "prompt": "¿Qué queda después de ejecutar estas tres líneas?",
+      "code": "use pruebas\ndb.notas.drop()\ndb.dropDatabase()",
+      "options": [
+        "Ni la colección notas ni la base de datos pruebas",
+        "La base de datos pruebas, vacía y sin colecciones",
+        "La colección notas, pero sin ningún documento",
+        "Todo igual, porque falta confirmar el borrado"
+      ],
+      "answer": 0,
+      "explanation": "drop() borra la colección notas y dropDatabase() borra la base de datos en uso, que es pruebas por el use. Por eso conviene hacer use de la correcta antes de dropDatabase().",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q107",
+      "type": "choice",
+      "prompt": "¿Qué muestra esta consulta?",
+      "code": "db.movies.find({ year: 2000 }, { title: 1, runtime: 1, _id: 0 }).sort({ runtime: 1 }).limit(3)",
+      "options": [
+        "Las 3 películas del año 2000 que menos duran",
+        "Las 3 películas del año 2000 que más duran",
+        "Todas las películas del 2000, de 3 en 3",
+        "Las 3 primeras películas del 2000 que se insertaron"
+      ],
+      "answer": 0,
+      "explanation": "sort con 1 ordena de menor a mayor duración y limit(3) se queda con los tres primeros resultados. Con -1 saldrían las más largas.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 3
     }
   ]
 }

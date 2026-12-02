@@ -50,14 +50,24 @@
         "sbd-ud01-q002",
         "sbd-ud01-q003",
         "sbd-ud01-q004",
-        "sbd-ud01-q005",
         "sbd-ud01-q006",
         "sbd-ud01-q007",
         "sbd-ud01-q008",
-        "sbd-ud01-q009",
+        "sbd-ud01-q009"
+      ]
+    },
+    {
+      "id": "sbd-ud01-l19",
+      "kind": "practice",
+      "title": "Veracidad y valor",
+      "section": "1.1.4 y 1.1.5. Veracidad y valor",
+      "questionIds": [
         "sbd-ud01-q010",
         "sbd-ud01-q011",
-        "sbd-ud01-q012"
+        "sbd-ud01-q012",
+        "sbd-ud01-q095",
+        "sbd-ud01-q096",
+        "sbd-ud01-q097"
       ]
     },
     {
@@ -101,8 +111,7 @@
         "sbd-ud01-q017",
         "sbd-ud01-q018",
         "sbd-ud01-q019",
-        "sbd-ud01-q020",
-        "sbd-ud01-q021"
+        "sbd-ud01-q020"
       ]
     },
     {
@@ -191,10 +200,8 @@
       "questionIds": [
         "sbd-ud01-q032",
         "sbd-ud01-q033",
-        "sbd-ud01-q034",
         "sbd-ud01-q035",
         "sbd-ud01-q036",
-        "sbd-ud01-q037",
         "sbd-ud01-q038",
         "sbd-ud01-q039",
         "sbd-ud01-q040",
@@ -249,8 +256,7 @@
         "sbd-ud01-q049",
         "sbd-ud01-q050",
         "sbd-ud01-q051",
-        "sbd-ud01-q052",
-        "sbd-ud01-q053"
+        "sbd-ud01-q052"
       ]
     },
     {
@@ -291,7 +297,6 @@
       "title": "Procesamiento en paralelo y distribuido",
       "section": "4.1 y 4.2. Procesamiento en paralelo y distribuido",
       "questionIds": [
-        "sbd-ud01-q054",
         "sbd-ud01-q055",
         "sbd-ud01-q056",
         "sbd-ud01-q057",
@@ -347,13 +352,24 @@
         "sbd-ud01-q067",
         "sbd-ud01-q068",
         "sbd-ud01-q069",
-        "sbd-ud01-q070",
-        "sbd-ud01-q071",
-        "sbd-ud01-q072",
         "sbd-ud01-q073",
         "sbd-ud01-q074",
         "sbd-ud01-q075",
         "sbd-ud01-q076"
+      ]
+    },
+    {
+      "id": "sbd-ud01-l20",
+      "kind": "practice",
+      "title": "OLTP y OLAP",
+      "section": "4.4 y 4.5. OLTP y OLAP",
+      "questionIds": [
+        "sbd-ud01-q070",
+        "sbd-ud01-q071",
+        "sbd-ud01-q072",
+        "sbd-ud01-q098",
+        "sbd-ud01-q099",
+        "sbd-ud01-q100"
       ]
     },
     {
@@ -436,10 +452,8 @@
         "sbd-ud01-q088",
         "sbd-ud01-q089",
         "sbd-ud01-q090",
-        "sbd-ud01-q091",
         "sbd-ud01-q092",
-        "sbd-ud01-q093",
-        "sbd-ud01-q094"
+        "sbd-ud01-q093"
       ]
     }
   ],
@@ -462,17 +476,17 @@
     {
       "id": "sbd-ud01-q002",
       "type": "choice",
-      "prompt": "¿Cuál de estas es una de las 5 Vs de Big Data?",
+      "prompt": "Una empresa recibe a la vez tablas de su ERP, ficheros JSON de sensores y vídeos de cámaras. ¿Qué V de Big Data describe esa mezcla?",
       "options": [
-        "Volatilidad",
+        "Volumen",
         "Variedad",
-        "Visibilidad",
-        "Virtualización"
+        "Velocidad",
+        "Veracidad"
       ],
       "answer": 1,
-      "explanation": "Las 5 Vs son volumen, velocidad, variedad, veracidad y valor. Las otras opciones suenan parecido, pero no están en la lista.",
+      "explanation": "La variedad habla de los distintos tipos de datos: estructurados, semiestructurados y no estructurados. El volumen es la cantidad de datos y la velocidad, el ritmo al que llegan.",
       "source": "SBD UD1, apartado 1.1",
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "id": "sbd-ud01-q003",
@@ -482,7 +496,7 @@
         "A partir de 1 PB, según la norma oficial",
         "A partir de 1 TB por servidor",
         "A partir de 1 EB de datos digitales",
-        "No hay un tamaño fijado por ningún organismo"
+        "Ningún organismo ha fijado un tamaño"
       ],
       "answer": 3,
       "explanation": "Ninguna entidad regula ese límite. Los apuntes solo dicen que hoy estos sistemas trabajan con petabytes e incluso exabytes.",
@@ -505,21 +519,6 @@
       "difficulty": 2
     },
     {
-      "id": "sbd-ud01-q005",
-      "type": "order",
-      "prompt": "Ordena estas unidades de menor a mayor.",
-      "steps": [
-        "Gigabyte (GB)",
-        "Terabyte (TB)",
-        "Petabyte (PB)",
-        "Exabyte (EB)",
-        "Zettabyte (ZB)"
-      ],
-      "explanation": "Cada unidad son 1000 de la anterior: GB (10⁹), TB (10¹²), PB (10¹⁵), EB (10¹⁸) y ZB (10²¹).",
-      "source": "SBD UD1, apartado 1.1.1",
-      "difficulty": 1
-    },
-    {
       "id": "sbd-ud01-q006",
       "type": "truefalse",
       "prompt": "El principal problema de la velocidad es que el volumen de datos no para de crecer.",
@@ -533,7 +532,7 @@
       "type": "choice",
       "prompt": "¿Qué estrategias de procesamiento nacen de la gran velocidad a la que llegan datos nuevos?",
       "options": [
-        "Las de procesamiento por lotes",
+        "Las de procesamiento por lotes programados",
         "Las de carga periódica con ETL",
         "Las de procesamiento en streaming",
         "Las de escalado vertical"
@@ -590,7 +589,7 @@
       "prompt": "En el contexto de la veracidad, ¿qué es el ruido?",
       "options": [
         "Datos que llegan con retraso al sistema",
-        "Datos que no siguen ningún esquema",
+        "Datos que no siguen ningún esquema previo definido",
         "Datos duplicados en varios nodos",
         "Datos que no pueden convertirse en información"
       ],
@@ -659,7 +658,7 @@
       "type": "choice",
       "prompt": "¿Qué añade la sabiduría al conocimiento?",
       "options": [
-        "El contexto que organiza los datos de forma lógica",
+        "El contexto que organiza los datos de forma lógica y ordenada",
         "El entendimiento necesario para saber emplear los modelos",
         "El registro de los eventos en ficheros o tablas",
         "Las acciones concretas que se toman con los datos"
@@ -684,7 +683,7 @@
       "prompt": "¿Qué es el valor añadido que se consigue con los datos?",
       "options": [
         "La mejora de rendimiento que da añadir nodos a un clúster",
-        "El precio al que se puede vender un dataset a otra empresa",
+        "El precio al que se puede vender un dataset completo a otra empresa del sector",
         "La cantidad de datos nuevos que genera una empresa cada minuto",
         "La diferencia entre decidir con la sabiduría de los datos y sin ella"
       ],
@@ -734,27 +733,12 @@
       "prompt": "¿Cuál de estos es uno de los beneficios de Big Data que recogen los apuntes?",
       "options": [
         "Detectar casos de fraude e impagos",
-        "Sustituir a los médicos en el diagnóstico",
-        "Garantizar que todos los datos son veraces",
-        "Evitar el uso de bases de datos relacionales"
+        "Garantizar la consistencia de todas las lecturas",
+        "Evitar que haya ruido en los datos adquiridos",
+        "Prescindir de los procesos ETL de carga"
       ],
       "answer": 0,
-      "explanation": "Detectar fraude e impagos está en la lista de beneficios. En medicina, los apuntes hablan de ayudar a los médicos, no de sustituirlos.",
-      "source": "SBD UD1, apartado 1.2",
-      "difficulty": 2
-    },
-    {
-      "id": "sbd-ud01-q021",
-      "type": "order",
-      "prompt": "Ordena estas operaciones que permite Big Data, desde que aparece el dato hasta que se usa.",
-      "steps": [
-        "Capturar los datos desde sus orígenes",
-        "Integrarlos para almacenarlos de modo unificado",
-        "Almacenarlos de forma distribuida y replicada",
-        "Aplicar minería de datos para crear modelos",
-        "Usar los modelos para hacer predicciones"
-      ],
-      "explanation": "Primero se captura e integra el dato y luego se guarda. Con los datos almacenados se crean modelos, y solo después se pueden usar para predecir.",
+      "explanation": "Detectar fraude e impagos está en la lista de beneficios de los apuntes. El ruido no desaparece con Big Data, hay que tratarlo, y la consistencia de las lecturas es cosa del teorema CAP.",
       "source": "SBD UD1, apartado 1.2",
       "difficulty": 2
     },
@@ -780,7 +764,7 @@
       "options": [
         "Que cada año se duplica la velocidad de las redes de comunicaciones",
         "Que cada 2 años, más o menos, se duplican los transistores de los procesadores",
-        "Que cada 2 años, más o menos, se duplica la capacidad de los discos",
+        "Que cada 2 años, más o menos, se duplica la capacidad de almacenamiento de los discos",
         "Que cada 5 años, más o menos, se duplica la memoria RAM de los equipos"
       ],
       "answer": 1,
@@ -850,7 +834,7 @@
       "prompt": "¿Qué provoca un cuello de botella en un clúster?",
       "options": [
         "Guardar réplicas de los datos en varios nodos",
-        "Añadir nodos nuevos mientras el clúster trabaja",
+        "Añadir nodos nuevos mientras el clúster sigue trabajando",
         "Enviar trabajos a nodos que ya están sobrecargados",
         "Montar el clúster con computadoras de uso común"
       ],
@@ -900,7 +884,7 @@
         "Porque hace que cada nodo procese más rápido por sí solo",
         "Porque garantiza que todas las lecturas muestren siempre la última escritura",
         "Porque elimina la necesidad de comunicar los nodos a través de la red",
-        "Porque evita estimar a priori la potencia, algo que suele acabar en sobreestimación"
+        "Porque evita estimar a priori la potencia que hará falta"
       ],
       "answer": 3,
       "explanation": "Sin escalabilidad tendrías que calcular desde el principio cuánta potencia necesitas y lo normal es pasarse por seguridad. Con ella vas creciendo según haga falta.",
@@ -914,7 +898,7 @@
       "options": [
         "Qué atributos tienen los registros y de qué tipo son",
         "En qué servidor se guarda cada fila de la tabla",
-        "Qué índices se crean automáticamente al consultar",
+        "Qué índices se crean automáticamente al consultar la tabla",
         "Qué usuarios pueden consultar cada columna"
       ],
       "answer": 0,
@@ -938,20 +922,11 @@
       "difficulty": 1
     },
     {
-      "id": "sbd-ud01-q034",
-      "type": "truefalse",
-      "prompt": "La base de datos relacional es el tipo de base de datos más utilizado en el mundo.",
-      "answer": true,
-      "explanation": "Es la más usada y rinde muy bien en transacciones. Su punto débil es que no escala para Big Data.",
-      "source": "SBD UD1, apartado 3",
-      "difficulty": 1
-    },
-    {
       "id": "sbd-ud01-q035",
       "type": "choice",
       "prompt": "La tabla de envíos de una empresa crece tanto que no cabe ni en el disco más grande del mercado. ¿Qué te dicen los apuntes sobre seguir con una base relacional?",
       "options": [
-        "Que basta con crear más índices sobre la tabla",
+        "Que basta con crear más índices sobre las columnas de la tabla",
         "Que sus motores no están pensados para ese caso",
         "Que hay que pasar la tabla a un sistema OLTP",
         "Que hay que cambiar SQL por otro lenguaje"
@@ -967,21 +942,12 @@
       "prompt": "¿Dónde puede estar guardado un dataset?",
       "options": [
         "Solo en ficheros JSON o XML con su esquema",
-        "Solo en ficheros de texto plano como CSV o TXT",
+        "Solo en ficheros de texto plano, como CSV, TXT o similares",
         "Solo en tablas de bases de datos relacionales",
         "En texto plano, en tablas o en ficheros multimedia"
       ],
       "answer": 3,
       "explanation": "Un dataset es una colección de datos relacionados y puede estar en cualquiera de esos formatos. Lo que lo define es la relación entre los datos, no cómo se guardan.",
-      "source": "SBD UD1, apartado 3.2",
-      "difficulty": 1
-    },
-    {
-      "id": "sbd-ud01-q037",
-      "type": "truefalse",
-      "prompt": "Un dataset solo puede estar formado por registros de una base de datos relacional.",
-      "answer": false,
-      "explanation": "También son datasets una colección de tweets, de imágenes o las medidas de una estación meteorológica. Y los registros pueden venir de una base relacional o no relacional.",
       "source": "SBD UD1, apartado 3.2",
       "difficulty": 1
     },
@@ -993,7 +959,7 @@
         "Para inteligencia de negocio y consultas analíticas",
         "Para las transacciones del día a día",
         "Para procesar datos en streaming",
-        "Para guardar las copias de seguridad de los nodos"
+        "Para guardar las copias de seguridad de todos los nodos del clúster"
       ],
       "answer": 0,
       "explanation": "El data warehouse se pensó para BI y analítica. Como guarda una instantánea cargada periódicamente, no se suele usar para transacciones.",
@@ -1171,7 +1137,7 @@
       "options": [
         "La atomicidad",
         "La consistencia",
-        "La durabilidad",
+        "La durabilidad de los datos",
         "La disponibilidad"
       ],
       "answer": 3,
@@ -1217,28 +1183,6 @@
       "explanation": "Por eso se llama consistencia eventual: llega cuando el cambio está en todos los nodos. Mientras tanto se ve un estado blando. Bloquear tablas es propio de ACID.",
       "source": "SBD UD1, apartado 3.6",
       "difficulty": 2
-    },
-    {
-      "id": "sbd-ud01-q053",
-      "type": "order",
-      "prompt": "Ordena lo que pasa en una base de datos BASE tras una escritura.",
-      "steps": [
-        "Se produce una escritura en la base de datos",
-        "El cambio se propaga y hay estado blando",
-        "El cambio está en todos los nodos y hay consistencia"
-      ],
-      "explanation": "Tras cada escritura, el cambio tarda en llegar a todos los nodos y mientras tanto la base está en estado blando. La consistencia solo llega cuando el cambio se ha propagado a todos.",
-      "source": "SBD UD1, apartado 3.6",
-      "difficulty": 2
-    },
-    {
-      "id": "sbd-ud01-q054",
-      "type": "truefalse",
-      "prompt": "Gracias a sus dos procesadores, la Sega Saturn conseguía el doble de rendimiento que con uno solo.",
-      "answer": false,
-      "explanation": "No había balanceo de carga perfecto, un procesador esperaba a menudo al otro y la comunicación añadía sobrecarga. El rendimiento quedaba lejos del doble.",
-      "source": "SBD UD1, apartado 4",
-      "difficulty": 1
     },
     {
       "id": "sbd-ud01-q055",
@@ -1753,21 +1697,6 @@
       "difficulty": 1
     },
     {
-      "id": "sbd-ud01-q091",
-      "type": "choice",
-      "prompt": "Siguiendo el caso práctico de los apuntes, necesitas traer los datos desde sus fuentes al sistema. ¿Qué herramienta usarías?",
-      "options": [
-        "Hive",
-        "Sqoop",
-        "Tableau",
-        "H2O"
-      ],
-      "answer": 1,
-      "explanation": "Para adquirir datos desde las fuentes el caso usa Flume o Sqoop. Hive sirve para consultar lo que ya está en HDFS.",
-      "source": "SBD UD1, apartado 6",
-      "difficulty": 3
-    },
-    {
       "id": "sbd-ud01-q092",
       "type": "truefalse",
       "prompt": "Según los apuntes, Spark puede considerarse una herramienta más del ecosistema Hadoop.",
@@ -1792,19 +1721,82 @@
       "difficulty": 2
     },
     {
-      "id": "sbd-ud01-q094",
+      "id": "sbd-ud01-q095",
       "type": "choice",
-      "prompt": "Quieres analizar los datos a medida que van llegando en un flujo continuo. Según los apuntes, ¿qué plataforma encaja mejor?",
+      "prompt": "Para estimar la veracidad de un conjunto de datos, ¿qué necesitas conocer según los apuntes?",
       "options": [
-        "Spark",
-        "Hadoop",
-        "Sqoop",
-        "Tableau"
+        "En qué condiciones se adquirieron los datos",
+        "Cuántos nodos guardan una réplica de ellos",
+        "Qué formato tienen: tabla, JSON o vídeo",
+        "A qué velocidad llegan al sistema de ingestión"
       ],
       "answer": 0,
-      "explanation": "Spark está enfocada a tiempo real y streaming. Hadoop es para lotes, Sqoop adquiere datos y Tableau los visualiza.",
-      "source": "SBD UD1, apartado 6",
+      "explanation": "Hay que saber en qué condiciones se adquirieron los datos para estimar su veracidad y, muchas veces, procesarlos para quitar la información inválida. El formato tiene que ver con la variedad y el ritmo de llegada, con la velocidad.",
+      "source": "SBD UD1, apartado 1.1.4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q096",
+      "type": "choice",
+      "prompt": "¿Cuál de estas fuentes tendrá, por lo general, menos ruido?",
+      "options": [
+        "Los registros de las transacciones de un banco",
+        "Los comentarios que dejan los clientes en un blog",
+        "Las reseñas que escriben los usuarios en una web",
+        "Los mensajes que los usuarios publican en un foro"
+      ],
+      "answer": 0,
+      "explanation": "Los datos que se producen de forma automática, como los de las transacciones, suelen tener menos ruido que los que escriben personas, como los posts de un blog.",
+      "source": "SBD UD1, apartado 1.1.4",
       "difficulty": 3
+    },
+    {
+      "id": "sbd-ud01-q097",
+      "type": "truefalse",
+      "prompt": "Un fichero corrupto cuya información no se puede recuperar forma parte de la señal.",
+      "answer": false,
+      "explanation": "Es ruido: datos que no pueden convertirse en información, porque no la contienen o porque está corrupta y es irrecuperable. La señal son los datos que sí se pueden convertir en información con sentido.",
+      "source": "SBD UD1, apartado 1.1.4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q098",
+      "type": "choice",
+      "prompt": "El sistema de reservas de un hotel registra cada reserva al momento, sin hacer analítica. ¿Qué tipo de sistema es y sobre qué suele trabajar?",
+      "options": [
+        "OLTP, sobre una base de datos relacional",
+        "OLAP, sobre cubos multidimensionales en RAM",
+        "OLTP, sobre ficheros repartidos en HDFS",
+        "OLAP, sobre un almacén de datos con ETL"
+      ],
+      "answer": 0,
+      "explanation": "Registrar las operaciones del día a día al momento es OLTP, y sus transacciones se hacen por lo general contra bases de datos relacionales. Los cubos multidimensionales y el almacén de datos son terreno de OLAP y de la BI.",
+      "source": "SBD UD1, apartado 4.4",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud01-q099",
+      "type": "choice",
+      "prompt": "¿Por qué un sistema OLTP consigue responder en menos de un segundo?",
+      "options": [
+        "Porque solo hace acciones sencillas, sin analítica",
+        "Porque guarda los datos denormalizados en cubos",
+        "Porque reparte cada consulta entre todos los nodos",
+        "Porque analiza solo una muestra de los datos"
+      ],
+      "answer": 0,
+      "explanation": "OLTP se limita a insertar, seleccionar, actualizar o eliminar, sin analítica, y así responde en menos de un segundo. Los datos denormalizados en cubos son de OLAP y trabajar con una muestra es renunciar a la consistencia del principio SCV.",
+      "source": "SBD UD1, apartado 4.4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q100",
+      "type": "truefalse",
+      "prompt": "Cuando un sistema OLAP mantiene sus estructuras multidimensionales en la RAM, hay un límite a la cantidad de datos que puede tratar a la vez.",
+      "answer": true,
+      "explanation": "Las bases multidimensionales de OLAP a veces se guardan en la memoria RAM de la máquina, y en ese caso la RAM marca el máximo de datos que se pueden tratar a la vez.",
+      "source": "SBD UD1, apartado 4.5",
+      "difficulty": 2
     }
   ]
 }
