@@ -3,7 +3,7 @@ import { ContentService } from './content.service';
 import { ProgressService } from './progress.service';
 import { ContentIndex, Lesson, ModuleId, ModuleInfo, Question, Unit } from './models';
 import { computeStates, reviewQueue } from './leitner';
-import { mastery, minutesByDay, streak, xp } from './stats';
+import { lessonShare, mastery, minutesByDay, streak, xp } from './stats';
 import { localDay } from './dates';
 import { nextLesson } from './next-step';
 import { QuizMode } from './quiz-builder';
@@ -88,6 +88,16 @@ export class StudyStore {
   moduleMastery(moduleId: string): number {
     const ids = [...this.units().values()].filter((u) => u.moduleId === moduleId).flatMap((u) => u.questions.map((q) => q.id));
     return mastery(this.states(), ids);
+  }
+
+  unitLessons(unitId: string) {
+    const lessons = this.units().get(unitId)?.lessons ?? [];
+    return lessonShare(lessons.map((l) => l.id), this.progress.progress().lessonsDone);
+  }
+
+  moduleLessons(moduleId: string) {
+    const ids = [...this.units().values()].filter((u) => u.moduleId === moduleId).flatMap((u) => u.lessons.map((l) => l.id));
+    return lessonShare(ids, this.progress.progress().lessonsDone);
   }
 
   isDone(lessonId: string): boolean {

@@ -29,7 +29,13 @@ export function streak(answers: AnswerRecord[], goalMinutes: number, today: stri
   return count;
 }
 
-/** Porcentaje (0-100) de las preguntas en las cajas 4 o 5. */
+/** Lecciones hechas de una lista de ids: es el avance que se ve desde la primera lección. */
+export function lessonShare(lessonIds: string[], lessonsDone: Record<string, number>): { done: number; total: number; percent: number } {
+  const done = lessonIds.filter((id) => lessonsDone[id]).length;
+  return { done, total: lessonIds.length, percent: lessonIds.length === 0 ? 0 : Math.round((done / lessonIds.length) * 100) };
+}
+
+/** Dominio: porcentaje (0-100) de las preguntas en las cajas 4 o 5, que se alcanzan acertando varios días seguidos. */
 export function mastery(states: Map<string, QuestionState>, questionIds: string[]): number {
   if (questionIds.length === 0) return 0;
   const high = questionIds.filter((id) => (states.get(id)?.box ?? 0) >= 4).length;

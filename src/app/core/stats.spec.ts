@@ -1,5 +1,5 @@
 import { AnswerRecord, Progress, QuestionState } from './models';
-import { mastery, minutesByDay, streak, xp } from './stats';
+import { lessonShare, mastery, minutesByDay, streak, xp } from './stats';
 
 const at = (d: number, h = 10) => new Date(2026, 10, d, h).getTime();
 const ans = (ok: boolean, d: number, ms = 60_000): AnswerRecord => ({ q: 'q', ok, at: at(d), ms });
@@ -51,6 +51,21 @@ describe('streak', () => {
     const byDay = minutesByDay([late, early]);
     expect(byDay.get('2026-11-17')).toBe(2);
     expect(byDay.get('2026-11-18')).toBe(2);
+  });
+});
+
+describe('lessonShare', () => {
+  it('cuenta las lecciones hechas de la lista y su porcentaje', () => {
+    const done = { a: 1, b: 2, otra: 3 };
+    expect(lessonShare(['a', 'b', 'c', 'd'], done)).toEqual({ done: 2, total: 4, percent: 50 });
+  });
+
+  it('es 0 de 0 sin lecciones', () => {
+    expect(lessonShare([], { a: 1 })).toEqual({ done: 0, total: 0, percent: 0 });
+  });
+
+  it('sube desde la primera lección, aunque todavía no haya dominio', () => {
+    expect(lessonShare(Array.from({ length: 34 }, (_, i) => `l${i}`), { l0: 1 }).percent).toBe(3);
   });
 });
 

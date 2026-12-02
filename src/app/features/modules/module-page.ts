@@ -36,8 +36,8 @@ import { Icon } from '../../shared/icon';
             <li>
               @if (u.file) {
                 <a class="unit" [routerLink]="['/unidad', u.id]">
-                  <span><strong>{{ u.number }}. {{ u.title }}</strong><span>Dominio {{ u.mastery }} %</span></span>
-                  <span class="bar" aria-hidden="true"><i [style.width.%]="u.mastery"></i></span>
+                  <span><strong>{{ u.number }}. {{ u.title }}</strong><span>{{ u.lessons.done }} de {{ u.lessons.total }} lecciones · dominio {{ u.mastery }} %</span></span>
+                  <span class="bar" aria-hidden="true"><i [style.width.%]="u.lessons.percent"></i></span>
                 </a>
               } @else {
                 <div class="unit soon">
@@ -64,7 +64,7 @@ export class ModulePage {
 
   protected readonly module = computed(() => this.store.module(this.moduleId()));
   protected readonly units = computed(() =>
-    (this.module()?.units ?? []).map((u) => ({ ...u, mastery: this.store.unitMastery(u.id) })),
+    (this.module()?.units ?? []).map((u) => ({ ...u, mastery: this.store.unitMastery(u.id), lessons: this.store.unitLessons(u.id) })),
   );
   protected readonly hasContent = computed(() => this.units().some((u) => u.file));
 

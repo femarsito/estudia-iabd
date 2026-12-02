@@ -41,8 +41,8 @@ import { StudyStore } from '../../core/study.store';
           <a class="sep" [routerLink]="['/modulo', m.id]" [attr.data-code]="m.code" [style.--i]="i"
              [style.background]="'var(--mod-' + m.id + ')'" [class.ink]="m.id === 'pia' || m.id === 'bda'"
              [class.current]="m.id === board()">
-            <span class="name">{{ m.name }}<small>{{ m.code }} · {{ m.loaded }} de {{ m.units.length }} unidades disponibles</small></span>
-            <span class="pct" [attr.aria-label]="'Dominio ' + m.mastery + ' por ciento'">{{ m.mastery }} %</span>
+            <span class="name">{{ m.name }}<small>{{ m.code }} · {{ m.loaded }} de {{ m.units.length }} unidades · {{ m.lessons.done }} de {{ m.lessons.total }} lecciones · dominio {{ m.mastery }} %</small></span>
+            <span class="pct" [attr.aria-label]="'Avance ' + m.lessons.percent + ' por ciento'">{{ m.lessons.percent }} %</span>
           </a>
         </li>
       }
@@ -57,6 +57,7 @@ export class Modules {
       ...m,
       loaded: m.units.filter((u) => u.file).length,
       mastery: this.store.moduleMastery(m.id),
+      lessons: this.store.moduleLessons(m.id),
     })),
   );
 }

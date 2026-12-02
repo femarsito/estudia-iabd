@@ -37,6 +37,7 @@ const WEAK_WINDOW_DAYS = 30;
     <section class="leaf hinge">
       <div>
         <h2>Dominio por módulo</h2>
+        <p class="empty">El dominio sube cuando aciertas una pregunta varios días seguidos, así que el primer día siempre empieza en 0 %. Lo que vas haciendo se ve en las lecciones hechas de cada módulo.</p>
         <ul class="mods">
           @for (m of modules(); track m.id) {
             <li class="mod">
