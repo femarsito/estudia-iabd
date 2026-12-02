@@ -16,7 +16,7 @@
         },
         {
           "title": "De qué depende",
-          "body": "Un agente racional puede ser una persona, una empresa, una máquina o un software; la IA tomó el término de la **economía**. Depende de:\n- una **medida de desempeño** (objetivo);\n- la **secuencia de percepción** (sensores);\n- lo que sabe del **entorno**;\n- las acciones que puede tomar (**actuadores**)."
+          "body": "Un agente racional (persona, empresa, máquina o software; término de la **economía**) depende de:\n- una **medida de desempeño** (objetivo);\n- la **secuencia de percepción** (sensores);\n- lo que sabe del **entorno**;\n- las **acciones** posibles (actuadores).\n\nEn un **robot aspirador**: objetivo, **maximizar la superficie limpia**; entorno, superficie, personas, animales y muebles; actuadores, **dirección y acelerador**; sensores, cámaras, infrarrojos, posicionamiento, acelerómetro y batería."
         },
         {
           "title": "Función y programa agente",
@@ -48,14 +48,15 @@
         "mia-ud02-q004",
         "mia-ud02-q005",
         "mia-ud02-q006",
-        "mia-ud02-q007"
+        "mia-ud02-q007",
+        "mia-ud02-q099"
       ]
     },
     {
       "id": "mia-ud02-l03",
       "kind": "read",
       "title": "Tipos de problemas y programas agente",
-      "section": "1.2. Sistemas de resolución de problemas",
+      "section": "1.2 y 1.3. Sistemas de resolución de problemas y programas agente",
       "cards": [
         {
           "title": "Estado frente a secuencia",
@@ -72,6 +73,10 @@
         {
           "title": "Programa agente",
           "body": "El **programa agente** implementa una función agente y se ejecuta sobre un dispositivo con **sensores y actuadores**: la **arquitectura**. Recibe lo que pasa en el momento actual; si la acción depende de percepciones pasadas, tiene que **guardar el histórico en memoria**."
+        },
+        {
+          "title": "Rasgos del agente inteligente",
+          "body": "Tiene un **punto de vista incompleto**, pero aun así puede hallar una solución aproximada. En entornos software hace lo que los robots en el mundo real: son **softbots**. Sobre el entorno:\n- casi siempre tiene **control parcial**;\n- **una misma acción puede tener efectos distintos**;\n- debe estar **preparado para fallar**;\n- cada acción tiene sus **precondiciones**."
         }
       ]
     },
@@ -87,7 +92,9 @@
         "mia-ud02-q011",
         "mia-ud02-q012",
         "mia-ud02-q013",
-        "mia-ud02-q014"
+        "mia-ud02-q014",
+        "mia-ud02-q100",
+        "mia-ud02-q101"
       ]
     },
     {
@@ -185,7 +192,9 @@
         "mia-ud02-q029",
         "mia-ud02-q030",
         "mia-ud02-q031",
-        "mia-ud02-q032"
+        "mia-ud02-q032",
+        "mia-ud02-q102",
+        "mia-ud02-q103"
       ]
     },
     {
@@ -283,7 +292,8 @@
         "mia-ud02-q047",
         "mia-ud02-q048",
         "mia-ud02-q049",
-        "mia-ud02-q050"
+        "mia-ud02-q050",
+        "mia-ud02-q104"
       ]
     },
     {
@@ -373,7 +383,10 @@
         "mia-ud02-q061",
         "mia-ud02-q062",
         "mia-ud02-q063",
-        "mia-ud02-q064"
+        "mia-ud02-q064",
+        "mia-ud02-q105",
+        "mia-ud02-q106",
+        "mia-ud02-q107"
       ]
     },
     {
@@ -507,7 +520,11 @@
         "mia-ud02-q083",
         "mia-ud02-q084",
         "mia-ud02-q085",
-        "mia-ud02-q086"
+        "mia-ud02-q086",
+        "mia-ud02-q108",
+        "mia-ud02-q109",
+        "mia-ud02-q110",
+        "mia-ud02-q111"
       ]
     },
     {
@@ -602,14 +619,14 @@
       "prompt": "¿Qué caracteriza a un agente inteligente?",
       "options": [
         "Ejecuta en cada paso la orden que le da un operador",
-        "Guarda percepciones pero no llega a actuar",
+        "Imita el modo en que piensan las personas",
         "Opera de forma autónoma, sin intervención humana",
-        "Necesita un cuerpo físico con ruedas y brazos"
+        "Hace siempre la acción con mayor beneficio esperado"
       ],
       "answer": 2,
-      "explanation": "Los apuntes definen el agente inteligente como un programa que opera de forma autónoma. No hace falta que sea un robot: puede ser solo software.",
+      "explanation": "Los apuntes definen el agente inteligente como un programa que opera de forma autónoma. Hacer la acción con mayor beneficio esperado es lo que distingue al agente racional, un tipo de agente inteligente.",
       "source": "MIA UD2, introducción",
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "id": "mia-ud02-q002",
@@ -793,7 +810,7 @@
       "options": [
         "La tabla que relaciona percepciones y acciones",
         "La descripción matemática de la función agente",
-        "El dispositivo con sensores y actuadores donde se ejecuta",
+        "El dispositivo con sensores y actuadores",
         "La medida con la que se evalúa su éxito"
       ],
       "answer": 2,
@@ -822,7 +839,7 @@
       "prompt": "En este agente dirigido por tablas, ¿qué pasa si la secuencia de percepciones no está en la tabla?",
       "code": "def table_driven_agent_program(table, current_percept, past_percepts=[]):\n    past_percepts.append(current_percept)\n    percept = tuple(past_percepts)\n    action = table.get(percept)\n    if action is None:\n        action = table.get(tuple())\n    return action",
       "options": [
-        "Devuelve la acción por defecto, guardada con la tupla vacía",
+        "Devuelve la acción por defecto de la tupla vacía",
         "Lanza una excepción y el agente se detiene",
         "Devuelve la acción asociada a la última percepción",
         "Vacía el histórico de percepciones y vuelve a empezar"
@@ -1010,7 +1027,7 @@
         "Responden más rápido a cada percepción",
         "No necesitan ningún modelo del entorno",
         "Eligen acciones aleatorias cuando dudan",
-        "Su conocimiento es explícito y se puede modificar"
+        "Su conocimiento es explícito y modificable"
       ],
       "answer": 3,
       "explanation": "El conocimiento que motiva sus decisiones está representado de forma explícita. En los reactivos es específico de un objetivo y hay que cambiarlo a mano.",
@@ -1109,8 +1126,8 @@
       "options": [
         "Sensores, actuadores y modelo interno del entorno",
         "Reglas de producción, base de conocimiento y motor de inferencia",
-        "Dominio, problema y planificador independiente",
-        "Fuzzificación, base de reglas difusas y defuzzificación"
+        "Dominio, problema y planificador independiente del dominio",
+        "Fuzzificación, base de reglas difusas, inferencia y defuzzificación"
       ],
       "answer": 1,
       "explanation": "Las reglas IF-THEN se guardan en la base de conocimiento y el motor de inferencia las aplica a los datos.",
@@ -1281,16 +1298,16 @@
     {
       "id": "mia-ud02-q045",
       "type": "choice",
-      "prompt": "En Word2Vec, ¿a qué se acerca el resultado de esta operación?",
+      "prompt": "En Word2Vec, esta operación da un vector cercano al de «Reina». ¿Qué beneficio de las representaciones vectoriales muestra?",
       "code": "Rey − Hombre + Mujer",
       "options": [
-        "Al vector nulo",
-        "Al vector de «Hombre»",
-        "Al vector de «Reina»",
-        "A un vector de dos dimensiones"
+        "Capturan relaciones semánticas entre palabras",
+        "Reducen la dimensionalidad para visualizar",
+        "Facilitan la clasificación y la regresión",
+        "Evalúan el rendimiento de un clasificador"
       ],
-      "answer": 2,
-      "explanation": "Es el ejemplo de los apuntes de cómo los embeddings capturan relaciones semánticas como las analogías.",
+      "answer": 0,
+      "explanation": "Es el ejemplo de los apuntes de cómo los embeddings capturan relaciones semánticas, como las analogías. Reducir la dimensionalidad es otro beneficio, con PCA o t-SNE, y evaluar un clasificador es cosa de la matriz de confusión.",
       "source": "MIA UD2, apartado 2.3",
       "difficulty": 2
     },
@@ -1308,7 +1325,7 @@
       "type": "choice",
       "prompt": "¿Qué son los Modelos Gráficos Probabilísticos (PGM)?",
       "options": [
-        "Un subtipo de modelo de grafos basado en la probabilidad",
+        "Un subtipo de modelo de grafos con probabilidad",
         "Un tipo de red neuronal convolucional para imágenes",
         "Un método para reducir la dimensionalidad de los datos",
         "Una matriz de confusión con probabilidades"
@@ -1426,7 +1443,7 @@
       "options": [
         "Los entornos dinámicos y los sistemas multiagente",
         "El acoplamiento al dominio y un espacio de estados enorme",
-        "La falta de sensores y los efectos inciertos",
+        "La falta de sensores y los efectos inciertos de actuar",
         "El sobreajuste del modelo y la falta de datos"
       ],
       "answer": 1,
@@ -1579,8 +1596,8 @@
       "prompt": "¿Qué es la lógica difusa según los apuntes?",
       "options": [
         "Un caso especial de la lógica de Boole",
-        "Un tipo concreto de red neuronal",
-        "Una extensión de la lógica clásica de primer orden",
+        "Un tipo concreto de red neuronal artificial",
+        "Una extensión de la lógica clásica",
         "Una rama de la teoría de la probabilidad"
       ],
       "answer": 2,
@@ -1602,13 +1619,13 @@
       "type": "choice",
       "prompt": "¿En qué se diferencia la lógica imprecisa de la probabilidad?",
       "options": [
-        "Trata la naturaleza del propio evento, no si ocurrirá",
-        "Usa valores de 0 a 100 en lugar de 0 a 1",
-        "Solo sirve para el control de procesos",
-        "Necesita muchos más datos para funcionar"
+        "Trata la naturaleza del evento, no si ocurrirá",
+        "Mide con qué frecuencia ocurre el evento",
+        "Da un grado de creencia en que ocurra el evento",
+        "Solo sirve para el control de procesos"
       ],
       "answer": 0,
-      "explanation": "La probabilidad intenta saber si ocurrirá un evento bien definido; la lógica imprecisa trata la naturaleza del evento. Su imprecisión es ambigüedad, no incertidumbre.",
+      "explanation": "La probabilidad intenta saber si ocurrirá un evento bien definido, y eso incluye la frecuencia y el grado de creencia. La lógica imprecisa trata la naturaleza del evento: su imprecisión es ambigüedad, no incertidumbre.",
       "source": "MIA UD2, apartado 4.1",
       "difficulty": 2
     },
@@ -1709,7 +1726,7 @@
         "Alrededor de un 50 %",
         "Al menos un 90 %",
         "Como mucho un 10 %",
-        "No lo reducen, lo aumentan"
+        "Alrededor de un 75 %"
       ],
       "answer": 1,
       "explanation": "Al combinar las reglas posibles, los apuntes hablan de una reducción de al menos un 90 % respecto a los sistemas de reglas clásicas.",
@@ -1828,7 +1845,7 @@
       "prompt": "¿Cuál fue el principal problema de los sistemas expertos probabilistas?",
       "options": [
         "Que no podían representar la incertidumbre",
-        "El crecimiento exponencial de probabilidades necesarias",
+        "El crecimiento exponencial de probabilidades",
         "Que solo aceptaban valores verdadero o falso",
         "Que necesitaban redes neuronales profundas"
       ],
@@ -1983,8 +2000,8 @@
       "options": [
         "A que necesita hardware especializado",
         "A que requiere muchos datos etiquetados",
-        "A su falta de interpretabilidad y transparencia",
-        "A que solo se aplica a imágenes"
+        "A su falta de interpretabilidad",
+        "A que solo se aplica a imágenes y vídeo"
       ],
       "answer": 2,
       "explanation": "Caja negra significa que cuesta entender cómo decide. El hardware y los datos son otras desventajas distintas.",
@@ -1993,18 +2010,12 @@
     },
     {
       "id": "mia-ud02-q094",
-      "type": "choice",
-      "prompt": "¿Con qué nombre se conoce el Reglamento de Inteligencia Artificial de la UE?",
-      "options": [
-        "RGPD",
-        "AI Act",
-        "Data Act",
-        "Big Data Act"
-      ],
-      "answer": 1,
-      "explanation": "El Reglamento de IA se conoce como AI Act. El RGPD es el Reglamento General de Protección de Datos, que la AI Act incluye entre las normas a revisar.",
+      "type": "truefalse",
+      "prompt": "La AI Act es el Reglamento General de Protección de Datos adaptado a la IA.",
+      "answer": false,
+      "explanation": "La AI Act es el Reglamento de Inteligencia Artificial de la UE. El RGPD es otra norma, que la AI Act incluye entre las que hay que revisar.",
       "source": "MIA UD2, apartado 5",
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "id": "mia-ud02-q095",
@@ -2054,11 +2065,236 @@
     {
       "id": "mia-ud02-q098",
       "type": "truefalse",
-      "prompt": "La regulación de la IA sigue el mismo enfoque en todas las regiones del mundo.",
+      "prompt": "Según los apuntes, la regulación de la IA busca frenar la innovación para proteger a los ciudadanos.",
       "answer": false,
-      "explanation": "Los apuntes dicen que es un campo en evolución con enfoques diversos según la región y el organismo. La UE ha sido la pionera.",
+      "explanation": "Busca equilibrar la innovación con la protección de los derechos y la seguridad de los ciudadanos, no frenarla. Los apuntes añaden que la cooperación internacional es crucial.",
       "source": "MIA UD2, apartado 5",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud02-q099",
+      "type": "match",
+      "prompt": "Relaciona cada elemento del agente racional del robot aspirador con su ejemplo.",
+      "pairs": [
+        [
+          "Objetivo",
+          "Maximizar la superficie limpia"
+        ],
+        [
+          "Entorno",
+          "Superficie, personas, animales y muebles"
+        ],
+        [
+          "Actuadores",
+          "Dirección y acelerador"
+        ],
+        [
+          "Sensores",
+          "Cámaras, infrarrojos y batería"
+        ]
+      ],
+      "explanation": "El objetivo es la medida de desempeño, el entorno es lo que rodea al robot, los actuadores son con lo que actúa y los sensores, con lo que percibe.",
+      "source": "MIA UD2, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud02-q100",
+      "type": "choice",
+      "prompt": "¿Cómo llaman los apuntes a los agentes que en entornos software hacen lo análogo a los robots en el mundo real?",
+      "options": [
+        "Programas agente",
+        "Softbots",
+        "Agentes reactivos",
+        "Sistemas expertos"
+      ],
+      "answer": 1,
+      "explanation": "Los softbots se mueven en un entorno virtual con una función parecida a la de los robots físicos. El programa agente es la implementación de cualquier agente, sea software o robot.",
+      "source": "MIA UD2, apartado 1.3",
       "difficulty": 1
+    },
+    {
+      "id": "mia-ud02-q101",
+      "type": "truefalse",
+      "prompt": "Si un agente realiza la misma acción en distintas ocasiones, obtiene siempre el mismo efecto.",
+      "answer": false,
+      "explanation": "Los apuntes avisan de que una misma acción puede tener efectos distintos, porque el agente casi siempre tiene un control parcial del entorno. Por eso debe estar preparado para fallar.",
+      "source": "MIA UD2, apartado 1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud02-q102",
+      "type": "match",
+      "prompt": "Relaciona cada componente del agente que aprende con lo que hace en el esquema de los apuntes.",
+      "pairs": [
+        [
+          "Crítica",
+          "Da retroalimentación a partir del nivel de actuación"
+        ],
+        [
+          "Elementos de aprendizaje",
+          "Hacen cambios en el elemento de actuación"
+        ],
+        [
+          "Elemento de actuación",
+          "Decide qué hacen los actuadores"
+        ],
+        [
+          "Generador de problemas",
+          "Recibe los objetivos a aprender"
+        ]
+      ],
+      "explanation": "La crítica compara lo percibido con el nivel de actuación y retroalimenta a los elementos de aprendizaje. Estos cambian el elemento de actuación, que es el que mueve los actuadores, y pasan al generador de problemas los objetivos a aprender.",
+      "source": "MIA UD2, apartado 1.3.5",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud02-q103",
+      "type": "choice",
+      "prompt": "¿Qué ventaja tiene que un agente sea un agente que aprende?",
+      "options": [
+        "Puede operar en entornos al principio desconocidos",
+        "Ya no necesita sensores para percibir lo que le rodea",
+        "Le basta con una tabla de percepciones y acciones",
+        "Garantiza siempre la acción con mayor utilidad"
+      ],
+      "answer": 0,
+      "explanation": "Aprender le permite operar en entornos inicialmente desconocidos y llegar a ser más competente de lo que permitía su conocimiento inicial. Sigue necesitando sensores, y aprender no garantiza la mejor acción.",
+      "source": "MIA UD2, apartado 1.3.5",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud02-q104",
+      "type": "choice",
+      "prompt": "¿Cuál de estas características es propia de los modelos basados en grafos y no de los probabilísticos?",
+      "options": [
+        "Aprender las probabilidades a partir de datos",
+        "Aplicar algoritmos de búsqueda y de minería",
+        "Asignar probabilidades a estados del mundo",
+        "Inferir datos desconocidos a partir de los conocidos"
+      ],
+      "answer": 1,
+      "explanation": "Los modelos basados en grafos representan entidades como nodos y relaciones como aristas, y sobre ellos se aplican algoritmos de análisis, búsqueda, optimización y minería. Las otras tres son las características clave de los probabilísticos.",
+      "source": "MIA UD2, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud02-q105",
+      "type": "choice",
+      "prompt": "En el ejemplo de carga aérea, ¿qué efecto tiene la acción Cargar(c, a, r)?",
+      "code": "Action(Cargar(c, a, r),\n  PRECOND: En(c, r) ∧ En(a, r) ∧ Cargamento(c) ∧ Avion(a) ∧ Aeropuerto(r)\n  EFFECT: ???)",
+      "options": [
+        "¬En(c, r) ∧ Dentro(c, a)",
+        "En(c, r) ∧ Dentro(c, a)",
+        "¬En(a, r) ∧ Dentro(c, a)",
+        "¬Dentro(c, a) ∧ En(a, r)"
+      ],
+      "answer": 0,
+      "explanation": "Al cargarlo, el cargamento pasa a estar dentro del avión y deja de estar en el aeropuerto. El avión sigue en r: solo cambia de sitio con Volar.",
+      "source": "MIA UD2, apartado 3.1.2",
+      "difficulty": 3
+    },
+    {
+      "id": "mia-ud02-q106",
+      "type": "order",
+      "prompt": "Ejercicio del camión: T está en Sevilla, descargado, y el paquete p2 en Madrid. Ordena las acciones para dejar p2 en Barcelona (hay autovía Sevilla-Madrid y Madrid-Barcelona).",
+      "steps": [
+        "IR(Sevilla, Madrid)",
+        "CARGAR(p2, Madrid)",
+        "IR(Madrid, Barcelona)",
+        "DESCARGAR(p2, Barcelona)"
+      ],
+      "explanation": "El camión tiene que llegar a la ciudad del paquete para cargarlo, ir por autovía hasta el destino y descargarlo allí. No hay autovía directa entre Sevilla y Barcelona, así que pasa por Madrid.",
+      "source": "MIA UD2, apartado 3.1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "mia-ud02-q107",
+      "type": "choice",
+      "prompt": "En el ejercicio del camión, ¿por qué T no puede llevar p1 y p2 a la vez?",
+      "options": [
+        "Porque IR solo admite moverse entre dos ciudades",
+        "Porque CARGAR exige que el camión esté descargado",
+        "Porque DESCARGAR solo se puede hacer en Sevilla",
+        "Porque cada paquete necesita su propio problema PDDL"
+      ],
+      "answer": 1,
+      "explanation": "La acción CARGAR(p, c) pide que el camión esté descargado, así que solo lleva un paquete cada vez. Tiene que descargar uno antes de cargar el otro.",
+      "source": "MIA UD2, apartado 3.1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "mia-ud02-q108",
+      "type": "match",
+      "prompt": "Relaciona cada algoritmo de inferencia en redes bayesianas con su descripción.",
+      "pairs": [
+        [
+          "Eliminación de variables",
+          "Exacto, con sumas marginales y productos"
+        ],
+        [
+          "Muestreo de Gibbs",
+          "Útil en redes grandes, donde lo exacto es costoso"
+        ],
+        [
+          "Propagación de creencias",
+          "Exacta en árboles o grafos sin ciclos"
+        ]
+      ],
+      "explanation": "La eliminación de variables quita las que no interesan con sumas y productos. El muestreo de Gibbs se usa cuando los métodos exactos cuestan demasiado, y la propagación de creencias calcula la probabilidad marginal de cada variable en redes sin ciclos.",
+      "source": "MIA UD2, apartado 4.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud02-q109",
+      "type": "match",
+      "prompt": "Relaciona cada modelo de Márkov con lo que lo caracteriza.",
+      "pairs": [
+        [
+          "Cadena discreta",
+          "Tiempos y estados discretos, con matriz de transición"
+        ],
+        [
+          "Cadena continua",
+          "Tiempo continuo, estados discretos y tasa de transición"
+        ],
+        [
+          "Modelo oculto",
+          "Estados no observables que producen observaciones"
+        ]
+      ],
+      "explanation": "La discreta se describe con una matriz cuyos elementos Pij son la probabilidad de pasar de i a j. En la continua solo el tiempo es continuo. El oculto amplía la cadena con estados que no se ven directamente.",
+      "source": "MIA UD2, apartado 4.2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud02-q110",
+      "type": "choice",
+      "prompt": "Quieres reconocer la voz: solo oyes los sonidos, no las palabras que los producen. ¿Qué modelo encaja según los apuntes?",
+      "options": [
+        "Cadena de Márkov continua",
+        "Modelo oculto de Márkov",
+        "Cadena de Márkov discreta",
+        "Red neuronal de grafos"
+      ],
+      "answer": 1,
+      "explanation": "En el modelo oculto los estados no se observan directamente, pero producen observaciones visibles. Los apuntes citan el reconocimiento de voz como uno de sus usos.",
+      "source": "MIA UD2, apartado 4.2.3",
+      "difficulty": 3
+    },
+    {
+      "id": "mia-ud02-q111",
+      "type": "choice",
+      "prompt": "En el ejercicio de las botellas, la A dice que su líquido es potable con un grado de pertenencia 0,8 y la B, con una probabilidad 0,8. ¿Qué expresa el 0,8 de la A?",
+      "options": [
+        "Que es potable en 8 de cada 10 botellas como ella",
+        "Un 80 % de creencia en que el líquido sea potable",
+        "Cuánto se parece su líquido a un líquido potable",
+        "Que el 80 % del líquido de la botella es potable"
+      ],
+      "answer": 2,
+      "explanation": "El grado de pertenencia difuso mide la similitud con un evento de propiedades no bien definidas. La frecuencia y el grado de creencia son lo que expresa la probabilidad, que es el caso de la botella B.",
+      "source": "MIA UD2, apartado 4.2",
+      "difficulty": 3
     }
   ]
 }

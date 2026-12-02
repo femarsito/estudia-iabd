@@ -54,10 +54,20 @@
         "mia-ud01-q006",
         "mia-ud01-q007",
         "mia-ud01-q008",
-        "mia-ud01-q009",
+        "mia-ud01-q009"
+      ]
+    },
+    {
+      "id": "mia-ud01-l21",
+      "kind": "practice",
+      "title": "Pensar y actuar racionalmente",
+      "section": "1.1.2 a 1.1.4. Test de Turing y enfoques racionales",
+      "questionIds": [
         "mia-ud01-q010",
         "mia-ud01-q011",
-        "mia-ud01-q012"
+        "mia-ud01-q012",
+        "mia-ud01-q091",
+        "mia-ud01-q092"
       ]
     },
     {
@@ -147,7 +157,6 @@
         "mia-ud01-q027",
         "mia-ud01-q028",
         "mia-ud01-q029",
-        "mia-ud01-q030",
         "mia-ud01-q031"
       ]
     },
@@ -188,13 +197,11 @@
         "mia-ud01-q032",
         "mia-ud01-q033",
         "mia-ud01-q034",
-        "mia-ud01-q035",
         "mia-ud01-q036",
         "mia-ud01-q037",
         "mia-ud01-q038",
         "mia-ud01-q039",
-        "mia-ud01-q040",
-        "mia-ud01-q041"
+        "mia-ud01-q040"
       ]
     },
     {
@@ -542,7 +549,7 @@
         "Cuando responde bien a todas las preguntas que se le hacen",
         "Cuando resuelve los cálculos más rápido que la persona",
         "Cuando la persona reconoce que está hablando con ella",
-        "Cuando quien pregunta no distingue si responde un humano o ella"
+        "Cuando quien pregunta no sabe si responde un humano"
       ],
       "answer": 3,
       "explanation": "La prueba no mide si acierta, sino si se confunde con un humano. Si quien pregunta no sabe decir qué respuestas vienen de la máquina, la ha superado.",
@@ -598,10 +605,10 @@
       "type": "choice",
       "prompt": "Durante el test de Turing preguntan a la máquina cuánto es 45634 por 23987. Según lo que había previsto Turing, ¿qué haría?",
       "options": [
-        "Esperar un buen rato antes de contestar e incluso fallar a veces",
+        "Tardar un rato en contestar y fallar alguna vez",
         "Contestar al instante para demostrar su capacidad de cálculo",
         "Negarse a responder cualquier pregunta de cálculo",
-        "Pedir que le repitan la pregunta de forma oral"
+        "Dar al momento un resultado aproximado"
       ],
       "answer": 0,
       "explanation": "Turing pensaba que la máquina tendría que ocultar sus capacidades para imitar las limitaciones humanas. Contestar al instante la delataría como máquina.",
@@ -624,7 +631,7 @@
       "options": [
         "Solo funciona con problemas descritos en lenguaje natural",
         "Necesita imitar las emociones humanas para poder razonar",
-        "Exige un conocimiento certero del mundo, imposible en la práctica",
+        "Exige conocer el mundo con certeza, algo imposible",
         "Obliga a entrenar el programa con grandes cantidades de datos"
       ],
       "answer": 2,
@@ -754,7 +761,7 @@
       "type": "choice",
       "prompt": "¿Qué capacidad define a la IA general?",
       "options": [
-        "Entender, aprender y aplicar conocimientos de forma generalizada",
+        "Entender, aprender y aplicar lo aprendido en general",
         "Crear contenido nuevo a partir de datos ya existentes",
         "Hacer tareas concretas con algoritmos predefinidos",
         "Seguir una estrategia fija para recorrer un árbol"
@@ -799,7 +806,7 @@
       "type": "choice",
       "prompt": "Un cliente que siempre compra en su ciudad hace de golpe varios pagos grandes en otro país. ¿Qué uso de la IA en banca entra en juego?",
       "options": [
-        "Detectar en tiempo real patrones de gasto fuera de lo normal",
+        "Detectar en tiempo real gastos fuera de lo normal",
         "Optimizar el enrutamiento de la red de la sucursal",
         "Recomendar al cliente nuevos productos de inversión",
         "Planificar las rutas de reparto de las tarjetas"
@@ -840,13 +847,13 @@
       "type": "choice",
       "prompt": "En ciberseguridad, ¿qué se consigue al automatizar con IA las respuestas a incidentes?",
       "options": [
-        "Prescindir por completo de los profesionales de seguridad",
+        "Detectar malware desconocido por sus patrones",
         "Impedir que los atacantes usen IA en sus ataques",
-        "Reducir el tiempo de respuesta y liberar de tareas repetitivas",
+        "Responder antes y liberar de tareas repetitivas",
         "Sustituir los parches de seguridad por predicciones"
       ],
       "answer": 2,
-      "explanation": "La respuesta llega antes y el daño se reduce, y los profesionales pueden centrarse en estrategias más complejas. No se prescinde de ellos: se les quitan las tareas repetitivas.",
+      "explanation": "La respuesta llega antes y el daño se reduce, y los profesionales pueden centrarse en estrategias más complejas. Detectar malware desconocido es otro uso, el de anticipación y detección de amenazas.",
       "source": "MIA UD1, apartado 2.3",
       "difficulty": 2
     },
@@ -890,21 +897,6 @@
       "difficulty": 1
     },
     {
-      "id": "mia-ud01-q030",
-      "type": "choice",
-      "prompt": "¿Qué son los operadores 3PL que citan los apuntes de logística?",
-      "options": [
-        "Servicios de logística tercerizada",
-        "Robots de reparto autónomos",
-        "Redes privadas de telecomunicaciones",
-        "Sistemas de pago en tres pasos"
-      ],
-      "answer": 0,
-      "explanation": "3PL son los servicios de logística tercerizada. A ellos, a expedidores y a transportistas, la IA les da información basada en el análisis de la cadena de suministro.",
-      "source": "MIA UD1, apartado 2.5",
-      "difficulty": 1
-    },
-    {
       "id": "mia-ud01-q031",
       "type": "truefalse",
       "prompt": "En su forma más simple, la IA en logística respalda las tareas administrativas detectando anomalías y excepciones.",
@@ -918,13 +910,13 @@
       "type": "choice",
       "prompt": "Según los apuntes, ¿para qué se usa la IA en telecomunicaciones?",
       "options": [
-        "Instalar los cables, las torres y los satélites",
-        "Abaratar el precio de los dispositivos móviles",
+        "Simular ataques para probar las defensas de la red",
+        "Detectar fraudes en las transacciones en tiempo real",
         "Supervisar la red y optimizar el enrutamiento",
-        "Sustituir las redes privadas por Internet"
+        "Coordinar las rutas de reparto en tiempo real"
       ],
       "answer": 2,
-      "explanation": "Como la infraestructura es cara, optimizar la red permite más conexiones. La IA supervisa la red y ajusta el enrutamiento según variables como el tráfico de ciertas zonas.",
+      "explanation": "Como la infraestructura es cara, optimizar la red permite más conexiones. La IA supervisa la red y ajusta el enrutamiento según variables como el tráfico de ciertas zonas. Las otras opciones son usos de ciberseguridad, banca y logística.",
       "source": "MIA UD1, apartado 2.6",
       "difficulty": 1
     },
@@ -943,29 +935,14 @@
       "prompt": "Según los apuntes, ¿qué significa hacer un videojuego más inteligente?",
       "options": [
         "Que los personajes ganen siempre al jugador en cada partida",
-        "Que los personajes reaccionen y jueguen de la forma más humana posible",
-        "Que el juego calcule de antemano todas las jugadas posibles",
-        "Que el jugador no pueda controlar su experiencia de juego"
+        "Que los personajes jueguen de forma más humana",
+        "Que el juego calcule de antemano todas las jugadas",
+        "Que los personajes sigan siempre el mismo patrón fijo"
       ],
       "answer": 1,
-      "explanation": "Un juego más inteligente tiene personajes con reacciones inteligentes que juegan como lo haría una persona. Por eso se añaden variables que imitan el comportamiento humano.",
+      "explanation": "Un juego más inteligente tiene personajes con reacciones inteligentes que juegan como lo haría una persona. El objetivo no es un rival imbatible, sino maximizar la participación y el disfrute.",
       "source": "MIA UD1, apartado 2.7",
       "difficulty": 2
-    },
-    {
-      "id": "mia-ud01-q035",
-      "type": "choice",
-      "prompt": "¿Qué técnica usa el juego City Conquest, citado en los apuntes?",
-      "options": [
-        "Una búsqueda en profundidad",
-        "Una red generativa adversarial",
-        "Un modelo de regresión lineal",
-        "Un algoritmo genético"
-      ],
-      "answer": 3,
-      "explanation": "Los apuntes lo ponen como ejemplo de juego que usa un algoritmo genético, junto a otros algoritmos de búsqueda de caminos, para ser más inteligente.",
-      "source": "MIA UD1, apartado 2.7",
-      "difficulty": 1
     },
     {
       "id": "mia-ud01-q036",
@@ -1053,23 +1030,14 @@
       "difficulty": 3
     },
     {
-      "id": "mia-ud01-q041",
-      "type": "truefalse",
-      "prompt": "Al combinar robots con IA, el aprendizaje automático les permite aprender de la experiencia y mejorar con el tiempo.",
-      "answer": true,
-      "explanation": "Esa combinación crea sistemas autónomos que se adaptan a situaciones distintas. Es clave para tareas complejas y entornos dinámicos.",
-      "source": "MIA UD1, apartado 2.10",
-      "difficulty": 1
-    },
-    {
       "id": "mia-ud01-q042",
       "type": "choice",
       "prompt": "¿Qué diferencia a la IA moderna de la IA antigua?",
       "options": [
-        "La moderna aprende de los datos y crea sus propias reglas",
+        "La moderna aprende de los datos y crea sus reglas",
         "La moderna usa árboles de decisión hechos a mano",
         "La antigua aprende de los datos sin ayuda humana",
-        "La antigua solo se usa en robots y videojuegos"
+        "La antigua solo se usa en robots y en videojuegos"
       ],
       "answer": 0,
       "explanation": "En la IA antigua las personas codifican las reglas a mano, como un árbol de decisiones hecho por alguien. La moderna aprende de los datos y encuentra patrones que una persona no vería.",
@@ -1305,14 +1273,14 @@
       "prompt": "¿Cuál de estos es un algoritmo de inteligencia de enjambre?",
       "options": [
         "Colonias de hormigas",
-        "Búsqueda en anchura",
-        "Algoritmo A*",
-        "Agrupamiento k-means"
+        "Algoritmo genético",
+        "Búsqueda voraz",
+        "Perceptrón multicapa"
       ],
       "answer": 0,
-      "explanation": "Las colonias de hormigas y los enjambres de partículas son los dos ejemplos de los apuntes. La anchura y A* son algoritmos de búsqueda, y k-means es aprendizaje no supervisado.",
+      "explanation": "Las colonias de hormigas y los enjambres de partículas son los dos ejemplos de inteligencia de enjambre de los apuntes. El genético también es un algoritmo evolutivo, pero no de enjambre, y la búsqueda voraz y el perceptrón son de otros apartados.",
       "source": "MIA UD1, apartado 3.2",
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "id": "mia-ud01-q059",
@@ -1672,7 +1640,7 @@
       "type": "choice",
       "prompt": "¿Para qué se presenta en los apuntes la taxonomía de Bill Schmarzo?",
       "options": [
-        "Guiar la conversación entre el experto en IA y el de negocio",
+        "Guiar el diálogo entre expertos de IA y de negocio",
         "Clasificar la IA en débil, general y fuerte",
         "Ordenar los pasos del aprendizaje automático",
         "Medir la aptitud de las soluciones de un algoritmo"
@@ -1770,15 +1738,45 @@
       "type": "choice",
       "prompt": "Según los apuntes, ¿qué buscan los principios éticos y legales de la IA?",
       "options": [
-        "Que supere el test de Turing sin que se note que es una máquina",
-        "Que funcione sin supervisión humana en todos los sectores",
-        "Que sus algoritmos sean secretos para proteger a las empresas",
-        "Que promueva el bienestar social y respete los derechos humanos"
+        "Acelerar la llegada de la IA a todos los sectores",
+        "Dejar que los sistemas decidan sin supervisión",
+        "Promover el bienestar y respetar los derechos humanos",
+        "Reducir los costes de desarrollo de los sistemas"
       ],
-      "answer": 3,
-      "explanation": "Buscan que la IA se desarrolle promoviendo el bienestar social, respetando y protegiendo los derechos humanos y minimizando los riesgos de su uso. Mantener los algoritmos en secreto iría contra la transparencia.",
+      "answer": 2,
+      "explanation": "Buscan que la IA promueva el bienestar social, respete y proteja los derechos humanos y minimice los riesgos de su uso. La supervisión y la transparencia son justo parte de esos principios.",
       "source": "MIA UD1, apartado 5",
       "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q091",
+      "type": "choice",
+      "prompt": "«Sócrates es un hombre y todos los hombres son mortales, entonces Sócrates es mortal». ¿Qué enfoque de la IA ilustra este razonamiento?",
+      "options": [
+        "Pensar como humanos",
+        "Pensar racionalmente",
+        "Actuar racionalmente",
+        "Actuar como humanos"
+      ],
+      "answer": 1,
+      "explanation": "Es un silogismo de Aristóteles, que buscaba codificar los pasos correctos del razonamiento. De ahí sale la lógica en la que se apoya el enfoque de pensar racionalmente.",
+      "source": "MIA UD1, apartado 1.1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q092",
+      "type": "choice",
+      "prompt": "Según los apuntes, ¿qué es un comportamiento racional?",
+      "options": [
+        "Imitar las decisiones que tomaría una persona experta",
+        "Aplicar siempre las mismas reglas lógicas sin excepción",
+        "Esperar a tener información completa antes de actuar",
+        "Elegir la mejor acción con la información disponible"
+      ],
+      "answer": 3,
+      "explanation": "Es seleccionar la acción más adecuada con la información que se tiene para alcanzar un objetivo, incluso en situaciones de incertidumbre. Por eso no hay que esperar a saberlo todo para decidir.",
+      "source": "MIA UD1, apartado 1.1.4",
+      "difficulty": 2
     }
   ]
 }
