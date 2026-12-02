@@ -79,6 +79,22 @@ test('avisa si la opción buena se delata por ser mucho más larga', () => {
   assert.ok(result.warnings.some((w) => w.includes(u.questions[0].id) && w.includes('larga')));
 });
 
+test('avisa si en la unidad la opción buena suele ser la más larga', () => {
+  const u = validUnit();
+  u.questions = Array.from({ length: 10 }, (_, i) => q(i + 1, { options: ['a', 'bbbb', 'c', 'd'] }));
+  u.lessons[1].questionIds = u.questions.map((x) => x.id);
+  const result = validateUnit(u, ref, opts);
+  assert.deepEqual(result.errors, []);
+  assert.ok(result.warnings.some((w) => w.includes('saa-ud01:') && w.includes('100 %')));
+});
+
+test('no avisa de la longitud si las buenas están repartidas', () => {
+  const u = validUnit();
+  u.questions = Array.from({ length: 10 }, (_, i) => q(i + 1, { options: ['a', 'b', 'c', i < 2 ? 'dddd' : 'd'], answer: i < 2 ? 3 : 1 }));
+  u.lessons[1].questionIds = u.questions.map((x) => x.id);
+  assert.ok(!validateUnit(u, ref, opts).warnings.some((w) => w.includes('más larga en el')));
+});
+
 test('detecta un mapa conceptual que no existe', () => {
   const u = { ...validUnit(), conceptMap: { src: 'img/no.png', credit: 'Junta' } };
   const errors = validateUnit(u, ref, { exists: () => false }).errors;

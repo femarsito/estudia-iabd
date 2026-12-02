@@ -165,7 +165,10 @@
         "pia-ud03-q015",
         "pia-ud03-q016",
         "pia-ud03-q017",
-        "pia-ud03-q018"
+        "pia-ud03-q018",
+        "pia-ud03-q100",
+        "pia-ud03-q101",
+        "pia-ud03-q102"
       ]
     },
     {
@@ -297,7 +300,7 @@
       "cards": [
         {
           "title": "Conjuntos",
-          "body": "`{\"manzana\", \"pera\"}` o `set(...)`. **Sin orden ni índice**: no puedes pedir una posición.\n- `add(x)`: añade uno.\n- `update(...)`: añade otro conjunto, lista, tupla o diccionario.\n- `discard(x)`: quita uno.\n- `pop()`: saca uno que **parece aleatorio**, porque depende de la disposición interna.\n- `clear()` y `len()`."
+          "body": "`{\"manzana\", \"pera\"}` o `set(...)`. **Sin orden ni índice** y sin duplicados.\n- `add(x)`: añade uno.\n- `update(...)`: añade otra colección.\n- `discard(x)`: quita uno.\n- `pop()`: saca uno que **parece aleatorio**.\n- `clear()` y `len()`.\nOjo: los apuntes dicen que es **inmutable**, pero es una errata: con `add()` y `discard()` sí cambia."
         },
         {
           "title": "Operaciones entre conjuntos",
@@ -440,7 +443,9 @@
         "pia-ud03-q050",
         "pia-ud03-q051",
         "pia-ud03-q052",
-        "pia-ud03-q053"
+        "pia-ud03-q053",
+        "pia-ud03-q103",
+        "pia-ud03-q104"
       ]
     },
     {
@@ -627,7 +632,6 @@
       "title": "Librerías y NumPy",
       "section": "3 y 3.1",
       "questionIds": [
-        "pia-ud03-q064",
         "pia-ud03-q065",
         "pia-ud03-q066",
         "pia-ud03-q067",
@@ -635,7 +639,11 @@
         "pia-ud03-q069",
         "pia-ud03-q070",
         "pia-ud03-q071",
-        "pia-ud03-q072"
+        "pia-ud03-q072",
+        "pia-ud03-q105",
+        "pia-ud03-q106",
+        "pia-ud03-q107",
+        "pia-ud03-q108"
       ]
     },
     {
@@ -709,7 +717,6 @@
         "pia-ud03-q075",
         "pia-ud03-q076",
         "pia-ud03-q077",
-        "pia-ud03-q078",
         "pia-ud03-q079",
         "pia-ud03-q080",
         "pia-ud03-q081"
@@ -799,14 +806,28 @@
       "questionIds": [
         "pia-ud03-q082",
         "pia-ud03-q083",
-        "pia-ud03-q084",
         "pia-ud03-q085",
         "pia-ud03-q086",
         "pia-ud03-q087",
         "pia-ud03-q088",
         "pia-ud03-q089",
         "pia-ud03-q090",
-        "pia-ud03-q091"
+        "pia-ud03-q091",
+        "pia-ud03-q109",
+        "pia-ud03-q110"
+      ]
+    },
+    {
+      "id": "pia-ud03-l34",
+      "kind": "practice",
+      "title": "Pandas: loc, orden y resumen",
+      "section": "3.3",
+      "questionIds": [
+        "pia-ud03-q111",
+        "pia-ud03-q112",
+        "pia-ud03-q113",
+        "pia-ud03-q114",
+        "pia-ud03-q115"
       ]
     },
     {
@@ -980,15 +1001,15 @@
     {
       "id": "pia-ud03-q006",
       "type": "choice",
-      "prompt": "Entrenas una red neuronal profunda y tu portátil tarda mucho. ¿Qué ventaja de Colab te ayuda?",
+      "prompt": "Entrenas una red neuronal profunda y tu portátil tarda mucho. ¿Qué te da la versión gratuita de Colab?",
       "options": [
         "Acceso gratuito a GPU y TPU",
         "Ejecución sin límite de tiempo",
         "Recursos garantizados siempre",
-        "Compila el código antes de usarlo"
+        "Prioridad a las mejores GPU"
       ],
       "answer": 0,
-      "explanation": "Las GPU y TPU aceleran el entrenamiento de modelos. La versión gratuita sí tiene límites: unas 12 horas por ejecución y recursos no garantizados.",
+      "explanation": "Las GPU y TPU aceleran el entrenamiento de modelos. La versión gratuita limita la ejecución a unas 12 horas y no garantiza los recursos; la prioridad a mejores GPU es de Colab Pro, que es de pago.",
       "source": "PIA UD3, apartado 1",
       "difficulty": 2
     },
@@ -1013,12 +1034,12 @@
       "prompt": "¿Qué significa que Python sea un lenguaje interpretado?",
       "options": [
         "Que se ejecuta sin compilarlo antes",
-        "Que se traduce a Java al ejecutarse",
-        "Que solo funciona dentro de Jupyter",
-        "Que hay que declarar cada tipo"
+        "Que funciona en varios sistemas",
+        "Que se integra con otros lenguajes",
+        "Que su sintaxis es sencilla"
       ],
       "answer": 0,
-      "explanation": "El intérprete ejecuta el código directamente, sin un paso previo de compilación. Por eso es tan cómodo para prototipar.",
+      "explanation": "El intérprete ejecuta el código directamente, sin compilación previa, y por eso es tan cómodo para prototipar. Funcionar en varios sistemas es la portabilidad, y la integración y la sintaxis legible son otras virtudes que no tienen que ver con ser interpretado.",
       "source": "PIA UD3, apartado 2",
       "difficulty": 2
     },
@@ -1695,11 +1716,11 @@
       "options": [
         "Cuando se conoce el número de vueltas",
         "Cuando no se sabe cuántas vueltas dará",
-        "Cuando el bloque debe quedar vacío",
-        "Cuando hay que comparar con None"
+        "Cuando el bucle necesita un else",
+        "Cuando hay que salir con un break"
       ],
       "answer": 0,
-      "explanation": "El for se usa cuando el número de ejecuciones se conoce de antemano o para recorrer datos definidos. El while, cuando no se sabe.",
+      "explanation": "El for se usa cuando el número de ejecuciones se conoce de antemano o para recorrer datos definidos; el while, cuando no se sabe. El else y el break valen en los dos bucles.",
       "source": "PIA UD3, apartado 2.4",
       "difficulty": 2
     },
@@ -1722,15 +1743,15 @@
     {
       "id": "pia-ud03-q053",
       "type": "choice",
-      "prompt": "Según la comparativa de los apuntes, ¿qué tiene Python que no existe en C ni en Java?",
+      "prompt": "Según la comparativa de los apuntes entre Python y C o Java, ¿qué afirmación es correcta?",
       "options": [
-        "else en los bucles",
-        "Bucles while",
-        "Operadores lógicos",
-        "if anidados"
+        "Python admite else en for y while",
+        "Python delimita bloques con llaves",
+        "Python pone la condición entre ()",
+        "El for de Python usa siempre índice"
       ],
       "answer": 0,
-      "explanation": "Python admite else en for y while. Lo demás también existe en C y Java, aunque con otra sintaxis.",
+      "explanation": "El else en los bucles existe en Python y no en C ni Java. Lo demás es justo al revés: Python usa sangría en vez de llaves, no pone paréntesis en las condiciones y su for itera directamente sobre los objetos.",
       "source": "PIA UD3, apartado 2.4",
       "difficulty": 2
     },
@@ -1843,12 +1864,12 @@
       "prompt": "¿Qué ventaja tiene una función generadora frente a devolver una lista completa?",
       "options": [
         "Da los valores bajo demanda, sin guardarlos todos",
-        "Reparte el bucle entre las GPU y TPU de Colab",
+        "Calcula todos los valores de golpe al llamarla",
         "Guarda los valores en un diccionario ordenado",
         "Se define siempre en una única línea de código"
       ],
       "answer": 0,
-      "explanation": "Con yield los valores se producen según se piden, por eso sirve para secuencias grandes o infinitas. La de una sola línea es la lambda.",
+      "explanation": "Con yield los valores se producen según se piden, sin crear la lista completa en memoria; por eso va bien en Big Data y con flujos de datos. La de una sola línea es la lambda.",
       "source": "PIA UD3, apartado 2.5",
       "difficulty": 2
     },
@@ -1897,21 +1918,6 @@
       "explanation": "Primero se ordena el intervalo y luego se prueba cada número. Si no tiene divisores, se imprime y se cuenta, y el break corta cuando ya hay bastantes.",
       "source": "PIA UD3, apartado 2.5",
       "difficulty": 3
-    },
-    {
-      "id": "pia-ud03-q064",
-      "type": "choice",
-      "prompt": "En el caso práctico, ¿para qué quiere Ana librerías de procesamiento de imágenes?",
-      "options": [
-        "Para futuros proyectos de automatización",
-        "Para calcular los tiempos de entrega",
-        "Para guardar los pedidos en CSV",
-        "Para dibujar gráficos de tendencias"
-      ],
-      "answer": 0,
-      "explanation": "Las imágenes y la visión artificial son para la automatización futura. Los tiempos y pedidos van con cálculo numérico y datos estructurados, y las tendencias, con visualización.",
-      "source": "PIA UD3, apartado 3",
-      "difficulty": 2
     },
     {
       "id": "pia-ud03-q065",
@@ -2123,20 +2129,6 @@
       "difficulty": 2
     },
     {
-      "id": "pia-ud03-q078",
-      "type": "order",
-      "prompt": "Ordena las instrucciones tal como aparecen en el primer gráfico de líneas del cuaderno.",
-      "steps": [
-        "Definir las listas x e y",
-        "Dibujar con plt.plot(x, y)",
-        "Añadir título y nombres de los ejes",
-        "Mostrar con plt.show()"
-      ],
-      "explanation": "Primero los datos, después la línea y sus textos, y show() al final para enseñar la figura terminada.",
-      "source": "PIA UD3, apartado 3.2",
-      "difficulty": 1
-    },
-    {
       "id": "pia-ud03-q079",
       "type": "choice",
       "prompt": "¿Qué obtienes con este código?",
@@ -2199,20 +2191,6 @@
       "explanation": "Es al revés: las columnas son las variables y las filas las muestras. Las celdas son las observaciones.",
       "source": "PIA UD3, apartado 3.3",
       "difficulty": 2
-    },
-    {
-      "id": "pia-ud03-q084",
-      "type": "order",
-      "prompt": "Ordena el ejemplo de ficheros del cuaderno de Pandas.",
-      "steps": [
-        "Crear el DataFrame desde un diccionario",
-        "Guardarlo con to_csv('salida.csv')",
-        "Cargarlo en otro DataFrame con read_csv()",
-        "Mostrar el DataFrame cargado"
-      ],
-      "explanation": "Primero se crea y se guarda el CSV; solo entonces existe el fichero que read_csv() puede leer.",
-      "source": "PIA UD3, apartado 3.3",
-      "difficulty": 1
     },
     {
       "id": "pia-ud03-q085",
@@ -2434,6 +2412,252 @@
       "explanation": "La función recibe inicio y fin en valores absolutos, como (30, 10) y (80, 50), y dibuja el marco entre ellos.",
       "source": "PIA UD3, apartado 3.4",
       "difficulty": 1
+    },
+    {
+      "id": "pia-ud03-q100",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "n = float(3)\nn = str(n)\nprint(type(n), n)",
+      "options": [
+        "<class 'str'> 3.0",
+        "<class 'str'> 3",
+        "<class 'float'> 3.0",
+        "<class 'int'> 3"
+      ],
+      "answer": 0,
+      "explanation": "float(3) da 3.0 y str() lo convierte en la cadena '3.0': el valor se ve igual, pero type() ya dice str.",
+      "source": "PIA UD3, apartado 2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q101",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "a = b = \"perro\"\nc, d = [\"gato\", \"conejo\"]\nprint(a, b, d)",
+      "options": [
+        "perro perro conejo",
+        "perro gato conejo",
+        "perro perro gato",
+        "perro None conejo"
+      ],
+      "answer": 0,
+      "explanation": "a = b = \"perro\" da el mismo valor a las dos variables, y c, d = [...] desempaqueta la lista: c recibe \"gato\" y d, \"conejo\".",
+      "source": "PIA UD3, apartado 2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q102",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "x = 3\ny = \"3\"\nprint(x + int(y))",
+      "options": [
+        "6",
+        "33",
+        "3",
+        "Un error de tipos"
+      ],
+      "answer": 0,
+      "explanation": "int(y) convierte la cadena \"3\" en el entero 3, así que se suman dos números. Sin el int() sí daría error, porque el tipado es fuerte.",
+      "source": "PIA UD3, apartado 2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q103",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "a = 18\nprint(\"Menor\") if a < 18 else print(\"Mayor\")",
+      "options": [
+        "Mayor",
+        "Menor",
+        "Menor Mayor",
+        "Error de sintaxis"
+      ],
+      "answer": 0,
+      "explanation": "Es el if acortado: se ejecuta el print de la izquierda si se cumple la condición y el del else si no. Como 18 < 18 es falso, sale Mayor.",
+      "source": "PIA UD3, apartado 2.4",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q104",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "for i in range(2, 6):\n    print(i, end=\" \")",
+      "options": [
+        "2 3 4 5",
+        "2 3 4 5 6",
+        "3 4 5",
+        "0 1 2 3 4 5"
+      ],
+      "answer": 0,
+      "explanation": "range(2, 6) empieza en 2 y para antes del 6, igual que range(0, 10) da del 0 al 9.",
+      "source": "PIA UD3, apartado 2.4",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q105",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "import numpy as np\nprint(np.zeros((2, 3)).shape, np.ones(4).size)",
+      "options": [
+        "(2, 3) 4",
+        "(3, 2) 4",
+        "(2, 3) 1",
+        "6 4"
+      ],
+      "answer": 0,
+      "explanation": "np.zeros((2, 3)) crea 2 filas y 3 columnas de ceros, y shape da esa tupla. np.ones(4) es un vector de cuatro unos, así que size vale 4.",
+      "source": "PIA UD3, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q106",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "import numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nb = np.array([[7, 8, 9]])\nc = np.concatenate((a, b), axis=0)\nprint(c.shape)",
+      "options": [
+        "(3, 3)",
+        "(2, 6)",
+        "(1, 9)",
+        "(2, 3)"
+      ],
+      "answer": 0,
+      "explanation": "Con axis=0 se juntan por filas: las 2 filas de a más la de b dan 3 filas de 3 columnas.",
+      "source": "PIA UD3, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q107",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "import numpy as np\na = np.array([[1, 2], [3, 4]])\nb = np.array([[5], [6]])\nc = np.concatenate((a, b), axis=1)\nprint(c[0])",
+      "options": [
+        "[1 2 5]",
+        "[1 2 3 4]",
+        "[5 6]",
+        "[1 2]"
+      ],
+      "answer": 0,
+      "explanation": "Con axis=1 se juntan por columnas: cada fila de a recibe al final el valor de la misma fila de b. La primera fila queda [1 2 5].",
+      "source": "PIA UD3, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q108",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "import numpy as np\nm = np.array([[1, 2], [3, 4], [5, 6]])\nf = m.flatten()\nprint(m.shape, f.shape)",
+      "options": [
+        "(3, 2) (6,)",
+        "(6,) (6,)",
+        "(3, 2) (3, 2)",
+        "(3, 2) (2, 3)"
+      ],
+      "answer": 0,
+      "explanation": "flatten() aplana el array en una dimensión, pero devuelve uno nuevo: m conserva su forma (3, 2) y f tiene los 6 elementos en 1D.",
+      "source": "PIA UD3, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q109",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "df = pd.DataFrame({\n    'Nombre': ['Ana', 'Luis', 'Carlos'],\n    'Edad': [23, 35, 29],\n    'Ciudad': ['Madrid', 'Sevilla', 'Valencia']\n}, index=['a', 'b', 'c'])\nprint(df.loc['b', 'Ciudad'])",
+      "options": [
+        "Sevilla",
+        "Madrid",
+        "Valencia",
+        "Luis"
+      ],
+      "answer": 0,
+      "explanation": "loc va por etiquetas: fila 'b' y columna 'Ciudad', que es la de Luis. Con iloc tendrías que dar posiciones, df.iloc[1, 2].",
+      "source": "PIA UD3, apartado 3.3",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q110",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "df = pd.DataFrame({\n    'Nombre': ['Ana', 'Luis', 'Carlos'],\n    'Edad': [23, 35, 29],\n    'Ciudad': ['Madrid', 'Sevilla', 'Valencia']\n}, index=['a', 'b', 'c'])\nprint(df.loc[df['Edad'] > 25, 'Nombre'].values[0])",
+      "options": [
+        "Luis",
+        "Ana",
+        "Carlos",
+        "35"
+      ],
+      "answer": 0,
+      "explanation": "El filtro deja las filas con más de 25 años, Luis (35) y Carlos (29), en su orden, y de ellas la columna Nombre. values[0] saca el primer valor de esa Serie.",
+      "source": "PIA UD3, apartado 3.3",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q111",
+      "type": "choice",
+      "prompt": "¿Qué diferencia a loc de iloc?",
+      "options": [
+        "loc usa etiquetas e iloc, posiciones",
+        "loc usa posiciones e iloc, etiquetas",
+        "loc lee filas e iloc, solo columnas",
+        "loc admite filtros e iloc, nunca"
+      ],
+      "answer": 0,
+      "explanation": "loc accede por los nombres de filas y columnas, e iloc por la posición, empezando en 0. iloc también puede filtrar, aunque no es lo habitual y necesitas la posición de la columna.",
+      "source": "PIA UD3, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud03-q112",
+      "type": "truefalse",
+      "prompt": "Con el índice 'a', 'b', 'c', df.loc[['a', 'c']] devuelve las filas de la 'a' a la 'c', las tres.",
+      "answer": false,
+      "explanation": "Con una lista de etiquetas solo salen esas filas, la 'a' y la 'c'. Un rango sería otra cosa.",
+      "source": "PIA UD3, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud03-q113",
+      "type": "choice",
+      "prompt": "¿Qué muestra este código?",
+      "code": "df = pd.DataFrame({\n    'Empleado': ['Ana', 'Luis', 'Marta'],\n    'Salario': [4500, 4800, 6300]\n})\nprint(df.sort_values('Salario', ascending=False)['Empleado'].values[0])",
+      "options": [
+        "Marta",
+        "Ana",
+        "Luis",
+        "6300"
+      ],
+      "answer": 0,
+      "explanation": "ascending=False ordena de mayor a menor salario, así que la primera fila es la de Marta. values[0] da el nombre, no el salario.",
+      "source": "PIA UD3, apartado 3.3",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q114",
+      "type": "choice",
+      "prompt": "¿Qué hace df.sort_values('Salario', ascending=False)?",
+      "options": [
+        "Ordena las filas de mayor a menor salario",
+        "Ordena las filas de menor a mayor salario",
+        "Agrupa las filas por el valor del salario",
+        "Ordena los salarios y rehace el índice"
+      ],
+      "answer": 0,
+      "explanation": "ascending=False invierte el orden por defecto, que es ascendente. El índice no se rehace solo: en los apuntes se encadena reset_index() para eso.",
+      "source": "PIA UD3, apartado 3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud03-q115",
+      "type": "choice",
+      "prompt": "¿Qué te da df.describe() sobre la tabla de empleados?",
+      "options": [
+        "Recuento, media, desviación, mínimo, cuartiles y máximo",
+        "La media del salario de cada departamento por separado",
+        "El nombre y el tipo de dato de cada una de las columnas",
+        "Las cinco primeras filas de la tabla para echar un vistazo"
+      ],
+      "answer": 0,
+      "explanation": "describe() da el resumen estadístico: count, mean, std, min, 25 %, 50 %, 75 % y max. La media por departamento se saca con groupby().",
+      "source": "PIA UD3, apartado 3.3",
+      "difficulty": 2
     }
   ]
 }

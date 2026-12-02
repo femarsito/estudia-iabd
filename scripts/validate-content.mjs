@@ -82,6 +82,21 @@ function answerStandsOut(q) {
   return right > longest && right - longest >= 12 && right >= 1.35 * mean;
 }
 
+/** Por azar la buena sería la más larga en un 25 % de las de 4 opciones; por encima de esto se nota. */
+const LONGEST_LIMIT = 0.3;
+
+/** Parte de las preguntas de test (con 10 o más) en que la buena es la única opción más larga; null si hay pocas. */
+function longestShare(questions) {
+  const choice = questions.filter((q) => q.type === 'choice' && Array.isArray(q.options));
+  if (choice.length < 10) return null;
+  const longest = choice.filter((q) => {
+    const lengths = q.options.map((o) => o.length);
+    const max = Math.max(...lengths);
+    return lengths[q.answer] === max && lengths.filter((n) => n === max).length === 1;
+  });
+  return longest.length / choice.length;
+}
+
 /** @returns {{errors: string[], warnings: string[]}} */
 export function validateUnit(unit, ref, { exists }) {
   const errors = [];
@@ -99,6 +114,10 @@ export function validateUnit(unit, ref, { exists }) {
   const practiced = new Set(unit.lessons.filter((l) => l.kind === 'practice').flatMap((l) => l.questionIds ?? []));
   const warnings = qIds.filter((id) => !practiced.has(id)).map((id) => `${id}: no está en ninguna práctica`);
   for (const q of unit.questions) if (answerStandsOut(q)) warnings.push(`${q.id}: la opción buena se delata por ser mucho más larga`);
+  const share = longestShare(unit.questions);
+  if (share !== null && share > LONGEST_LIMIT) {
+    warnings.push(`${unit.id}: la opción buena es la más larga en el ${Math.round(share * 100)} % de las preguntas de test (máximo ${LONGEST_LIMIT * 100} %)`);
+  }
   return { errors, warnings };
 }
 
