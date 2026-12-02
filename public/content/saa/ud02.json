@@ -96,7 +96,8 @@
         "saa-ud02-q018",
         "saa-ud02-q019",
         "saa-ud02-q020",
-        "saa-ud02-q021"
+        "saa-ud02-q021",
+        "saa-ud02-q094"
       ]
     },
     {
@@ -142,9 +143,69 @@
         "saa-ud02-q028",
         "saa-ud02-q029",
         "saa-ud02-q030",
+        "saa-ud02-q033"
+      ]
+    },
+    {
+      "id": "saa-ud02-l17",
+      "kind": "pc",
+      "title": "Naive Bayes y LabelEncoder en Colab",
+      "section": "2.2. Naive Bayes con Scikit-learn",
+      "steps": [
+        {
+          "where": "Colab",
+          "text": "En un cuaderno nuevo, carga iris, separa características y etiqueta, y divide en entrenamiento y test.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nx_datos = datos.drop('species', axis=1)\ny_datos = datos['species']\nfrom sklearn.model_selection import train_test_split\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)"
+        },
+        {
+          "where": "Colab",
+          "text": "Instancia GaussianNB, entrénalo, predice con test y evalúa.",
+          "code": "from sklearn.naive_bayes import GaussianNB\nmodelo = GaussianNB()\nmodelo.fit(x_train, y_train)\ny_predict = modelo.predict(x_test)\nfrom sklearn.metrics import accuracy_score\naccuracy_score(y_test, y_predict)",
+          "expected": "Un número en torno a 0,97 (en los apuntes, 0.9736842105263158)."
+        },
+        {
+          "where": "Colab",
+          "text": "Mira las predicciones.",
+          "code": "y_predict",
+          "expected": "Un array con 38 nombres de especie que empieza por 'setosa', 'versicolor', 'versicolor'."
+        },
+        {
+          "where": "Colab",
+          "text": "Dibuja la matriz de confusión.",
+          "code": "from sklearn.metrics import ConfusionMatrixDisplay\nConfusionMatrixDisplay.from_predictions(y_test, y_predict)",
+          "expected": "Una matriz 3 × 3 con un solo fallo: una versicolor predicha como virginica."
+        },
+        {
+          "where": "Colab",
+          "text": "En otra celda, vuelve a cargar iris y cambia las especies por números con LabelEncoder.",
+          "code": "datos = sns.load_dataset('iris')\nfrom sklearn import preprocessing\nle = preprocessing.LabelEncoder()\ndatos['species'] = le.fit_transform(datos.species.values)\ndatos",
+          "expected": "150 filas × 5 columnas, con species en números: 0 en las primeras filas (setosa) y 2 en las últimas (virginica)."
+        },
+        {
+          "where": "Colab",
+          "text": "Dibuja la correlación entre las columnas como mapa de calor.",
+          "code": "sns.set()\nsns.heatmap(datos.corr(), square=True, annot=True)",
+          "expected": "Un mapa de calor cuadrado con la correlación de cada par de columnas."
+        },
+        {
+          "where": "Colab",
+          "text": "Recupera los nombres de las especies.",
+          "code": "datos['species'] = le.inverse_transform(datos['species'])\ndatos",
+          "expected": "La columna species vuelve a tener setosa, versicolor y virginica."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud02-l18",
+      "kind": "practice",
+      "title": "Naive Bayes en Colab",
+      "section": "2.2. Naive Bayes con Scikit-learn",
+      "questionIds": [
         "saa-ud02-q031",
         "saa-ud02-q032",
-        "saa-ud02-q033"
+        "saa-ud02-q091",
+        "saa-ud02-q092",
+        "saa-ud02-q093"
       ]
     },
     {
@@ -171,7 +232,7 @@
         },
         {
           "title": "Ejemplo: los móviles",
-          "body": "Datos (batería, cámara → clase): (8, 6) Bueno, (8, 5) Bueno, (4, 4) Malo y (2, 4) Malo. Nuevo móvil (5, 7), **k = 3**, distancia Manhattan. Distancias: 4, 5, 4 y 6. Los tres más cercanos son Bueno, Malo y Bueno: gana **Bueno 2 a 1**."
+          "body": "Datos (batería, cámara → clase): (8, 6) Bueno, (8, 5) Bueno, (4, 4) Malo y (2, 4) Malo. Nuevo móvil (5, 7), **k = 3**, Manhattan: distancias 4, 5, 4 y 6. Gana **Bueno 2 a 1**. Con un **k par** puede haber **empate**: con k = 4 sale 2 a 2 y se decide **al azar**."
         },
         {
           "title": "kNN en Scikit-learn",
@@ -195,7 +256,8 @@
         "saa-ud02-q041",
         "saa-ud02-q042",
         "saa-ud02-q043",
-        "saa-ud02-q044"
+        "saa-ud02-q044",
+        "saa-ud02-q082"
       ]
     },
     {
@@ -249,7 +311,6 @@
         "saa-ud02-q047",
         "saa-ud02-q048",
         "saa-ud02-q049",
-        "saa-ud02-q050",
         "saa-ud02-q051",
         "saa-ud02-q052"
       ]
@@ -362,7 +423,7 @@
       "cards": [
         {
           "title": "Regresión logística",
-          "body": "Pese al nombre, en los apuntes se usa para **clasificación**: `LogisticRegression(random_state=0, max_iter=1000)`, de `sklearn.linear_model`, clasifica las flores de iris con los mismos pasos (fit, predict, accuracy_score) y acierta 0,97."
+          "body": "**Se llama regresión, pero clasifica**: en los apuntes, `LogisticRegression(random_state=0, max_iter=1000)`, de `sklearn.linear_model`, predice la **especie** de las flores de iris con los mismos pasos (fit, predict, accuracy_score) y acierta 0,97."
         },
         {
           "title": "Regresión lineal",
@@ -388,10 +449,6 @@
       "title": "Otros modelos",
       "section": "5. Otros modelos",
       "questionIds": [
-        "saa-ud02-q070",
-        "saa-ud02-q071",
-        "saa-ud02-q072",
-        "saa-ud02-q073",
         "saa-ud02-q074",
         "saa-ud02-q075",
         "saa-ud02-q076",
@@ -399,7 +456,69 @@
         "saa-ud02-q078",
         "saa-ud02-q079",
         "saa-ud02-q080",
-        "saa-ud02-q081"
+        "saa-ud02-q083"
+      ]
+    },
+    {
+      "id": "saa-ud02-l19",
+      "kind": "pc",
+      "title": "Regresión logística y lineal en Colab",
+      "section": "5. Otros modelos",
+      "steps": [
+        {
+          "where": "Colab",
+          "text": "En un cuaderno nuevo, carga iris, separa características y etiqueta, y divide en entrenamiento y test.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nx_datos = datos.drop('species', axis=1)\ny_datos = datos['species']\nfrom sklearn.model_selection import train_test_split\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)"
+        },
+        {
+          "where": "Colab",
+          "text": "Instancia la regresión logística, entrénala, predice con test y evalúa.",
+          "code": "from sklearn.linear_model import LogisticRegression\nmodelo = LogisticRegression(random_state=0, max_iter=1000)\nmodelo.fit(x_train, y_train)\ny_predict = modelo.predict(x_test)\nfrom sklearn.metrics import accuracy_score\naccuracy_score(y_test, y_predict)",
+          "expected": "Un número en torno a 0,97 (en los apuntes, 0.9736842105263158)."
+        },
+        {
+          "where": "Colab",
+          "text": "Mira las predicciones: aunque se llame regresión, clasifica.",
+          "code": "y_predict",
+          "expected": "Un array con 38 nombres de especie ('setosa', 'versicolor'…) y dtype=object, no números."
+        },
+        {
+          "where": "Colab",
+          "text": "Dibuja la matriz de confusión.",
+          "code": "from sklearn.metrics import ConfusionMatrixDisplay\nConfusionMatrixDisplay.from_predictions(y_test, y_predict)",
+          "expected": "Una matriz 3 × 3 con un solo fallo: una versicolor predicha como virginica."
+        },
+        {
+          "where": "Colab",
+          "text": "Ahora la regresión lineal: crea X, genera y = X · [1, 2] + 3, entrena y mira la puntuación.",
+          "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nX = np.array([[1, 1], [1, 2], [2, 2], [2, 3]])\ny = np.dot(X, np.array([1, 2])) + 3\nreg = LinearRegression().fit(X, y)\nreg.score(X, y)",
+          "expected": "1.0: el modelo se ajusta perfecto a los datos."
+        },
+        {
+          "where": "Colab",
+          "text": "Mira los coeficientes, el término independiente y la predicción de [3, 5]. Cada línea en su celda.",
+          "code": "reg.coef_\nreg.intercept_\nreg.predict(np.array([[3, 5]]))",
+          "expected": "Coeficientes 1 y 2, un término independiente prácticamente igual a 3 (en los apuntes, 3.0000000000000018) y una predicción de 16."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud02-l20",
+      "kind": "practice",
+      "title": "Regresión logística y lineal",
+      "section": "5. Otros modelos",
+      "questionIds": [
+        "saa-ud02-q070",
+        "saa-ud02-q071",
+        "saa-ud02-q072",
+        "saa-ud02-q073",
+        "saa-ud02-q084",
+        "saa-ud02-q085",
+        "saa-ud02-q086",
+        "saa-ud02-q087",
+        "saa-ud02-q088",
+        "saa-ud02-q089",
+        "saa-ud02-q090"
       ]
     }
   ],
@@ -813,7 +932,7 @@
       "answer": 2,
       "explanation": "Hay una fila y una columna por clase: 3 × 3 = 9 casillas. 38 es el número de flores de test, la suma de todas las casillas.",
       "source": "SAA UD2, apartado 2.2",
-      "difficulty": 3
+      "difficulty": 2
     },
     {
       "id": "saa-ud02-q031",
@@ -1109,15 +1228,6 @@
       "explanation": "`predict` da una etiqueta por cada flor que le pasas, y aquí solo recibe `x_test`, la parte que `train_test_split` reservó para test. Las demás flores se usaron para entrenar.",
       "source": "SAA UD2, apartado 3.2",
       "difficulty": 3
-    },
-    {
-      "id": "saa-ud02-q050",
-      "type": "truefalse",
-      "prompt": "En el ejemplo de iris, kNN con k = 15 consigue la misma exactitud que Naive Bayes.",
-      "answer": true,
-      "explanation": "Los dos dan 0,97 (0.9736842105263158) y fallan en la misma flor, una versicolor que predicen como virginica.",
-      "source": "SAA UD2, apartados 2.2 y 3.2",
-      "difficulty": 2
     },
     {
       "id": "saa-ud02-q051",
@@ -1502,11 +1612,11 @@
     {
       "id": "saa-ud02-q078",
       "type": "truefalse",
-      "prompt": "Según los apuntes, las SVM rinden poco y por eso cada vez se usan menos.",
+      "prompt": "Según los apuntes, las SVM solo sirven para problemas de clasificación.",
       "answer": false,
-      "explanation": "Es al revés: su uso ha crecido porque sirven para clasificación y regresión y son de las técnicas más precisas.",
+      "explanation": "Se presentan como clasificador, pero los apuntes dicen que sirven para clasificación y regresión. Por eso y por su precisión se usan cada vez más.",
       "source": "SAA UD2, apartado 5",
-      "difficulty": 1
+      "difficulty": 2
     },
     {
       "id": "saa-ud02-q079",
@@ -1565,18 +1675,202 @@
       "difficulty": 2
     },
     {
-      "id": "saa-ud02-q081",
-      "type": "order",
-      "prompt": "Ordena los pasos del ejemplo de regresión lineal.",
-      "steps": [
-        "Crear la matriz X con np.array",
-        "Calcular y a partir de X",
-        "Entrenar con LinearRegression().fit(X, y)",
-        "Predecir un punto nuevo con reg.predict"
+      "id": "saa-ud02-q082",
+      "type": "choice",
+      "prompt": "Con los datos del ejemplo de los móviles y el móvil nuevo (5, 7), usas k = 2 y distancia Manhattan. ¿Qué sale?",
+      "code": "x1  x2  clase\n 8   6  Bueno\n 8   5  Bueno\n 4   4  Malo\n 2   4  Malo",
+      "options": [
+        "Empate a uno, y la clase se decide al azar",
+        "Bueno, porque gana dos votos a cero",
+        "Malo, porque (4, 4) es el más cercano",
+        "Bueno, porque (8, 6) es el más cercano"
       ],
-      "explanation": "Sin X no puedes calcular y, y sin entrenar no puedes predecir. Es el mismo esquema de fit y predict que en el resto de modelos.",
+      "answer": 0,
+      "explanation": "Las distancias son 4 (Bueno), 5 (Bueno), 4 (Malo) y 6 (Malo). Con k = 2 entran los dos de distancia 4, uno de cada clase. Con un k par puede haber empate, y entonces se decide al azar.",
+      "source": "SAA UD2, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q083",
+      "type": "choice",
+      "prompt": "¿Cuál de estos es uno de los casos de éxito de las SVM que citan los apuntes?",
+      "options": [
+        "Filtros de spam para el correo electrónico",
+        "Agrupar clientes sin etiquetar por su gasto",
+        "Decidir si se juega al fútbol según el tiempo",
+        "Predecir el precio de un coche por sus datos"
+      ],
+      "answer": 0,
+      "explanation": "Los apuntes citan el reconocimiento óptico de caracteres, la detección de caras para enfocar, los filtros de spam y las imágenes de satélite. Agrupar sin etiquetas es no supervisado y lo del fútbol es el ejemplo del árbol de decisión.",
       "source": "SAA UD2, apartado 5",
       "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q084",
+      "type": "truefalse",
+      "prompt": "Como su nombre dice regresión, en los apuntes `LogisticRegression` predice un valor numérico continuo, como la longitud del pétalo.",
+      "answer": false,
+      "explanation": "Se llama regresión pero clasifica: en el ejemplo dice de qué especie es cada flor y `predict` devuelve nombres como 'setosa'. El que predice números es `LinearRegression`.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q085",
+      "type": "choice",
+      "prompt": "Comparado con el ejemplo de Naive Bayes con iris, ¿qué cambia en el de regresión logística?",
+      "options": [
+        "Solo la clase que instancias y su import",
+        "Que antes pasas species a números",
+        "Que evalúas con reg.score y no con accuracy",
+        "Que no hace falta separar train y test"
+      ],
+      "answer": 0,
+      "explanation": "Se cargan los mismos datos, se separan igual y se siguen los mismos pasos: instanciar, fit, predict y accuracy_score. Solo cambia `GaussianNB()` por `LogisticRegression(random_state=0, max_iter=1000)`.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q086",
+      "type": "choice",
+      "prompt": "¿Qué contiene `y_predict` después de este código con iris?",
+      "code": "modelo = LogisticRegression(random_state=0, max_iter=1000)\nmodelo.fit(x_train, y_train)\ny_predict = modelo.predict(x_test)",
+      "options": [
+        "Nombres de especie, como 'setosa'",
+        "Valores continuos, como 5.1 o 1.4",
+        "Coeficientes, como array([1., 2.])",
+        "Un solo número: la exactitud, 0,97"
+      ],
+      "answer": 0,
+      "explanation": "Aunque se llame regresión, clasifica: `predict` devuelve la especie de cada flor de test ('setosa', 'versicolor'…). La exactitud la da `accuracy_score` y los coeficientes son de la regresión lineal.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q087",
+      "type": "choice",
+      "prompt": "Quieres decir de qué especie es una flor de iris a partir de sus medidas. ¿Qué clase de Scikit-learn de los apuntes usas?",
+      "options": [
+        "LogisticRegression",
+        "LinearRegression",
+        "KNeighborsRegressor",
+        "DecisionTreeRegressor"
+      ],
+      "answer": 0,
+      "explanation": "Es un problema de clasificación y, pese al nombre, `LogisticRegression` clasifica. Las otras tres son de regresión: predicen valores numéricos.",
+      "source": "SAA UD2, apartados 3.2, 4.1 y 5",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q088",
+      "type": "choice",
+      "prompt": "¿Qué parámetro se le pasa a `LogisticRegression` en los apuntes, además de `random_state=0`?",
+      "options": [
+        "max_iter=1000",
+        "max_depth=2",
+        "weights='uniform'",
+        "criterion='gini'"
+      ],
+      "answer": 0,
+      "explanation": "El ejemplo usa `LogisticRegression(random_state=0, max_iter=1000)`. `max_depth` y `criterion` son del árbol de decisión y `weights`, de kNN.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q089",
+      "type": "choice",
+      "prompt": "¿Qué devuelve `reg.score(X, y)` en el ejemplo de regresión lineal?",
+      "code": "X = np.array([[1, 1], [1, 2], [2, 2], [2, 3]])\ny = np.dot(X, np.array([1, 2])) + 3\nreg = LinearRegression().fit(X, y)",
+      "options": [
+        "1.0",
+        "array([1., 2.])",
+        "3.0000000000000018",
+        "array([16.])"
+      ],
+      "answer": 0,
+      "explanation": "En los apuntes, `reg.score(X, y)` da 1.0. Los otros valores son los de `coef_`, `intercept_` y `predict([[3, 5]])`.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q090",
+      "type": "match",
+      "prompt": "Relaciona cada clase de Scikit-learn con lo que hace según los apuntes.",
+      "pairs": [
+        [
+          "LogisticRegression",
+          "Clasifica, aunque su nombre diga regresión"
+        ],
+        [
+          "LinearRegression",
+          "Recupera coef_ e intercept_ de y = X · [1, 2] + 3"
+        ],
+        [
+          "KNeighborsRegressor",
+          "Predice con la media de los valores de los vecinos"
+        ],
+        [
+          "DecisionTreeRegressor",
+          "Árbol de decisión para predecir valores continuos"
+        ]
+      ],
+      "explanation": "La logística es la que se suele confundir: se llama regresión, pero en los apuntes clasifica las flores de iris. Las otras tres predicen valores numéricos.",
+      "source": "SAA UD2, apartados 3.2, 4.1 y 5",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q091",
+      "type": "choice",
+      "prompt": "La fila 149 de iris es una virginica. ¿Qué imprime la última línea?",
+      "code": "le = preprocessing.LabelEncoder()\ndatos['species'] = le.fit_transform(datos.species.values)\nprint(datos.loc[149, 'species'])",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "'virginica'"
+      ],
+      "answer": 0,
+      "explanation": "LabelEncoder cambia cada especie por un número: setosa 0, versicolor 1 y virginica 2. El texto solo vuelve si aplicas `inverse_transform`.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q092",
+      "type": "choice",
+      "prompt": "¿Qué muestra `sns.heatmap(datos.corr(), square=True, annot=True)` en el ejemplo de iris?",
+      "options": [
+        "La correlación entre cada par de columnas",
+        "La matriz de confusión del modelo entrenado",
+        "Cuántas flores hay de cada especie en datos",
+        "La exactitud de cada característica suelta"
+      ],
+      "answer": 0,
+      "explanation": "`datos.corr()` calcula la correlación entre las características y `sns.heatmap` la pinta como mapa de calor. La matriz de confusión se dibuja con `ConfusionMatrixDisplay`.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q093",
+      "type": "truefalse",
+      "prompt": "En el ejemplo de LabelEncoder, para volver a tener 'setosa', 'versicolor' y 'virginica' en species se llama otra vez a `fit_transform`.",
+      "answer": false,
+      "explanation": "`fit_transform` pasa el texto a números. Para deshacerlo se usa `le.inverse_transform(datos['species'])` con el mismo codificador.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q094",
+      "type": "choice",
+      "prompt": "En el ejemplo de las encuestas, 300 de los 1000 clientes son Regular, así que P(Regular) = 0,3. ¿Qué es en el teorema de Bayes?",
+      "options": [
+        "Una probabilidad a priori",
+        "Una probabilidad a posteriori",
+        "La probabilidad P(B | Ai)",
+        "La constante P(a1, …, an)"
+      ],
+      "answer": 0,
+      "explanation": "P(Regular) es la P(Ai) de una clase, y los apuntes llaman a P(Ai) probabilidad a priori. P(Ai | B) es la a posteriori y P(B | Ai), la de las respuestas dentro de cada clase.",
+      "source": "SAA UD2, apartados 2 y 2.1",
+      "difficulty": 2
     }
   ]
 }

@@ -98,14 +98,14 @@
       "title": "La IA fuerte",
       "section": "1.2",
       "questionIds": [
-        "saa-ud01-q013",
         "saa-ud01-q014",
         "saa-ud01-q015",
         "saa-ud01-q016",
         "saa-ud01-q017",
         "saa-ud01-q018",
         "saa-ud01-q019",
-        "saa-ud01-q020"
+        "saa-ud01-q020",
+        "saa-ud01-q094"
       ]
     },
     {
@@ -189,7 +189,6 @@
       "questionIds": [
         "saa-ud01-q030",
         "saa-ud01-q031",
-        "saa-ud01-q032",
         "saa-ud01-q033",
         "saa-ud01-q034",
         "saa-ud01-q035",
@@ -210,7 +209,7 @@
         },
         {
           "title": "Rasgos de Python",
-          "body": "- Es **interpretado**.\n- No se marca el final de la instrucción ni se **declaran variables**.\n- El código debe estar **bien tabulado**.\n- Nombres de varias palabras con **guion bajo**: `nombre_completo`.\n- **`None`** es el objeto nulo.\n- Comillas **simples y dobles** valen igual.\n- Entrada de teclado con **`input(mensaje)`**."
+          "body": "- Es **interpretado**.\n- No se marca el final de la instrucción ni se **declaran variables**.\n- La **tabulación es obligatoria**: el código debe estar bien tabulado.\n- Nombres de varias palabras con **guion bajo**: `nombre_completo`.\n- **`None`** es el objeto nulo.\n- Comillas **simples y dobles** valen igual.\n- Entrada de teclado con **`input(mensaje)`**."
         },
         {
           "title": "Operadores",
@@ -244,7 +243,10 @@
         "saa-ud01-q044",
         "saa-ud01-q045",
         "saa-ud01-q046",
-        "saa-ud01-q047"
+        "saa-ud01-q047",
+        "saa-ud01-q091",
+        "saa-ud01-q092",
+        "saa-ud01-q093"
       ]
     },
     {
@@ -405,7 +407,7 @@
         },
         {
           "title": "Observaciones influyentes",
-          "body": "Son un **tipo especial de outlier** que **influye en el resultado** del estudio, así que conviene **eliminarlas**. Se detectan con el **método de Jackknife**:\n- Se hace el estudio **quitando un dato cada vez**.\n- Con el resto de datos se calcula la medida.\n- Según cómo cambia la medida, se ven los outliers."
+          "body": "Son un **tipo especial de outlier** que **influye en el resultado** del estudio, así que conviene **eliminarlas**. Un outlier que **no es influyente no hace falta eliminarlo**. Se detectan con el **método de Jackknife**:\n- Se hace el estudio **quitando un dato cada vez**.\n- Con el resto de datos se calcula la medida.\n- Según cómo cambia la medida, se ven los outliers."
         },
         {
           "title": "Escalamiento",
@@ -426,7 +428,7 @@
         "saa-ud01-q070",
         "saa-ud01-q071",
         "saa-ud01-q072",
-        "saa-ud01-q073"
+        "saa-ud01-q090"
       ]
     },
     {
@@ -471,6 +473,69 @@
         "saa-ud01-q079",
         "saa-ud01-q080",
         "saa-ud01-q081"
+      ]
+    },
+    {
+      "id": "saa-ud01-l22",
+      "kind": "pc",
+      "title": "En Colab: el Titanic con pandas",
+      "section": "4.1",
+      "steps": [
+        {
+          "where": "Colab",
+          "text": "En un cuaderno nuevo, importa pandas y lee el CSV del Titanic.",
+          "code": "import pandas as pd\ntitanic = pd.read_csv(\"https://raw.githubusercontent.com/pandas-dev/pandas/master/doc/data/titanic.csv\")\ntitanic",
+          "expected": "Una tabla de 891 filas × 12 columnas, de PassengerId a Embarked."
+        },
+        {
+          "where": "Colab",
+          "text": "Echa un vistazo al dataframe. Pon cada línea en una celda, porque Colab solo muestra el resultado de la última.",
+          "code": "titanic.head(3)\ntitanic.tail(4)\ntitanic.dtypes\ntitanic.shape",
+          "expected": "head(3) saca las filas 0 a 2 y tail(4), las 887 a 890. En dtypes, Age y Fare son float64 y Name y Sex, object. shape da (891, 12)."
+        },
+        {
+          "where": "Colab",
+          "text": "Selecciona dos columnas con doble corchete.",
+          "code": "titanic[['Age', 'Sex']].head()",
+          "expected": "Cinco filas con Age y Sex; la primera es 22.0 male."
+        },
+        {
+          "where": "Colab",
+          "text": "Con loc, quédate con los nombres de los mayores de 35.",
+          "code": "titanic.loc[titanic[\"Age\"] > 35, \"Name\"]",
+          "expected": "Solo la columna de nombres, empezando por Cumings, Mrs. John Bradley…, y al pie Length: 217."
+        },
+        {
+          "where": "Colab",
+          "text": "Con iloc, coge las columnas de las posiciones 3 a 5 y añade una columna derivada.",
+          "code": "t = titanic.iloc[0:, 3:6]\nt['nueva_columna'] = t['Age'] + 100\nt",
+          "expected": "891 filas × 4 columnas: Name, Sex, Age y nueva_columna (122.0 en la primera fila)."
+        },
+        {
+          "where": "Colab",
+          "text": "Saca los estadísticos de la edad y la tarifa.",
+          "code": "titanic[['Age', 'Fare']].describe()",
+          "expected": "count 714 en Age y 891 en Fare; mean 29.70 y 32.20; 50% 28.0 y 14.45."
+        },
+        {
+          "where": "Colab",
+          "text": "Agrupa: edad media por sexo y número de pasajeros por clase. Cada línea en su celda.",
+          "code": "titanic[['Sex', 'Age']].groupby('Sex').mean()\ntitanic.groupby('Pclass')['Pclass'].count()",
+          "expected": "Edad media: female 27.92 y male 30.73. Pasajeros: 216 en primera, 184 en segunda y 491 en tercera."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud01-l23",
+      "kind": "practice",
+      "title": "El Titanic con pandas",
+      "section": "4.1",
+      "questionIds": [
+        "saa-ud01-q095",
+        "saa-ud01-q096",
+        "saa-ud01-q097",
+        "saa-ud01-q098",
+        "saa-ud01-q099"
       ]
     },
     {
@@ -528,9 +593,9 @@
         "saa-ud01-q084",
         "saa-ud01-q085",
         "saa-ud01-q086",
-        "saa-ud01-q087",
         "saa-ud01-q088",
-        "saa-ud01-q089"
+        "saa-ud01-q089",
+        "saa-ud01-q100"
       ]
     }
   ],
@@ -602,7 +667,7 @@
       "type": "choice",
       "prompt": "¿Cuál de estos es un inconveniente de la IA débil?",
       "options": [
-        "No admite arquitecturas modulares de ningún tipo",
+        "No permite combinar capacidades en módulos",
         "Es muy costosa de conseguir y de desarrollar",
         "Puede malinterpretar entradas inusuales por falta de contexto",
         "Es difícil de controlar y se comporta de forma inesperada"
@@ -706,21 +771,6 @@
       "source": "SAA UD1, apartado 1.1",
       "difficulty": 1,
       "id": "saa-ud01-q012"
-    },
-    {
-      "type": "choice",
-      "prompt": "¿Cuántas tareas diferentes puede hacer Gato, según los apuntes?",
-      "options": [
-        "6.400",
-        "604",
-        "406",
-        "64"
-      ],
-      "answer": 1,
-      "explanation": "Gato puede hacer hasta 604 tareas distintas, como jugar a Atari, subtitular imágenes, chatear o apilar bloques con un brazo robótico.",
-      "source": "SAA UD1, apartado 1.2",
-      "difficulty": 1,
-      "id": "saa-ud01-q013"
     },
     {
       "type": "choice",
@@ -998,21 +1048,6 @@
       "id": "saa-ud01-q031"
     },
     {
-      "type": "choice",
-      "prompt": "¿Cuál de estos algoritmos aparece en los apuntes como algoritmo de aprendizaje supervisado?",
-      "options": [
-        "Árboles de decisión",
-        "Agrupamiento k-means",
-        "Método de Jackknife",
-        "Escalado MinMaxScaler"
-      ],
-      "answer": 0,
-      "explanation": "Los árboles de decisión están en la lista de algoritmos supervisados, junto a Naive Bayes, kNN y las regresiones logística y lineal. k-means es no supervisado, y Jackknife y MinMaxScaler son de preprocesamiento.",
-      "source": "SAA UD1, apartado 2.1",
-      "difficulty": 1,
-      "id": "saa-ud01-q032"
-    },
-    {
       "type": "truefalse",
       "prompt": "En el aprendizaje no supervisado, el algoritmo decide por sí solo qué significa cada grupo, por ejemplo «clientes buenos».",
       "answer": false,
@@ -1089,17 +1124,17 @@
     },
     {
       "type": "choice",
-      "prompt": "¿Qué ventaja de Google Colab destacan los apuntes?",
+      "prompt": "¿Qué ventaja atribuyen los apuntes a Google Colab, y no al propio lenguaje Python?",
       "options": [
-        "Compilar Python para que vaya más rápido que Java",
-        "Programar en Python sin tener que tabular el código",
-        "Entrenar modelos sin necesidad de tener datos",
-        "Ejecutar Python sin instalar nada y con la misma versión"
+        "Que es el lenguaje más usado en aprendizaje automático",
+        "Que no hace falta declarar las variables antes de usarlas",
+        "Que trae el conjunto del Titanic cargado de serie",
+        "Que ejecuta Python sin instalar nada y con la misma versión"
       ],
       "answer": 3,
-      "explanation": "Colab deja ejecutar Python de forma cómoda sin instalar nada, y así todos usan la misma versión. La tabulación sigue siendo obligatoria en Python.",
+      "explanation": "Colab deja ejecutar Python sin instalar nada y así todos usan la misma versión. Ser el lenguaje más usado en machine learning y no declarar variables son rasgos de Python, y el Titanic se lee con `read_csv` desde una URL.",
       "source": "SAA UD1, apartado 3",
-      "difficulty": 1,
+      "difficulty": 2,
       "id": "saa-ud01-q039"
     },
     {
@@ -1491,7 +1526,7 @@
       ],
       "explanation": "Al crear la serie se ejecuta su __init__, que primero llama con super() al constructor de Pelicula. Después guarda su atributo propio, las temporadas.",
       "source": "SAA UD1, apartado 3.3",
-      "difficulty": 3,
+      "difficulty": 2,
       "id": "saa-ud01-q065"
     },
     {
@@ -1584,21 +1619,6 @@
       "source": "SAA UD1, apartado 4",
       "difficulty": 2,
       "id": "saa-ud01-q072"
-    },
-    {
-      "type": "choice",
-      "prompt": "¿Para qué sirve la librería pandas, según los apuntes?",
-      "options": [
-        "Para agrupar clientes con k-means",
-        "Para trabajar con muchos datos en dataframes",
-        "Para escalar los datos entre cero y uno",
-        "Para ejecutar Python sin instalar nada"
-      ],
-      "answer": 1,
-      "explanation": "pandas es la librería de Python para trabajar con gran cantidad de datos, y lo hace con dataframes. El escalado lo hace MinMaxScaler y Colab es el que evita instalar nada.",
-      "source": "SAA UD1, apartado 4",
-      "difficulty": 1,
-      "id": "saa-ud01-q073"
     },
     {
       "type": "choice",
@@ -1793,19 +1813,6 @@
     },
     {
       "type": "order",
-      "prompt": "Ordena los pasos del código que detecta outliers con el método intercuartiles.",
-      "steps": [
-        "Calcular q1 y q3 con np.quantile",
-        "Calcular los límites inferior y superior",
-        "Recorrer los datos y marcar los que quedan fuera"
-      ],
-      "explanation": "Primero se obtienen los cuartiles, con ellos se calculan los límites y al final se recorren los datos para marcar los que se salen.",
-      "source": "SAA UD1, apartado 4.2",
-      "difficulty": 2,
-      "id": "saa-ud01-q087"
-    },
-    {
-      "type": "order",
       "prompt": "Ordena los pasos para escalar datos con MinMaxScaler.",
       "steps": [
         "Importar MinMaxScaler de sklearn.preprocessing",
@@ -1831,6 +1838,172 @@
       "source": "SAA UD1, apartado 4.2",
       "difficulty": 3,
       "id": "saa-ud01-q089"
+    },
+    {
+      "id": "saa-ud01-q090",
+      "type": "choice",
+      "prompt": "Detectas un outlier y, al aplicar Jackknife, ves que quitarlo apenas cambia la media del estudio. ¿Qué haces con él según los apuntes?",
+      "options": [
+        "Lo dejas: si no es influyente, no importa",
+        "Lo eliminas: todo outlier viene de un error",
+        "Lo escalas con MinMaxScaler para quitarlo",
+        "Lo cambias por la media del resto de datos"
+      ],
+      "answer": 0,
+      "explanation": "Si quitarlo no cambia la medida, no es una observación influyente. Los apuntes piden eliminar las influyentes; de un outlier que no lo es dicen que no importa que sea outlier. Que los outliers vengan «normalmente» de errores no obliga a quitarlos todos.",
+      "source": "SAA UD1, apartado 4",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q091",
+      "type": "choice",
+      "prompt": "¿Qué pasa al ejecutar este código?",
+      "code": "edad = 20\nif edad >= 18:\nprint(\"mayor de edad\")",
+      "options": [
+        "Da error: el print tiene que ir tabulado dentro del if",
+        "Imprime «mayor de edad»: tabular es solo cuestión de estilo",
+        "Da error: falta un punto y coma al final de la línea del if",
+        "Da error: antes hay que declarar edad como variable entera"
+      ],
+      "answer": 0,
+      "explanation": "En Python el código tiene que estar bien tabulado: el print va al mismo nivel que el if y Python da error. No hace falta marcar el final de la instrucción ni declarar variables.",
+      "source": "SAA UD1, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q092",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "a = 'hola'\nb = \"hola\"\nprint(a == b)",
+      "options": [
+        "True",
+        "False",
+        "Da error al mezclar comillas simples y dobles",
+        "Da error: las cadenas solo admiten comillas dobles"
+      ],
+      "answer": 0,
+      "explanation": "En Python no hay diferencia entre comillas simples y dobles: las dos variables guardan la misma cadena y `==` da True.",
+      "source": "SAA UD1, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q093",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "n = 1\nwhile n < 20:\n    n *= 3\nprint(n)",
+      "options": [
+        "27",
+        "9",
+        "81",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "n pasa de 1 a 3, a 9 y a 27. Con 27 la condición `n < 20` ya es falsa, el bucle para y se imprime 27. El 9 sería parar una vuelta antes.",
+      "source": "SAA UD1, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q094",
+      "type": "truefalse",
+      "prompt": "Los apuntes citan el primer teorema de incompletitud de Gödel como un argumento a favor de la IA fuerte.",
+      "answer": false,
+      "explanation": "Es al revés: se usa para afirmar que una máquina nunca podría adquirir inteligencia humana. Está junto al argumento de la habitación china de Searle, también en contra.",
+      "source": "SAA UD1, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q095",
+      "type": "choice",
+      "prompt": "¿Qué calcula esta línea con el dataframe del Titanic?",
+      "code": "titanic.groupby(['Sex', 'Pclass'])['Fare'].mean()",
+      "options": [
+        "La tarifa media de cada combinación de sexo y clase",
+        "El número de pasajeros de cada sexo y de cada clase",
+        "La tarifa media de cada sexo, sin separar por clase",
+        "La edad media de cada combinación de sexo y clase"
+      ],
+      "answer": 0,
+      "explanation": "Agrupa por las dos columnas a la vez, se queda con Fare y saca la media de cada grupo: female 1, female 2… Para contar registros se usa `count()` y la edad es la columna Age.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q096",
+      "type": "choice",
+      "prompt": "En la fila de un pasajero de 22 años, ¿qué vale la columna `otra`?",
+      "code": "t = titanic.iloc[0:, 3:6]\nt['nueva_columna'] = t['Age'] + 100\nt['otra'] = t['nueva_columna'] - t['Age']",
+      "options": [
+        "100.0",
+        "122.0",
+        "22.0",
+        "78.0"
+      ],
+      "answer": 0,
+      "explanation": "`nueva_columna` vale 22 + 100 = 122 y `otra` le vuelve a restar la edad: 122 − 22 = 100. En los apuntes sale 100.0 en todas las filas con edad.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q097",
+      "type": "choice",
+      "prompt": "¿Qué devuelve esta línea?",
+      "code": "titanic.loc[titanic['Age'] > 35, 'Name']",
+      "options": [
+        "Solo los nombres de los pasajeros mayores de 35",
+        "Todas las columnas de los pasajeros mayores de 35",
+        "Los nombres de los 35 primeros pasajeros del barco",
+        "Los nombres de los pasajeros de 35 años o menos"
+      ],
+      "answer": 0,
+      "explanation": "Antes de la coma va la condición sobre las filas y después, la columna. Sin `loc`, `titanic[titanic['Age'] > 35]` daría todas las columnas. En los apuntes salen 217 nombres.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q098",
+      "type": "choice",
+      "prompt": "En la salida de `titanic[['Age', 'Fare']].describe()`, ¿qué fila da los mismos valores que `median()`?",
+      "options": [
+        "50%",
+        "mean",
+        "std",
+        "75%"
+      ],
+      "answer": 0,
+      "explanation": "En los apuntes, `median()` da 28 para Age y 14,4542 para Fare, igual que la fila 50%. La fila mean es la media (29,7 en Age), que es otra cosa.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q099",
+      "type": "choice",
+      "prompt": "Según la salida de `titanic.dtypes` en los apuntes, ¿de qué tipo es la columna Age?",
+      "options": [
+        "float64",
+        "int64",
+        "object",
+        "bool"
+      ],
+      "answer": 0,
+      "explanation": "En la salida de dtypes, Age sale como float64. Las columnas de texto, como Name o Sex, salen como object, y las de enteros, como Pclass, como int64.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q100",
+      "type": "choice",
+      "prompt": "En el ejemplo de escalado de los apuntes, ¿qué fila queda como `[0.25 0.25]`?",
+      "code": "from sklearn.preprocessing import MinMaxScaler\ndatos = [[-1, 2], [-0.5, 6], [0, 10], [1, 18]]\nscaler = MinMaxScaler()\nscaler.fit(datos)\ndatos_escalados = scaler.transform(datos)",
+      "options": [
+        "[-0.5, 6]",
+        "[0, 10]",
+        "[-1, 2]",
+        "[1, 18]"
+      ],
+      "answer": 0,
+      "explanation": "Cada columna va de su mínimo (0) a su máximo (1). -0,5 está a un cuarto del camino entre -1 y 1, y 6, a un cuarto entre 2 y 18. [0, 10] queda en 0.5, [-1, 2] en 0 y [1, 18] en 1.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 3
     }
   ]
 }
