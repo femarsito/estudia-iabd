@@ -269,8 +269,7 @@
         "pia-ud01-q045",
         "pia-ud01-q046",
         "pia-ud01-q047",
-        "pia-ud01-q048",
-        "pia-ud01-q049"
+        "pia-ud01-q048"
       ]
     },
     {
@@ -358,7 +357,10 @@
         "pia-ud01-q062",
         "pia-ud01-q063",
         "pia-ud01-q064",
-        "pia-ud01-q065"
+        "pia-ud01-q065",
+        "pia-ud01-q098",
+        "pia-ud01-q099",
+        "pia-ud01-q100"
       ]
     },
     {
@@ -402,8 +404,9 @@
         "pia-ud01-q070",
         "pia-ud01-q071",
         "pia-ud01-q072",
-        "pia-ud01-q073",
-        "pia-ud01-q074"
+        "pia-ud01-q074",
+        "pia-ud01-q101",
+        "pia-ud01-q102"
       ]
     },
     {
@@ -541,7 +544,7 @@
       "options": [
         "Un conjunto de reglas y sintaxis que permite comunicarse con una computadora y darle órdenes",
         "El código máquina que genera un compilador antes de que el programa se ejecute",
-        "El listado de requisitos que el cliente revisa y valida antes de empezar a programar",
+        "El listado de requisitos que hace de contrato y que el cliente revisa y valida antes de empezar a programar",
         "Una secuencia lógica de instrucciones que resuelve un problema de forma efectiva, eficiente y precisa"
       ],
       "answer": 3,
@@ -575,19 +578,26 @@
       "id": "pia-ud01-q003"
     },
     {
-      "type": "choice",
-      "prompt": "¿Qué rama de las matemáticas es esencial para las operaciones de las técnicas de aprendizaje automático, según los apuntes?",
-      "options": [
-        "La geometría",
-        "El álgebra",
-        "La lógica",
-        "La estadística"
-      ],
-      "answer": 1,
-      "explanation": "Los apuntes dicen que el álgebra trabaja con estructuras numéricas y es esencial para esas operaciones. La lógica valida argumentos y la estadística organiza y analiza datos.",
+      "type": "match",
+      "prompt": "Relaciona cada área de las matemáticas con lo que aporta al programador, según los apuntes.",
+      "explanation": "Los apuntes piden fundamentos en estas tres áreas. El álgebra es la que liga con las operaciones del aprendizaje automático; la estadística se ocupa de organizar y analizar los datos.",
       "source": "PIA UD1, apartado 1",
       "difficulty": 2,
-      "id": "pia-ud01-q004"
+      "id": "pia-ud01-q004",
+      "pairs": [
+        [
+          "Lógica",
+          "Reglas para saber si un argumento es válido"
+        ],
+        [
+          "Álgebra",
+          "Estructuras numéricas, esenciales en las operaciones del aprendizaje automático"
+        ],
+        [
+          "Estadística",
+          "Organizar y analizar los datos antes de aplicar técnicas avanzadas"
+        ]
+      ]
     },
     {
       "type": "match",
@@ -619,7 +629,7 @@
       "type": "choice",
       "prompt": "Según los apuntes, el trabajo en equipo de un programador se articula gracias a ___.",
       "options": [
-        "las plataformas cloud de IA",
+        "las plataformas cloud de inteligencia artificial",
         "las pruebas de integración",
         "el software de control de versiones",
         "los diagramas de Gantt"
@@ -635,12 +645,12 @@
       "prompt": "¿Qué ejemplo de lenguaje de bajo nivel dan los apuntes?",
       "options": [
         "C#",
-        "JavaScript",
+        "Visual Basic .NET",
         "Python",
         "El ensamblador MIPS"
       ],
       "answer": 3,
-      "explanation": "MIPS y Motorola 68000 son ensambladores, muy cercanos al lenguaje máquina y dependientes del hardware. C#, JavaScript y Python aparecen como lenguajes de alto nivel.",
+      "explanation": "MIPS y Motorola 68000 son ensambladores, muy cercanos al lenguaje máquina y dependientes del hardware. C# y Python aparecen en los apuntes como lenguajes de alto nivel, y Visual Basic .NET también lo es.",
       "source": "PIA UD1, apartado 1.1",
       "difficulty": 1,
       "id": "pia-ud01-q007"
@@ -652,7 +662,7 @@
         "Un intérprete lo traduce y ejecuta línea a línea durante la ejecución",
         "Se traduce entero a código máquina y se genera un ejecutable",
         "Se compila a bytecode y luego lo ejecuta una máquina virtual",
-        "Se traduce a ensamblador y lo ejecuta directamente el hardware"
+        "Se traduce a ensamblador antes de empezar y lo ejecuta directamente el hardware"
       ],
       "answer": 0,
       "explanation": "En los interpretados no se genera un ejecutable: el intérprete lee y ejecuta el código fuente sobre la marcha. Compilar entero antes de ejecutar es lo propio de los compilados.",
@@ -1020,7 +1030,7 @@
       "prompt": "¿Qué es MLOps?",
       "options": [
         "Un algoritmo de aprendizaje automático que agrupa los datos por similitud",
-        "Un servicio de Amazon Web Services para entrenar modelos de machine learning",
+        "Un servicio de Amazon Web Services para entrenar, desplegar y monitorizar modelos de machine learning",
         "La tarea de la preparación de datos en la que se eligen los algoritmos",
         "Un conjunto de buenas prácticas para desplegar, monitorizar y mantener modelos en producción"
       ],
@@ -1107,7 +1117,7 @@
       "type": "truefalse",
       "prompt": "Según los apuntes, la detección de fraudes financieros es un ejemplo de predicción y análisis de datos.",
       "answer": true,
-      "explanation": "Aparece en esa categoría junto a la gestión de inventarios y la predicción de la demanda: se usan datos históricos para anticipar comportamientos.",
+      "explanation": "Los apuntes la ponen en predicción y análisis de datos, junto a la gestión de inventarios y la predicción de la demanda, porque usa datos históricos para anticipar comportamientos. Aunque pueda sonar a clasificación, esa es la categoría en la que la sitúan los apuntes.",
       "source": "PIA UD1, apartado 2",
       "difficulty": 2,
       "id": "pia-ud01-q039"
@@ -1167,7 +1177,7 @@
       "prompt": "Quieres tener cuanto antes una versión de tu IA que funcione para probarla en las primeras fases del desarrollo. ¿Qué característica del lenguaje te interesa más?",
       "options": [
         "Legibilidad",
-        "Capacidad de prototipado rápido",
+        "Prototipado rápido",
         "Comunidad de desarrollo",
         "Tipado estático"
       ],
@@ -1210,7 +1220,7 @@
         "Sistemas empresariales y aplicaciones de gran escala",
         "Sistemas embebidos y procesamiento de señales",
         "Cómputo científico y numérico intensivo",
-        "Investigación estadística y visualización de datos"
+        "Investigación estadística, exploración y visualización de datos"
       ],
       "answer": 0,
       "explanation": "Java no es tan común en IA como Python o R, pero se usa en sistemas de IA empresariales y en aplicaciones de gran escala. Los sistemas embebidos son terreno de C++, el cómputo científico de Julia y la estadística de R.",
@@ -1256,15 +1266,6 @@
       "source": "PIA UD1, apartado 2.1",
       "difficulty": 1,
       "id": "pia-ud01-q048"
-    },
-    {
-      "type": "truefalse",
-      "prompt": "Para desarrollar IA conviene un lenguaje de bajo nivel de abstracción, porque así el código es más legible.",
-      "answer": false,
-      "explanation": "Es al revés: la legibilidad viene de un alto nivel de abstracción, cercano a la lógica humana y al lenguaje natural.",
-      "source": "PIA UD1, apartado 2.1",
-      "difficulty": 2,
-      "id": "pia-ud01-q049"
     },
     {
       "type": "choice",
@@ -1329,7 +1330,7 @@
         "Para diseñar la interfaz o sacar datos de webs con web scraping",
         "Para escribir los ficheros de configuración del sistema",
         "Para construir bases de datos no relacionales",
-        "Para definir etiquetas propias que compartan otros sistemas"
+        "Para definir etiquetas propias que se compartan con otros sistemas externos"
       ],
       "answer": 0,
       "explanation": "HTML sirve para la interfaz de usuario o como fuente de datos con web scraping. Los ficheros de configuración son cosa de XML y las bases de datos no relacionales, de JSON.",
@@ -1372,13 +1373,13 @@
       "type": "choice",
       "prompt": "Monitorizas la carga de tu aplicación y amplías o reduces los recursos contratados según lo que haga falta en cada momento. ¿Qué ventaja de la nube estás aprovechando?",
       "options": [
-        "Prototipado rápido",
+        "Bajo demanda y ahorro de costes",
         "Agilidad y elasticidad",
         "Facilidad para el despliegue",
-        "Supervisión humana"
+        "Despliegue y monitorización"
       ],
       "answer": 1,
-      "explanation": "Escalar los recursos en función de la carga del sistema es la agilidad y elasticidad. La facilidad para el despliegue se refiere a pasar un prototipo a producción.",
+      "explanation": "Escalar los recursos contratados según la carga del sistema es la agilidad y elasticidad. Despliegue y monitorización es una fase del desarrollo de una IA, no una ventaja de la nube.",
       "source": "PIA UD1, apartado 2.3",
       "difficulty": 3,
       "id": "pia-ud01-q057"
@@ -1433,7 +1434,7 @@
       "prompt": "Tu empresa trabaja con Microsoft Azure y quiere desarrollar y desplegar su propio modelo de machine learning. ¿Qué servicio usa?",
       "options": [
         "Azure Speech Services",
-        "Cognitive Services",
+        "Azure Cognitive Services",
         "Azure Machine Learning",
         "Azure Bot Service"
       ],
@@ -1568,7 +1569,7 @@
       "prompt": "¿Qué conocimientos necesita en profundidad un científico de datos?",
       "options": [
         "Filosofía moral, legislación y privacidad",
-        "Bases de datos y procesamiento distribuido",
+        "Bases de datos, pipelines y procesamiento distribuido",
         "Algoritmos de tratamiento de imágenes",
         "Álgebra lineal, cálculo numérico y estadística"
       ],
@@ -1608,7 +1609,7 @@
       "options": [
         "Un curso de formación continua sobre inteligencia artificial",
         "Un evento en el que equipos resuelven un reto de forma intensiva en pocos días",
-        "Una plataforma online con conjuntos de datos para practicar machine learning",
+        "Una plataforma online con desafíos y conjuntos de datos para practicar machine learning",
         "Un foro en el que los desarrolladores resuelven dudas técnicas"
       ],
       "answer": 1,
@@ -1633,19 +1634,10 @@
       "id": "pia-ud01-q072"
     },
     {
-      "type": "truefalse",
-      "prompt": "Según los apuntes, para promocionarse en una comunidad basta con aprender de los demás, sin necesidad de aportar nada.",
-      "answer": false,
-      "explanation": "Los apuntes insisten en intentar establecer una relación bidireccional: compartir ideas, colaborar y aprender unos de otros.",
-      "source": "PIA UD1, apartado 3.1",
-      "difficulty": 2,
-      "id": "pia-ud01-q073"
-    },
-    {
       "type": "choice",
       "prompt": "¿Qué perfil integra modelos de IA en sistemas que ya existen y necesita gran capacidad de trabajo en equipo?",
       "options": [
-        "Ingeniero de Datos",
+        "Ingeniero de Visión por Computadora",
         "Científico de datos",
         "Experto en Ética de IA",
         "Desarrollador de Software de IA"
@@ -1685,7 +1677,7 @@
         "Quién responde cuando una decisión de la IA daña a alguien",
         "Cómo llega la IA a las decisiones que toma",
         "Qué trabajos pueden reemplazar los sistemas de IA",
-        "Cómo se protegen los sistemas frente a ataques"
+        "Cómo se protegen los sistemas de IA frente a ataques externos"
       ],
       "answer": 0,
       "explanation": "La responsabilidad legal se pregunta si responde el fabricante, el usuario o el propio sistema. Entender cómo decide la IA es la transparencia, que es ética.",
@@ -1736,12 +1728,12 @@
       "type": "choice",
       "prompt": "¿En qué tipo de implicación sitúan los apuntes la privacidad?",
       "options": [
-        "Solo en la ética",
-        "Solo en la social",
-        "Solo en la legal",
-        "En la ética y en la legal"
+        "En la ética y en la social",
+        "En la social y en la legal",
+        "En la ética y en la legal",
+        "Solo en la legal"
       ],
-      "answer": 3,
+      "answer": 2,
       "explanation": "La privacidad aparece dos veces: como preocupación ética por el uso de los datos y como problema legal porque las leyes pueden quedarse cortas.",
       "source": "PIA UD1, apartado 4",
       "difficulty": 2,
@@ -1751,7 +1743,7 @@
       "type": "choice",
       "prompt": "¿Qué norma contiene la primera regulación positiva del uso de la IA por las administraciones públicas y las empresas en España?",
       "options": [
-        "La Ley 15/2022, integral para la igualdad de trato",
+        "La Ley 15/2022 de igualdad de trato",
         "La Ley Orgánica 3/2018 de Protección de Datos",
         "La Carta de Derechos Digitales",
         "La Ley Orgánica 15/1999 de Protección de Datos"
@@ -1819,7 +1811,7 @@
         "En la Carta de Derechos Digitales",
         "En la Ley de IA de la Unión Europea",
         "En el Eje Cuarto del Plan España Digital 2026",
-        "En la Ley 15/2022 de igualdad de trato"
+        "En la Ley 15/2022, integral para la igualdad de trato"
       ],
       "answer": 2,
       "explanation": "Forma parte de la Estrategia Nacional de IA, dentro del Plan España Digital 2026, cuyo Eje Cuarto trata la Economía del Dato e IA.",
@@ -1832,7 +1824,7 @@
       "prompt": "¿Qué es el Compliance en el desarrollo de software de IA?",
       "options": [
         "El registro de la actividad de un modelo en producción mediante logs",
-        "La evaluación de conformidad que hacen las autoridades europeas",
+        "La evaluación de conformidad que hacen las autoridades europeas antes de usarlo",
         "Las buenas prácticas para desplegar modelos en producción",
         "Las prácticas para identificar y prevenir riesgos operativos y legales"
       ],
@@ -1844,12 +1836,12 @@
     },
     {
       "type": "choice",
-      "prompt": "¿Cómo quiere que sea la IA el marco normativo y ético español?",
+      "prompt": "Según la Medida Catorce, ¿cómo debe ser la IA que impulse el marco normativo y ético español?",
       "options": [
         "Fiable, explicable, transparente e inclusiva",
-        "Rápida, barata, escalable y elástica",
-        "Autónoma, precisa, eficiente y privada",
-        "Legible, simple, portable y abierta"
+        "Segura, supervisada, sostenible y competitiva",
+        "Ética, auditable, robusta y respetuosa con la privacidad",
+        "Explicable, neutral, segura y libre de sesgos"
       ],
       "answer": 0,
       "explanation": "Son los cuatro rasgos que cita la Medida Catorce, junto al respeto de los derechos fundamentales de la ciudadanía.",
@@ -1875,7 +1867,7 @@
       "type": "choice",
       "prompt": "Una empresa quiere una IA que capture de forma indiscriminada imágenes faciales de la gente para su base de datos. ¿Cómo la clasifica la Ley de IA?",
       "options": [
-        "Riesgo mínimo",
+        "Riesgo mínimo o nulo",
         "Riesgo inaceptable",
         "Alto riesgo",
         "Riesgo limitado"
@@ -1988,7 +1980,7 @@
         "35 millones de euros o el 3 % del negocio anual",
         "20 millones de euros o el 4 % del negocio anual",
         "35 millones de euros o el 7 % del negocio anual",
-        "7 millones de euros o el 35 % del negocio anual"
+        "30 millones de euros o el 6 % del negocio anual"
       ],
       "answer": 2,
       "explanation": "El vídeo habla de multas de hasta 35 millones de euros o del 7 % del negocio anual.",
@@ -2004,6 +1996,75 @@
       "source": "PIA UD1, apartado 4.2",
       "difficulty": 2,
       "id": "pia-ud01-q097"
+    },
+    {
+      "type": "choice",
+      "prompt": "Según la definición del NIST, ¿cómo son los recursos informáticos a los que da acceso la nube?",
+      "options": [
+        "Compartidos y configurables, y se aprovisionan y liberan rápido",
+        "Dedicados a un solo cliente y configurados siempre por el proveedor",
+        "Instalados en los servidores propios de la empresa que los usa",
+        "Compartidos, pero fijos hasta que se renueva el contrato del servicio"
+      ],
+      "answer": 0,
+      "explanation": "El NIST habla de un conjunto compartido de recursos configurables (redes, servidores, almacenamiento, aplicaciones y servicios) que se aprovisionan y liberan rápido, con un mínimo esfuerzo de gestión.",
+      "source": "PIA UD1, apartado 2.3",
+      "difficulty": 2,
+      "id": "pia-ud01-q098"
+    },
+    {
+      "type": "truefalse",
+      "prompt": "En la nube el usuario paga solo por lo que consume, ya sean horas de uso, tráfico o almacenamiento, sin aprovisionar ni mantener los recursos.",
+      "answer": true,
+      "explanation": "Es la ventaja de bajo demanda y ahorro de costes: los recursos llegan cuando hacen falta, previo pago, y no hay que mantener infraestructura propia.",
+      "source": "PIA UD1, apartado 2.3",
+      "difficulty": 1,
+      "id": "pia-ud01-q099"
+    },
+    {
+      "type": "choice",
+      "prompt": "Tu equipo tiene un prototipo del modelo y la plataforma cloud le da herramientas que automatizan su paso a producción. ¿Qué ventaja de la nube aprovecha?",
+      "options": [
+        "Bajo demanda y ahorro de costes",
+        "Agilidad y elasticidad",
+        "Facilidad para el despliegue",
+        "Prototipado rápido"
+      ],
+      "answer": 2,
+      "explanation": "La facilidad para el despliegue flexibiliza el paso de un prototipo a un entorno productivo con herramientas que lo automatizan. El prototipado rápido es una característica de los lenguajes, no de la nube.",
+      "source": "PIA UD1, apartado 2.3",
+      "difficulty": 3,
+      "id": "pia-ud01-q100"
+    },
+    {
+      "type": "choice",
+      "prompt": "Según los apuntes, ¿qué gana la empresa cuando ofrece oportunidades de promoción profesional?",
+      "options": [
+        "Retener a empleados con talento y comprometidos a largo plazo",
+        "Ahorrar en formación porque cada empleado aprende por su cuenta",
+        "Más visibilidad de su marca en plataformas como LinkedIn o GitHub",
+        "Cubrir sus puestos nuevos sin pasar por procesos de selección"
+      ],
+      "answer": 0,
+      "explanation": "Desde el punto de vista de la empresa, la promoción ayuda a retener a empleados talentosos y comprometidos con su trabajo y con la organización. La visibilidad en las plataformas es un beneficio para el profesional.",
+      "source": "PIA UD1, apartado 3.1",
+      "difficulty": 2,
+      "id": "pia-ud01-q101"
+    },
+    {
+      "type": "choice",
+      "prompt": "No puedes ir a un hackathon presencial. ¿Qué te ofrece Kaggle como alternativa?",
+      "options": [
+        "Un foro para resolver dudas técnicas de programación con la comunidad",
+        "Desafíos de machine learning con datos que aportan empresas y organizaciones",
+        "Repositorios para compartir y versionar el código de tus proyectos",
+        "Una red profesional para buscar empleo y hacer contactos del sector"
+      ],
+      "answer": 1,
+      "explanation": "Kaggle propone desafíos de machine learning con conjuntos de datos de empresas y organizaciones, y además tiene un catálogo de datos reales para practicar. El foro de dudas es Stack Overflow.",
+      "source": "PIA UD1, apartado 3.1",
+      "difficulty": 2,
+      "id": "pia-ud01-q102"
     }
   ]
 }

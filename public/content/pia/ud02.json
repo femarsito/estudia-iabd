@@ -60,8 +60,6 @@
       "questionIds": [
         "pia-ud02-q001",
         "pia-ud02-q002",
-        "pia-ud02-q003",
-        "pia-ud02-q004",
         "pia-ud02-q005",
         "pia-ud02-q006",
         "pia-ud02-q007",
@@ -178,14 +176,11 @@
       "title": "Variables, tipos y comentarios",
       "section": "1.3 y 1.3.1",
       "questionIds": [
-        "pia-ud02-q017",
         "pia-ud02-q018",
         "pia-ud02-q019",
         "pia-ud02-q020",
         "pia-ud02-q021",
-        "pia-ud02-q022",
-        "pia-ud02-q023",
-        "pia-ud02-q024"
+        "pia-ud02-q022"
       ]
     },
     {
@@ -464,6 +459,44 @@
       ]
     },
     {
+      "id": "pia-ud02-l29",
+      "kind": "pc",
+      "title": "En RStudio: vectores y which()",
+      "section": "1.5.1",
+      "steps": [
+        {
+          "where": "RStudio",
+          "text": "Abre `10_Vectores.R` y prueba las funciones de ordenación. Fíjate en que order() da posiciones, no valores.",
+          "code": "v1 <- c(20, 30, 10, 40)\nv2 <- sort(v1)\nv3 <- order(v1)\nv4 <- rev(v2)\nprint(v2)\nprint(v3)\nprint(v1[v3])\nprint(v4)",
+          "expected": "[1] 10 20 30 40\n[1] 3 1 2 4\n[1] 10 20 30 40\n[1] 40 30 20 10"
+        },
+        {
+          "where": "RStudio",
+          "text": "Abre `11_Funcion_Which.R`. Busca los NA con which() e is.na() y cámbialos por 0.",
+          "code": "numeros <- c(4, 3, NA, 21, NA, 4, 3, 6, NA, 8)\nposNA <- which(is.na(numeros))\nprint(posNA)\nnumeros[posNA] <- 0\nprint(numeros)",
+          "expected": "[1] 3 5 9\n[1]  4  3  0 21  0  4  3  6  0  8"
+        },
+        {
+          "where": "RStudio",
+          "text": "Vuelve al vector original y cambia los NA por la media del resto. na.rm = TRUE hace que mean() no cuente los NA.",
+          "code": "numeros <- c(4, 3, NA, 21, NA, 4, 3, 6, NA, 8)\nposNA <- which(is.na(numeros))\nnumeros[posNA] <- mean(numeros, na.rm = TRUE)\nprint(numeros)",
+          "expected": "[1]  4  3  7 21  7  4  3  6  7  8"
+        },
+        {
+          "where": "RStudio",
+          "text": "Ejercicio resuelto: cambia cada NA por la media del valor que tiene delante y el que tiene detrás. Es el algoritmo de los apuntes; todavía no contempla los casos especiales (NA en los extremos o seguidos), que resolverás en la práctica de funciones.",
+          "code": "numeros <- c(4, 3, NA, 21, NA, 4, 3, 6, NA, 8)\nposNA <- which(is.na(numeros))\nnumeros[posNA] <- (numeros[posNA - 1] + numeros[posNA + 1]) / 2\nprint(numeros)",
+          "expected": "[1]  4.0  3.0 12.0 21.0 12.5  4.0  3.0  6.0  7.0  8.0"
+        },
+        {
+          "where": "RStudio",
+          "text": "Ejercicio resuelto: añade la «ñ» detrás de la «n» en el vector del alfabeto. Una forma es buscar la posición de la «n» con which() y concatenar con c() lo de antes, la «ñ» y lo de después.",
+          "code": "alfabeto <- c(\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\", \"h\", \"i\", \"j\", \"k\", \"l\", \"m\", \"n\", \"o\", \"p\", \"q\", \"r\", \"s\", \"t\", \"u\", \"v\", \"w\", \"x\", \"y\", \"z\")\npos <- which(alfabeto == \"n\")\nprint(pos)\nalfabeto <- c(alfabeto[1:pos], \"ñ\", alfabeto[(pos + 1):length(alfabeto)])\nprint(alfabeto)\nprint(length(alfabeto))",
+          "expected": "Primero [1] 14. Después print() muestra las 27 letras repartidas en varias líneas, cada una empezando por el índice entre corchetes, con \"ñ\" entre \"n\" y \"o\". Al final, [1] 27."
+        }
+      ]
+    },
+    {
       "id": "pia-ud02-l21",
       "kind": "practice",
       "title": "Vectores y which()",
@@ -476,7 +509,8 @@
         "pia-ud02-q069",
         "pia-ud02-q070",
         "pia-ud02-q071",
-        "pia-ud02-q072"
+        "pia-ud02-q072",
+        "pia-ud02-q101"
       ]
     },
     {
@@ -508,6 +542,38 @@
       ]
     },
     {
+      "id": "pia-ud02-l30",
+      "kind": "pc",
+      "title": "En RStudio: matrices y solve()",
+      "section": "1.5.2",
+      "steps": [
+        {
+          "where": "RStudio",
+          "text": "Abre `11_Matrices.R`. Crea una matriz 2x4 rellena por filas y con nombres, y saca el elemento de la fila 2, columna 3.",
+          "code": "matriz1 <- matrix(1:8, nrow = 2, byrow = TRUE, dimnames = list(c(\"F1\", \"F2\"), c(\"C1\", \"C2\", \"C3\", \"C4\")))\nprint(matriz1)\nprint(matriz1[2, 3])",
+          "expected": "   C1 C2 C3 C4\nF1  1  2  3  4\nF2  5  6  7  8\n[1] 7"
+        },
+        {
+          "where": "RStudio",
+          "text": "Une los mismos vectores con rbind() y con cbind() y compara: rbind() pone cada vector en una fila; cbind(), en una columna.",
+          "code": "v1 <- c(1, 2, 3, 4)\nv2 <- c(10, 20, 30, 40)\nprint(rbind(v1, v2))\nprint(cbind(v1, v2))",
+          "expected": "Con rbind(), una matriz de 2 filas (v1 y v2) y 4 columnas, [,1] a [,4]. Con cbind(), una de 4 filas, [1,] a [4,], y 2 columnas con cabecera v1 y v2."
+        },
+        {
+          "where": "RStudio",
+          "text": "Multiplica una matriz 2x4 por otra 4x2 con %*%, extrae la diagonal del resultado y calcula un determinante.",
+          "code": "matriz3 <- rbind(v1 = 2:5, v2 = rep(1, 4))\nmatriz4 <- rbind(a1 = c(1, 0), a2 = c(0, 1), a3 = c(1, 0), a4 = c(0, 1))\nmatriz_producto <- matriz3 %*% matriz4\nprint(matriz_producto)\nprint(diag(matriz_producto))\nM <- rbind(c(3, -1), c(2, -2))\nprint(det(M))",
+          "expected": "Una matriz 2x2 con filas v1 (6 y 8) y v2 (2 y 2). Después [1] 6 2, la diagonal como vector, y [1] -4, el determinante."
+        },
+        {
+          "where": "RStudio",
+          "text": "Ejercicio resuelto: resuelve el sistema 2x + 3y = −1, 3x + 4y = 0. Una forma de hacerlo es seguir el ejemplo de solve() de los apuntes: A es la matriz de coeficientes, rellena por filas, y b el vector de constantes.",
+          "code": "A <- matrix(c(2, 3, 3, 4), nrow = 2, byrow = TRUE)\nb <- c(-1, 0)\nx <- solve(A, b)\nprint(x)",
+          "expected": "[1]  4 -3\nEs decir, x = 4 e y = −3. Compruébalo a mano: 2·4 + 3·(−3) = −1 y 3·4 + 4·(−3) = 0."
+        }
+      ]
+    },
+    {
       "id": "pia-ud02-l23",
       "kind": "practice",
       "title": "Matrices",
@@ -520,7 +586,9 @@
         "pia-ud02-q077",
         "pia-ud02-q078",
         "pia-ud02-q079",
-        "pia-ud02-q080"
+        "pia-ud02-q080",
+        "pia-ud02-q102",
+        "pia-ud02-q103"
       ]
     },
     {
@@ -556,6 +624,38 @@
       ]
     },
     {
+      "id": "pia-ud02-l31",
+      "kind": "pc",
+      "title": "En RStudio: data frames",
+      "section": "1.5.3",
+      "steps": [
+        {
+          "where": "RStudio",
+          "text": "Abre `13_Dataframes.R`. Crea el data frame socios a partir de tres vectores y mira sus dimensiones.",
+          "code": "nombres <- c(\"Ana\", \"Luis\", \"Marta\", \"Juan\")\nedades <- c(23, 34, 28, 45)\nocupaciones <- c(\"Ingeniera\", \"Doctor\", \"Abogada\", \"Profesor\")\nsocios <- data.frame(Nombre = nombres, Edad = edades, Ocupación = ocupaciones)\nprint(socios)\nprint(dim(socios))",
+          "expected": "Una tabla de 4 filas numeradas del 1 al 4 con las columnas Nombre, Edad y Ocupación (Ana 23 Ingeniera, Luis 34 Doctor, Marta 28 Abogada, Juan 45 Profesor). Después [1] 4 3."
+        },
+        {
+          "where": "RStudio",
+          "text": "Filtra a los mayores de 30 con subset() y ordena por edad con order(). Fíjate en que cada fila conserva su número original.",
+          "code": "print(subset(socios, Edad > 30))\nprint(socios[order(socios$Edad), ])",
+          "expected": "El filtro deja las filas 2 (Luis, 34) y 4 (Juan, 45). Ordenado por edad, las filas salen en el orden 1, 3, 2 y 4: Ana, Marta, Luis y Juan."
+        },
+        {
+          "where": "RStudio",
+          "text": "Ejercicio resuelto: crea el data frame de temperatura, humedad y precipitaciones por meses y calcula la temperatura media del primer semestre. Una forma de hacerlo es sacar la columna con $, quedarte con las seis primeras posiciones y pasarlas a mean().",
+          "code": "temp <- c(20.37, 18.56, 18.4, 21.96, 29.53, 28.16, 36.38, 36.62, 40.03, 27.59, 22.15, 19.85)\nhumedad <- c(88, 86, 81, 79, 80, 78, 71, 69, 78, 82, 85, 83)\nprecipitaciones <- c(72, 33.9, 37.5, 36.6, 31.0, 16.6, 1.2, 6.8, 36.8, 30.8, 38.5, 22.7)\nmes <- c(\"enero\", \"febrero\", \"marzo\", \"abril\", \"mayo\", \"junio\", \"julio\", \"agosto\", \"septiembre\", \"octubre\", \"noviembre\", \"diciembre\")\ndatos <- data.frame(mes = mes, temperatura = temp, humedad = humedad, precipitaciones = precipitaciones)\nprint(mean(datos$temperatura[1:6]))",
+          "expected": "[1] 22.83"
+        },
+        {
+          "where": "RStudio",
+          "text": "Ejercicio resuelto: muestra el resumen de temperatura y humedad de los tres meses más lluviosos. Una forma es ordenar por precipitaciones de mayor a menor, quedarte con las tres primeras filas y pasar esas dos columnas a summary().",
+          "code": "lluviosos <- datos[order(datos$precipitaciones, decreasing = TRUE), ][1:3, ]\nprint(lluviosos)\nprint(summary(lluviosos[, c(\"temperatura\", \"humedad\")]))",
+          "expected": "Salen las filas 1, 11 y 3: enero (72), noviembre (38.5) y marzo (37.5). summary() da para temperatura y humedad el mínimo, los cuartiles, la mediana, la media y el máximo: la temperatura va de 18.4 a 22.15 y la humedad, de 81 a 88 (el número de decimales que muestra R puede variar)."
+        }
+      ]
+    },
+    {
       "id": "pia-ud02-l25",
       "kind": "practice",
       "title": "Data frames",
@@ -568,7 +668,8 @@
         "pia-ud02-q085",
         "pia-ud02-q086",
         "pia-ud02-q087",
-        "pia-ud02-q088"
+        "pia-ud02-q104",
+        "pia-ud02-q105"
       ]
     },
     {
@@ -624,10 +725,42 @@
       ]
     },
     {
+      "id": "pia-ud02-l32",
+      "kind": "pc",
+      "title": "En RStudio: control de flujo y funciones",
+      "section": "1.6 y 1.7",
+      "steps": [
+        {
+          "where": "RStudio",
+          "text": "Abre `14_IfElse.R`. Prueba un if-else con un solo valor y ifelse() con un vector.",
+          "code": "n <- 55\nif (n %% 2 == 0) {\n  print(paste(\"El\", n, \"es par.\"))\n} else {\n  print(paste(\"El\", n, \"es impar.\"))\n}\nedad <- c(15, 30, 24, 50)\nresultado <- ifelse(edad >= 18, \"Mayor\", \"Menor\")\nprint(resultado)",
+          "expected": "[1] \"El 55 es impar.\"\n[1] \"Menor\" \"Mayor\" \"Mayor\" \"Mayor\""
+        },
+        {
+          "where": "RStudio",
+          "text": "Abre `15_Bucles.R`. Recorre un vector con for y busca con while el primer divisor de 221.",
+          "code": "nombres <- c(\"Ana\", \"Luis\", \"Marta\", \"Juan\")\nfor (nombre in nombres) {\n  print(paste(\"Hola\", nombre))\n}\ndivisor <- 2\nnumero <- 221\nwhile (numero %% divisor != 0) {\n  divisor <- divisor + 1\n}\nprint(paste(\"El\", numero, \"es divisible por\", divisor))",
+          "expected": "[1] \"Hola Ana\"\n[1] \"Hola Luis\"\n[1] \"Hola Marta\"\n[1] \"Hola Juan\"\n[1] \"El 221 es divisible por 13\""
+        },
+        {
+          "where": "RStudio",
+          "text": "Define funciones con un valor por defecto, con un número variable de argumentos (...) y con otra función como argumento.",
+          "code": "saludo <- function(nombre = \"Amigo\") {\n  mensaje <- paste(\"Hola,\", nombre)\n  return(mensaje)\n}\nprint(saludo(\"Ana\"))\nprint(saludo())\nsuma_varios <- function(...) {\n  numeros <- c(...)\n  return(sum(numeros))\n}\nprint(suma_varios(1, 2, 3, 4, 5))\noperar <- function(a, b, funcion) {\n  return(funcion(a, b))\n}\nmultiplicacion <- function(a, b) {\n  return(a * b)\n}\nprint(operar(4, 2, multiplicacion))",
+          "expected": "[1] \"Hola, Ana\"\n[1] \"Hola, Amigo\"\n[1] 15\n[1] 8"
+        },
+        {
+          "where": "RStudio",
+          "text": "Ejercicio resuelto: rellena los NA con la media de sus vecinos teniendo en cuenta los casos especiales (NA en los extremos o seguidos). Si un NA solo tiene un vecino, toma su valor. Esta es una solución posible: recorre los NA en orden, así que un NA seguido usa el vecino de la izquierda ya relleno. Si los dos vecinos fueran NA, saldría NaN.",
+          "code": "rellenar_na <- function(numeros) {\n  n <- length(numeros)\n  for (i in which(is.na(numeros))) {\n    izq <- if (i > 1) numeros[i - 1] else NA\n    der <- if (i < n) numeros[i + 1] else NA\n    numeros[i] <- mean(c(izq, der), na.rm = TRUE)\n  }\n  return(numeros)\n}\nprint(rellenar_na(c(NA, 3, NA, NA, 8, NA)))\nprint(rellenar_na(c(4, 3, NA, 21, NA, 4, 3, 6, NA, 8)))",
+          "expected": "[1] 3.0 3.0 3.0 5.5 8.0 8.0\n[1]  4.0  3.0 12.0 21.0 12.5  4.0  3.0  6.0  7.0  8.0"
+        }
+      ]
+    },
+    {
       "id": "pia-ud02-l28",
       "kind": "practice",
-      "title": "Control de flujo y funciones",
-      "section": "1.6 y 1.7",
+      "title": "Control de flujo",
+      "section": "1.6",
       "questionIds": [
         "pia-ud02-q089",
         "pia-ud02-q090",
@@ -636,11 +769,20 @@
         "pia-ud02-q093",
         "pia-ud02-q094",
         "pia-ud02-q095",
-        "pia-ud02-q096",
+        "pia-ud02-q096"
+      ]
+    },
+    {
+      "id": "pia-ud02-l33",
+      "kind": "practice",
+      "title": "Funciones",
+      "section": "1.7",
+      "questionIds": [
         "pia-ud02-q097",
         "pia-ud02-q098",
         "pia-ud02-q099",
-        "pia-ud02-q100"
+        "pia-ud02-q100",
+        "pia-ud02-q106"
       ]
     }
   ],
@@ -672,46 +814,6 @@
       ],
       "answer": 3,
       "explanation": "R nació en la Universidad de Auckland de la mano de Ross Ihaka y Robert Gentleman. Después lo ha mantenido y mejorado la comunidad del R Project; el CRAN Team revisa paquetes.",
-      "source": "PIA UD2, apartado 1",
-      "difficulty": 1
-    },
-    {
-      "id": "pia-ud02-q003",
-      "type": "order",
-      "prompt": "Ordena cómo trabajó el equipo de Ana con R en el caso práctico.",
-      "steps": [
-        "Recopilar los datos de bases SQL, archivos CSV y registros internos",
-        "Limpiar y organizar los datos con R",
-        "Buscar patrones con dplyr, tidyr y ggplot2",
-        "Desarrollar algoritmos de aprendizaje automático para las rutas"
-      ],
-      "explanation": "Primero se reúnen los datos de todas las fuentes y se dejan limpios. Con ellos listos se buscan patrones y, al final, se construyen los algoritmos que se integran en la gestión de envíos.",
-      "source": "PIA UD2, apartado 1",
-      "difficulty": 2
-    },
-    {
-      "id": "pia-ud02-q004",
-      "type": "match",
-      "prompt": "Relaciona cada paquete de R del caso práctico con el uso que le dio el equipo.",
-      "pairs": [
-        [
-          "dplyr y tidyr",
-          "Manipular y transformar los datos"
-        ],
-        [
-          "ggplot2",
-          "Crear visualizaciones"
-        ],
-        [
-          "kmeans",
-          "Agrupar zonas de entrega en clústeres"
-        ],
-        [
-          "forecast",
-          "Predecir la demanda con series temporales"
-        ]
-      ],
-      "explanation": "kmeans hace clustering y forecast trabaja con series temporales. ggplot2 es el de los gráficos y dplyr y tidyr transforman los datos.",
       "source": "PIA UD2, apartado 1",
       "difficulty": 1
     },
@@ -877,22 +979,6 @@
       "difficulty": 1
     },
     {
-      "id": "pia-ud02-q017",
-      "type": "choice",
-      "prompt": "¿Qué parte de esta línea no se ejecuta?",
-      "code": "nota <- 9.75   # Número de punto flotante",
-      "options": [
-        "Nada: R ejecuta la línea completa",
-        "Lo que va detrás de #",
-        "Toda la línea, porque lleva un comentario",
-        "Solo el valor 9.75"
-      ],
-      "answer": 1,
-      "explanation": "El # abre un comentario que llega hasta el final de la línea. La asignación de la izquierda sí se ejecuta.",
-      "source": "PIA UD2, apartado 1.3",
-      "difficulty": 1
-    },
-    {
       "id": "pia-ud02-q018",
       "type": "choice",
       "prompt": "Según las buenas prácticas de los apuntes, ¿qué deben explicar sobre todo los comentarios?",
@@ -968,30 +1054,6 @@
       "explanation": "factor() convierte las cinco cadenas en un factor con cinco niveles, uno por valor distinto. Sin factor() sería un vector de cadenas (chr).",
       "source": "PIA UD2, apartado 1.3.1",
       "difficulty": 3
-    },
-    {
-      "id": "pia-ud02-q023",
-      "type": "choice",
-      "prompt": "¿Cómo se escribe una cadena de caracteres en R?",
-      "options": [
-        "Precedida de #",
-        "Entre llaves",
-        "Entre comillas",
-        "Entre corchetes"
-      ],
-      "answer": 2,
-      "explanation": "Las cadenas son texto y van entre comillas, como \"Ana\". El # abre un comentario.",
-      "source": "PIA UD2, apartado 1.3.1",
-      "difficulty": 1
-    },
-    {
-      "id": "pia-ud02-q024",
-      "type": "truefalse",
-      "prompt": "En RStudio un script solo se puede ejecutar entero, no línea a línea.",
-      "answer": false,
-      "explanation": "Se puede ejecutar línea a línea o el script completo de una vez. Ir línea a línea permite ver cómo cambian las variables en Environment.",
-      "source": "PIA UD2, apartado 1.3.1",
-      "difficulty": 1
     },
     {
       "id": "pia-ud02-q025",
@@ -1096,18 +1158,18 @@
     {
       "id": "pia-ud02-q031",
       "type": "choice",
-      "prompt": "La última línea falla. ¿Por qué?",
-      "code": "numero <- 123\ncadena <- as.character(num_val)",
+      "prompt": "¿Qué guarda cadena?",
+      "code": "numero <- 123\ncadena <- as.character(numero)",
       "options": [
-        "Porque numero debería ir entre comillas",
-        "Porque num_val no está definida",
-        "Porque as.character() no admite números",
-        "Porque 123 no se puede pasar a cadena"
+        "\"123\"",
+        "123",
+        "NA",
+        "Da error y cadena no se crea"
       ],
-      "answer": 1,
-      "explanation": "La variable que existe es numero; num_val no se ha creado en ningún sitio. as.character() sí convierte números a cadena.",
+      "answer": 0,
+      "explanation": "as.character() convierte el número en la cadena \"123\", que se muestra entre comillas. Un número sí se puede pasar a cadena; lo que da NA es convertir a número un texto como \"hello\".",
       "source": "PIA UD2, apartado 1.3.3",
-      "difficulty": 3
+      "difficulty": 2
     },
     {
       "id": "pia-ud02-q032",
@@ -1566,7 +1628,7 @@
         "5 8 0 1"
       ],
       "answer": 0,
-      "explanation": "c() pasa todo a un tipo común. Aquí el mejor es el numérico, y TRUE se convierte en 1. Si hubiera una cadena, todo pasaría a cadena.",
+      "explanation": "c() pasa todo a un tipo común, aquí el numérico, y TRUE se convierte en 1. Al imprimirlo, R muestra [1] 5.0 7.9 0.0 1.0: todos con un decimal porque 7.9 lo tiene, pero los valores son 5, 7.9, 0 y 1. Si hubiera una cadena, todo pasaría a cadena.",
       "source": "PIA UD2, apartado 1.5",
       "difficulty": 3
     },
@@ -1986,19 +2048,6 @@
       "difficulty": 2
     },
     {
-      "id": "pia-ud02-q088",
-      "type": "order",
-      "prompt": "Ordena los pasos para crear y ver el data frame socios.",
-      "steps": [
-        "Definir los vectores nombres, edades y ocupaciones",
-        "Crear el data frame con data.frame()",
-        "Mostrarlo con print(socios)"
-      ],
-      "explanation": "data.frame() necesita que los vectores de cada columna existan antes. Solo se puede imprimir cuando el data frame está creado.",
-      "source": "PIA UD2, apartado 1.5.3",
-      "difficulty": 1
-    },
-    {
       "id": "pia-ud02-q089",
       "type": "choice",
       "prompt": "¿Qué guarda resultado?",
@@ -2190,6 +2239,101 @@
       "explanation": "Es útil cuando no sabes de antemano cuántos argumentos se van a pasar, como en suma_varios().",
       "source": "PIA UD2, apartado 1.7",
       "difficulty": 1
+    },
+    {
+      "id": "pia-ud02-q101",
+      "type": "choice",
+      "prompt": "Este algoritmo cambia cada NA por la media de sus vecinos. ¿Qué valor queda en la posición 5 de numeros?",
+      "code": "numeros <- c(4, 3, NA, 21, NA, 4, 3, 6, NA, 8)\nposNA <- which(is.na(numeros))\nnumeros[posNA] <- (numeros[posNA - 1] + numeros[posNA + 1]) / 2",
+      "options": [
+        "12.5",
+        "12.0",
+        "7.0",
+        "NA"
+      ],
+      "answer": 0,
+      "explanation": "Los vecinos de la posición 5 son el 21 y el 4, y (21 + 4) / 2 = 12.5. El 12 es el de la posición 3, entre 3 y 21, y el 7 es el de la posición 9, entre 6 y 8 (también es la media de los valores que no son NA).",
+      "source": "PIA UD2, apartado 1.5.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud02-q102",
+      "type": "choice",
+      "prompt": "¿Qué dimensiones tiene m?",
+      "code": "v1 <- c(1, 2, 3, 4)\nv2 <- c(10, 20, 30, 40)\nm <- cbind(v1, v2)",
+      "options": [
+        "2 filas y 4 columnas",
+        "4 filas y 2 columnas",
+        "8 filas y 1 columna",
+        "1 fila y 8 columnas"
+      ],
+      "answer": 1,
+      "explanation": "cbind() une los vectores por columnas: cada vector es una columna de 4 elementos. Con rbind(v1, v2) saldría al revés, 2 filas y 4 columnas.",
+      "source": "PIA UD2, apartado 1.5.2",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud02-q103",
+      "type": "choice",
+      "prompt": "Resuelves el sistema 2x + 3y = −1, 3x + 4y = 0. ¿Qué muestra la consola?",
+      "code": "A <- matrix(c(2, 3, 3, 4), nrow = 2, byrow = TRUE)\nb <- c(-1, 0)\nx <- solve(A, b)\nprint(x)",
+      "options": [
+        "[1] -3  4",
+        "[1]  4 -3",
+        "[1] -1  0",
+        "[1] -4  3"
+      ],
+      "answer": 1,
+      "explanation": "solve(A, b) da x = 4 e y = −3: 2·4 + 3·(−3) = −1 y 3·4 + 4·(−3) = 0. El resultado sale en el orden de las incógnitas, primero x.",
+      "source": "PIA UD2, apartado 1.5.2",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud02-q104",
+      "type": "choice",
+      "prompt": "datos tiene una columna temperatura con un valor por mes, de enero a diciembre. ¿Qué línea calcula la temperatura media del primer semestre?",
+      "options": [
+        "mean(datos$temperatura[1:6, ])",
+        "mean(datos$temperatura[1:6])",
+        "sum(datos$temperatura[1:6])",
+        "mean(datos[1:6, ])"
+      ],
+      "answer": 1,
+      "explanation": "datos$temperatura es un vector, así que se indexa con un solo índice, [1:6], y mean() saca la media. La coma de [1:6, ] es para filas de un data frame o una matriz, y sum() daría la suma, no la media.",
+      "source": "PIA UD2, apartado 1.5.3",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud02-q105",
+      "type": "choice",
+      "prompt": "¿Qué meses quedan en lluviosos, en este orden?",
+      "code": "mes <- c(\"enero\", \"febrero\", \"marzo\", \"abril\", \"mayo\", \"junio\", \"julio\", \"agosto\", \"septiembre\", \"octubre\", \"noviembre\", \"diciembre\")\nprecipitaciones <- c(72, 33.9, 37.5, 36.6, 31.0, 16.6, 1.2, 6.8, 36.8, 30.8, 38.5, 22.7)\ndatos <- data.frame(mes = mes, precipitaciones = precipitaciones)\nlluviosos <- datos[order(datos$precipitaciones, decreasing = TRUE), ][1:3, ]",
+      "options": [
+        "julio, agosto y junio",
+        "enero, noviembre y marzo",
+        "enero, febrero y marzo",
+        "enero, marzo y noviembre"
+      ],
+      "answer": 1,
+      "explanation": "order() con decreasing = TRUE pone primero las filas con más lluvia: 72 (enero), 38.5 (noviembre) y 37.5 (marzo), y [1:3, ] se queda con esas tres. Sin decreasing saldrían los meses más secos.",
+      "source": "PIA UD2, apartado 1.5.3",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud02-q106",
+      "type": "choice",
+      "prompt": "¿Qué muestra la consola?",
+      "code": "rellenar_na <- function(numeros) {\n  n <- length(numeros)\n  for (i in which(is.na(numeros))) {\n    izq <- if (i > 1) numeros[i - 1] else NA\n    der <- if (i < n) numeros[i + 1] else NA\n    numeros[i] <- mean(c(izq, der), na.rm = TRUE)\n  }\n  return(numeros)\n}\nprint(rellenar_na(c(NA, 3, NA, NA, 8, NA)))",
+      "options": [
+        "[1] 3 3 3 8 8 8",
+        "[1] 3.0 3.0 5.5 5.5 8.0 8.0",
+        "[1] 3.0 3.0 3.0 5.5 8.0 8.0",
+        "[1] 3.0 3.0 3.0 5.5 8.0  NA"
+      ],
+      "answer": 2,
+      "explanation": "El primer NA solo tiene el 3 a su derecha y el último solo el 8 a su izquierda. El tercero tiene el 3 a la izquierda y un NA a la derecha, así que toma el 3; el cuarto ve a su izquierda ese 3 ya relleno y a su derecha el 8, y queda 5.5. mean(..., na.rm = TRUE) ignora el vecino que falta.",
+      "source": "PIA UD2, apartado 1.7",
+      "difficulty": 3
     }
   ]
 }
