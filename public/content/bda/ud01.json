@@ -94,8 +94,7 @@
         "bda-ud01-q014",
         "bda-ud01-q015",
         "bda-ud01-q016",
-        "bda-ud01-q017",
-        "bda-ud01-q018"
+        "bda-ud01-q017"
       ]
     },
     {
@@ -143,8 +142,7 @@
         "bda-ud01-q023",
         "bda-ud01-q024",
         "bda-ud01-q025",
-        "bda-ud01-q026",
-        "bda-ud01-q027"
+        "bda-ud01-q026"
       ]
     },
     {
@@ -194,6 +192,21 @@
         "bda-ud01-q034",
         "bda-ud01-q035",
         "bda-ud01-q036"
+      ]
+    },
+    {
+      "id": "bda-ud01-l20",
+      "kind": "practice",
+      "title": "Ecosistema Hadoop: casos",
+      "section": "2.2. Ecosistema Hadoop y distribuciones",
+      "questionIds": [
+        "bda-ud01-q079",
+        "bda-ud01-q080",
+        "bda-ud01-q081",
+        "bda-ud01-q082",
+        "bda-ud01-q083",
+        "bda-ud01-q084",
+        "bda-ud01-q085"
       ]
     },
     {
@@ -338,7 +351,9 @@
         "bda-ud01-q058",
         "bda-ud01-q059",
         "bda-ud01-q060",
-        "bda-ud01-q061"
+        "bda-ud01-q061",
+        "bda-ud01-q087",
+        "bda-ud01-q088"
       ]
     },
     {
@@ -386,7 +401,7 @@
         "bda-ud01-q066",
         "bda-ud01-q067",
         "bda-ud01-q068",
-        "bda-ud01-q069"
+        "bda-ud01-q086"
       ]
     },
     {
@@ -537,7 +552,7 @@
         "Una forma de procesar los datos para generar los índices",
         "Un clúster de Yahoo! para probarlo con 1.000 nodos",
         "Una licencia de código libre para poder publicarlo",
-        "Un sistema para almacenar el gran volumen de páginas"
+        "Un sistema para almacenar el enorme volumen de páginas web"
       ],
       "answer": 0,
       "explanation": "GFS inspiró la solución de almacenamiento, pero quedaba por resolver cómo procesar los datos para crear los índices. Eso lo resolvió el paper de MapReduce de 2004.",
@@ -552,7 +567,7 @@
         "Para crear la primera distribución comercial de Hadoop",
         "Para vender Apache Nutch como producto comercial con soporte",
         "Para usar los servidores de Google y copiar su implementación",
-        "Para implementar GFS y MapReduce como código libre con su equipo"
+        "Para implementar GFS y MapReduce como código libre"
       ],
       "answer": 3,
       "explanation": "Los papers no daban código y dos personas tardarían mucho en implementarlo. En Yahoo! tenía equipo y capacidad para hacerlo y ofrecerlo como código libre. El enfoque empresarial llegó con Cloudera, en 2009.",
@@ -658,7 +673,7 @@
         "Solo en batch",
         "Tanto en batch como en real-time",
         "Solo en real-time",
-        "Solo con consultas SQL"
+        "Solo con consultas SQL sobre tablas"
       ],
       "answer": 1,
       "explanation": "Hadoop permite crear aplicaciones que procesan los datos del sistema de ficheros de las dos formas: batch y real-time.",
@@ -698,10 +713,10 @@
     {
       "id": "bda-ud01-q015",
       "type": "truefalse",
-      "prompt": "Hadoop es una plataforma sencilla porque todos sus componentes se instalan en un único servidor.",
-      "answer": false,
-      "explanation": "No es sencilla: tiene muchos componentes y se instala en muchos servidores que trabajan juntos.",
-      "source": "BDA UD1, apartado 2",
+      "prompt": "Hadoop no es una plataforma sencilla: tiene muchos componentes y se instala en muchos servidores.",
+      "answer": true,
+      "explanation": "Es una plataforma, no una herramienta de un solo propósito: reúne muchos componentes que se instalan en muchos servidores que trabajan juntos.",
+      "source": "BDA UD1, apartado 2.1",
       "difficulty": 1
     },
     {
@@ -740,19 +755,6 @@
       "difficulty": 1
     },
     {
-      "id": "bda-ud01-q018",
-      "type": "order",
-      "prompt": "Ordena las capas del esquema de Hadoop, de abajo arriba.",
-      "steps": [
-        "HDFS (almacenamiento)",
-        "YARN (procesamiento)",
-        "Aplicaciones"
-      ],
-      "explanation": "Abajo está HDFS, que guarda los datos; encima, YARN, que los procesa; y arriba, las aplicaciones que se construyen sobre la plataforma.",
-      "source": "BDA UD1, apartado 2.1",
-      "difficulty": 1
-    },
-    {
       "id": "bda-ud01-q019",
       "type": "choice",
       "prompt": "¿Qué diferencia a un sistema distribuido como Hadoop de un sistema centralizado?",
@@ -787,7 +789,7 @@
       "type": "choice",
       "prompt": "¿Qué limita el crecimiento de un sistema con escalado vertical?",
       "options": [
-        "El ancho de banda de la red entre los nodos",
+        "El ancho de banda de la red que une los nodos",
         "El número máximo de nodos, unos 10.000",
         "El tamaño máximo del servidor que se puede comprar",
         "El número de discos que caben en el clúster"
@@ -859,20 +861,6 @@
       "explanation": "Eso es el escalado vertical. En el horizontal, el que usa Hadoop, se añaden más servidores del mismo tipo.",
       "source": "BDA UD1, apartado 2.1",
       "difficulty": 1
-    },
-    {
-      "id": "bda-ud01-q027",
-      "type": "order",
-      "prompt": "Ordena lo que pasa en un sistema tradicional, con almacenamiento y procesamiento separados, para procesar los datos.",
-      "steps": [
-        "Se leen todos los datos del sistema de almacenamiento",
-        "Se transportan por la red de comunicaciones",
-        "Llegan al sistema de computación",
-        "Se procesan"
-      ],
-      "explanation": "Todo pasa por la red antes de procesarse, y por eso la red es el cuello de botella. Hadoop lo evita acercando el procesamiento a los datos.",
-      "source": "BDA UD1, apartado 2.1",
-      "difficulty": 2
     },
     {
       "id": "bda-ud01-q028",
@@ -1058,7 +1046,7 @@
       "type": "choice",
       "prompt": "¿Qué ofrece una distribución comercial de Hadoop?",
       "options": [
-        "Componentes nuevos que sustituyen a todos los de Apache",
+        "Componentes propios que sustituyen a todos los de Apache",
         "Un instalador, soporte 24x7 y documentación más completa",
         "Código libre sin ningún coste de soporte",
         "Infraestructura elástica con pago por nodo y hora"
@@ -1074,7 +1062,7 @@
       "prompt": "¿Qué distribución incluía los componentes originales de Apache sin ninguna modificación?",
       "options": [
         "Cloudera",
-        "Amazon EMR",
+        "Azure HDInsight",
         "Hortonworks",
         "MapR"
       ],
@@ -1297,7 +1285,7 @@
         "Porque la replicación de los datos ya la hace HDFS",
         "Porque los discos en JBOD no fallan",
         "Porque los workers no guardan datos generales",
-        "Porque los masters guardan una copia en su RAID"
+        "Porque los masters guardan una copia en su propio RAID"
       ],
       "answer": 0,
       "explanation": "La replicación se hace a nivel de HDFS, copiando los datos en varios nodos, así que no hace falta duplicarla en los discos de cada worker. Además, se asume que los workers fallan.",
@@ -1309,13 +1297,13 @@
       "type": "choice",
       "prompt": "¿Qué tipo de nodo suele llevar fuente de alimentación redundante?",
       "options": [
-        "El master, porque ejecuta servicios críticos del clúster",
-        "El worker, porque guarda los datos y hace el procesamiento",
-        "El worker, porque es el que más falla",
-        "El edge, porque es el único conectado al exterior"
+        "El master, porque ejecuta servicios críticos",
+        "El worker, porque guarda los datos",
+        "El edge, porque conecta con el exterior",
+        "Todos, porque se supone que el hardware falla"
       ],
       "answer": 0,
-      "explanation": "Los masters deben ser más resistentes y llevan fuentes redundantes. En los workers se asume que fallan y se prefiere invertir en CPU y memoria.",
+      "explanation": "Los masters deben ser más resistentes y llevan fuentes redundantes. En los workers se asume que fallan y no se invierte en redundancia; los edge no suelen ser críticos.",
       "source": "BDA UD1, apartado 2.3",
       "difficulty": 2
     },
@@ -1340,9 +1328,9 @@
       "prompt": "¿Qué red es la habitual en los nodos master según los apuntes?",
       "options": [
         "10 Gb/s en par duplicado, hasta 20 Gb/s",
-        "100 Mb/s por cada nodo worker",
-        "1 Gb/s en un solo enlace",
-        "Infiniband de más de 50 Gb/s en todos los casos"
+        "1 Gb/s en un único enlace",
+        "Infiniband de alto rendimiento, más de 50 Gb/s",
+        "40 Gb/s en un único enlace"
       ],
       "answer": 0,
       "explanation": "Lo habitual son 10 Gb/s en par duplicado, que dan 20 Gb/s. Infiniband supera los 50 Gb/s, pero los apuntes la mencionan como red de alto rendimiento posible, no como la habitual.",
@@ -1450,7 +1438,7 @@
         "Cubrir los casos de uso analíticos",
         "Gestionar datos no estructurados y más de 50 TB",
         "Cubrir los casos de uso operacionales",
-        "Trabajar con datos estructurados en tablas"
+        "Trabajar con datos estructurados guardados en tablas"
       ],
       "answer": 1,
       "explanation": "Una relacional cubre bien casos operacionales o analíticos, según cuál elijas, pero la gestión de no estructurados es compleja y su capacidad por encima de 50 TB es bastante limitada.",
@@ -1493,30 +1481,17 @@
       "difficulty": 2
     },
     {
-      "id": "bda-ud01-q069",
-      "type": "order",
-      "prompt": "Ordena cómo trabaja Hadoop con datos nuevos gracias al esquema en lectura.",
-      "steps": [
-        "Llegan datos con cualquier formato",
-        "Se almacenan sin tratar, como raw data",
-        "Más tarde se procesan o se analizan"
-      ],
-      "explanation": "Primero se guardan los datos tal cual, sin definir su estructura, y el procesamiento o el análisis llega después.",
-      "source": "BDA UD1, apartado 2.4",
-      "difficulty": 2
-    },
-    {
       "id": "bda-ud01-q070",
       "type": "choice",
       "prompt": "Según los apuntes, ¿cuál es uno de los factores que más está limitando el uso de Hadoop en las organizaciones?",
       "options": [
         "La escasez de profesionales que conozcan Hadoop",
         "El límite de 1.000 nodos que admite cada clúster",
-        "El precio de las licencias de Apache",
+        "El coste del hardware de los masters",
         "Que no puede guardar datos no estructurados"
       ],
       "answer": 0,
-      "explanation": "Al ser tecnologías recientes hay pocos profesionales y la demanda supera a la oferta. Hadoop no tiene licencias, guarda cualquier tipo de dato y su límite ronda los 10.000 nodos.",
+      "explanation": "Hay pocos profesionales y la demanda supera a la oferta. Hadoop guarda cualquier tipo de dato, su límite ronda los 10.000 nodos y su hardware es órdenes de magnitud más barato que el de las relacionales.",
       "source": "BDA UD1, apartado 2.4",
       "difficulty": 1
     },
@@ -1570,13 +1545,13 @@
       "type": "choice",
       "prompt": "¿Por qué es más compleja la administración de Hadoop que la de un sistema centralizado?",
       "options": [
-        "Porque cada nodo necesita su propia licencia",
+        "Porque los masters funcionan en activo-pasivo",
         "Porque hay que gestionar N nodos por M componentes",
-        "Porque solo se puede administrar desde los nodos edge",
-        "Porque los nodos worker no se pueden reiniciar"
+        "Porque cada dato se guarda con varias réplicas",
+        "Porque cada componente necesita un clúster propio y aparte"
       ],
       "answer": 1,
-      "explanation": "El enfoque distribuido multiplica el trabajo: muchos nodos, cada uno con varios componentes. Ese es uno de sus problemas, junto al consumo energético y el espacio en el CPD.",
+      "explanation": "El enfoque distribuido multiplica el trabajo: muchos nodos, cada uno con varios componentes. El activo-pasivo y las réplicas son mecanismos de tolerancia a fallos, no la causa de esa complejidad.",
       "source": "BDA UD1, apartado 2.4",
       "difficulty": 2
     },
@@ -1638,6 +1613,161 @@
       "explanation": "Son los cuatro problemas que los apuntes atribuyen al enfoque distribuido de Hadoop.",
       "source": "BDA UD1, apartado 2.4",
       "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q079",
+      "type": "choice",
+      "difficulty": 3,
+      "source": "BDA UD1, apartado 2.2",
+      "prompt": "Quieres importar a HDFS las tablas de una base de datos PostgreSQL y consultarlas con SQL con tiempos de respuesta bajos. ¿Qué pareja de componentes usas?",
+      "options": [
+        "Sqoop e Impala",
+        "Flume y Pig",
+        "Kafka y Phoenix",
+        "Sqoop y Mahout"
+      ],
+      "answer": 0,
+      "explanation": "Sqoop importa datos estructurados desde bases relacionales e Impala consulta los datos de HDFS con SQL, como Hive pero con tiempos de respuesta menores. Phoenix da SQL, pero sobre los datos de HBase."
+    },
+    {
+      "id": "bda-ud01-q080",
+      "type": "choice",
+      "difficulty": 3,
+      "source": "BDA UD1, apartado 2.2",
+      "prompt": "Tienes que recoger eventos que llegan en tiempo real y procesarlos con muy poca latencia. ¿Qué pareja de componentes encaja?",
+      "options": [
+        "Kafka y Storm",
+        "Sqoop y Hive",
+        "Oozie y Pig",
+        "Sqoop e Impala"
+      ],
+      "answer": 0,
+      "explanation": "Kafka es un sistema de mensajería que recoge eventos en tiempo real y Storm procesa eventos en real-time con baja latencia. Sqoop mueve datos de bases relacionales y no trabaja con eventos."
+    },
+    {
+      "id": "bda-ud01-q081",
+      "type": "choice",
+      "difficulty": 2,
+      "source": "BDA UD1, apartado 2.2",
+      "prompt": "¿Qué componente es una base de datos NoSQL columnar que permite acceso aleatorio y editar datos?",
+      "options": [
+        "Apache Phoenix",
+        "Apache HBase",
+        "Apache Hive",
+        "Apache Impala"
+      ],
+      "answer": 1,
+      "explanation": "HBase es la NoSQL columnar con acceso aleatorio, atómico y edición de datos. Phoenix no guarda datos: es la capa SQL que se pone encima de HBase."
+    },
+    {
+      "id": "bda-ud01-q082",
+      "type": "match",
+      "difficulty": 2,
+      "source": "BDA UD1, apartado 2.2",
+      "prompt": "Relaciona cada componente con su función.",
+      "pairs": [
+        [
+          "HBase",
+          "NoSQL columnar con acceso aleatorio y edición de datos"
+        ],
+        [
+          "Accumulo",
+          "NoSQL con acceso aleatorio y atómico"
+        ],
+        [
+          "Storm",
+          "Procesamiento real-time de eventos con baja latencia"
+        ],
+        [
+          "Phoenix",
+          "Interfaz SQL sobre los datos de HBase"
+        ]
+      ],
+      "explanation": "HBase y Accumulo son las dos NoSQL del ecosistema; HBase añade el modelo columnar y la edición. Storm procesa eventos en tiempo real y Phoenix da acceso SQL a HBase."
+    },
+    {
+      "id": "bda-ud01-q083",
+      "type": "choice",
+      "difficulty": 3,
+      "source": "BDA UD1, apartado 2.2",
+      "prompt": "Cada noche importas tablas con Sqoop y luego lanzas consultas con Hive. ¿Qué componente añades para definir ese flujo y planificarlo?",
+      "options": [
+        "Apache ZooKeeper",
+        "Apache Atlas",
+        "Apache Oozie",
+        "Apache Zeppelin"
+      ],
+      "answer": 2,
+      "explanation": "Oozie define flujos de trabajo y se encarga de su orquestación y planificación. ZooKeeper sincroniza el estado de los servicios distribuidos, pero no planifica trabajos."
+    },
+    {
+      "id": "bda-ud01-q084",
+      "type": "choice",
+      "difficulty": 2,
+      "source": "BDA UD1, apartado 2.2",
+      "prompt": "¿De qué formas se puede usar MapReduce según los apuntes?",
+      "options": [
+        "Solo programando directamente sobre su API",
+        "Con su API o mediante otras aplicaciones",
+        "Solo de forma indirecta, a través de Hive",
+        "Solo como librería de Spark en memoria"
+      ],
+      "answer": 1,
+      "explanation": "MapReduce se usa directamente, programando sobre su API, o indirectamente, con aplicaciones que lo usan por debajo de forma transparente."
+    },
+    {
+      "id": "bda-ud01-q085",
+      "type": "truefalse",
+      "difficulty": 1,
+      "source": "BDA UD1, apartado 2.2",
+      "prompt": "Apache Storm es un sistema de mensajería que recoge eventos en tiempo real.",
+      "answer": false,
+      "explanation": "Esa es la descripción de Kafka. Storm es un sistema de procesamiento real-time de eventos con baja latencia."
+    },
+    {
+      "id": "bda-ud01-q086",
+      "type": "choice",
+      "difficulty": 3,
+      "source": "BDA UD1, apartado 2.4",
+      "prompt": "Una empresa guarda los datos tal como llegan, sin tratar, y decide su estructura cuando los va a analizar. ¿Qué enfoque sigue?",
+      "options": [
+        "Schema-on-write, como una relacional",
+        "Schema-on-read, como Hadoop",
+        "Escalado vertical, como un mainframe",
+        "Activo-pasivo, como los masters"
+      ],
+      "answer": 1,
+      "explanation": "Hadoop es schema-on-read: guarda raw data sin definir antes la estructura. Las relacionales son schema-on-write, porque describes la estructura antes de meter datos."
+    },
+    {
+      "id": "bda-ud01-q087",
+      "type": "choice",
+      "difficulty": 1,
+      "source": "BDA UD1, apartado 2.3",
+      "prompt": "Además del hardware, ¿qué otros costes hay que contar en un clúster Hadoop según los apuntes?",
+      "options": [
+        "Soporte y consultoría",
+        "Licencias y soporte",
+        "Licencias y consultoría",
+        "Soporte y alquiler en la nube"
+      ],
+      "answer": 0,
+      "explanation": "Los tres tipos de coste son hardware, soporte (5.000-15.000 € por nodo y año) y consultoría. El software es opensource, así que no hay licencias."
+    },
+    {
+      "id": "bda-ud01-q088",
+      "type": "choice",
+      "difficulty": 1,
+      "source": "BDA UD1, apartado 2.3",
+      "prompt": "¿Qué configuración de disco suelen llevar los nodos master?",
+      "options": [
+        "10-12 discos en JBOD",
+        "2 o 4 discos en RAID",
+        "Un único disco sin RAID",
+        "12 discos en RAID 0"
+      ],
+      "answer": 1,
+      "explanation": "Los masters guardan poco, solo la operativa del clúster, y deben ser resistentes: 2 o 4 discos en RAID 1, 10 o 5. Los 10-12 discos en JBOD son de los workers."
     }
   ]
 }

@@ -141,7 +141,8 @@
         "bda-ud02-q021",
         "bda-ud02-q022",
         "bda-ud02-q023",
-        "bda-ud02-q024"
+        "bda-ud02-q024",
+        "bda-ud02-q103"
       ]
     },
     {
@@ -263,7 +264,7 @@
           "where": "Terminal",
           "text": "Escribe el comando sin nada más para ver las opciones disponibles.",
           "code": "hadoop fs",
-          "expected": "Sale la ayuda de uso con la lista de opciones (-cat, -cp, -get, -ls, -mkdir, -put, -rm, -setrep…) y las opciones genéricas."
+          "expected": "Sale la ayuda de uso con la lista de opciones (-cat, -cp, -get, -ls, -mkdir, -mv, -put, -rm, -setrep…) y las opciones genéricas."
         },
         {
           "where": "Terminal",
@@ -309,6 +310,12 @@
         },
         {
           "where": "Terminal",
+          "text": "Mueve el fichero original al subdirectorio datos con otro nombre y lista todo de forma recursiva.",
+          "code": "hadoop fs -mv /tmp/pruebas/prueba.txt /tmp/pruebas/datos/movido.txt\nhadoop fs -ls -R /tmp/pruebas",
+          "expected": "prueba.txt ya no aparece en /tmp/pruebas y en /tmp/pruebas/datos están prueba.txt y movido.txt, porque -mv quita el fichero del origen."
+        },
+        {
+          "where": "Terminal",
           "text": "Borra de forma recursiva el directorio de pruebas y comprueba que ya no está.",
           "code": "hadoop fs -rm -R /tmp/pruebas\nhadoop fs -ls /tmp",
           "expected": "Hadoop confirma el borrado y en el listado de /tmp ya no aparece pruebas."
@@ -329,8 +336,9 @@
         "bda-ud02-q039",
         "bda-ud02-q040",
         "bda-ud02-q041",
-        "bda-ud02-q042",
-        "bda-ud02-q043"
+        "bda-ud02-q043",
+        "bda-ud02-q101",
+        "bda-ud02-q102"
       ]
     },
     {
@@ -413,7 +421,7 @@
         },
         {
           "title": "ResourceManager",
-          "body": "Equivale al **Namenode** de HDFS. Recibe a los clientes, **asigna recursos** según prioridades, **distribuye** la aplicación por los workers, **detecta caídas** para relanzar tareas en otro nodo y **libera** los recursos al acabar. Tiene dos componentes: **ApplicationsManager** y **Scheduler**."
+          "body": "Equivale al **Namenode** de HDFS porque es el **maestro** que controla todas las tareas en ejecución. Es el servicio **crítico** de YARN: sin él no se ejecutan aplicaciones. Recibe a los clientes, **asigna recursos** según prioridades, **distribuye** la aplicación, **detecta caídas** para relanzar tareas en otro nodo y **libera** los recursos. Tiene dos componentes: **ApplicationsManager** y **Scheduler**."
         },
         {
           "title": "ApplicationsManager y Scheduler",
@@ -448,7 +456,8 @@
         "bda-ud02-q058",
         "bda-ud02-q059",
         "bda-ud02-q060",
-        "bda-ud02-q061"
+        "bda-ud02-q061",
+        "bda-ud02-q099"
       ]
     },
     {
@@ -560,6 +569,10 @@
         {
           "title": "Reduce",
           "body": "La lista ordenada se divide en **particiones** con la **misma clave** y cada una va a la función **reduce**, que **suma** los valores y emite `[empresa, número de subidas]`. Al final, MapReduce **une** los resultados de todas las reduce en la salida."
+        },
+        {
+          "title": "Problemas complejos",
+          "body": "MapReduce también resuelve problemas **complejos**, pero antes hay que **estudiar el problema** y **dividirlo** en problemas más sencillos que se resuelvan en paralelo. Lo habitual es **encadenar varios trabajos MapReduce**: el resultado de uno lo coge el siguiente, hasta resolver todo el problema."
         }
       ]
     },
@@ -576,7 +589,9 @@
         "bda-ud02-q082",
         "bda-ud02-q083",
         "bda-ud02-q084",
-        "bda-ud02-q085"
+        "bda-ud02-q085",
+        "bda-ud02-q097",
+        "bda-ud02-q098"
       ]
     },
     {
@@ -608,6 +623,48 @@
       ]
     },
     {
+      "id": "bda-ud02-l26",
+      "kind": "pc",
+      "title": "Lanzar un trabajo MapReduce",
+      "section": "3.3. Uso (hadoop jar)",
+      "steps": [
+        {
+          "where": "Terminal",
+          "text": "Abre una consola en el nodo frontera de tu clúster. Copia allí el .jar con tu aplicación MapReduce (aquí, el ejemplo de las cotizaciones, quotation-analyzer.jar) y un fichero de entrada pequeño (cotizaciones.csv)."
+        },
+        {
+          "where": "Terminal",
+          "text": "Crea en HDFS un directorio de trabajo y sube el fichero de entrada.",
+          "code": "hadoop fs -mkdir /tmp/cotizaciones\nhadoop fs -put cotizaciones.csv /tmp/cotizaciones\nhadoop fs -ls /tmp/cotizaciones",
+          "expected": "En el listado aparece cotizaciones.csv."
+        },
+        {
+          "where": "Terminal",
+          "text": "Lanza el trabajo con hadoop jar: primero el .jar, después la clase con el método main, luego la ruta de entrada y por último la de salida.",
+          "code": "hadoop jar quotation-analyzer.jar QuotationAnalyzer /tmp/cotizaciones/cotizaciones.csv /tmp/cotizaciones/salida",
+          "expected": "El trabajo se ejecuta en el clúster y, al terminar, deja su resultado en /tmp/cotizaciones/salida, dentro de HDFS."
+        },
+        {
+          "where": "Terminal",
+          "text": "Lista la ruta de salida en HDFS.",
+          "code": "hadoop fs -ls /tmp/cotizaciones/salida",
+          "expected": "Sale el contenido del directorio de salida: los ficheros que ha escrito el trabajo, con sus permisos, tamaño, fecha y ruta."
+        },
+        {
+          "where": "Terminal",
+          "text": "Muestra el resultado.",
+          "code": "hadoop fs -cat /tmp/cotizaciones/salida/*",
+          "expected": "Una línea por empresa: su nombre y el número de veces que ha subido su cotización, con la forma SANTANDER 3888981. Con un fichero pequeño, los números serán mucho menores."
+        },
+        {
+          "where": "Terminal",
+          "text": "Si no lo vas a usar más, borra el directorio de trabajo.",
+          "code": "hadoop fs -rm -R /tmp/cotizaciones",
+          "expected": "Hadoop confirma el borrado."
+        }
+      ]
+    },
+    {
       "id": "bda-ud02-l25",
       "kind": "practice",
       "title": "Uso de MapReduce",
@@ -621,8 +678,8 @@
         "bda-ud02-q092",
         "bda-ud02-q093",
         "bda-ud02-q094",
-        "bda-ud02-q095",
-        "bda-ud02-q096"
+        "bda-ud02-q096",
+        "bda-ud02-q100"
       ]
     }
   ],
@@ -702,15 +759,15 @@
     {
       "id": "bda-ud02-q007",
       "type": "choice",
-      "prompt": "¿Por qué es importante que HDFS admita múltiples clientes concurrentes?",
+      "prompt": "¿Qué ofrece HDFS que otros sistemas masivos, como los de cinta, no permiten o hacen con mucho peor rendimiento?",
       "options": [
-        "Porque otros sistemas masivos no lo permiten o van peor",
-        "Porque así cada cliente tiene su propio Namenode",
-        "Porque permite modificar ficheros a la vez",
-        "Porque reduce el número de réplicas de cada bloque"
+        "Acceso concurrente de muchos clientes",
+        "Modificar ficheros que ya están escritos",
+        "Guardar cada fichero en un solo nodo",
+        "Trabajar sin replicar los bloques"
       ],
       "answer": 0,
-      "explanation": "Hay sistemas de almacenamiento masivo, como los de cinta, que no permiten varios clientes a la vez o pierden mucho rendimiento si lo hacen.",
+      "explanation": "HDFS admite múltiples clientes con acceso concurrente. Los sistemas de cinta no lo permiten o pierden mucho rendimiento. Modificar ficheros va contra el write-once de HDFS.",
       "source": "BDA UD2, apartado 1.1",
       "difficulty": 2
     },
@@ -868,7 +925,7 @@
       "prompt": "¿Cuál es el objetivo del Secondary Namenode?",
       "options": [
         "Reducir el tiempo de arranque del Namenode",
-        "Sustituir al Namenode cuando este se cae",
+        "Sustituir al Namenode en cuanto este se cae",
         "Almacenar las réplicas de los bloques",
         "Repartir las lecturas entre los Datanodes"
       ],
@@ -1082,11 +1139,11 @@
       "options": [
         "Alto, incluso una copia por Datanode",
         "Bajo, 1 o 2, porque ocupa poco",
-        "El de por defecto, sin cambiarlo",
-        "Factor 1, para escribirla más rápido"
+        "El de por defecto, como el resto de ficheros",
+        "Uno distinto para cada bloque"
       ],
       "answer": 0,
-      "explanation": "Para datos críticos y muy leídos se usa un factor alto, incluso una copia por Datanode si ocupa poco. El factor bajo es para datos temporales no críticos.",
+      "explanation": "Para datos críticos y muy leídos se usa un factor alto, incluso una copia por Datanode si ocupa poco. El factor bajo es para datos temporales no críticos, y el factor se fija por fichero o directorio, no por bloque.",
       "source": "BDA UD2, apartado 1.3",
       "difficulty": 3
     },
@@ -1128,7 +1185,7 @@
       "prompt": "¿Qué hace este comando?",
       "options": [
         "Cambia a 5 el factor de replicación del fichero",
-        "Divide el fichero en 5 bloques de 128 MB",
+        "Divide el fichero en 5 bloques de 128 MB cada uno",
         "Copia el fichero en 5 directorios de HDFS",
         "Reparte el fichero entre 5 Datanodes fijos"
       ],
@@ -1213,19 +1270,6 @@
       "difficulty": 2
     },
     {
-      "id": "bda-ud02-q042",
-      "type": "order",
-      "prompt": "Ordena los pasos habituales para subir a HDFS un fichero que tienes en tu ordenador.",
-      "steps": [
-        "Copiar el fichero al disco de la máquina frontera",
-        "Subirlo a HDFS con hadoop fs -put",
-        "Comprobar con hadoop fs -ls que ya está en HDFS"
-      ],
-      "explanation": "Lo habitual es copiarlo primero a la máquina frontera y después subirlo con put. Un listado de HDFS confirma que ha llegado.",
-      "source": "BDA UD2, apartado 1.4",
-      "difficulty": 2
-    },
-    {
       "id": "bda-ud02-q043",
       "type": "match",
       "prompt": "Relaciona cada opción de hadoop fs con lo que hace.",
@@ -1281,7 +1325,7 @@
       "prompt": "¿Qué problema tenía Hadoop cuando MapReduce era el único motor de computación?",
       "options": [
         "Un trabajo lanzado hacía esperar a los demás",
-        "No podía guardar ficheros mayores de 128 MB",
+        "No podía guardar ficheros de un tamaño mayor de 128 MB",
         "Solo funcionaba con datos estructurados",
         "Los datos pasaban siempre por el Namenode"
       ],
@@ -1332,16 +1376,16 @@
     {
       "id": "bda-ud02-q050",
       "type": "choice",
-      "prompt": "Durante la ejecución de una aplicación falla uno de los nodos. ¿Qué hace YARN?",
+      "prompt": "Durante la ejecución de una aplicación falla uno de los nodos. ¿Qué hace YARN con la tarea que se estaba ejecutando en él?",
       "options": [
-        "Vuelve a lanzar el trabajo",
-        "Detiene la aplicación y avisa al administrador",
-        "Espera a que el nodo vuelva para seguir",
-        "Pide al Namenode que reconstruya el nodo"
+        "La relanza en otro nodo activo",
+        "Detiene la aplicación y avisa",
+        "Espera a que el nodo vuelva",
+        "Pide al Namenode que la rehaga"
       ],
       "answer": 0,
-      "explanation": "YARN monitoriza las aplicaciones y, si una falla por la caída de un nodo, vuelve a lanzar el trabajo. Así garantiza la tolerancia a fallos.",
-      "source": "BDA UD2, apartado 2.1",
+      "explanation": "YARN monitoriza la ejecución y, si cae un nodo, el ResourceManager detecta la caída y relanza la tarea en otro nodo. No hace falta repetir la aplicación entera.",
+      "source": "BDA UD2, apartados 2.1 y 2.2",
       "difficulty": 3
     },
     {
@@ -1532,7 +1576,7 @@
         "El ejecutable y parámetros sobre los recursos",
         "Solo el nombre de la cola del Scheduler",
         "Los bloques de datos que va a procesar",
-        "La lista de Datanodes donde están los datos"
+        "La lista de los Datanodes donde están guardados los datos"
       ],
       "answer": 0,
       "explanation": "En la llamada, el cliente envía el código o ejecutable de la aplicación y unos parámetros sobre los recursos que necesita. Los datos no viajan con la petición.",
@@ -1661,13 +1705,13 @@
       "type": "choice",
       "prompt": "Tienes un proceso pesado que se ejecuta de noche y no necesita acabar rápido, pero sí terminar bien. ¿Por qué encaja MapReduce?",
       "options": [
-        "Porque es lento pero da más garantía de acabar bien",
-        "Porque es el framework más rápido al usar la memoria",
-        "Porque solo funciona en ventanas de tiempo nocturnas",
-        "Porque no necesita ningún nodo del clúster Hadoop"
+        "Porque es lento pero más seguro",
+        "Porque es el más rápido de todos",
+        "Porque procesa todo en memoria",
+        "Porque no necesita usar YARN"
       ],
       "answer": 0,
-      "explanation": "Es la apisonadora: lenta pero segura. Los frameworks que usan memoria van más rápido, pero tienen más fallos.",
+      "explanation": "Es la apisonadora: lenta pero segura. Los frameworks que usan memoria van más rápido, pero tienen más fallos, y MapReduce se apoya en YARN para los recursos.",
       "source": "BDA UD2, apartado 3.1",
       "difficulty": 3
     },
@@ -1686,7 +1730,7 @@
       "prompt": "¿Qué permite programar MapReduce en lenguajes como Python o C++?",
       "options": [
         "Hadoop Streaming o Hadoop Pipes",
-        "El API REST de WebHDFS",
+        "El API REST de WebHDFS sobre HTTP",
         "La librería libhdfs",
         "El Fair Scheduler de YARN"
       ],
@@ -1759,7 +1803,7 @@
         "InputFormat",
         "Reducer",
         "Scheduler",
-        "Namenode"
+        "ApplicationMaster"
       ],
       "answer": 0,
       "explanation": "El InputFormat decide cómo partir el fichero de entrada. Por cada fragmento se crea después una tarea map.",
@@ -1903,7 +1947,7 @@
         "SANTANDER, 3",
         "SANTANDER, 1",
         "SANTANDER, 1 tres veces",
-        "3, SANTANDER"
+        "SANTANDER, [1, 1, 1]"
       ],
       "answer": 0,
       "code": "public void reduce(Text key, Iterable<IntWritable> values, Context context)\n        throws IOException, InterruptedException {\n    int sum = 0;\n    for (IntWritable val : values) {\n        sum += val.get();\n    }\n    result.set(sum);\n    context.write(key, result);\n}",
@@ -1935,7 +1979,7 @@
         "La clase que contiene el método main",
         "El nombre del fichero .jar",
         "La ruta del fichero de entrada",
-        "La cola de YARN donde se ejecuta"
+        "La cola de YARN en la que se ejecuta el trabajo"
       ],
       "answer": 0,
       "code": "$ hadoop jar analisis-ventas.jar AnalizadorVentas /datos/ventas/entrada /datos/ventas/salida",
@@ -1983,19 +2027,6 @@
       "difficulty": 1
     },
     {
-      "id": "bda-ud02-q095",
-      "type": "order",
-      "prompt": "Ordena los pasos para llevar el ejemplo de las cotizaciones al clúster.",
-      "steps": [
-        "Programar el Mapper y el Reducer en Java",
-        "Empaquetar el código en un fichero .jar",
-        "Lanzarlo en el clúster con hadoop jar"
-      ],
-      "explanation": "Primero se escribe el código, luego se empaqueta en un .jar y por último se lanza desde el nodo frontera.",
-      "source": "BDA UD2, apartado 3.3",
-      "difficulty": 1
-    },
-    {
       "id": "bda-ud02-q096",
       "type": "truefalse",
       "prompt": "Tanto el Mapper como el Reducer se ejecutan en paralelo en distintos nodos del clúster.",
@@ -2003,6 +2034,101 @@
       "explanation": "MapReduce reparte la ejecución de los dos por los nodos del clúster; el programador solo se ocupa del diseño y la lógica.",
       "source": "BDA UD2, apartado 3.3",
       "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q097",
+      "type": "truefalse",
+      "difficulty": 2,
+      "source": "BDA UD2, apartado 3.2",
+      "prompt": "Para resolver un problema muy complejo con MapReduce, lo habitual es encadenar varios trabajos: el resultado de uno lo toma el siguiente.",
+      "answer": true,
+      "explanation": "Se monta un flujo en el que cada proceso MapReduce hace una parte del trabajo y pasa su resultado al siguiente, hasta resolver el problema entero."
+    },
+    {
+      "id": "bda-ud02-q098",
+      "type": "choice",
+      "difficulty": 2,
+      "source": "BDA UD2, apartado 3.2",
+      "prompt": "¿Qué hay que hacer primero para resolver con MapReduce un problema de datos complejo?",
+      "options": [
+        "Estudiar el problema y dividirlo en partes sencillas",
+        "Elegir el tamaño de bloque y el factor de réplica",
+        "Configurar las colas del Capacity Scheduler",
+        "Programar a mano las fases shuffle y sort del trabajo"
+      ],
+      "answer": 0,
+      "explanation": "MapReduce exige un estudio previo del problema para descomponerlo en problemas más sencillos que se resuelvan en paralelo. Shuffle y sort las hace el framework de forma automática."
+    },
+    {
+      "id": "bda-ud02-q099",
+      "type": "choice",
+      "difficulty": 2,
+      "source": "BDA UD2, apartado 2.2",
+      "prompt": "¿Qué servicio de YARN equivale al Namenode de HDFS, porque es el maestro que controla la ejecución de todas las tareas?",
+      "options": [
+        "El NodeManager",
+        "El ResourceManager",
+        "El ApplicationMaster",
+        "El Scheduler"
+      ],
+      "answer": 1,
+      "explanation": "El ResourceManager es el maestro de YARN: controla las tareas en ejecución y las solicitudes de ejecución, y sin él no se pueden ejecutar aplicaciones. El Scheduler es uno de sus componentes y los NodeManager van en los workers."
+    },
+    {
+      "id": "bda-ud02-q100",
+      "type": "choice",
+      "difficulty": 3,
+      "source": "BDA UD2, apartado 3.3",
+      "prompt": "Lanzas hadoop jar app.jar Analizador /datos/entrada /datos/salida. ¿Dónde miras el resultado del trabajo?",
+      "options": [
+        "En /datos/salida, dentro de HDFS",
+        "En el disco local del nodo frontera",
+        "En /datos/entrada, junto al original",
+        "En el log de cada NodeManager"
+      ],
+      "answer": 0,
+      "explanation": "El cuarto parámetro es la ruta de salida, que está en HDFS. El resultado se consulta con hadoop fs, por ejemplo con -ls y -cat."
+    },
+    {
+      "id": "bda-ud02-q101",
+      "type": "choice",
+      "difficulty": 3,
+      "source": "BDA UD2, apartado 1.4",
+      "prompt": "¿Qué hace este comando?",
+      "code": "$ hadoop fs -get /datos/informe.csv informe.csv",
+      "options": [
+        "Copia informe.csv de HDFS al disco local",
+        "Sube informe.csv del disco local a HDFS",
+        "Muestra en pantalla el contenido del fichero",
+        "Mueve informe.csv a otro directorio de HDFS"
+      ],
+      "answer": 0,
+      "explanation": "-get copia de HDFS al disco local, como -copyToLocal. Para subir del disco local a HDFS se usa -put."
+    },
+    {
+      "id": "bda-ud02-q102",
+      "type": "choice",
+      "difficulty": 3,
+      "source": "BDA UD2, apartado 1.4",
+      "prompt": "¿Qué hace este comando?",
+      "code": "$ hadoop fs -rm -R /tmp/pruebas",
+      "options": [
+        "Borra /tmp/pruebas y todo su contenido",
+        "Lista /tmp/pruebas y sus subdirectorios",
+        "Borra solo los ficheros de /tmp/pruebas",
+        "Mueve /tmp/pruebas a la papelera local"
+      ],
+      "answer": 0,
+      "explanation": "-rm borra y, con -R, lo hace de forma recursiva: el directorio y todo lo que contiene. Para listar de forma recursiva se usa -ls -R."
+    },
+    {
+      "id": "bda-ud02-q103",
+      "type": "truefalse",
+      "difficulty": 2,
+      "source": "BDA UD2, apartado 1.2",
+      "prompt": "Al arrancar, el Namenode añade a FsImage los cambios guardados en EditLog para recuperar el estado del sistema de archivos.",
+      "answer": true,
+      "explanation": "FsImage es la instantánea de los metadatos y EditLog registra los cambios posteriores. Al arrancar se juntan para recuperar el estado."
     }
   ]
 }
