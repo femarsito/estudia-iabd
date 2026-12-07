@@ -19,6 +19,7 @@ import { Icon } from '../../shared/icon';
     .unit { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s3); padding: var(--s4) 0; text-decoration: none; color: inherit; }
     .unit strong { display: block; font-size: 19px; font-stretch: 88%; line-height: 1.2; }
     .unit span { color: var(--ink-soft); font-size: 15px; }
+    .unit .exam { display: block; margin-top: var(--s1); font-weight: 700; font-size: 14px; color: var(--ink); }
     .soon { opacity: 0.6; }
     .bar { width: 84px; height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden; }
     .bar i { display: block; height: 100%; background: var(--board); }
@@ -36,7 +37,7 @@ import { Icon } from '../../shared/icon';
             <li>
               @if (u.file) {
                 <a class="unit" [routerLink]="['/unidad', u.id]">
-                  <span><strong>{{ u.number }}. {{ u.title }}</strong><span>{{ u.lessons.done }} de {{ u.lessons.total }} lecciones · dominio {{ u.mastery }} %</span></span>
+                  <span><strong>{{ u.number }}. {{ u.title }}</strong><span>{{ u.lessons.done }} de {{ u.lessons.total }} lecciones · {{ u.coverage.seen }} de {{ u.coverage.total }} preguntas vistas</span>@if (u.exam === 'feb') { <span class="exam">Entra en el examen de febrero</span> }</span>
                   <span class="bar" aria-hidden="true"><i [style.width.%]="u.lessons.percent"></i></span>
                 </a>
               } @else {
@@ -64,7 +65,7 @@ export class ModulePage {
 
   protected readonly module = computed(() => this.store.module(this.moduleId()));
   protected readonly units = computed(() =>
-    (this.module()?.units ?? []).map((u) => ({ ...u, mastery: this.store.unitMastery(u.id), lessons: this.store.unitLessons(u.id) })),
+    (this.module()?.units ?? []).map((u) => ({ ...u, lessons: this.store.unitLessons(u.id), coverage: this.store.unitCoverage(u.id) })),
   );
   protected readonly hasContent = computed(() => this.units().some((u) => u.file));
 

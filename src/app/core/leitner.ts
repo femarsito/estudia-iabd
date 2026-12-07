@@ -21,6 +21,11 @@ export function computeStates(answers: AnswerRecord[], validIds: Set<string>): M
   return states;
 }
 
+/** Preguntas cuya última respuesta fue un fallo: se pueden repasar cuando quieras, sin esperar al día que les toca. */
+export function missedIds(states: Map<string, QuestionState>): string[] {
+  return [...states].filter(([, s]) => !s.lastOk).map(([id]) => id);
+}
+
 /** Preguntas que tocan hoy: primero las falladas y después las que vencieron antes. */
 export function reviewQueue(states: Map<string, QuestionState>, today: string, max = 15): string[] {
   return [...states]

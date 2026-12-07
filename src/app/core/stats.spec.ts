@@ -1,5 +1,5 @@
 import { AnswerRecord, Progress, QuestionState } from './models';
-import { lessonShare, mastery, minutesByDay, streak, xp } from './stats';
+import { coverage, lessonShare, mastery, minutesByDay, streak, xp } from './stats';
 
 const at = (d: number, h = 10) => new Date(2026, 10, d, h).getTime();
 const ans = (ok: boolean, d: number, ms = 60_000): AnswerRecord => ({ q: 'q', ok, at: at(d), ms });
@@ -66,6 +66,20 @@ describe('lessonShare', () => {
 
   it('sube desde la primera lección, aunque todavía no haya dominio', () => {
     expect(lessonShare(Array.from({ length: 34 }, (_, i) => `l${i}`), { l0: 1 }).percent).toBe(3);
+  });
+});
+
+describe('coverage', () => {
+  const st = (): QuestionState => ({ box: 1, due: '2026-11-18', lastAt: 0, lastOk: true });
+
+  it('cuenta las preguntas que ya se han contestado alguna vez', () => {
+    const states = new Map([['a', st()], ['b', st()]]);
+    expect(coverage(states, ['a', 'b', 'c', 'd'])).toEqual({ seen: 2, total: 4 });
+  });
+
+  it('no cuenta preguntas de otras unidades ni de las que ya no existen', () => {
+    const states = new Map([['a', st()], ['otra', st()]]);
+    expect(coverage(states, ['a', 'b'])).toEqual({ seen: 1, total: 2 });
   });
 });
 

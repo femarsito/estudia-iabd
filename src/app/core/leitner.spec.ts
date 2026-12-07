@@ -1,6 +1,6 @@
 import { AnswerRecord, QuestionState } from './models';
 import { addDays, localDay } from './dates';
-import { computeStates, reviewQueue } from './leitner';
+import { computeStates, missedIds, reviewQueue } from './leitner';
 
 const day = (d: number, h = 10) => new Date(2026, 10, d, h).getTime();
 const ans = (q: string, ok: boolean, at: number): AnswerRecord => ({ q, ok, at, ms: 5000 });
@@ -57,6 +57,20 @@ describe('computeStates', () => {
     const ordered = [ans('a', true, day(1)), ans('a', false, day(2)), ans('a', true, day(3))];
     const shuffled = [ordered[2], ordered[0], ordered[1]];
     expect(computeStates(shuffled, new Set(['a']))).toEqual(computeStates(ordered, new Set(['a'])));
+  });
+});
+
+describe('missedIds', () => {
+  const st = (lastOk: boolean): QuestionState => ({ box: 1, due: '2027-01-01', lastAt: 0, lastOk });
+
+  it('son las preguntas cuya última respuesta fue un fallo, vengan o no a repaso', () => {
+    const states = new Map([['a', st(false)], ['b', st(true)], ['c', st(false)]]);
+    expect(missedIds(states).sort()).toEqual(['a', 'c']);
+  });
+
+  it('una pregunta fallada y acertada después ya no cuenta', () => {
+    const states = computeStates([ans('a', false, day(1)), ans('a', true, day(2))], new Set(['a']));
+    expect(missedIds(states)).toEqual([]);
   });
 });
 

@@ -1,7 +1,7 @@
 import { ChoiceQ, Question, QuestionState, Unit } from './models';
-import { reviewQueue } from './leitner';
+import { missedIds, reviewQueue } from './leitner';
 
-export type QuizMode = 'practice' | 'exam' | 'sim' | 'review';
+export type QuizMode = 'practice' | 'exam' | 'sim' | 'review' | 'misses';
 
 export interface QuizContext {
   units: Unit[];
@@ -13,6 +13,10 @@ export interface QuizContext {
 
 export const EXAM_SIZE = 10;
 export const SIM_SIZE = 25;
+export const MISSES_MAX = 30;
+
+/** Cuánto más probable es que salga una pregunta: las falladas y las que nunca has visto, antes que las que ya sabes. */
+const WEIGHT = { failed: 4, unseen: 3, known: 1 };
 
 /** «Todas…» o «Ninguna…» se refieren a las demás opciones: si se barajan pierden sentido. */
 const FIXED_OPTION = /^(todas|ninguna)\b/i;
@@ -43,6 +47,19 @@ export function shuffleOptions(q: ChoiceQ, rng: () => number): ChoiceQ {
   return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
 }
 
+/** Elige `size` preguntas distintas con más peso para las falladas y las no vistas (muestreo ponderado sin repetición). */
+function pickWeighted(questions: Question[], states: Map<string, QuestionState>, size: number, rng: () => number): Question[] {
+  const weight = (q: Question) => {
+    const s = states.get(q.id);
+    return !s ? WEIGHT.unseen : s.lastOk ? WEIGHT.known : WEIGHT.failed;
+  };
+  return questions
+    .map((q) => ({ q, key: Math.pow(Math.max(rng(), 1e-12), 1 / weight(q)) }))
+    .sort((a, b) => b.key - a.key)
+    .slice(0, size)
+    .map((x) => x.q);
+}
+
 function pickQuestions(mode: QuizMode, ctx: QuizContext): Question[] {
   const all = ctx.units.flatMap((u) => u.questions);
   const byId = new Map(all.map((q) => [q.id, q]));
@@ -53,11 +70,15 @@ function pickQuestions(mode: QuizMode, ctx: QuizContext): Question[] {
       return fromIds(lesson?.questionIds ?? []);
     }
     case 'exam':
-      return shuffle(all, ctx.rng).slice(0, EXAM_SIZE);
+      return pickWeighted(all, ctx.states, EXAM_SIZE, ctx.rng);
     case 'sim':
-      return shuffle(all, ctx.rng).slice(0, SIM_SIZE);
+      return pickWeighted(all, ctx.states, SIM_SIZE, ctx.rng);
     case 'review':
       return fromIds(reviewQueue(ctx.states, ctx.today));
+    case 'misses':
+      return shuffle(fromIds(missedIds(ctx.states)), ctx.rng).slice(0, MISSES_MAX);
+    default:
+      return []; // un modo que no existe (por ejemplo, escrito a mano en la dirección) no rompe la pantalla
   }
 }
 

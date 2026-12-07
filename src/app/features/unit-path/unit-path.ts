@@ -36,7 +36,8 @@ import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
           <a [routerLink]="['/modulo', u.moduleId]"><app-icon name="back" /> {{ code }}</a>
         }
         <h1>{{ u.title }}</h1>
-        <p>Unidad {{ u.number }} · {{ lessons().done }} de {{ lessons().total }} lecciones hechas · {{ u.questions.length }} preguntas · dominio {{ mastery() }} %</p>
+        <p>Unidad {{ u.number }} · {{ lessons().done }} de {{ lessons().total }} lecciones hechas · {{ coverage().seen }} de {{ coverage().total }} preguntas vistas · dominio {{ mastery() }} %</p>
+        @if (exam() === 'feb') { <p>Entra en el examen de febrero</p> }
       </div>
       <section class="leaf hinge" aria-label="Lecciones">
         <ol>
@@ -69,6 +70,8 @@ export class UnitPath {
   protected readonly moduleCode = computed(() => this.store.moduleOfUnit(this.unitId())?.code);
   protected readonly mastery = computed(() => this.store.unitMastery(this.unitId()));
   protected readonly lessons = computed(() => this.store.unitLessons(this.unitId()));
+  protected readonly coverage = computed(() => this.store.unitCoverage(this.unitId()));
+  protected readonly exam = computed(() => this.store.moduleOfUnit(this.unitId())?.units.find((u) => u.id === this.unitId())?.exam);
   protected readonly steps = computed(() => {
     const lessons = this.unit()?.lessons ?? [];
     const firstPending = lessons.findIndex((l) => !this.store.isDone(l.id));

@@ -20,6 +20,8 @@ export interface UnitRef {
   number: number;
   title: string;
   file?: string;
+  /** En qué examen presencial entra: el parcial opcional de febrero o el de junio. */
+  exam?: 'feb' | 'jun';
 }
 
 export interface Unit {

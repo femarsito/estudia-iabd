@@ -87,6 +87,12 @@ import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
             <span class="count"><app-icon name="check" /></span>
           </div>
         }
+        @if (store.missedIds().length) {
+          <a class="review" routerLink="/quiz/misses/todo">
+            <span><strong>Mis fallos</strong><small>Lo que fallaste la última vez que lo viste</small></span>
+            <span class="count"><app-icon name="repeat" /> {{ store.missedIds().length }}</span>
+          </a>
+        }
         @if (next(); as n) {
           @if (n.after.length) {
             <section class="leaf" aria-labelledby="after-title">

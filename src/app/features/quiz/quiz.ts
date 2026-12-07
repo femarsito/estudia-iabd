@@ -13,7 +13,7 @@ import { OrderQuestion } from './questions/order-question';
 import { Answer } from './questions/answer';
 
 const SIM_MINUTES = 30;
-const TITLES: Record<QuizMode, string> = { practice: 'Practica', exam: 'Examen de la unidad', sim: 'Simulacro', review: 'Repaso de hoy' };
+const TITLES: Record<QuizMode, string> = { practice: 'Practica', exam: 'Examen de la unidad', sim: 'Simulacro', review: 'Repaso de hoy', misses: 'Mis fallos' };
 
 @Component({
   selector: 'app-quiz',
@@ -86,7 +86,10 @@ const TITLES: Record<QuizMode, string> = { practice: 'Practica', exam: 'Examen d
       </section>
       }
     } @else if (store.index() && !questions().length) {
-      <section class="leaf"><p>No hay preguntas para esto todavía.</p><a class="btn" [routerLink]="backTo()">Volver</a></section>
+      <section class="leaf">
+        <p>{{ mode() === 'review' || mode() === 'misses' ? 'Ahora mismo no tienes nada que repasar.' : 'No hay preguntas para esto todavía.' }}</p>
+        <a class="btn" [routerLink]="backTo()">Volver</a>
+      </section>
     }
   `,
 })
@@ -109,9 +112,10 @@ export class Quiz {
   protected readonly deadline = signal<number | null>(null);
   private readonly now = signal(Date.now());
   private finished = false;
+  private built = false;
 
   protected readonly current = computed(() => this.questions()[this.i()]);
-  protected readonly reveal = computed(() => this.mode() === 'practice' || this.mode() === 'review');
+  protected readonly reveal = computed(() => this.mode() === 'practice' || this.mode() === 'review' || this.mode() === 'misses');
   protected readonly remaining = computed(() => {
     const left = Math.max(0, (this.deadline() ?? 0) - this.now());
     const s = Math.floor(left / 1000);
@@ -129,14 +133,16 @@ export class Quiz {
 
   constructor() {
     effect(() => {
-      if (!this.store.index() || this.questions().length) return;
+      // Se arma una sola vez: con cero preguntas, volver a escribir la señal que lee haría que el efecto se repitiera sin fin.
+      if (!this.store.index() || this.built) return;
+      this.built = true;
       const units = this.unitsFor();
       this.questions.set(
         buildQuiz(this.mode(), { units, lessonId: this.id(), states: this.store.states(), today: localDay(Date.now()), rng: Math.random }),
       );
       if (units[0]) this.store.board.set(units[0].moduleId);
       this.started.set(this.mode() !== 'sim');
-      this.title.setTitle(`${TITLES[this.mode()]} · Estudia IABD`);
+      this.title.setTitle(`${TITLES[this.mode()] ?? 'Test'} · Estudia IABD`);
     });
     effect(() => {
       if (this.deadline() && this.now() >= this.deadline()!) this.finish();

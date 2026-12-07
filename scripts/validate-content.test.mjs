@@ -109,6 +109,13 @@ test('avisa (sin error) si una pregunta no está en ninguna práctica', () => {
   assert.ok(result.warnings.some((w) => w.includes('saa-ud01-q006')));
 });
 
+test('el índice solo admite febrero o junio como examen de una unidad', () => {
+  const index = (exam) => ({ modules: [{ id: 'saa', code: 'SAA', name: 'x', color: '#000', units: [{ id: 'saa-ud01', number: 1, title: 'U', exam }] }] });
+  assert.deepEqual(validateIndex(index('feb')), []);
+  assert.deepEqual(validateIndex(index(undefined)), []);
+  assert.deepEqual(validateIndex(index('marzo')), ["saa-ud01: 'exam' debe ser 'feb' o 'jun'"]);
+});
+
 test('el índice exige módulos con unidades numeradas', () => {
   assert.deepEqual(validateIndex({ modules: [{ id: 'saa', code: 'SAA', name: 'x', color: '#000', units: [ref] }] }), [
     "saa-ud01: falta 'number' o 'title'",

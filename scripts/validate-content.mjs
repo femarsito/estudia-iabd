@@ -15,6 +15,7 @@ export function validateIndex(index) {
     if (blank(m.name) || blank(m.code) || blank(m.color)) errors.push(`${m.id}: falta 'name', 'code' o 'color'`);
     for (const u of m.units ?? []) {
       if (typeof u.number !== 'number' || blank(u.title)) errors.push(`${u.id}: falta 'number' o 'title'`);
+      if (u.exam !== undefined && !['feb', 'jun'].includes(u.exam)) errors.push(`${u.id}: 'exam' debe ser 'feb' o 'jun'`);
     }
   }
   return errors;

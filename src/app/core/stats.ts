@@ -35,6 +35,11 @@ export function lessonShare(lessonIds: string[], lessonsDone: Record<string, num
   return { done, total: lessonIds.length, percent: lessonIds.length === 0 ? 0 : Math.round((done / lessonIds.length) * 100) };
 }
 
+/** Cuántas de estas preguntas se han contestado alguna vez: lo que dice «has visto N de M». */
+export function coverage(states: Map<string, QuestionState>, questionIds: string[]): { seen: number; total: number } {
+  return { seen: questionIds.filter((id) => states.has(id)).length, total: questionIds.length };
+}
+
 /** Dominio: porcentaje (0-100) de las preguntas en las cajas 4 o 5, que se alcanzan acertando varios días seguidos. */
 export function mastery(states: Map<string, QuestionState>, questionIds: string[]): number {
   if (questionIds.length === 0) return 0;

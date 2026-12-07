@@ -56,6 +56,59 @@ describe('buildQuiz', () => {
   });
 });
 
+const state = (lastOk: boolean, due = '2026-12-30'): QuestionState => ({ box: lastOk ? 3 : 1, due, lastAt: 0, lastOk });
+
+describe('modo «mis fallos»', () => {
+  it('reúne las falladas aunque todavía no toque repasarlas y deja fuera las acertadas y las no vistas', () => {
+    const unit = unitWith(5);
+    const states = new Map([
+      ['saa-ud01-q001', state(false)],
+      ['saa-ud01-q002', state(true)],
+      ['saa-ud01-q003', state(false)],
+    ]);
+    const ids = buildQuiz('misses', ctx([unit], { states })).map((q) => q.id).sort();
+    expect(ids).toEqual(['saa-ud01-q001', 'saa-ud01-q003']);
+  });
+
+  it('no pasa de 30 preguntas', () => {
+    const unit = unitWith(45);
+    const states = new Map(unit.questions.map((q) => [q.id, state(false)]));
+    expect(buildQuiz('misses', ctx([unit], { states })).length).toBe(30);
+  });
+
+  it('sin fallos no hay preguntas', () => {
+    expect(buildQuiz('misses', ctx([unitWith(5)]))).toEqual([]);
+  });
+});
+
+describe('examen y simulacro ponderados', () => {
+  it('sacan más las falladas y las no vistas que las que ya sabes', () => {
+    const unit = unitWith(40);
+    // 10 falladas, 10 acertadas y 20 sin ver.
+    const states = new Map<string, QuestionState>();
+    unit.questions.slice(0, 10).forEach((q) => states.set(q.id, state(false)));
+    unit.questions.slice(10, 20).forEach((q) => states.set(q.id, state(true)));
+    const failed = new Set(unit.questions.slice(0, 10).map((q) => q.id));
+    const known = new Set(unit.questions.slice(10, 20).map((q) => q.id));
+    let failedPicks = 0;
+    let knownPicks = 0;
+    const rng = seeded(7);
+    for (let run = 0; run < 150; run++) {
+      for (const q of buildQuiz('exam', { ...ctx([unit], { states }), rng })) {
+        if (failed.has(q.id)) failedPicks++;
+        if (known.has(q.id)) knownPicks++;
+      }
+    }
+    expect(failedPicks).toBeGreaterThan(knownPicks * 2);
+  });
+
+  it('sin historial reparten por igual y siguen sin repetir preguntas', () => {
+    const qs = buildQuiz('sim', ctx([unitWith(30)]));
+    expect(qs.length).toBe(25);
+    expect(new Set(qs.map((q) => q.id)).size).toBe(25);
+  });
+});
+
 describe('shuffleDifferent', () => {
   it('nunca devuelve el orden de partida si hay otro posible', () => {
     for (let s = 1; s < 60; s++) {

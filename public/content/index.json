@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-07",
   "modules": [
     {
       "id": "saa",
@@ -11,13 +11,15 @@
           "id": "saa-ud01",
           "number": 1,
           "title": "Introducción a la IA y a los sistemas de aprendizaje automático",
-          "file": "saa/ud01.json"
+          "file": "saa/ud01.json",
+          "exam": "feb"
         },
         {
           "id": "saa-ud02",
           "number": 2,
           "title": "Algoritmos y herramientas para el aprendizaje supervisado",
-          "file": "saa/ud02.json"
+          "file": "saa/ud02.json",
+          "exam": "feb"
         }
       ]
     },
@@ -31,13 +33,15 @@
           "id": "sbd-ud01",
           "number": 1,
           "title": "Introducción a Big Data",
-          "file": "sbd/ud01.json"
+          "file": "sbd/ud01.json",
+          "exam": "feb"
         },
         {
           "id": "sbd-ud02",
           "number": 2,
           "title": "Almacenamiento de datos y MongoDB",
-          "file": "sbd/ud02.json"
+          "file": "sbd/ud02.json",
+          "exam": "feb"
         }
       ]
     },
@@ -51,13 +55,15 @@
           "id": "mia-ud01",
           "number": 1,
           "title": "Caracterización de sistemas de Inteligencia Artificial",
-          "file": "mia/ud01.json"
+          "file": "mia/ud01.json",
+          "exam": "feb"
         },
         {
           "id": "mia-ud02",
           "number": 2,
           "title": "Utilización de los modelos de Inteligencia Artificial",
-          "file": "mia/ud02.json"
+          "file": "mia/ud02.json",
+          "exam": "feb"
         }
       ]
     },
@@ -71,19 +77,22 @@
           "id": "pia-ud01",
           "number": 1,
           "title": "Introducción a la programación de Inteligencia Artificial",
-          "file": "pia/ud01.json"
+          "file": "pia/ud01.json",
+          "exam": "feb"
         },
         {
           "id": "pia-ud02",
           "number": 2,
           "title": "Lenguajes de programación de IA. Lenguaje R",
-          "file": "pia/ud02.json"
+          "file": "pia/ud02.json",
+          "exam": "feb"
         },
         {
           "id": "pia-ud03",
           "number": 3,
           "title": "Desarrollo de aplicaciones inteligentes con Python",
-          "file": "pia/ud03.json"
+          "file": "pia/ud03.json",
+          "exam": "feb"
         }
       ]
     },
@@ -97,13 +106,15 @@
           "id": "bda-ud01",
           "number": 1,
           "title": "Introducción a Apache Hadoop",
-          "file": "bda/ud01.json"
+          "file": "bda/ud01.json",
+          "exam": "feb"
         },
         {
           "id": "bda-ud02",
           "number": 2,
           "title": "Almacenamiento y procesamiento en Hadoop",
-          "file": "bda/ud02.json"
+          "file": "bda/ud02.json",
+          "exam": "feb"
         }
       ]
     }

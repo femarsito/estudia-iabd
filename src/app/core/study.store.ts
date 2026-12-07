@@ -2,8 +2,8 @@ import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core'
 import { ContentService } from './content.service';
 import { ProgressService } from './progress.service';
 import { ContentIndex, Lesson, ModuleId, ModuleInfo, Question, Unit } from './models';
-import { computeStates, reviewQueue } from './leitner';
-import { lessonShare, mastery, minutesByDay, streak, xp } from './stats';
+import { computeStates, missedIds, reviewQueue } from './leitner';
+import { coverage, lessonShare, mastery, minutesByDay, streak, xp } from './stats';
 import { localDay } from './dates';
 import { nextLesson } from './next-step';
 import { QuizMode } from './quiz-builder';
@@ -37,6 +37,7 @@ export class StudyStore {
   readonly streak = computed(() => streak(this.progress.progress().answers, this.goal(), this.today()));
   readonly todayMinutes = computed(() => Math.floor(minutesByDay(this.progress.progress().answers).get(this.today()) ?? 0));
   readonly reviewIds = computed(() => reviewQueue(this.states(), this.today()));
+  readonly missedIds = computed(() => missedIds(this.states()));
   readonly next = computed(() => {
     const index = this.index();
     return index ? nextLesson(index, this.units(), this.progress.progress().lessonsDone) : null;
@@ -88,6 +89,11 @@ export class StudyStore {
   moduleMastery(moduleId: string): number {
     const ids = [...this.units().values()].filter((u) => u.moduleId === moduleId).flatMap((u) => u.questions.map((q) => q.id));
     return mastery(this.states(), ids);
+  }
+
+  /** «Has visto N de M preguntas»: las que se han contestado alguna vez. */
+  unitCoverage(unitId: string) {
+    return coverage(this.states(), this.units().get(unitId)?.questions.map((q) => q.id) ?? []);
   }
 
   unitLessons(unitId: string) {
