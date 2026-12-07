@@ -13,7 +13,7 @@ const WEAK_WINDOW_DAYS = 30;
   imports: [RouterLink, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    h1 { color: var(--on-board); font-size: 40px; margin-bottom: var(--s5); }
+    h1 { color: var(--on-page); font-size: 40px; margin-bottom: var(--s5); }
     .leaf { display: grid; gap: var(--s6); }
     h2 { font-size: 22px; margin-bottom: var(--s3); }
     .mods { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }

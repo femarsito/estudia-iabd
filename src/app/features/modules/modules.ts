@@ -8,7 +8,7 @@ import { StudyStore } from '../../core/study.store';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    h1 { color: var(--on-board); font-size: 40px; margin-bottom: var(--s6); }
+    h1 { color: var(--on-page); font-size: 40px; margin-bottom: var(--s6); }
     ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
     a.sep {
       position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--s4);
@@ -30,7 +30,7 @@ import { StudyStore } from '../../core/study.store';
     /* La pestaña del separador activo lleva el mismo canto: sin él, sobre su propio color parece una etiqueta suelta. */
     a.sep.current::before { box-shadow: inset 3px 3px 0 rgb(255 255 255 / 0.55), inset -3px 0 0 rgb(255 255 255 / 0.55); }
     .name { font-weight: 800; font-stretch: 85%; font-size: 22px; line-height: 1.15; }
-    .name small { display: block; font-weight: 500; font-stretch: 100%; font-size: 14px; opacity: 0.88; margin-top: var(--s1); }
+    .name small { display: block; font-weight: 500; font-stretch: 100%; font-size: 14px; opacity: 0.95; margin-top: var(--s1); }
     .pct { font-weight: 800; font-size: 24px; font-stretch: 80%; }
   `,
   template: `

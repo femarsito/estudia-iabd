@@ -8,8 +8,12 @@
   --mod-bda: #f2c200;
 
   --board: var(--mod-saa);
+  // Texto sobre un relleno del color del módulo (botones, puntos, etiquetas).
   --on-board: #ffffff;
-  --on-board-soft: rgb(255 255 255 / 0.82);
+  --on-board-soft: rgb(255 255 255 / 0.95);
+  // Texto sobre el fondo de la página: en claro coincide con el separador, en oscuro es siempre claro.
+  --on-page: var(--on-board);
+  --on-page-soft: var(--on-board-soft);
 
   --ink: #121418;
   --ink-soft: #4a5060;
@@ -20,6 +24,9 @@
   --ko: #e5322d;
   --ok-wash: #e3f4e8;
   --ko-wash: #fde6e5;
+  // Para colorear texto: --ok y --ko solo llegan a 3:1 sobre la hoja.
+  --ok-text: #1b7a39;
+  --ko-text: #b3261e;
 
   --font-ui: 'Archivo Variable', system-ui, sans-serif;
   --font-read: 'Literata Variable', Georgia, serif;
@@ -55,6 +62,10 @@
   --rule: rgb(238 240 245 / 0.14);
   --ok-wash: #15301f;
   --ko-wash: #3a1716;
+  --ok-text: #5fd183;
+  --ko-text: #ff8a85;
+  --on-page: #eef0f5;
+  --on-page-soft: rgb(238 240 245 / 0.82);
   --shadow-leaf: 0 1px 1px rgb(0 0 0 / 0.3), 0 12px 28px -12px rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }
@@ -127,6 +138,12 @@ p {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+// La barra de navegación es siempre oscura: ahí el anillo de tinta no se vería.
+nav :focus-visible {
+  outline-color: #ffffff;
+  outline-offset: -4px;
 }
 
 * {

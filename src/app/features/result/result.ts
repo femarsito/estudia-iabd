@@ -15,9 +15,9 @@ import { RichTextPipe } from '../../shared/rich-text';
     .score span { font-size: 20px; color: var(--ink-soft); }
     .stamp {
       justify-self: start; padding: var(--s2) var(--s4); border-radius: 8px; font-weight: 800; font-stretch: 80%; font-size: 22px; letter-spacing: 0.04em;
-      color: var(--ok); box-shadow: inset 0 0 0 3px var(--ok); transform: rotate(-3deg); animation: stamp 180ms steps(3, jump-none) both;
+      color: var(--ok-text); box-shadow: inset 0 0 0 3px var(--ok); transform: rotate(-3deg); animation: stamp 180ms steps(3, jump-none) both;
     }
-    .stamp.ko { color: var(--ko); box-shadow: inset 0 0 0 3px var(--ko); }
+    .stamp.ko { color: var(--ko-text); box-shadow: inset 0 0 0 3px var(--ko); }
     @keyframes stamp { 0% { transform: rotate(-3deg) scale(1.5); opacity: 0; } 100% { transform: rotate(-3deg) scale(1); opacity: 1; } }
     .facts { display: flex; gap: var(--s5); flex-wrap: wrap; font-weight: 700; }
     .facts span { display: inline-flex; gap: 6px; align-items: center; }

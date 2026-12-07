@@ -13,11 +13,11 @@ import { PcStep } from '../../core/models';
   imports: [RouterLink, Icon, RichTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    .top { display: flex; align-items: center; gap: var(--s3); color: var(--on-board); margin-bottom: var(--s4); }
+    .top { display: flex; align-items: center; gap: var(--s3); color: var(--on-page); margin-bottom: var(--s4); }
     .top a { color: inherit; display: inline-flex; padding: var(--s2); margin-left: calc(-1 * var(--s2)); }
     .progress { flex: 1; display: grid; grid-auto-flow: column; gap: 4px; }
-    .progress i { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--on-board) 30%, transparent); }
-    .progress i.on { background: var(--on-board); }
+    .progress i { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--on-page) 30%, transparent); }
+    .progress i.on { background: var(--on-page); }
     .leaf { min-height: 56dvh; display: flex; flex-direction: column; gap: var(--s4); }
     h1 { font-size: clamp(26px, 6.5vw, 36px); }
     .card-body { font-family: var(--font-read); font-size: 19px; line-height: 1.6; max-width: 62ch; }

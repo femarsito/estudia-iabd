@@ -11,10 +11,10 @@ import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
   imports: [RouterLink, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    .head { color: var(--on-board); margin-bottom: var(--s5); }
-    .head a { color: var(--on-board-soft); display: inline-flex; align-items: center; gap: 6px; font-size: 15px; text-decoration: none; margin-bottom: var(--s3); }
+    .head { color: var(--on-page); margin-bottom: var(--s5); }
+    .head a { color: var(--on-page-soft); display: inline-flex; align-items: center; gap: 6px; font-size: 15px; text-decoration: none; margin-bottom: var(--s3); }
     .head h1 { font-size: clamp(30px, 7.5vw, 44px); }
-    .head p { color: var(--on-board-soft); margin-top: var(--s2); }
+    .head p { color: var(--on-page-soft); margin-top: var(--s2); }
     ol { list-style: none; margin: 0; padding: 0; position: relative; }
     ol::before { content: ''; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: var(--rule); }
     a.step { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: var(--s3); align-items: center; padding: var(--s2) 0; color: inherit; text-decoration: none; }

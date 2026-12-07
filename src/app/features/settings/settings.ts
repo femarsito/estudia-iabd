@@ -9,7 +9,7 @@ const APP_VERSION = '0.2.0';
   selector: 'app-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    h1 { color: var(--on-board); font-size: 40px; margin-bottom: var(--s5); }
+    h1 { color: var(--on-page); font-size: 40px; margin-bottom: var(--s5); }
     .leaf { display: grid; gap: var(--s6); }
     h2 { font-size: 22px; margin-bottom: var(--s3); }
     fieldset { border: 0; margin: 0; padding: 0; }
@@ -22,7 +22,7 @@ const APP_VERSION = '0.2.0';
     .seg input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
     .row { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
     .msg { margin-top: var(--s2); font-weight: 600; }
-    .msg.ko { color: var(--ko); }
+    .msg.ko { color: var(--ko-text); }
     .danger { padding-top: var(--s5); border-top: 1px solid var(--rule); }
     .credits { font-size: 15px; color: var(--ink-soft); display: grid; gap: var(--s2); }
   `,

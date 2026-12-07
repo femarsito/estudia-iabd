@@ -10,9 +10,9 @@ import { Icon } from '../../shared/icon';
   imports: [RouterLink, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    .head { color: var(--on-board); margin-bottom: var(--s5); }
+    .head { color: var(--on-page); margin-bottom: var(--s5); }
     .head h1 { font-size: clamp(34px, 8vw, 48px); }
-    .head p { color: var(--on-board-soft); margin-top: var(--s2); }
+    .head p { color: var(--on-page-soft); margin-top: var(--s2); }
     .leaf { display: grid; gap: 0; padding-top: var(--s3); padding-bottom: var(--s3); }
     ol { list-style: none; margin: 0; padding: 0; }
     li + li { border-top: 1px solid var(--rule); }

@@ -20,10 +20,10 @@ const TITLES: Record<QuizMode, string> = { practice: 'Practica', exam: 'Examen d
   imports: [RouterLink, Icon, RichTextPipe, ChoiceQuestion, MatchQuestion, OrderQuestion],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    .top { display: flex; align-items: center; gap: var(--s3); color: var(--on-board); margin-bottom: var(--s4); }
+    .top { display: flex; align-items: center; gap: var(--s3); color: var(--on-page); margin-bottom: var(--s4); }
     .top a { color: inherit; display: inline-flex; padding: var(--s2); margin-left: calc(-1 * var(--s2)); }
-    .bar { flex: 1; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--on-board) 28%, transparent); overflow: hidden; }
-    .bar i { display: block; height: 100%; background: var(--on-board); transition: width var(--hinge); }
+    .bar { flex: 1; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--on-page) 28%, transparent); overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--on-page); transition: width var(--hinge); }
     .count, .timer { font-weight: 800; font-size: 16px; display: inline-flex; gap: 4px; align-items: center; }
     .leaf { display: grid; gap: var(--s4); }
     .slip { padding: var(--s3) var(--s4); border-radius: var(--radius); display: grid; gap: var(--s1); }

@@ -9,7 +9,7 @@ import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
   imports: [RouterLink, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    header { display: flex; justify-content: space-between; align-items: center; color: var(--on-board); margin-bottom: var(--s5); }
+    header { display: flex; justify-content: space-between; align-items: center; color: var(--on-page); margin-bottom: var(--s5); }
     .brand { font-weight: 800; font-stretch: 115%; font-size: 22px; letter-spacing: -0.01em; }
     .stats { display: flex; gap: var(--s4); font-weight: 800; font-size: 19px; }
     .stats span { display: inline-flex; align-items: center; gap: 6px; }
@@ -34,7 +34,7 @@ import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
     .review strong { font-size: 20px; font-stretch: 85%; }
     .review small { display: block; color: var(--ink-soft); font-size: 14px; font-weight: 500; }
     .review .count { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 22px; }
-    .review.empty .count { color: var(--ok); }
+    .review.empty .count { color: var(--ok-text); }
     .done h1 { font-size: 36px; }
     .after { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
     .after li { display: grid; grid-template-columns: 22px 1fr; gap: var(--s3); align-items: start; }
