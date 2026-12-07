@@ -90,6 +90,26 @@ describe('ProgressService', () => {
     expect(svc.progress().answers.length).toBe(1);
   });
 
+  it('cambiar un ajuste anota cuándo se cambió', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 7, 10));
+    const svc = create();
+    expect(svc.progress().settingsAt).toBeUndefined();
+    svc.updateSettings({ theme: 'dark' });
+    expect(svc.progress().settingsAt).toBe(new Date(2026, 11, 7, 10).getTime());
+    vi.useRealTimers();
+  });
+
+  it('mergeIn suma lo de otro dispositivo sin perder lo local', () => {
+    const svc = create();
+    svc.recordAnswer('local', true, 1000);
+    const other = { ...svc.progress(), answers: [{ q: 'remota', ok: false, at: 5, ms: 900 }], lessonsDone: { 'saa-ud01-l02': 7 } };
+    svc.mergeIn(other);
+    expect(svc.progress().answers.map((a) => a.q).sort()).toEqual(['local', 'remota']);
+    expect(svc.progress().lessonsDone['saa-ud01-l02']).toBe(7);
+    expect(localStorage.getItem(STORAGE_KEY)).toContain('remota');
+  });
+
   it('si no queda espacio avisa y sigue funcionando en memoria', () => {
     const svc = create();
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {

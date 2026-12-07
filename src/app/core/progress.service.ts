@@ -31,7 +31,7 @@ export class ProgressService {
   }
 
   updateSettings(s: Partial<Settings>): void {
-    this.update((p) => ({ ...p, settings: { ...p.settings, ...s } }));
+    this.update((p) => ({ ...p, settings: { ...p.settings, ...s }, settingsAt: Date.now() }));
   }
 
   exportFile(): Blob {
@@ -41,8 +41,13 @@ export class ProgressService {
   importText(text: string): 'ok' | 'invalid' {
     const incoming = parseProgress(text);
     if (!incoming) return 'invalid';
-    this.update((p) => mergeProgress(p, incoming));
+    this.mergeIn(incoming);
     return 'ok';
+  }
+
+  /** Suma el progreso de otro dispositivo (archivo importado o copia remota) a lo local sin perder nada. */
+  mergeIn(incoming: Progress): void {
+    this.update((p) => mergeProgress(p, incoming));
   }
 
   states(validIds: Set<string>): Map<string, QuestionState> {

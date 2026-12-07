@@ -106,6 +106,8 @@ export interface Progress {
   lessonsDone: Record<string, number>;
   flags: Record<string, { at: number; note?: string }>;
   settings: Settings;
+  /** Cuándo se cambiaron por última vez los ajustes; al unir dos progresos gana el más reciente. */
+  settingsAt?: number;
 }
 
 export interface QuestionState {

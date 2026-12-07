@@ -35,7 +35,8 @@ export function parseProgress(text: string): Progress | null {
     data['answers'].every(isAnswer) &&
     isNumberMap(data['lessonsDone']) &&
     isFlagMap(data['flags']) &&
-    isSettings(data['settings']);
+    isSettings(data['settings']) &&
+    (data['settingsAt'] === undefined || typeof data['settingsAt'] === 'number');
   return valid ? (data as unknown as Progress) : null;
 }
 
@@ -43,7 +44,7 @@ export function serializeProgress(p: Progress): string {
   return JSON.stringify(p);
 }
 
-/** Une dos progresos sin perder nada; los ajustes son los de `a`. */
+/** Une dos progresos sin perder nada; los ajustes son los del que los cambió más tarde (los de `a` si hay empate). */
 export function mergeProgress(a: Progress, b: Progress): Progress {
   const answers = new Map<string, AnswerRecord>();
   for (const r of [...a.answers, ...b.answers]) answers.set(`${r.q}|${r.at}`, r);
@@ -54,5 +55,14 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   const flags = { ...a.flags };
   for (const [id, f] of Object.entries(b.flags)) if (!flags[id] || f.at > flags[id].at) flags[id] = f;
 
-  return { version: 1, answers: [...answers.values()].sort((x, y) => x.at - y.at), lessonsDone, flags, settings: a.settings };
+  const newer = (b.settingsAt ?? 0) > (a.settingsAt ?? 0) ? b : a;
+  const merged: Progress = {
+    version: 1,
+    answers: [...answers.values()].sort((x, y) => x.at - y.at),
+    lessonsDone,
+    flags,
+    settings: newer.settings,
+  };
+  const settingsAt = Math.max(a.settingsAt ?? 0, b.settingsAt ?? 0);
+  return settingsAt > 0 ? { ...merged, settingsAt } : merged;
 }

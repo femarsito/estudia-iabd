@@ -53,4 +53,27 @@ describe('mergeProgress', () => {
     expect(merged.flags['q1']).toEqual({ at: 9, note: 'mal' });
     expect(merged.settings.goalMinutes).toBe(15);
   });
+
+  it('los ajustes son los del que los cambió más tarde', () => {
+    const a: Progress = { ...emptyProgress(), settings: { goalMinutes: 15, theme: 'light' }, settingsAt: 1 };
+    const b: Progress = { ...emptyProgress(), settings: { goalMinutes: 5, theme: 'dark' }, settingsAt: 2 };
+    const merged = mergeProgress(a, b);
+    expect(merged.settings).toEqual({ goalMinutes: 5, theme: 'dark' });
+    expect(merged.settingsAt).toBe(2);
+    expect(mergeProgress(b, a).settings.theme).toBe('dark');
+  });
+
+  it('un progreso con ajustes cambiados gana a uno que nunca los cambió', () => {
+    const a: Progress = { ...emptyProgress(), settings: { goalMinutes: 15, theme: 'dark' } };
+    const b: Progress = { ...emptyProgress(), settings: { goalMinutes: 5, theme: 'light' }, settingsAt: 3 };
+    expect(mergeProgress(a, b).settings.theme).toBe('light');
+  });
+});
+
+describe('settingsAt', () => {
+  it('se acepta si es un número y se rechaza si no lo es', () => {
+    const ok = { ...emptyProgress(), settingsAt: 7 };
+    expect(parseProgress(JSON.stringify(ok))?.settingsAt).toBe(7);
+    expect(parseProgress(JSON.stringify({ ...emptyProgress(), settingsAt: 'ayer' }))).toBeNull();
+  });
 });
