@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, DOCUMENT, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { SwUpdate } from '@angular/service-worker';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { AppUpdate } from './core/app-update';
 import { StudyStore } from './core/study.store';
 import { applyTheme } from './core/theme';
 import { Icon, IconName } from './shared/icon';
@@ -104,15 +104,8 @@ export class App {
       this.doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
     });
     effect(() => applyTheme(this.doc, this.store.progress.progress().settings.theme));
-    this.reloadOnNewVersion();
-  }
-
-  /** Contenido nuevo: se recarga en cuanto está listo, salvo en mitad de un test. */
-  private reloadOnNewVersion(): void {
-    const sw = inject(SwUpdate, { optional: true });
-    if (!sw?.isEnabled) return;
-    sw.versionUpdates.subscribe((e) => {
-      if (e.type === 'VERSION_READY' && !this.doc.location.pathname.includes('/quiz/')) this.doc.location.reload();
-    });
+    const update = inject(AppUpdate);
+    update.start();
+    effect(() => update.navigated(this.url()));
   }
 }
