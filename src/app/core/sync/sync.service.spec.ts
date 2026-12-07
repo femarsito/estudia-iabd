@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { AnswerRecord } from '../models';
 import { localDay } from '../dates';
 import { ProgressService } from '../progress.service';
-import { REMOTE_STORE, RemoteOfflineError, RemoteStore } from './remote-store';
+import { REMOTE_STORE, RemoteNotConfiguredError, RemoteOfflineError, RemoteStore } from './remote-store';
 import { RemoteSnapshot, RemoteState, answerKey } from './sync-codec';
 import { SyncService } from './sync.service';
 
@@ -172,6 +172,15 @@ describe('SyncService', () => {
 
     expect(await b.sync.signIn(true)).toBe('ok');
     expect(cloudQuestions(cloudB)).toEqual(['de-a']);
+  });
+
+  it('si Firebase aún no está configurado lo dice, sin tratarlo como un fallo', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: REMOTE_STORE, useValue: () => Promise.reject(new RemoteNotConfiguredError()) }] });
+    const sync = TestBed.inject(SyncService);
+    expect(await sync.signIn()).toBe('error');
+    expect(sync.message()).toContain('configurada');
+    expect(sync.status()).toBe('off');
   });
 
   it('si falla el inicio de sesión avisa y no queda activa la sincronización', async () => {

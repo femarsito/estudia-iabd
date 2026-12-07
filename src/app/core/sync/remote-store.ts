@@ -23,7 +23,14 @@ export class RemoteOfflineError extends Error {
   }
 }
 
+/** Falta rellenar la configuración de Firebase: no es un fallo, la función simplemente no está activada. */
+export class RemoteNotConfiguredError extends Error {
+  constructor() {
+    super('La sincronización todavía no está configurada');
+  }
+}
+
 /** Fábrica que carga el remoto solo cuando hace falta, para no cargar Firebase en quien no sincroniza. */
 export const REMOTE_STORE = new InjectionToken<() => Promise<RemoteStore>>('REMOTE_STORE', {
-  factory: () => () => Promise.reject(new Error('La sincronización no está configurada')),
+  factory: () => () => import('./firebase-remote').then((m) => m.createFirebaseRemote()),
 });

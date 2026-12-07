@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter, map } from 'rxjs';
 import { AppUpdate } from './core/app-update';
 import { StudyStore } from './core/study.store';
+import { SyncService } from './core/sync/sync.service';
 import { applyTheme } from './core/theme';
 import { Icon, IconName } from './shared/icon';
 import { TabRail } from './layout/tab-rail';
@@ -104,6 +105,7 @@ export class App {
       this.doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
     });
     effect(() => applyTheme(this.doc, this.store.progress.progress().settings.theme));
+    inject(SyncService).start();
     const update = inject(AppUpdate);
     update.start();
     effect(() => update.navigated(this.url()));

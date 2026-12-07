@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { StudyStore } from '../../core/study.store';
+import { SyncService } from '../../core/sync/sync.service';
 import { Settings as SettingsModel } from '../../core/models';
 import { localDay } from '../../core/dates';
 
@@ -47,9 +48,36 @@ const APP_VERSION = '0.2.0';
         </div>
       </fieldset>
 
+      @if (sync.available) {
+      <div>
+        <h2>Sincronizar entre dispositivos</h2>
+        @if (sync.status() === 'off') {
+          <p class="meta">Entra con tu cuenta de Google y tu progreso será el mismo en el móvil y en el ordenador. Es opcional y la app sigue funcionando sin conexión.</p>
+          @if (otherAccount()) {
+            <p class="msg ko" role="status">Este dispositivo tiene progreso de otra cuenta de Google. ¿Quieres sumarlo a esta?</p>
+            <div class="row" style="margin-top: var(--s3)">
+              <button class="btn" type="button" (click)="signIn(true)">Unir el progreso de este dispositivo a esta cuenta</button>
+              <button class="btn btn--ghost" type="button" (click)="otherAccount.set(false)">Cancelar</button>
+            </div>
+          } @else {
+            <div class="row" style="margin-top: var(--s3)">
+              <button class="btn" type="button" [disabled]="busy()" (click)="signIn()">Sincronizar con Google</button>
+            </div>
+          }
+        } @else {
+          <p class="meta">Conectado como {{ sync.account() ?? 'tu cuenta de Google' }}.@if (lastSync(); as when) { Última sincronización: {{ when }}.}</p>
+          <div class="row" style="margin-top: var(--s3)">
+            <button class="btn" type="button" [disabled]="sync.status() === 'syncing'" (click)="sync.syncNow()">Sincronizar ahora</button>
+            <button class="btn btn--ghost" type="button" (click)="sync.signOut()">Cerrar sesión</button>
+          </div>
+        }
+        @if (sync.message(); as text) { <p class="msg" [class.ko]="sync.status() === 'error' || sync.status() === 'off'" role="status">{{ text }}</p> }
+      </div>
+      }
+
       <div>
         <h2>Tu progreso</h2>
-        <p class="meta">Se guarda solo en este dispositivo. Exporta una copia para pasarla al móvil o al PC: al importarla se suma a lo que ya tengas y no se pierde nada.</p>
+        <p class="meta">Copia de seguridad: exporta tu progreso a un archivo, o impórtalo en otro dispositivo sin iniciar sesión. Al importarlo se suma a lo que ya tengas y no se pierde nada.</p>
         <div class="row" style="margin-top: var(--s3)">
           <button class="btn" type="button" (click)="exportProgress()">Exportar progreso</button>
           <label class="btn btn--ghost">
@@ -90,6 +118,20 @@ export class Settings {
     };
   });
   protected readonly message = signal<{ text: string; ko: boolean } | null>(null);
+  protected readonly sync = inject(SyncService);
+  protected readonly otherAccount = signal(false);
+  protected readonly busy = signal(false);
+  protected readonly lastSync = computed(() => {
+    const at = this.sync.lastSyncAt();
+    return at === null ? null : new Date(at).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
+  });
+
+  protected async signIn(joinOtherAccount = false): Promise<void> {
+    this.busy.set(true);
+    const result = await this.sync.signIn(joinOtherAccount);
+    this.busy.set(false);
+    this.otherAccount.set(result === 'other-account');
+  }
 
   protected set(s: Partial<SettingsModel>): void {
     this.store.progress.updateSettings(s);

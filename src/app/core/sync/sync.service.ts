@@ -1,7 +1,8 @@
 import { Injectable, effect, inject, signal } from '@angular/core';
 import { Progress } from '../models';
 import { ProgressService } from '../progress.service';
-import { REMOTE_STORE, RemoteOfflineError, RemoteStore } from './remote-store';
+import { firebaseConfig, isConfigured } from './firebase-config';
+import { REMOTE_STORE, RemoteNotConfiguredError, RemoteOfflineError, RemoteStore } from './remote-store';
 import { SyncMarks, fromRemote, marksOf, pending, toRemote, RemoteSnapshot } from './sync-codec';
 
 export type SyncStatus = 'off' | 'idle' | 'syncing' | 'offline' | 'error';
@@ -52,6 +53,8 @@ export class SyncService {
   private timer: ReturnType<typeof setTimeout> | undefined;
   private started = false;
 
+  /** Falso mientras no se rellene `firebase-config.ts`: entonces Ajustes no enseña nada de sincronizar. */
+  readonly available = isConfigured(firebaseConfig);
   readonly status = signal<SyncStatus>(this.saved?.active ? 'idle' : 'off');
   readonly lastSyncAt = signal<number | null>(this.saved?.at ?? null);
   readonly account = signal<string | null>(null);
@@ -80,8 +83,8 @@ export class SyncService {
     try {
       this.remote = await this.factory();
       uid = await this.remote.signIn();
-    } catch {
-      this.message.set('No se pudo iniciar sesión con Google.');
+    } catch (e) {
+      this.message.set(e instanceof RemoteNotConfiguredError ? e.message + '.' : 'No se pudo iniciar sesión con Google.');
       return 'error';
     }
     const known = this.saved;
