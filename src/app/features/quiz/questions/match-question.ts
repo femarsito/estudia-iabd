@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { MatchQ } from '../../../core/models';
+import { shuffle } from '../../../core/quiz-builder';
 import { QUESTION_STYLES } from './question-styles';
 import { Answer, startTimer } from './answer';
 
@@ -65,7 +66,7 @@ export class MatchQuestion {
   private readonly elapsed = startTimer();
 
   ngOnInit(): void {
-    this.right = this.question().pairs.map(([, r]) => r).sort(() => Math.random() - 0.5);
+    this.right = shuffle(this.question().pairs.map(([, r]) => r));
   }
 
   protected usedBy(r: string): string | null {

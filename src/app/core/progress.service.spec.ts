@@ -90,6 +90,34 @@ describe('ProgressService', () => {
     expect(svc.progress().answers.length).toBe(1);
   });
 
+  it('si otra pestaña guardó respuestas, guardar las propias no las pierde', () => {
+    const svc = create();
+    svc.recordAnswer('a', true, 1000);
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY)!);
+    stored.answers.push({ q: 'de-la-otra-pestaña', ok: true, at: 5, ms: 800 });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+
+    svc.recordAnswer('b', true, 1000);
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!).answers.map((x: { q: string }) => x.q).sort();
+    expect(saved).toEqual(['a', 'b', 'de-la-otra-pestaña']);
+    expect(svc.progress().answers.length).toBe(3);
+  });
+
+  it('lo que guarda otra pestaña aparece al momento sin recargar', () => {
+    const svc = create();
+    svc.recordAnswer('a', true, 1000);
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY)!);
+    stored.answers.push({ q: 'de-la-otra-pestaña', ok: false, at: 7, ms: 600 });
+    window.dispatchEvent(new StorageEvent('storage', { key: STORAGE_KEY, newValue: JSON.stringify(stored) }));
+    expect(svc.progress().answers.map((x) => x.q)).toContain('de-la-otra-pestaña');
+  });
+
+  it('un cambio de otra clave del almacenamiento no toca el progreso', () => {
+    const svc = create();
+    window.dispatchEvent(new StorageEvent('storage', { key: 'otra-cosa', newValue: '{}' }));
+    expect(svc.progress().answers).toEqual([]);
+  });
+
   it('cambiar un ajuste anota cuándo se cambió', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 11, 7, 10));

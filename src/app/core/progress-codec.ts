@@ -4,24 +4,37 @@ export function emptyProgress(): Progress {
   return { version: 1, answers: [], lessonsDone: {}, flags: {}, settings: { goalMinutes: 10, theme: 'system' } };
 }
 
+/** Un archivo importado puede venir de cualquier sitio: se acota lo que se acepta. */
+const MAX_TEXT = 5_000_000;
+const MAX_ANSWERS = 200_000;
+const MAX_TIMESTAMP = 4_102_444_800_000; // año 2100
+const MAX_ANSWER_MS = 86_400_000; // un día
+
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+const isTimestamp = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= MAX_TIMESTAMP;
 
 const isAnswer = (a: unknown): a is AnswerRecord =>
   isRecord(a) &&
   typeof a['q'] === 'string' &&
   typeof a['ok'] === 'boolean' &&
-  typeof a['at'] === 'number' &&
-  typeof a['ms'] === 'number';
+  isTimestamp(a['at']) &&
+  typeof a['ms'] === 'number' &&
+  Number.isFinite(a['ms']) &&
+  a['ms'] >= 0 &&
+  a['ms'] <= MAX_ANSWER_MS;
 
-const isNumberMap = (v: unknown) => isRecord(v) && Object.values(v).every((n) => typeof n === 'number');
+const isTimestampMap = (v: unknown) => isRecord(v) && Object.values(v).every(isTimestamp);
 
-const isFlagMap = (v: unknown) => isRecord(v) && Object.values(v).every((f) => isRecord(f) && typeof f['at'] === 'number');
+const isFlagMap = (v: unknown) =>
+  isRecord(v) && Object.values(v).every((f) => isRecord(f) && isTimestamp(f['at']) && (f['note'] === undefined || typeof f['note'] === 'string'));
 
 const isSettings = (s: unknown) =>
   isRecord(s) && [5, 10, 15].includes(s['goalMinutes'] as number) && ['system', 'light', 'dark'].includes(s['theme'] as string);
 
 /** Lee un progreso guardado o importado; null si no es válido. */
 export function parseProgress(text: string): Progress | null {
+  if (text.length > MAX_TEXT) return null;
   let data: unknown;
   try {
     data = JSON.parse(text);
@@ -32,12 +45,26 @@ export function parseProgress(text: string): Progress | null {
     isRecord(data) &&
     data['version'] === 1 &&
     Array.isArray(data['answers']) &&
+    data['answers'].length <= MAX_ANSWERS &&
     data['answers'].every(isAnswer) &&
-    isNumberMap(data['lessonsDone']) &&
+    isTimestampMap(data['lessonsDone']) &&
     isFlagMap(data['flags']) &&
     isSettings(data['settings']) &&
-    (data['settingsAt'] === undefined || typeof data['settingsAt'] === 'number');
-  return valid ? (data as unknown as Progress) : null;
+    (data['settingsAt'] === undefined || isTimestamp(data['settingsAt']));
+  if (!valid) return null;
+  return clean(data as unknown as Progress);
+}
+
+/** Reconstruye el progreso solo con los campos conocidos: lo demás que traiga el archivo no se guarda. */
+function clean(p: Progress): Progress {
+  const progress: Progress = {
+    version: 1,
+    answers: p.answers.map((a) => ({ q: a.q, ok: a.ok, at: a.at, ms: a.ms })),
+    lessonsDone: Object.fromEntries(Object.entries(p.lessonsDone)),
+    flags: Object.fromEntries(Object.entries(p.flags).map(([id, f]) => [id, f.note === undefined ? { at: f.at } : { at: f.at, note: f.note }])),
+    settings: { goalMinutes: p.settings.goalMinutes, theme: p.settings.theme },
+  };
+  return p.settingsAt === undefined ? progress : { ...progress, settingsAt: p.settingsAt };
 }
 
 export function serializeProgress(p: Progress): string {

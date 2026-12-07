@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 import { Progress, QuestionState, Settings } from './models';
 import { emptyProgress, mergeProgress, parseProgress, serializeProgress } from './progress-codec';
 import { computeStates } from './leitner';
@@ -16,6 +16,17 @@ export class ProgressService {
   /** Si no se pudo guardar copia del dato roto, no se escribe encima para no perderlo. */
   private readOnly = false;
   readonly progress = signal<Progress>(this.load());
+
+  constructor() {
+    // Con dos pestañas (o la app instalada y el navegador) abiertas, lo que guarda una aparece en la otra.
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== STORAGE_KEY || !e.newValue) return;
+      const incoming = parseProgress(e.newValue);
+      if (incoming) this.progress.update((p) => mergeProgress(p, incoming));
+    };
+    window.addEventListener('storage', onStorage);
+    inject(DestroyRef).onDestroy(() => window.removeEventListener('storage', onStorage));
+  }
 
   recordAnswer(q: string, ok: boolean, ms: number): void {
     this.update((p) => ({ ...p, answers: [...p.answers, { q, ok, at: Date.now(), ms }] }));
@@ -55,7 +66,7 @@ export class ProgressService {
   }
 
   private update(fn: (p: Progress) => Progress): void {
-    const next = fn(this.progress());
+    const next = fn(this.withStored(this.progress()));
     this.progress.set(next);
     if (this.readOnly) return;
     try {
@@ -64,6 +75,18 @@ export class ProgressService {
     } catch {
       // Sin espacio o almacenamiento bloqueado: se sigue en memoria y se avisa.
       this.loadError.set(NO_SPACE_MSG);
+    }
+  }
+
+  /** Antes de guardar se suma lo que haya en el almacenamiento: otra pestaña pudo escribir desde que se leyó. */
+  private withStored(current: Progress): Progress {
+    if (this.readOnly) return current;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const stored = raw === null ? null : parseProgress(raw);
+      return stored ? mergeProgress(current, stored) : current;
+    } catch {
+      return current; // almacenamiento bloqueado: se sigue con lo que hay en memoria
     }
   }
 

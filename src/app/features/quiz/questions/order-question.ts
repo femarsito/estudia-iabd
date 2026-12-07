@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
 import { OrderQ } from '../../../core/models';
+import { shuffleDifferent } from '../../../core/quiz-builder';
 import { Icon } from '../../../shared/icon';
 import { QUESTION_STYLES } from './question-styles';
 import { Answer, startTimer } from './answer';
@@ -50,11 +51,8 @@ export class OrderQuestion {
   private readonly elapsed = startTimer();
 
   ngOnInit(): void {
-    const steps = this.question().steps;
-    // Se baraja hasta que no coincida con el orden bueno: si no, la pregunta se responde sola.
-    let shuffled = [...steps];
-    while (shuffled.every((s, i) => s === steps[i])) shuffled = [...steps].sort(() => Math.random() - 0.5);
-    this.order.set(shuffled);
+    // Se baraja de forma que no coincida con el orden bueno: si no, la pregunta se responde sola.
+    this.order.set(shuffleDifferent(this.question().steps));
   }
 
   protected move(i: number, dir: -1 | 1): void {

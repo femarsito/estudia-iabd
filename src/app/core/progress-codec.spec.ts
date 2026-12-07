@@ -22,6 +22,52 @@ describe('parseProgress', () => {
     expect(parseProgress(JSON.stringify(bad))).toBeNull();
   });
 
+  describe('con un archivo manipulado', () => {
+    const base = () => ({ ...emptyProgress(), answers: [ans('a', 1000)] });
+    const parse = (o: unknown) => parseProgress(JSON.stringify(o));
+
+    it('rechaza instantes absurdos, negativos o infinitos', () => {
+      expect(parse({ ...base(), answers: [{ q: 'a', ok: true, at: 1e20, ms: 1 }] })).toBeNull();
+      expect(parse({ ...base(), answers: [{ q: 'a', ok: true, at: -5, ms: 1 }] })).toBeNull();
+      expect(parseProgress('{"version":1,"answers":[{"q":"a","ok":true,"at":1e999,"ms":1}],"lessonsDone":{},"flags":{},"settings":{"goalMinutes":10,"theme":"system"}}')).toBeNull();
+    });
+
+    it('rechaza tiempos de respuesta negativos o de más de un día', () => {
+      expect(parse({ ...base(), answers: [{ q: 'a', ok: true, at: 1, ms: -1 }] })).toBeNull();
+      expect(parse({ ...base(), answers: [{ q: 'a', ok: true, at: 1, ms: 90_000_000 }] })).toBeNull();
+    });
+
+    it('rechaza fechas absurdas en lecciones y marcas, y notas que no son texto', () => {
+      expect(parse({ ...base(), lessonsDone: { l: 1e20 } })).toBeNull();
+      expect(parse({ ...base(), flags: { q: { at: 1e20 } } })).toBeNull();
+      expect(parse({ ...base(), flags: { q: { at: 1, note: 42 } } })).toBeNull();
+    });
+
+    it('rechaza un archivo enorme sin llegar a leerlo', () => {
+      expect(parse({ ...base(), relleno: 'x'.repeat(5_000_001) })).toBeNull();
+      expect(parse(base())).not.toBeNull();
+    });
+
+    it('rechaza demasiadas respuestas', () => {
+      const many = Array.from({ length: 200_001 }, (_, i) => ({ q: 'a', ok: true, at: i, ms: 1 }));
+      expect(parse({ ...base(), answers: many })).toBeNull();
+    });
+
+    it('descarta los campos que no son del progreso', () => {
+      const dirty = { ...base(), extra: 'x', answers: [{ q: 'a', ok: true, at: 1, ms: 1, oculto: 'y' }], settings: { goalMinutes: 10, theme: 'system', otro: 1 } };
+      const clean = parse(dirty)!;
+      expect(clean).not.toHaveProperty('extra');
+      expect(clean.answers[0]).toEqual({ q: 'a', ok: true, at: 1, ms: 1 });
+      expect(clean.settings).toEqual({ goalMinutes: 10, theme: 'system' });
+    });
+
+    it('una clave llamada __proto__ no toca el prototipo', () => {
+      const p = parseProgress('{"version":1,"answers":[],"lessonsDone":{"__proto__":5},"flags":{},"settings":{"goalMinutes":10,"theme":"system"}}')!;
+      expect(({} as Record<string, unknown>)['5']).toBeUndefined();
+      expect(Object.getPrototypeOf(p.lessonsDone)).toBe(Object.prototype);
+    });
+  });
+
   it('serializar y volver a parsear deja el progreso igual', () => {
     const p = withAnswers([ans('a', 1)], { l1: 5 });
     expect(parseProgress(serializeProgress(p))).toEqual(p);

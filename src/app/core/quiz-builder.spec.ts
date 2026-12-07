@@ -1,5 +1,5 @@
 import { ChoiceQ, Question, QuestionState, Unit } from './models';
-import { buildQuiz, shuffleOptions } from './quiz-builder';
+import { buildQuiz, shuffleDifferent, shuffleOptions } from './quiz-builder';
 
 /** Generador pseudoaleatorio fijo para que los tests sean repetibles. */
 const seeded = (seed = 42) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -53,6 +53,32 @@ describe('buildQuiz', () => {
       units[0].questions.map((q) => [q.id, { box: 1, due: '2026-11-18', lastAt: 0, lastOk: false }]),
     );
     expect(buildQuiz('review', ctx(units, { states })).length).toBe(15);
+  });
+});
+
+describe('shuffleDifferent', () => {
+  it('nunca devuelve el orden de partida si hay otro posible', () => {
+    for (let s = 1; s < 60; s++) {
+      expect(shuffleDifferent(['uno', 'dos', 'tres'], seeded(s))).not.toEqual(['uno', 'dos', 'tres']);
+    }
+  });
+
+  it('con un solo paso, o todos iguales, no se cuelga y devuelve lo mismo', () => {
+    expect(shuffleDifferent(['solo'], seeded())).toEqual(['solo']);
+    expect(shuffleDifferent(['a', 'a', 'a'], seeded())).toEqual(['a', 'a', 'a']);
+    expect(shuffleDifferent([], seeded())).toEqual([]);
+  });
+
+  it('termina aunque el azar devuelva siempre lo mismo', () => {
+    const out = shuffleDifferent(['a', 'b', 'c'], () => 0);
+    expect(out).not.toEqual(['a', 'b', 'c']);
+    expect([...out].sort()).toEqual(['a', 'b', 'c']);
+  });
+
+  it('no cambia la lista original', () => {
+    const steps = ['uno', 'dos', 'tres'];
+    shuffleDifferent(steps, seeded(3));
+    expect(steps).toEqual(['uno', 'dos', 'tres']);
   });
 });
 
