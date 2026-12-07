@@ -14,11 +14,38 @@ describe('computeStates', () => {
     expect(states.get('a')).toEqual({ box: 1, due: addDays(localDay(day(3)), 1), lastAt: day(3), lastOk: false });
   });
 
-  it('cinco aciertos dejan la pregunta en la caja 5 y no pasa de ahí', () => {
-    const answers = [1, 2, 3, 4, 5, 6].map((d) => ans('a', true, day(d)));
+  it('cinco aciertos en los días que tocan dejan la pregunta en la caja 5 y no pasa de ahí', () => {
+    // Cada acierto llega el día del repaso: 1, 2, 4, 8, 16 y un último pasado el límite.
+    const answers = [1, 2, 4, 8, 16, 32].map((d) => ans('a', true, day(d)));
     const st = computeStates(answers, new Set(['a'])).get('a')!;
     expect(st.box).toBe(5);
-    expect(st.due).toBe(addDays(localDay(day(6)), 16));
+    expect(st.due).toBe(addDays(localDay(day(32)), 16));
+  });
+
+  it('varios aciertos el mismo día no suben la caja', () => {
+    const answers = [10, 11, 12].map((h) => ans('a', true, day(1, h)));
+    const st = computeStates(answers, new Set(['a'])).get('a')!;
+    expect(st.box).toBe(1);
+    expect(st.due).toBe(addDays(localDay(day(1)), 1));
+  });
+
+  it('acertar antes de que toque repasar no adelanta ni la caja ni el repaso', () => {
+    const answers = [ans('a', true, day(1)), ans('a', true, day(2)), ans('a', true, day(3))];
+    const st = computeStates(answers, new Set(['a'])).get('a')!;
+    expect(st.box).toBe(2);
+    expect(st.due).toBe(addDays(localDay(day(2)), 2));
+  });
+
+  it('acertar el día que toca o más tarde sí sube la caja', () => {
+    const answers = [ans('a', true, day(1)), ans('a', true, day(2)), ans('a', true, day(4))];
+    const st = computeStates(answers, new Set(['a'])).get('a')!;
+    expect(st.box).toBe(3);
+    expect(st.due).toBe(addDays(localDay(day(4)), 4));
+  });
+
+  it('un fallo vuelve a la caja 1 aunque no tocara repasar', () => {
+    const answers = [ans('a', true, day(1)), ans('a', true, day(2)), ans('a', false, day(3))];
+    expect(computeStates(answers, new Set(['a'])).get('a')!.box).toBe(1);
   });
 
   it('ignora preguntas que ya no existen en el contenido', () => {

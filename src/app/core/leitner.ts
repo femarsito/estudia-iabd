@@ -9,8 +9,13 @@ export function computeStates(answers: AnswerRecord[], validIds: Set<string>): M
   const states = new Map<string, QuestionState>();
   const sorted = answers.filter((a) => validIds.has(a.q)).sort((a, b) => a.at - b.at);
   for (const a of sorted) {
-    const prev = states.get(a.q)?.box ?? 0;
-    const box = (a.ok ? Math.min(5, prev + 1) : 1) as QuestionState['box'];
+    const prev = states.get(a.q);
+    // Un acierto antes de que toque repasar no sube la caja: si no, repetir la práctica el mismo día «dominaría» la pregunta.
+    if (a.ok && prev && localDay(a.at) < prev.due) {
+      states.set(a.q, { ...prev, lastAt: a.at, lastOk: true });
+      continue;
+    }
+    const box = (a.ok ? Math.min(5, (prev?.box ?? 0) + 1) : 1) as QuestionState['box'];
     states.set(a.q, { box, due: addDays(localDay(a.at), INTERVALS[box - 1]), lastAt: a.at, lastOk: a.ok });
   }
   return states;
