@@ -3,8 +3,13 @@ import { addDays, localDay } from './dates';
 
 const MAX_MS_PER_ANSWER = 120_000;
 
+export const planDone = (p: Progress, key: string) => !!p.plan?.[key]?.done;
+
+/** Las claves `plan:` de `lessonsDone` son de la primera versión del plan, que no se podía desmarcar: ya no cuentan. */
 export function xp(p: Progress): number {
-  return p.answers.filter((a) => a.ok).length * 10 + Object.keys(p.lessonsDone).length * 20;
+  const lessons = Object.keys(p.lessonsDone).filter((k) => !k.startsWith('plan:')).length;
+  const plan = Object.values(p.plan ?? {}).filter((m) => m.done).length;
+  return p.answers.filter((a) => a.ok).length * 10 + (lessons + plan) * 20;
 }
 
 export function minutesByDay(answers: AnswerRecord[]): Map<string, number> {

@@ -117,6 +117,13 @@ export interface Progress {
   settings: Settings;
   /** Cuándo se cambiaron por última vez los ajustes; al unir dos progresos gana el más reciente. */
   settingsAt?: number;
+  /** Casillas del plan de estudio. Se pueden desmarcar: al unir dos progresos gana el cambio más reciente. */
+  plan?: Record<string, PlanMark>;
+}
+
+export interface PlanMark {
+  done: boolean;
+  at: number;
 }
 
 export interface QuestionState {

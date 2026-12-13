@@ -85,3 +85,11 @@ describe('pending', () => {
     expect(pending(local, marksOf({ answersByDay: {}, state: null })).state).toBe(true);
   });
 });
+
+describe('plan en la nube', () => {
+  it('sube y baja las casillas del plan', () => {
+    const p: Progress = { ...emptyProgress(), plan: { k: { done: false, at: 5 } } };
+    expect(fromRemote(toRemote(p)).plan).toEqual({ k: { done: false, at: 5 } });
+    expect(toRemote(emptyProgress()).state).not.toHaveProperty('plan');
+  });
+});

@@ -37,6 +37,10 @@ export class ProgressService {
     this.update((p) => ({ ...p, lessonsDone: { ...p.lessonsDone, [lessonId]: Date.now() } }));
   }
 
+  setPlanMark(key: string, done: boolean): void {
+    this.update((p) => ({ ...p, plan: { ...p.plan, [key]: { done, at: Date.now() } } }));
+  }
+
   flagQuestion(q: string, note?: string): void {
     this.update((p) => ({ ...p, flags: { ...p.flags, [q]: { at: Date.now(), note } } }));
   }

@@ -29,6 +29,8 @@ const isTimestampMap = (v: unknown) => isRecord(v) && Object.values(v).every(isT
 const isFlagMap = (v: unknown) =>
   isRecord(v) && Object.values(v).every((f) => isRecord(f) && isTimestamp(f['at']) && (f['note'] === undefined || typeof f['note'] === 'string'));
 
+const isPlanMap = (v: unknown) => isRecord(v) && Object.values(v).every((m) => isRecord(m) && typeof m['done'] === 'boolean' && isTimestamp(m['at']));
+
 const isSettings = (s: unknown) =>
   isRecord(s) && [5, 10, 15].includes(s['goalMinutes'] as number) && ['system', 'light', 'dark'].includes(s['theme'] as string);
 
@@ -50,7 +52,8 @@ export function parseProgress(text: string): Progress | null {
     isTimestampMap(data['lessonsDone']) &&
     isFlagMap(data['flags']) &&
     isSettings(data['settings']) &&
-    (data['settingsAt'] === undefined || isTimestamp(data['settingsAt']));
+    (data['settingsAt'] === undefined || isTimestamp(data['settingsAt'])) &&
+    (data['plan'] === undefined || isPlanMap(data['plan']));
   if (!valid) return null;
   return clean(data as unknown as Progress);
 }
@@ -64,6 +67,7 @@ function clean(p: Progress): Progress {
     flags: Object.fromEntries(Object.entries(p.flags).map(([id, f]) => [id, f.note === undefined ? { at: f.at } : { at: f.at, note: f.note }])),
     settings: { goalMinutes: p.settings.goalMinutes, theme: p.settings.theme },
   };
+  if (p.plan) progress.plan = Object.fromEntries(Object.entries(p.plan).map(([k, m]) => [k, { done: m.done, at: m.at }]));
   return p.settingsAt === undefined ? progress : { ...progress, settingsAt: p.settingsAt };
 }
 
@@ -82,6 +86,9 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
   const flags = { ...a.flags };
   for (const [id, f] of Object.entries(b.flags)) if (!flags[id] || f.at > flags[id].at) flags[id] = f;
 
+  const plan = { ...a.plan };
+  for (const [k, m] of Object.entries(b.plan ?? {})) if (!plan[k] || m.at > plan[k].at) plan[k] = m;
+
   const newer = (b.settingsAt ?? 0) > (a.settingsAt ?? 0) ? b : a;
   const merged: Progress = {
     version: 1,
@@ -90,6 +97,7 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
     flags,
     settings: newer.settings,
   };
+  if (Object.keys(plan).length) merged.plan = plan;
   const settingsAt = Math.max(a.settingsAt ?? 0, b.settingsAt ?? 0);
   return settingsAt > 0 ? { ...merged, settingsAt } : merged;
 }

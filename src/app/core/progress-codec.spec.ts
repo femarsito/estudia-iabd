@@ -123,3 +123,19 @@ describe('settingsAt', () => {
     expect(parseProgress(JSON.stringify({ ...emptyProgress(), settingsAt: 'ayer' }))).toBeNull();
   });
 });
+
+describe('plan', () => {
+  it('al unir dos dispositivos gana la marca más reciente, también si es desmarcar', () => {
+    const a = { ...emptyProgress(), plan: { 'plan:2026-12-14:0': { done: true, at: 100 }, 'plan:2026-12-14:1': { done: true, at: 100 } } };
+    const b = { ...emptyProgress(), plan: { 'plan:2026-12-14:0': { done: false, at: 200 }, 'plan:2026-12-14:1': { done: false, at: 50 } } };
+    expect(mergeProgress(a, b).plan).toEqual({ 'plan:2026-12-14:0': { done: false, at: 200 }, 'plan:2026-12-14:1': { done: true, at: 100 } });
+    expect(mergeProgress(b, a).plan).toEqual(mergeProgress(a, b).plan);
+  });
+
+  it('se guarda y se lee, y se rechaza si está mal formado', () => {
+    const p = { ...emptyProgress(), plan: { k: { done: true, at: 1 } } };
+    expect(parseProgress(serializeProgress(p))?.plan).toEqual({ k: { done: true, at: 1 } });
+    expect(parseProgress(JSON.stringify({ ...p, plan: { k: { done: 'sí', at: 1 } } }))).toBeNull();
+    expect(parseProgress(serializeProgress(emptyProgress()))?.plan).toBeUndefined();
+  });
+});

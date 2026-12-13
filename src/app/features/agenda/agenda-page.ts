@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { AgendaService, PlanDay, daysBetween, leftLabel, planKey, upcoming } from '../../core/agenda';
+import { planDone } from '../../core/stats';
+import { PlanItemView } from './plan-item';
 import { ProgressService } from '../../core/progress.service';
 import { StudyStore } from '../../core/study.store';
 import { Icon } from '../../shared/icon';
@@ -15,6 +18,7 @@ function toDate(day: string): Date {
 
 interface PlanRow extends PlanDay {
   label: string;
+  total: number;
   done: boolean[];
   past: boolean;
   today: boolean;
@@ -22,7 +26,7 @@ interface PlanRow extends PlanDay {
 
 @Component({
   selector: 'app-agenda-page',
-  imports: [Icon],
+  imports: [Icon, RouterLink, PlanItemView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     h1 { color: var(--on-page); font-size: 40px; }
@@ -34,23 +38,15 @@ interface PlanRow extends PlanDay {
     .code { display: inline-grid; place-items: center; min-width: 44px; height: 26px; padding: 0 6px; border-radius: 6px; font-weight: 800; font-stretch: 85%; font-size: 13px; letter-spacing: 0.04em; color: #fff; }
     .code.ink { color: #121418; }
 
-    /* Casillas del plan: botón grande, se marca y queda hecho. */
     .items { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
-    .item {
-      width: 100%; min-height: 52px; display: grid; grid-template-columns: 26px 1fr; gap: var(--s3); align-items: center;
-      padding: var(--s3) var(--s4); text-align: left; font: inherit; font-size: 16px; line-height: 1.35; color: var(--ink);
-      background: var(--leaf-solid); border: 0; border-radius: var(--radius-btn); box-shadow: inset 0 0 0 2px var(--rule); cursor: pointer;
-      transition: box-shadow 120ms ease-out, transform 120ms ease-out;
+    .review {
+      display: flex; justify-content: space-between; align-items: center; gap: var(--s4); min-height: 64px;
+      padding: var(--s3) var(--s4); border-radius: var(--radius-btn); color: var(--ink); text-decoration: none;
+      box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--board) 50%, transparent);
     }
-    .item:active:not(:disabled) { transform: scale(0.98); }
-    @media (hover: hover) and (pointer: fine) { .item:hover:not(:disabled) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--board) 60%, transparent); } }
-    .box { width: 24px; height: 24px; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--rule); display: grid; place-items: center; color: #fff; }
-    .box app-icon { --icon-size: 18px; }
-    .item:disabled { cursor: default; color: var(--ink-soft); }
-    .item:disabled .box { background: var(--ok); box-shadow: none; animation: tick 200ms cubic-bezier(0.2, 0.9, 0.3, 1.3); }
-    .item:disabled .txt { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink-soft) 60%, transparent); }
-    @keyframes tick { from { transform: scale(0.5); } to { transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .item:disabled .box { animation: none; } }
+    .review strong { font-size: 17px; }
+    .review small { display: block; color: var(--ink-soft); font-size: 14px; }
+    .review .count { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 20px; color: var(--board); }
     .daytag { display: inline-flex; gap: 6px; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: color-mix(in srgb, var(--board) 14%, transparent); color: var(--ink); }
     .today-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); flex-wrap: wrap; }
     .today-head h2::first-letter { text-transform: uppercase; }
@@ -76,8 +72,9 @@ interface PlanRow extends PlanDay {
     details[open] > summary::after { content: '−'; }
     summary small { margin-left: auto; color: var(--ink-soft); font-weight: 600; font-size: 14px; }
     .day { display: grid; gap: var(--s2); padding: var(--s3) 0; }
-    .day h3 { display: flex; gap: var(--s2); align-items: center; font-size: 16px; font-weight: 800; }
+    .day h3 { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; font-size: 16px; font-weight: 800; }
     .day h3::first-letter { text-transform: uppercase; }
+    .day h3 small { margin-left: auto; font-weight: 600; }
     .day.past h3 { color: var(--ink-soft); }
     .day.now h3 { color: var(--board); }
 
@@ -98,16 +95,17 @@ interface PlanRow extends PlanDay {
                 <h2 id="today-title">{{ long(t.date) }}</h2>
                 <span class="daytag">{{ t.free ? (t.rest ? 'Libre' : 'Día libre: sesión larga') : 'Trabajas: sesión corta' }}</span>
               </div>
+              <p class="sub">{{ t.items.length ? 'Unos ' + minutes(t.total) + ' en total.' : 'Hoy toca descansar.' }}</p>
               <ul class="items">
                 @for (it of t.items; track $index) {
-                  <li>
-                    <button type="button" class="item" [disabled]="t.done[$index]" (click)="mark(t.date, $index)">
-                      <span class="box">@if (t.done[$index]) { <app-icon name="check" /> }</span>
-                      <span class="txt">{{ it }}</span>
-                    </button>
-                  </li>
+                  <li><app-plan-item [item]="it" [done]="t.done[$index]" (toggle)="toggle(t.date, $index)" /></li>
                 }
               </ul>
+              <a class="review" routerLink="/quiz/review/hoy">
+                <span><strong>Y cada día: Repaso de hoy</strong>
+                  <small>{{ store.reviewIds().length ? store.reviewIds().length + ' preguntas que fallaste o que toca volver a ver, unos ' + reviewMinutes() + ' min' : 'Nada pendiente: lo que falles aparecerá aquí' }}</small></span>
+                <span class="count"><app-icon name="repeat" /> {{ store.reviewIds().length }}</span>
+              </a>
             } @else {
               <h2 id="today-title">Plan de estudio</h2>
               <p class="sub">{{ beforePlan() ? 'El plan empieza el ' + long(firstDay()) + '.' : 'El plan terminó. ¡A por los exámenes!' }}</p>
@@ -117,11 +115,7 @@ interface PlanRow extends PlanDay {
                 <strong>Te quedan {{ lateItems().length }} cosas de días anteriores</strong>
                 <ul class="items">
                   @for (l of lateItems(); track l.key) {
-                    <li>
-                      <button type="button" class="item" (click)="mark(l.date, l.i)">
-                        <span class="box"></span><span class="txt">{{ l.text }} <small class="sub">({{ short(l.date) }})</small></span>
-                      </button>
-                    </li>
+                    <li><app-plan-item [item]="l.item" [late]="short(l.date)" (toggle)="toggle(l.date, l.i)" /></li>
                   }
                 </ul>
               </div>
@@ -151,7 +145,7 @@ interface PlanRow extends PlanDay {
           <section class="leaf" aria-labelledby="plan-title">
             <div>
               <h2 id="plan-title">Plan hasta febrero</h2>
-              <p class="sub">Llevas {{ planDone() }} de {{ planTotal() }} tareas hechas. Cada una suma 20 puntos.</p>
+              <p class="sub">Llevas {{ doneCount() }} de {{ planTotal() }} tareas hechas. Cada una suma 20 puntos.</p>
             </div>
             <div>
               @for (w of weeks(); track w.label) {
@@ -159,15 +153,11 @@ interface PlanRow extends PlanDay {
                   <summary>{{ w.label }} <small>{{ w.done }}/{{ w.total }}</small></summary>
                   @for (d of w.days; track d.date) {
                     <div class="day" [class.past]="d.past" [class.now]="d.today">
-                      <h3>{{ d.label }} @if (d.free) { <span class="daytag">{{ d.rest ? 'Libre' : 'Día libre' }}</span> }</h3>
+                      <h3>{{ d.label }} @if (d.free) { <span class="daytag">{{ d.rest ? 'Descanso' : 'Día libre' }}</span> }
+                        @if (d.total) { <small class="sub">{{ minutes(d.total) }}</small> }</h3>
                       <ul class="items">
                         @for (it of d.items; track $index) {
-                          <li>
-                            <button type="button" class="item" [disabled]="d.done[$index]" (click)="mark(d.date, $index)">
-                              <span class="box">@if (d.done[$index]) { <app-icon name="check" /> }</span>
-                              <span class="txt">{{ it }}</span>
-                            </button>
-                          </li>
+                          <li><app-plan-item [item]="it" [done]="d.done[$index]" (toggle)="toggle(d.date, $index)" /></li>
                         }
                       </ul>
                     </div>
@@ -217,7 +207,7 @@ interface PlanRow extends PlanDay {
 export class AgendaPage {
   private readonly service = inject(AgendaService);
   private readonly progress = inject(ProgressService);
-  private readonly store = inject(StudyStore);
+  protected readonly store = inject(StudyStore);
   protected readonly agenda = this.service.agenda;
 
   constructor() {
@@ -225,12 +215,13 @@ export class AgendaPage {
   }
 
   private readonly rows = computed<PlanRow[]>(() => {
-    const done = this.progress.progress().lessonsDone;
+    const p = this.progress.progress();
     const today = this.store.today();
     return (this.agenda()?.plan.days ?? []).map((d) => ({
       ...d,
       label: DAY.format(toDate(d.date)),
-      done: d.items.map((_, i) => !!done[planKey(d.date, i)]),
+      total: d.items.reduce((n, it) => n + it.min, 0),
+      done: d.items.map((_, i) => planDone(p, planKey(d.date, i))),
       past: d.date < today,
       today: d.date === today,
     }));
@@ -242,11 +233,11 @@ export class AgendaPage {
   protected readonly lateItems = computed(() =>
     this.rows()
       .filter((r) => r.past && !r.rest)
-      .flatMap((r) => r.items.map((text, i) => ({ text, i, date: r.date, key: planKey(r.date, i), done: r.done[i] })))
+      .flatMap((r) => r.items.map((item, i) => ({ item, i, date: r.date, key: planKey(r.date, i), done: r.done[i] })))
       .filter((x) => !x.done),
   );
   protected readonly planTotal = computed(() => this.rows().reduce((n, r) => n + r.items.length, 0));
-  protected readonly planDone = computed(() => this.rows().reduce((n, r) => n + r.done.filter(Boolean).length, 0));
+  protected readonly doneCount = computed(() => this.rows().reduce((n, r) => n + r.done.filter(Boolean).length, 0));
 
   /** Semanas de lunes a domingo; la de hoy sale abierta. */
   protected readonly weeks = computed(() => {
@@ -280,7 +271,18 @@ export class AgendaPage {
     return LONG.format(toDate(day));
   }
 
-  protected mark(date: string, i: number): void {
-    this.progress.completeLesson(planKey(date, i));
+  /** Unos 40 segundos por pregunta de repaso. */
+  protected readonly reviewMinutes = computed(() => Math.max(1, Math.round((this.store.reviewIds().length * 40) / 60)));
+
+  protected minutes(min: number): string {
+    if (min < 60) return `${min} min`;
+    const h = Math.floor(min / 60);
+    const m = min % 60;
+    return m ? `${h} h ${m} min` : `${h} h`;
+  }
+
+  protected toggle(date: string, i: number): void {
+    const key = planKey(date, i);
+    this.progress.setPlanMark(key, !planDone(this.progress.progress(), key));
   }
 }

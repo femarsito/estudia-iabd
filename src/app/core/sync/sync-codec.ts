@@ -8,6 +8,7 @@ export interface RemoteState {
   flags: Progress['flags'];
   settings: Settings;
   settingsAt: number;
+  plan?: Progress['plan'];
 }
 
 /** Cómo se guarda el progreso arriba: un documento por día con sus respuestas, y el estado aparte. */
@@ -34,7 +35,9 @@ export function toRemote(p: Progress): RemoteSnapshot {
   const flags = Object.fromEntries(
     Object.entries(p.flags).map(([id, f]) => [id, f.note === undefined ? { at: f.at } : { at: f.at, note: f.note }]),
   );
-  return { answersByDay, state: { lessonsDone: p.lessonsDone, flags, settings: p.settings, settingsAt: p.settingsAt ?? 0 } };
+  const state: RemoteState = { lessonsDone: p.lessonsDone, flags, settings: p.settings, settingsAt: p.settingsAt ?? 0 };
+  if (p.plan) state.plan = p.plan;
+  return { answersByDay, state };
 }
 
 export function fromRemote(s: RemoteSnapshot): Progress {
@@ -42,6 +45,7 @@ export function fromRemote(s: RemoteSnapshot): Progress {
   // Los días se suben antes que el estado: si se cortó entre medias, las respuestas siguen valiendo.
   if (!s.state) return { ...emptyProgress(), answers };
   const progress: Progress = { version: 1, answers, lessonsDone: s.state.lessonsDone, flags: s.state.flags, settings: s.state.settings };
+  if (s.state.plan) progress.plan = s.state.plan;
   return s.state.settingsAt > 0 ? { ...progress, settingsAt: s.state.settingsAt } : progress;
 }
 

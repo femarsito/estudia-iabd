@@ -140,7 +140,7 @@ export class Quiz {
       case 'practice': return ['/unidad', this.store.unitOfLesson(id)?.id ?? ''];
       case 'exam': return ['/unidad', id];
       case 'sim': return ['/modulo', id];
-      default: return ['/'];
+      default: return this.store.module(id) ? ['/modulo', id] : ['/'];
     }
   });
 
@@ -170,6 +170,8 @@ export class Quiz {
       case 'practice': return all.filter((u) => u.id === this.store.unitOfLesson(this.id())?.id);
       case 'exam': return all.filter((u) => u.id === this.id());
       case 'sim': return all.filter((u) => u.moduleId === this.id());
+      // «Mis fallos» de un módulo (/quiz/misses/pia) o de todo (/quiz/misses/todo).
+      case 'misses': return this.store.module(this.id()) ? all.filter((u) => u.moduleId === this.id()) : all;
       default: return all;
     }
   }

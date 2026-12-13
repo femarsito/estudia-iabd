@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@a
 import { RouterLink } from '@angular/router';
 import { StudyStore } from '../../core/study.store';
 import { AgendaService, daysBetween, leftLabel, planKey, upcoming } from '../../core/agenda';
+import { planDone } from '../../core/stats';
 import { Icon } from '../../shared/icon';
 import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
 
@@ -171,15 +172,16 @@ export class Home {
     const due = upcoming(a.deadlines, today).find((d) => !d.exam);
     const days = due ? daysBetween(today, due.due) : Infinity;
     const plan = a.plan.days.find((d) => d.date === today);
-    const done = this.store.progress.progress().lessonsDone;
-    const left = plan ? plan.items.filter((_, i) => !done[planKey(today, i)]).length : 0;
+    const p = this.store.progress.progress();
+    const pending = plan ? plan.items.filter((_, i) => !planDone(p, planKey(today, i))) : [];
+    const left = pending.length;
     if (due && (days <= 3 || !plan)) {
       return { title: `${due.module.toUpperCase()}: ${due.title}`, sub: `${leftLabel(days)} · límite el ${due.due.slice(8, 10)}/${due.due.slice(5, 7)} a las ${due.due.slice(11)}`, badge: days, urgent: days <= 3 };
     }
     if (!plan) return null;
     return {
       title: 'Plan de hoy',
-      sub: left ? plan.items[plan.items.findIndex((_, i) => !done[planKey(today, i)])] : 'Hecho. Mañana más.',
+      sub: left ? pending[0].t : plan.items.length ? 'Hecho. Mañana más.' : 'Hoy toca descansar.',
       badge: left ? `${plan.items.length - left}/${plan.items.length}` : '✓',
       urgent: false,
     };

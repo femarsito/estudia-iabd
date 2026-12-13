@@ -45,7 +45,7 @@ function signInMessage(error: unknown): string {
   return `No se pudo iniciar sesión con Google${code ? ` (${code})` : ''}.`;
 }
 
-const hasProgress = (p: Progress) => p.answers.length > 0 || Object.keys(p.lessonsDone).length > 0 || Object.keys(p.flags).length > 0;
+const hasProgress = (p: Progress) => p.answers.length > 0 || Object.keys(p.lessonsDone).length > 0 || Object.keys(p.flags).length > 0 || Object.keys(p.plan ?? {}).length > 0;
 
 /**
  * Une el progreso de este dispositivo con la copia de la nube. El progreso local sigue siendo el que usa la app;

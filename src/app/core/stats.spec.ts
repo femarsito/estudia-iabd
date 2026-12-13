@@ -94,3 +94,14 @@ describe('mastery', () => {
     expect(mastery(new Map(), [])).toBe(0);
   });
 });
+
+describe('xp del plan', () => {
+  it('cuenta las casillas marcadas y no las antiguas de lessonsDone', () => {
+    const p: Progress = {
+      version: 1, answers: [], flags: {}, settings: { goalMinutes: 10, theme: 'system' },
+      lessonsDone: { 'saa-ud01-l01': 1, 'plan:2026-12-14:0': 1 },
+      plan: { a: { done: true, at: 1 }, b: { done: false, at: 2 } },
+    };
+    expect(xp(p)).toBe(40);
+  });
+});

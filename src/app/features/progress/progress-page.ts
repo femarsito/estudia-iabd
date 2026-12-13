@@ -129,7 +129,7 @@ export class ProgressPage {
     const p = this.store.progress.progress();
     const units = [...this.store.units().keys()];
     return [
-      { label: 'Primera lección', on: Object.keys(p.lessonsDone).length > 0 },
+      { label: 'Primera lección', on: Object.keys(p.lessonsDone).some((k) => !k.startsWith('plan:')) },
       { label: 'Racha de 7 días', on: this.store.streak() >= 7 },
       { label: 'Unidad dominada', on: units.some((u) => this.store.unitMastery(u) >= 80) },
     ];

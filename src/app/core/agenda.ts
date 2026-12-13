@@ -14,12 +14,20 @@ export interface Deadline {
   note?: string;
 }
 
+export interface PlanItem {
+  t: string;
+  /** Minutos que lleva, más o menos. */
+  min: number;
+  /** Ruta de la app que lleva justo a lo que hay que hacer. */
+  go?: string;
+}
+
 export interface PlanDay {
   date: string;
   /** Día sin trabajo: fin de semana, festivo o vacaciones. */
   free?: boolean;
   rest?: boolean;
-  items: string[];
+  items: PlanItem[];
 }
 
 export interface Agenda {
@@ -50,7 +58,7 @@ export function leftLabel(days: number): string {
   return `Faltan ${days} días`;
 }
 
-/** Clave de una casilla del plan dentro de `lessonsDone`, para que se sincronice como el resto. */
+/** Clave de una casilla del plan dentro de `progress.plan`. */
 export const planKey = (date: string, i: number) => `plan:${date}:${i}`;
 
 @Injectable({ providedIn: 'root' })
