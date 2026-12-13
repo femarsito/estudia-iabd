@@ -1,0 +1,70 @@
+import { Injectable, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { ModuleId } from './models';
+
+export interface Deadline {
+  id: string;
+  module: ModuleId;
+  title: string;
+  /** Fecha y hora local, YYYY-MM-DDTHH:mm. */
+  due: string;
+  optimal?: string;
+  exam?: boolean;
+  note?: string;
+}
+
+export interface PlanDay {
+  date: string;
+  /** Día sin trabajo: fin de semana, festivo o vacaciones. */
+  free?: boolean;
+  rest?: boolean;
+  items: string[];
+}
+
+export interface Agenda {
+  checked: string;
+  deadlines: Deadline[];
+  exams: { summary: string; facts: string[]; modules: { module: ModuleId; units: string; date: string }[] };
+  notes: { module: ModuleId; items: string[] }[];
+  plan: { note: string; days: PlanDay[] };
+}
+
+/** Días naturales de `from` a `to` (YYYY-MM-DD); negativo si ya pasó. */
+export function daysBetween(from: string, to: string): number {
+  const at = (d: string) => {
+    const [y, m, day] = d.slice(0, 10).split('-').map(Number);
+    return Date.UTC(y, m - 1, day);
+  };
+  return Math.round((at(to) - at(from)) / 86_400_000);
+}
+
+/** Entregas que aún no han vencido, de la más cercana a la más lejana. */
+export function upcoming(deadlines: Deadline[], today: string): Deadline[] {
+  return deadlines.filter((d) => daysBetween(today, d.due) >= 0).sort((a, b) => a.due.localeCompare(b.due));
+}
+
+export function leftLabel(days: number): string {
+  if (days === 0) return 'Hoy';
+  if (days === 1) return 'Mañana';
+  return `Faltan ${days} días`;
+}
+
+/** Clave de una casilla del plan dentro de `lessonsDone`, para que se sincronice como el resto. */
+export const planKey = (date: string, i: number) => `plan:${date}:${i}`;
+
+@Injectable({ providedIn: 'root' })
+export class AgendaService {
+  private readonly http = inject(HttpClient);
+  readonly agenda = signal<Agenda | null>(null);
+  private loading?: Promise<void>;
+
+  load(): Promise<void> {
+    this.loading ??= firstValueFrom(this.http.get<Agenda>('content/agenda.json'))
+      .then((a) => this.agenda.set(a))
+      .catch(() => {
+        this.loading = undefined;
+      });
+    return this.loading;
+  }
+}

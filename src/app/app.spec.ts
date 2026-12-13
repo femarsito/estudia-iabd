@@ -13,11 +13,11 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('tiene la navegación principal con sus cuatro secciones', async () => {
+  it('tiene la navegación principal con sus cinco secciones', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const links = [...(fixture.nativeElement as HTMLElement).querySelectorAll('nav a')].map((a) => a.textContent?.trim());
-    expect(links).toEqual(['Inicio', 'Módulos', 'Progreso', 'Ajustes']);
+    expect(links).toEqual(['Inicio', 'Módulos', 'Agenda', 'Progreso', 'Ajustes']);
   });
 
   it('pinta el separador del módulo activo en la raíz del documento', async () => {

@@ -1,0 +1,1440 @@
+{
+  "id": "sbd-ud03",
+  "moduleId": "sbd",
+  "number": 3,
+  "title": "Gestión de Datos",
+  "lessons": [
+    {
+      "id": "sbd-ud03-l01",
+      "kind": "read",
+      "title": "ETL",
+      "section": "1. ETL",
+      "cards": [
+        {
+          "title": "Qué es ETL",
+          "body": "**Extraer, Transformar, Cargar** (Extract, Transform, Load). Es el proceso que lleva datos de **una o varias fuentes** a un almacenamiento de destino de forma unificada: primero se **extraen**, luego se **transforman** y por último se **cargan**."
+        },
+        {
+          "title": "Por qué hace falta",
+          "body": "Lanzar analíticas contra las tablas del **ERP** (la parte **transaccional**) lo bloquea, es lento porque las tablas relacionales no están pensadas para eso y los datos pueden malinterpretarse. La solución es un **almacén de datos independiente**, alimentado con ETL. La **T** cuida que los datos tengan el significado que espera quien analiza."
+        },
+        {
+          "title": "ETL frente a integración",
+          "body": "- **ETL**: extrae, transforma y carga. Produce una **copia (modificada)** de los datos.\n- **Integración de datos**: ofrece una **visión unificada** de datos que residen en distintas fuentes. En su uso ideal **no hay copia**: los datos siguen en el origen.\n\nNo son lo mismo, aunque se confunden."
+        },
+        {
+          "title": "Fuentes",
+          "body": "Las fuentes no tienen por qué ser solo datos recientes: también pueden ser **históricas**. Por eso ETL se usa en **integraciones con sistemas heredados** y en **migraciones**, por ejemplo de un ERP antiguo a uno nuevo."
+        },
+        {
+          "title": "Destinos",
+          "body": "Históricamente, los **almacenes de datos** para uso **OLAP**: así los sistemas **OLTP** se descargan de la carga analítica. En Big Data el destino suele ser un **sistema de ficheros distribuido**, como **HDFS** o **Amazon S3**."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud03-l02",
+      "kind": "practice",
+      "title": "ETL",
+      "section": "1. ETL",
+      "questionIds": [
+        "sbd-ud03-q001",
+        "sbd-ud03-q002",
+        "sbd-ud03-q003",
+        "sbd-ud03-q004",
+        "sbd-ud03-q005",
+        "sbd-ud03-q006",
+        "sbd-ud03-q007"
+      ]
+    },
+    {
+      "id": "sbd-ud03-l03",
+      "kind": "read",
+      "title": "Fases de ETL: extraer",
+      "section": "1.1 y 1.1.1. Fases de ETL y extraer",
+      "cards": [
+        {
+          "title": "Las tres fases",
+          "body": "- **Extraer**: se obtienen los datos de las fuentes, con una **validación previa**.\n- **Transformar**: se dejan en el formato deseado. Incluye **limpiar** datos y crear **datos sintéticos** a partir de otros.\n- **Cargar**: se cargan en el destino final."
+        },
+        {
+          "title": "Extraer",
+          "body": "Incluye **acceder a las fuentes** y un primer **chequeo** para dar los datos por válidos o rechazarlos. De su buena ejecución depende **todo el resultado**. Las fuentes son muy variadas: bases de datos relacionales, ficheros, logs de servidores web, arañas web, dispositivos IoT, transacciones sobre la marcha o flujos (stream)."
+        },
+        {
+          "title": "Fuentes sin soporte",
+          "body": "Lo normal es que la herramienta ETL ya sea compatible con las fuentes típicas. Si no, hay dos opciones:\n- Que el sistema origen **deje los datos en un formato accesible** (ficheros o una base de datos auxiliar).\n- **Programar un conector** que adquiera los datos con su protocolo y formato."
+        },
+        {
+          "title": "No molestar al origen",
+          "body": "La extracción **no debe afectar** a los sistemas de origen, sobre todo a los **transaccionales**. Si actualizar en **tiempo real** los ralentiza, es mejor permitir un cierto desfase y extraer cuando estén **menos ocupados**, por ejemplo **de noche**."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud03-l04",
+      "kind": "read",
+      "title": "Transformar y cargar",
+      "section": "1.1.2 y 1.1.3. Transformar y cargar",
+      "cards": [
+        {
+          "title": "Transformar",
+          "body": "Se aplican **reglas** a los datos extraídos para que al destino solo lleguen datos **válidos y en el formato deseado**. Es la fase que **más esfuerzo humano** requiere, porque hay que entender el significado de los datos en origen y en destino. Antes se diseñan las reglas y su orden."
+        },
+        {
+          "title": "Tipos de transformación (1)",
+          "body": "- Seleccionar **columnas** o **registros** concretos.\n- **Transponer** filas en columnas o al revés.\n- Eliminar **duplicados**.\n- Deducir valores que **faltan** a partir del resto.\n- **Ordenar** si acelera el uso en destino.\n- **Traducir** codificaciones (de «Válido» a 1)."
+        },
+        {
+          "title": "Tipos de transformación (2)",
+          "body": "- Crear valores **derivados** (`area = lado1 * lado2`).\n- **Dividir** un atributo en varios (una fecha en año, mes y día).\n- **Unificar** datos de distintas fuentes.\n- Calcular **agregados** (sumas, medias).\n- Comprobar **claves externas** y quizá **desnormalizar**."
+        },
+        {
+          "title": "Cargar",
+          "body": "Es **con diferencia la más sencilla**: los datos ya están en el formato deseado y el destino es **propio**, elegido según las necesidades. Destinos posibles: **almacenes OLAP**, **ficheros planos**, **sistemas OLTP** (migrar de un ERP a otro) y **HDFS o Amazon S3**."
+        },
+        {
+          "title": "Datos nuevos y viejos",
+          "body": "Hay que decidir cómo interactúan los datos nuevos con los ya almacenados:\n- Cargar **todo cada vez**, borrando antes lo antiguo.\n- Cargar **solo datos nuevos** que no afectan a los existentes.\n- Carga **incremental**, que puede **actualizar** los ya cargados.\n\nDepende del uso y de la **gobernanza de datos**."
+        },
+        {
+          "title": "Histórico",
+          "body": "El destino puede guardar un **registro histórico** de los estados de cada dato. Tras actualizar verás la última versión, pero podrás consultar **qué valores tuvo, cuándo y con qué procedencia** (usuario, fuente o proceso). Es muy útil para **auditar**."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud03-l05",
+      "kind": "practice",
+      "title": "Fases de ETL",
+      "section": "1.1. Fases de ETL",
+      "questionIds": [
+        "sbd-ud03-q008",
+        "sbd-ud03-q009",
+        "sbd-ud03-q010",
+        "sbd-ud03-q011",
+        "sbd-ud03-q012",
+        "sbd-ud03-q013",
+        "sbd-ud03-q014",
+        "sbd-ud03-q015",
+        "sbd-ud03-q016",
+        "sbd-ud03-q017",
+        "sbd-ud03-q018",
+        "sbd-ud03-q069"
+      ]
+    },
+    {
+      "id": "sbd-ud03-l06",
+      "kind": "read",
+      "title": "Herramientas ETL: Sqoop y Flume",
+      "section": "1.2. Herramientas (Sqoop y Flume)",
+      "cards": [
+        {
+          "title": "Dos herramientas",
+          "body": "- **Apache Sqoop** (SQL-to-Hadoop): línea de comandos para obtener datos de **bases de datos relacionales**.\n- **Apache Flume**: software distribuido para obtener datos en **streaming** de fuentes **no estructuradas o semiestructuradas**.\n\nAmbas son del **ecosistema Hadoop**, nacieron para enviar a **HDFS** y hoy también funcionan con **Amazon S3**."
+        },
+        {
+          "title": "Sqoop",
+          "body": "Ideal para bases de datos como **Oracle, SQL Server, MySQL, Teradata o Postgres**. Se conecta a cualquiera con **conectividad JDBC**. Aunque no era la idea inicial, también llega a bases **NoSQL** como **MongoDB o Cassandra**."
+        },
+        {
+          "title": "Características de Sqoop",
+          "body": "- Importaciones **en masa (bulk)**: tablas sueltas o bases de datos completas.\n- **Paraleliza** la transferencia para leer rápido.\n- Tiene mecanismos para **no sobrecargar las fuentes**.\n- Mapea hacia **HBase o Hive**.\n- **Línea de comandos** y acceso programático por **JDBC**."
+        },
+        {
+          "title": "Flume",
+          "body": "Pensado al principio para llevar **ficheros de log** (por ejemplo de servidores web) a HDFS. Hoy conecta con muchas fuentes, sobre todo en **streaming y basadas en eventos**. Su arquitectura encamina flujos de datos mediante **3 tipos de componentes: Source, Channel y Sink**."
+        },
+        {
+          "title": "Características de Flume",
+          "body": "- Basado en **eventos**, adaptado al streaming.\n- Varios **canales de entrada a la vez**.\n- Permite crear **topologías** para tratar los flujos.\n- **Alto ancho de banda y baja latencia**.\n- **Tolerante a fallos**, con mecanismos de recuperación.\n- Escala de forma **casi lineal** añadiendo componentes."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud03-l07",
+      "kind": "practice",
+      "title": "Sqoop y Flume",
+      "section": "1.2. Herramientas",
+      "questionIds": [
+        "sbd-ud03-q019",
+        "sbd-ud03-q020",
+        "sbd-ud03-q021",
+        "sbd-ud03-q022",
+        "sbd-ud03-q023",
+        "sbd-ud03-q024",
+        "sbd-ud03-q025"
+      ]
+    },
+    {
+      "id": "sbd-ud03-l08",
+      "kind": "read",
+      "title": "Integración de datos",
+      "section": "2 y 2.1. Integración de datos y técnicas",
+      "cards": [
+        {
+          "title": "Qué busca",
+          "body": "El proceso de **ETL** lleva datos de un origen a un destino. La **integración de datos** busca dar una **visión unificada** a los usuarios o procesos que los usan, y **no solo copiando**. Es útil cuando hay varias bases de datos en producción que no se pueden parar para unificarlas."
+        },
+        {
+          "title": "Base de datos virtual",
+          "body": "Se diseña una **base de datos virtual** con un **esquema mediado**: el que define **cómo queremos ver los datos**. Al hacer una consulta, el sistema usa **envoltorios de intermediación (wrappers)** para acceder a las bases de datos de origen, donde residen realmente los datos."
+        },
+        {
+          "title": "Técnicas (1)",
+          "body": "Ordenadas de menos a más automatizadas:\n- **Manual**: los usuarios acceden directamente a los orígenes y **no hay visión unificada**.\n- **Basada en aplicación**: una aplicación hace la integración y da resultados según su interfaz o capacidades de volcado."
+        },
+        {
+          "title": "Técnicas (2)",
+          "body": "- **Basada en middleware**: la lógica está en una capa intermedia que facilita datos con alguna transformación. Las aplicaciones **aún participan** (por ejemplo, fundiendo datos de varios middleware).\n- **Virtual** (acceso uniforme a los datos): deja los datos en el origen y da una vista unificada mediante wrappers."
+        },
+        {
+          "title": "Ventajas e inconvenientes de la virtual",
+          "body": "- **Ventaja**: **no hay latencia** en la vista cuando un dato cambia en el origen.\n- **Inconveniente**: **carga los orígenes** en cada consulta.\n- **Inconveniente**: se **pierde la gestión de histórico o versiones**, porque no hay almacenamiento propio."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud03-l09",
+      "kind": "practice",
+      "title": "Integración de datos",
+      "section": "2 y 2.1. Integración de datos",
+      "questionIds": [
+        "sbd-ud03-q026",
+        "sbd-ud03-q027",
+        "sbd-ud03-q028",
+        "sbd-ud03-q029",
+        "sbd-ud03-q030",
+        "sbd-ud03-q031",
+        "sbd-ud03-q032",
+        "sbd-ud03-q033"
+      ]
+    },
+    {
+      "id": "sbd-ud03-l10",
+      "kind": "read",
+      "title": "Definiciones del RGPD",
+      "section": "3 y 3.1. Normativa y definiciones",
+      "cards": [
+        {
+          "title": "Normativa",
+          "body": "El **artículo 18 de la Constitución de 1978** ya recogía derechos de honor e intimidad y limitaba el uso de la informática. El **RGPD** se publicó el **16 de mayo de 2016** y se aplica desde el **25 de mayo de 2018**. Sustituyó a la **LOPD de 1999**, que se cambió en 2018 por la **LOPD-GDD**, acorde con el RGPD."
+        },
+        {
+          "title": "Datos e interesado",
+          "body": "- **Datos personales**: información sobre una persona física **identificada o identificable**. Se identifica directa o indirectamente, por ejemplo con un nombre, un número, datos de localización o un identificador online (**art. 4.1**).\n- **Interesado**: esa persona física, la **dueña de los datos**."
+        },
+        {
+          "title": "Responsable y encargado",
+          "body": "- **Responsable del tratamiento (controller)**: determina los **fines y medios** del tratamiento (**art. 4.7**).\n- **Encargado del tratamiento (processor)**: trata los datos **por cuenta del responsable** (**art. 4.8**)."
+        },
+        {
+          "title": "Destinatario y tercero",
+          "body": "- **Destinatario**: a quien se **comunican** datos personales, **sea o no un tercero** (**art. 4.9**).\n- **Tercero**: distinto del interesado, del responsable, del encargado y de las personas autorizadas bajo la autoridad directa de estos (**art. 4.10**)."
+        },
+        {
+          "title": "Tratamiento y perfiles",
+          "body": "- **Tratamiento**: **cualquier operación** sobre datos personales, automatizada o no: recogida, conservación, consulta, comunicación, supresión… (**art. 4.2**).\n- **Elaboración de perfiles**: tratamiento **automatizado** para evaluar o predecir aspectos personales, como rendimiento, salud o ubicación (**art. 4.4**)."
+        },
+        {
+          "title": "Consentimiento y DPO",
+          "body": "- **Consentimiento**: manifestación de voluntad **libre, específica, informada e inequívoca** (**art. 4.11**).\n- **Delegado de protección de datos (DPO)**: pieza clave del RGPD y **garante del cumplimiento** en las organizaciones, sin sustituir a las autoridades de control."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud03-l11",
+      "kind": "practice",
+      "title": "Definiciones del RGPD",
+      "section": "3 y 3.1. Normativa y definiciones",
+      "questionIds": [
+        "sbd-ud03-q034",
+        "sbd-ud03-q035",
+        "sbd-ud03-q036",
+        "sbd-ud03-q037",
+        "sbd-ud03-q038",
+        "sbd-ud03-q039",
+        "sbd-ud03-q040",
+        "sbd-ud03-q041"
+      ]
+    },
+    {
+      "id": "sbd-ud03-l12",
+      "kind": "read",
+      "title": "Ámbito, bases legales y derechos",
+      "section": "3.2 y 3.3. Ámbito de aplicación, bases legales y derechos",
+      "cards": [
+        {
+          "title": "Ámbito del RGPD",
+          "body": "Se aplica al **tratamiento automatizado** de datos personales que forman parte de un fichero o sistema (arts. 2 y 3).\n- **Subjetivo**: a **responsables y encargados**, sin limitarse a ciertas áreas.\n- **Territorial**: si están **establecidos en la UE**, o si los interesados están en la UE y se les ofrecen bienes o servicios o se controla su comportamiento."
+        },
+        {
+          "title": "Bases legales",
+          "body": "En los **artículos 6 al 8**. La condición básica es el **consentimiento** del interesado, y el responsable debe poder **demostrar** que se dio libremente. Se puede tratar **sin consentimiento** para: ejecutar o negociar un **contrato**, cumplir una **obligación legal**, proteger **intereses vitales**, una misión de **interés público** o un **interés legítimo**."
+        },
+        {
+          "title": "Interés legítimo",
+          "body": "Se admite, por ejemplo, para **prevenir fraude** o por **seguridad de la red o de la información**. El responsable debe **informar al interesado** de que trata sus datos con esa base. Siempre está sujeto a los **derechos y libertades fundamentales**."
+        },
+        {
+          "title": "Derechos (1)",
+          "body": "Se mantienen los **derechos ARCO** (**a**cceso, **r**ectificación, **c**ancelación y **o**posición), en versión más completa.\n- **Acceso**: obtener copias de tus datos y detalles del tratamiento.\n- **Rectificación**: exigirla sin dilaciones y completar datos incompletos.\n- **Olvido**: que se supriman tus datos."
+        },
+        {
+          "title": "Derechos (2)",
+          "body": "- **Limitación**: impedir tratamientos adicionales.\n- **Portabilidad**: recibir tus datos en un formato de **uso común y lectura mecánica** para pasarlos a otro responsable.\n- **Notificación**: que te avisen de rectificaciones, supresiones y limitaciones, salvo que sea imposible o exija un esfuerzo desproporcionado."
+        },
+        {
+          "title": "Transparencia",
+          "body": "El responsable debe informar al interesado de, entre otras cosas: su **identidad y contacto**, la del **DPO**, las **finalidades y bases legales**, las **transferencias internacionales**, el **período de retención**, el **derecho a reclamar ante una autoridad de control** y las **consecuencias de no dar los datos**."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud03-l13",
+      "kind": "practice",
+      "title": "Ámbito, bases legales y derechos",
+      "section": "3.2 y 3.3. Ámbito, bases legales y derechos",
+      "questionIds": [
+        "sbd-ud03-q042",
+        "sbd-ud03-q043",
+        "sbd-ud03-q044",
+        "sbd-ud03-q045",
+        "sbd-ud03-q046",
+        "sbd-ud03-q047",
+        "sbd-ud03-q048",
+        "sbd-ud03-q049"
+      ]
+    },
+    {
+      "id": "sbd-ud03-l14",
+      "kind": "read",
+      "title": "Gobierno, encargados y seguridad",
+      "section": "3.4 a 3.7. Gobierno, encargados, seguridad y otros aspectos",
+      "cards": [
+        {
+          "title": "Rendición de cuentas",
+          "body": "Los responsables deben **garantizar el cumplimiento** y **poder demostrarlo**. También deben aplicar la protección de datos **por diseño (privacy by design)** y **por defecto (privacy by default)**, con políticas, códigos de conducta y mecanismos de certificación."
+        },
+        {
+          "title": "Técnicas",
+          "body": "- **Seudonimización**: que no se pueda reconocer a una persona **sin información adicional**.\n- **Minimización**: tratar **solo los datos necesarios** para la finalidad.\n\nAntes de empezar, hay que hacer una **evaluación de impacto** si hay riesgos importantes para los derechos de los interesados."
+        },
+        {
+          "title": "DPO y registros",
+          "body": "Hay que **designar un DPO** si el responsable es una **autoridad u organismo público**, si hace **observación habitual y sistemática a gran escala** (Big Data) o si trata **datos sensibles a gran escala**. También hay que **mantener registros** de las actividades de tratamiento."
+        },
+        {
+          "title": "Encargados del tratamiento",
+          "body": "Hace falta un **contrato escrito** y que el encargado ofrezca **garantías**. El encargado solo trata datos **según las instrucciones del responsable**, asegura la **confidencialidad** de su personal y aplica medidas de seguridad. **Subcontratar** exige **autorización previa y por escrito** del responsable, y el subencargado asume las **mismas obligaciones**."
+        },
+        {
+          "title": "Seguridad y brechas",
+          "body": "Las medidas incluyen **seudonimización**, **cifrado**, **capacidad de restaurar los datos rápido** y **procesos de verificación y evaluación**. Ante una violación de seguridad, el responsable avisa a la **autoridad de control** si es posible **en 72 horas**, y a los **interesados** si hay **alto riesgo**. El encargado avisa al responsable **siempre y sin dilación**."
+        },
+        {
+          "title": "Lo que no se cubre",
+          "body": "Los apuntes remiten al texto del RGPD y la LOPD-GDD para ir más allá. No se tratan:\n- **Arts. 40 a 43**: códigos de conducta y certificaciones.\n- **Arts. 44 a 50**: transferencias internacionales.\n- **Arts. 51 a 76**: supervisión por las autoridades.\n- **Arts. 77 a 84**: recursos, responsabilidades y sanciones."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud03-l15",
+      "kind": "practice",
+      "title": "Gobierno, encargados y seguridad en el RGPD",
+      "section": "3.4 a 3.7. Gobierno, encargados, seguridad y otros aspectos",
+      "questionIds": [
+        "sbd-ud03-q050",
+        "sbd-ud03-q051",
+        "sbd-ud03-q052",
+        "sbd-ud03-q053",
+        "sbd-ud03-q054",
+        "sbd-ud03-q055",
+        "sbd-ud03-q056",
+        "sbd-ud03-q057",
+        "sbd-ud03-q058"
+      ]
+    },
+    {
+      "id": "sbd-ud03-l16",
+      "kind": "read",
+      "title": "Gobierno de Datos",
+      "section": "4, 4.1 y 4.2. Gobierno de Datos, objetivos y marco de referencia",
+      "cards": [
+        {
+          "title": "Qué es",
+          "body": "Es el ejercicio de **control, autoridad y comunicación** sobre la gestión de los datos, para asegurar que es correcta según las **políticas y las mejores prácticas**. Cubre **todo el ciclo de vida del dato**, desde que se produce hasta que se elimina. Incluye **planificación, ejecución y seguimiento**."
+        },
+        {
+          "title": "Gestión frente a gobierno",
+          "body": "- **Gestión de Datos**: asegura que la organización **obtiene valor** de los datos.\n- **Gobierno de Datos**: **supervisa** la gestión y comprueba que es correcta (cómo se toman las decisiones y cómo se comportan personas y procesos).\n\nNo son equivalentes y una no está incluida en la otra."
+        },
+        {
+          "title": "Objetivos generales",
+          "body": "Facilitar que las organizaciones gestionen sus datos **como los activos que son**. Definir, implementar y comunicar **principios, políticas, procedimientos, métricas, herramientas y responsabilidades**. **Monitorizar y guiar** el cumplimiento de las políticas."
+        },
+        {
+          "title": "Objetivos por áreas",
+          "body": "- Gestión de **riesgos** ante incidentes.\n- **Seguridad** y **privacidad**.\n- Cumplimiento de **normativas**.\n- **Calidad** de los datos.\n- Correcta gestión de **metadatos**.\n- **Procesos eficaces**.\n- **Ciclo de vida** claro y controlado."
+        },
+        {
+          "title": "Marco de referencia (1)",
+          "body": "Actividades en las que está presente el gobierno:\n- **Modelado y diseño** de datos.\n- **Almacenamiento y operación**.\n- **Seguridad** de datos.\n- **Integración e interoperabilidad**.\n- **Gestión de documentos y contenido**, para documentar los datos a lo largo de su ciclo de vida."
+        },
+        {
+          "title": "Marco de referencia (2)",
+          "body": "- **Datos maestros y de referencia**: sobre las entidades del negocio (clientes, productos, empleados…) y para clasificar otros datos (códigos de país o ISO).\n- **Data Warehousing e Inteligencia de Negocio**.\n- **Metadatos**: modelo técnico y de negocio.\n- **Calidad de datos**: perfilado, políticas, guías y monitorización.\n- **Arquitectura de datos**."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud03-l17",
+      "kind": "read",
+      "title": "Roles del Gobierno de Datos",
+      "section": "4.3. Roles",
+      "cards": [
+        {
+          "title": "Chief Data Officer (CDO)",
+          "body": "**Perfil ejecutivo** con función **transversal** (negocio e IT). Con el consejo de gobierno **define la estrategia de datos** y cómo será su gestión. Es responsable del **modelo de datos**, y asesora y supervisa."
+        },
+        {
+          "title": "Oficina de Gobierno del Dato",
+          "body": "**Ayuda y asiste al CDO**: redacta políticas, propone medidas de mejora y calidad y se coordina con IT."
+        },
+        {
+          "title": "Data Owners",
+          "body": "**Perfil de negocio**. Son los **responsables de los departamentos** que usan o producen los datos y deben **definir los objetivos de calidad**. Suele haber **uno por dominio o departamento**."
+        },
+        {
+          "title": "Data Stewards",
+          "body": "**Perfil de negocio**. Son los responsables de **implementar las políticas y procesos** definidos e **identifican problemas y necesidades**. Suele haber **entre 1 y 3 por dominio**."
+        },
+        {
+          "title": "Data Custodians",
+          "body": "**Perfil IT**. **Atienden las peticiones de tecnología** de los propietarios de los datos y son el **punto de contacto del CDO con la tecnología**. Suele haber **uno por sistema**."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud03-l18",
+      "kind": "practice",
+      "title": "Gobierno de Datos y roles",
+      "section": "4. Gobierno de Datos, objetivos, marco de referencia y roles",
+      "questionIds": [
+        "sbd-ud03-q059",
+        "sbd-ud03-q060",
+        "sbd-ud03-q061",
+        "sbd-ud03-q062",
+        "sbd-ud03-q063",
+        "sbd-ud03-q064",
+        "sbd-ud03-q065",
+        "sbd-ud03-q066",
+        "sbd-ud03-q067",
+        "sbd-ud03-q068"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "sbd-ud03-q001",
+      "type": "choice",
+      "prompt": "¿Qué significan las siglas ETL?",
+      "options": [
+        "Evaluar, Transmitir, Limpiar",
+        "Extraer, Transformar, Cargar",
+        "Extraer, Traducir, Listar",
+        "Enviar, Transformar, Leer"
+      ],
+      "answer": 1,
+      "explanation": "ETL viene del inglés Extract, Transform, Load, que son las tres fases del proceso.",
+      "source": "SBD UD3, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q002",
+      "type": "choice",
+      "prompt": "Una empresa lanza informes pesados contra las tablas de su ERP y los clientes notan lentitud. ¿Qué solución se plantea?",
+      "options": [
+        "Añadir más tablas relacionales al propio ERP",
+        "Pedir a los clientes que usen el ERP por la noche",
+        "Copiar el ERP entero en cada informe que se pida",
+        "Montar un almacén de datos independiente con ETL"
+      ],
+      "answer": 3,
+      "explanation": "El almacén de datos funciona aparte del ERP y está diseñado para analítica, así que la parte transaccional no se resiente.",
+      "source": "SBD UD3, apartado 1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q003",
+      "type": "truefalse",
+      "prompt": "ETL e integración de datos son el mismo proceso con distinto nombre.",
+      "answer": false,
+      "explanation": "Son distintos: ETL copia los datos (modificados) a un destino y la integración busca dar una visión unificada, idealmente sin copiarlos.",
+      "source": "SBD UD3, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q004",
+      "type": "choice",
+      "prompt": "¿Qué ocurre con los datos en una integración de datos, en su uso ideal?",
+      "options": [
+        "Siguen residiendo en las fuentes originales, sin copia",
+        "Se copian siempre a un almacén de datos central",
+        "Se transforman y se cargan en HDFS",
+        "Se borran de las fuentes tras unificarlos"
+      ],
+      "answer": 0,
+      "explanation": "En la integración ideal no se hace ninguna copia. Producir una copia modificada es lo propio de ETL.",
+      "source": "SBD UD3, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q005",
+      "type": "truefalse",
+      "prompt": "Un proceso ETL puede usarse para migrar los datos de un ERP preexistente a uno nuevo.",
+      "answer": true,
+      "explanation": "Las fuentes pueden ser históricas y el destino puede ser un sistema OLTP, como un ERP nuevo.",
+      "source": "SBD UD3, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q006",
+      "type": "choice",
+      "prompt": "¿Cuál es un destino típico de ETL en un entorno Big Data?",
+      "options": [
+        "Una hoja de cálculo compartida por los analistas",
+        "El ERP que genera los datos transaccionales",
+        "Un sistema de ficheros distribuido como HDFS o Amazon S3",
+        "La memoria caché del navegador del usuario"
+      ],
+      "answer": 2,
+      "explanation": "En Big Data es muy común cargar en un sistema de ficheros distribuido. Los almacenes de datos eran el destino histórico.",
+      "source": "SBD UD3, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q007",
+      "type": "choice",
+      "prompt": "¿Para qué se usaban históricamente los almacenes de datos como destino de ETL?",
+      "options": [
+        "Para uso OLTP, descargando a los sistemas OLAP de la carga analítica",
+        "Para sustituir a las fuentes transaccionales de datos",
+        "Para uso OLAP, descargando a los sistemas OLTP de la carga analítica",
+        "Para guardar solo ficheros de texto plano sin transformar"
+      ],
+      "answer": 2,
+      "explanation": "Se hace la analítica (OLAP) sobre una instantánea de los datos, ya en un formato preparado, y los sistemas OLTP no soportan esa carga.",
+      "source": "SBD UD3, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q008",
+      "type": "order",
+      "prompt": "Ordena el flujo de un proceso ETL.",
+      "steps": [
+        "Acceder a las fuentes de datos",
+        "Chequear los datos y aceptar o rechazar",
+        "Aplicar las reglas de transformación",
+        "Cargar los datos en el destino final"
+      ],
+      "explanation": "Primero se extrae (acceso y chequeo), después se transforma con las reglas diseñadas y al final se carga en el destino.",
+      "source": "SBD UD3, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q009",
+      "type": "choice",
+      "prompt": "¿En qué fase de ETL se hace el primer chequeo para dar los datos por válidos o rechazarlos?",
+      "options": [
+        "Extraer",
+        "Transformar",
+        "Cargar",
+        "En ninguna, la validación es posterior al proceso"
+      ],
+      "answer": 0,
+      "explanation": "La extracción incluye el acceso a las fuentes y una primera validación. La transformación asegura después que solo llegan datos válidos y en el formato deseado.",
+      "source": "SBD UD3, apartado 1.1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q010",
+      "type": "truefalse",
+      "prompt": "La fase de carga es la que más esfuerzo humano requiere en un proceso ETL.",
+      "answer": false,
+      "explanation": "La que más esfuerzo requiere es la transformación. La carga es la más sencilla porque los datos ya están en el formato deseado y el destino es propio.",
+      "source": "SBD UD3, apartado 1.1.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q011",
+      "type": "choice",
+      "prompt": "¿Por qué la fase de transformación suele ser la que más esfuerzo humano requiere?",
+      "options": [
+        "Porque hay que conectar con muchos protocolos y formatos distintos",
+        "Porque el almacén de destino es ajeno y poco conocido por el equipo",
+        "Porque los datos se copian a mano entre sistemas distintos y lentos",
+        "Porque hay que entender el significado de los datos en origen y en destino"
+      ],
+      "answer": 3,
+      "explanation": "Se necesita entender a la perfección qué significan los datos en las fuentes y qué deben significar en destino. Los protocolos son una dificultad de la extracción.",
+      "source": "SBD UD3, apartado 1.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q012",
+      "type": "choice",
+      "prompt": "¿Cuál de estas tareas es una transformación y no pertenece a otra fase?",
+      "options": [
+        "Conectar con los logs de un servidor web",
+        "Dividir una fecha en año, mes y día",
+        "Aceptar o rechazar los datos de entrada",
+        "Escribir los datos en el destino final"
+      ],
+      "answer": 1,
+      "explanation": "Dividir un atributo en varios es una transformación. Conectar con fuentes y validar es extraer, y escribir en el destino es cargar.",
+      "source": "SBD UD3, apartado 1.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q013",
+      "type": "choice",
+      "prompt": "En una regla de ETL se calcula `area = lado1 * lado2`. ¿Qué tipo de transformación es?",
+      "options": [
+        "Transponer filas en columnas",
+        "Crear un valor derivado de otros",
+        "Calcular un dato agregado",
+        "Eliminar datos duplicados"
+      ],
+      "answer": 1,
+      "explanation": "Es un valor nuevo calculado a partir de otros dos atributos. Un agregado sería una suma o una media sobre varios registros.",
+      "source": "SBD UD3, apartado 1.1.2",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q014",
+      "type": "choice",
+      "prompt": "La herramienta ETL no soporta el protocolo en el que una fuente entrega sus datos. ¿Qué opción recogen los apuntes?",
+      "options": [
+        "Cargar los datos directamente sin extraerlos antes",
+        "Descartar la fuente y no usar sus datos",
+        "Programar un conector que lea esa fuente",
+        "Transformar los datos antes de haberlos obtenido"
+      ],
+      "answer": 2,
+      "explanation": "Si la herramienta no es compatible, se programa un intermediario o conector, o se consigue que el origen deje los datos en un formato accesible.",
+      "source": "SBD UD3, apartado 1.1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q015",
+      "type": "choice",
+      "prompt": "Extraer en tiempo real ralentiza el sistema transaccional de origen. ¿Qué es lo más adecuado?",
+      "options": [
+        "Permitir un desfase y extraer cuando esté menos ocupado",
+        "Extraer siempre en tiempo real y aceptar la lentitud",
+        "Parar el sistema transaccional durante las extracciones",
+        "Extraer solo por la mañana, que es cuando hay más actividad"
+      ],
+      "answer": 0,
+      "explanation": "La extracción no debe afectar al sistema de origen. Si hace falta, se extrae en horas de poca carga, por ejemplo de noche.",
+      "source": "SBD UD3, apartado 1.1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q016",
+      "type": "truefalse",
+      "prompt": "La fase de carga es sencilla porque el almacén de destino es propio y se ha escogido según las necesidades.",
+      "answer": true,
+      "explanation": "A diferencia de las fuentes en la extracción, el destino es propio y no da problemas de conexión.",
+      "source": "SBD UD3, apartado 1.1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q017",
+      "type": "choice",
+      "prompt": "¿Qué estrategia de carga puede implicar actualizar datos que ya están cargados?",
+      "options": [
+        "Cargar solo datos nuevos que no afectan a los existentes",
+        "Cargar los datos completos tras borrar los antiguos",
+        "Ninguna, la carga nunca modifica datos existentes",
+        "Cargar los datos de forma incremental"
+      ],
+      "answer": 3,
+      "explanation": "La carga incremental puede actualizar lo ya cargado. Cargar solo datos nuevos no los afecta y la carga completa borra los antiguos.",
+      "source": "SBD UD3, apartado 1.1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q018",
+      "type": "choice",
+      "prompt": "Un destino de ETL guarda el histórico de estados de cada dato. ¿Qué permite eso?",
+      "options": [
+        "Que el dato no pueda actualizarse nunca más",
+        "Saber qué valores tuvo el dato, cuándo y con qué procedencia",
+        "Que la extracción sea más rápida en la siguiente carga",
+        "Que los duplicados se eliminen de forma automática"
+      ],
+      "answer": 1,
+      "explanation": "Tras actualizar se ve la última versión, pero se puede consultar el histórico con fecha, hora y procedencia, lo que ayuda a auditar.",
+      "source": "SBD UD3, apartado 1.1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q019",
+      "type": "match",
+      "prompt": "Relaciona cada elemento con su descripción.",
+      "pairs": [
+        [
+          "Apache Sqoop",
+          "Obtiene datos de bases de datos relacionales"
+        ],
+        [
+          "Apache Flume",
+          "Adquiere flujos de datos en streaming"
+        ],
+        [
+          "Source, Channel y Sink",
+          "Componentes de la arquitectura de Flume"
+        ],
+        [
+          "JDBC",
+          "Conectividad que permite a Sqoop acceder a una base de datos"
+        ]
+      ],
+      "explanation": "Sqoop trabaja con bases relacionales por JDBC. Flume encamina flujos con sus tres tipos de componentes.",
+      "source": "SBD UD3, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q020",
+      "type": "choice",
+      "prompt": "¿De dónde viene el nombre Sqoop?",
+      "options": [
+        "De Storage-to-HDFS",
+        "De Stream-Queue-Operation",
+        "De Source-to-Pipeline",
+        "De SQL-to-Hadoop"
+      ],
+      "answer": 3,
+      "explanation": "Sqoop significa SQL-to-Hadoop: pasa datos de bases de datos relacionales a Hadoop.",
+      "source": "SBD UD3, apartado 1.2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q021",
+      "type": "truefalse",
+      "prompt": "Sqoop puede conectarse con cualquier base de datos que tenga conectividad JDBC.",
+      "answer": true,
+      "explanation": "Por eso encaja con Oracle, SQL Server, MySQL, Teradata, Postgres y similares.",
+      "source": "SBD UD3, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q022",
+      "type": "choice",
+      "prompt": "Hay que llevar a HDFS los logs de un servidor web que se generan continuamente. ¿Qué herramienta encaja mejor?",
+      "options": [
+        "Apache Flume",
+        "Apache Sqoop",
+        "Una base de datos relacional",
+        "Ninguna, los logs no se pueden llevar a HDFS"
+      ],
+      "answer": 0,
+      "explanation": "Flume se diseñó para encaminar ficheros de log y flujos en streaming. Sqoop obtiene datos de bases relacionales.",
+      "source": "SBD UD3, apartado 1.2.2",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q023",
+      "type": "truefalse",
+      "prompt": "Apache Flume basa su arquitectura en los componentes Source, Channel y Sink.",
+      "answer": true,
+      "explanation": "Flume encamina los flujos de datos a través de esos tres tipos de componentes.",
+      "source": "SBD UD3, apartado 1.2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q024",
+      "type": "choice",
+      "prompt": "¿Qué hace Sqoop para conseguir un alto rendimiento de lectura desde las fuentes?",
+      "options": [
+        "Convierte las tablas a ficheros de log",
+        "Trabaja siempre en tiempo real y por eventos",
+        "Paraleliza la transferencia de datos",
+        "Copia solo una tabla cada vez"
+      ],
+      "answer": 2,
+      "explanation": "La paralelización da alto rendimiento de lectura y buen uso del sistema. Trabajar por eventos es propio de Flume.",
+      "source": "SBD UD3, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q025",
+      "type": "truefalse",
+      "prompt": "Sqoop y Flume solo pueden enviar datos a HDFS.",
+      "answer": false,
+      "explanation": "Nacieron para HDFS, pero hoy son compatibles con otros almacenamientos distribuidos, como Amazon S3.",
+      "source": "SBD UD3, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q026",
+      "type": "choice",
+      "prompt": "¿Qué busca el proceso de integración de datos?",
+      "options": [
+        "Copiar los datos modificados a un almacén de destino",
+        "Ser un paso previo obligatorio dentro de ETL",
+        "Dar una visión unificada de los datos a quien los use",
+        "Sustituir las bases de datos de origen por una nueva"
+      ],
+      "answer": 2,
+      "explanation": "La integración da una vista unificada y no tiene por qué copiar. Existe de forma independiente a ETL.",
+      "source": "SBD UD3, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q027",
+      "type": "truefalse",
+      "prompt": "En la integración virtual los datos se copian a un almacenamiento propio.",
+      "answer": false,
+      "explanation": "Los datos se quedan en los orígenes y se accede a ellos con wrappers. Por eso no hay almacenamiento propio.",
+      "source": "SBD UD3, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q028",
+      "type": "choice",
+      "prompt": "En una integración de datos, ¿qué son los wrappers?",
+      "options": [
+        "Intermediarios que acceden a los orígenes en cada consulta",
+        "Copias de seguridad periódicas de la base de datos virtual",
+        "Reglas que transforman los datos durante la fase de carga",
+        "Esquemas que definen cómo queremos ver los datos"
+      ],
+      "answer": 0,
+      "explanation": "Los wrappers hacen de intermediarios con los orígenes. El esquema mediado es el que define cómo se ven los datos.",
+      "source": "SBD UD3, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q029",
+      "type": "choice",
+      "prompt": "¿Qué define el esquema mediado de una base de datos virtual?",
+      "options": [
+        "Dónde se almacenan físicamente las copias",
+        "Qué fuentes quedan excluidas de la consulta",
+        "Cuándo se ejecuta la carga nocturna",
+        "Cómo queremos ver los datos"
+      ],
+      "answer": 3,
+      "explanation": "La base de datos virtual es solo una construcción conceptual y su esquema mediado marca la vista que se ofrece.",
+      "source": "SBD UD3, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q030",
+      "type": "choice",
+      "prompt": "¿Cuál es una ventaja de la integración virtual?",
+      "options": [
+        "Permite gestionar el histórico y las versiones de los datos",
+        "No hay latencia en la vista cuando un dato cambia en el origen",
+        "Descarga a los orígenes de las consultas de los usuarios",
+        "Guarda una copia propia de todos los datos integrados"
+      ],
+      "answer": 1,
+      "explanation": "Al consultar siempre los orígenes, la vista está al día. A cambio, los carga y no guarda histórico.",
+      "source": "SBD UD3, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q031",
+      "type": "choice",
+      "prompt": "Una integración virtual consulta los orígenes cada vez. ¿Qué inconveniente tiene eso?",
+      "options": [
+        "Los datos llegan siempre con retraso a la vista",
+        "Carga los orígenes con cada consulta",
+        "Obliga a parar los orígenes mientras se integra",
+        "Exige cargar los datos en HDFS previamente"
+      ],
+      "answer": 1,
+      "explanation": "Es uno de los dos inconvenientes citados, junto con la pérdida de gestión de histórico.",
+      "source": "SBD UD3, apartado 2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q032",
+      "type": "match",
+      "prompt": "Relaciona cada técnica de integración con su rasgo.",
+      "pairs": [
+        [
+          "Manual",
+          "No existe visión unificada de los datos"
+        ],
+        [
+          "Basada en aplicación",
+          "Una aplicación hace toda la integración"
+        ],
+        [
+          "Basada en middleware",
+          "La lógica está en una capa intermedia"
+        ],
+        [
+          "Virtual",
+          "Los datos se quedan en el origen con vista unificada"
+        ]
+      ],
+      "explanation": "Cada técnica automatiza más que la anterior. La virtual es la única que da acceso uniforme sin mover los datos.",
+      "source": "SBD UD3, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q033",
+      "type": "order",
+      "prompt": "Ordena las técnicas de integración de menos a más automatizada.",
+      "steps": [
+        "Integración manual",
+        "Integración basada en aplicación",
+        "Integración basada en middleware",
+        "Integración virtual"
+      ],
+      "explanation": "En el listado de los apuntes se automatiza más cuanto más abajo: manual, aplicación, middleware y virtual.",
+      "source": "SBD UD3, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q034",
+      "type": "choice",
+      "prompt": "Según el RGPD, ¿qué es el interesado?",
+      "options": [
+        "La empresa que decide para qué se usan los datos",
+        "El organismo que trata datos por cuenta de otro",
+        "Persona física identificable cuyos datos se tratan",
+        "La autoridad que supervisa el cumplimiento de la norma"
+      ],
+      "answer": 2,
+      "explanation": "El interesado es el titular de los datos, la persona física a la que se refieren (art. 4.1).",
+      "source": "SBD UD3, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q035",
+      "type": "choice",
+      "prompt": "Una gestoría trata las nóminas de una empresa por cuenta de esta, que decide para qué se usan. ¿Quién es el encargado del tratamiento?",
+      "options": [
+        "La gestoría",
+        "La empresa",
+        "Cada trabajador",
+        "El delegado de protección de datos"
+      ],
+      "answer": 0,
+      "explanation": "El encargado trata los datos por cuenta del responsable. La empresa, que fija fines y medios, es la responsable.",
+      "source": "SBD UD3, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q036",
+      "type": "truefalse",
+      "prompt": "El destinatario es siempre un tercero ajeno al responsable.",
+      "answer": false,
+      "explanation": "El destinatario es a quien se comunican datos, se trate o no de un tercero.",
+      "source": "SBD UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q037",
+      "type": "choice",
+      "prompt": "¿Qué es la elaboración de perfiles?",
+      "options": [
+        "La lista de personas autorizadas para tratar los datos",
+        "El registro de las actividades de tratamiento",
+        "La ficha del interesado con sus datos de contacto",
+        "Tratamiento automatizado para evaluar aspectos personales"
+      ],
+      "answer": 3,
+      "explanation": "Consiste en usar datos personales para evaluar o predecir cosas como rendimiento, situación económica, salud o preferencias (art. 4.4).",
+      "source": "SBD UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q038",
+      "type": "match",
+      "prompt": "Relaciona cada concepto del RGPD con su definición.",
+      "pairs": [
+        [
+          "Interesado",
+          "Persona física identificada o identificable"
+        ],
+        [
+          "Responsable",
+          "Determina los fines y medios del tratamiento"
+        ],
+        [
+          "Encargado",
+          "Trata datos por cuenta del responsable"
+        ],
+        [
+          "Consentimiento",
+          "Voluntad libre, específica, informada e inequívoca"
+        ]
+      ],
+      "explanation": "Son definiciones del artículo 4 del RGPD. Conviene no mezclar al responsable con el encargado.",
+      "source": "SBD UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q039",
+      "type": "choice",
+      "prompt": "¿Cómo debe ser el consentimiento del interesado según el RGPD?",
+      "options": [
+        "Verbal, general, informado y revocable",
+        "Libre, específico, informado e inequívoco",
+        "Libre, tácito, informado y permanente",
+        "Escrito, específico, anónimo e irrevocable"
+      ],
+      "answer": 1,
+      "explanation": "Es una manifestación de voluntad libre, específica, informada e inequívoca, mediante declaración o clara acción afirmativa.",
+      "source": "SBD UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q040",
+      "type": "choice",
+      "prompt": "¿Cuál es la función del delegado de protección de datos (DPO)?",
+      "options": [
+        "Decidir los fines y medios de todos los tratamientos de la entidad",
+        "Tratar los datos personales por cuenta del responsable de la entidad",
+        "Sustituir a las autoridades de control en sus funciones de supervisión",
+        "Velar por el cumplimiento sin sustituir a las autoridades de control"
+      ],
+      "answer": 3,
+      "explanation": "El DPO es un garante del cumplimiento dentro de la organización, pero no reemplaza a las autoridades de control.",
+      "source": "SBD UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q041",
+      "type": "truefalse",
+      "prompt": "Un nombre o un identificador online pueden bastar para considerar identificable a una persona.",
+      "answer": true,
+      "explanation": "La persona es identificable si su identidad puede determinarse directa o indirectamente, por ejemplo con esos identificadores.",
+      "source": "SBD UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q042",
+      "type": "choice",
+      "prompt": "¿Cuál es la condición básica para poder tratar datos personales?",
+      "options": [
+        "Que el interesado dé su consentimiento",
+        "Que el tratamiento sea gratuito para el interesado",
+        "Que los datos se guarden en un servidor de la UE",
+        "Que el responsable tenga un delegado de protección de datos"
+      ],
+      "answer": 0,
+      "explanation": "El consentimiento es la base general, y el responsable debe poder demostrar que se dio libremente. Hay excepciones, como el contrato o la obligación legal.",
+      "source": "SBD UD3, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q043",
+      "type": "truefalse",
+      "prompt": "El RGPD puede aplicarse a un responsable establecido fuera de la UE que ofrece servicios a interesados que están en la UE.",
+      "answer": true,
+      "explanation": "El ámbito territorial incluye a los interesados en la UE cuando el tratamiento se destina a ofrecerles bienes o servicios o a controlar su comportamiento.",
+      "source": "SBD UD3, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q044",
+      "type": "choice",
+      "prompt": "¿En cuál de estos casos se pueden tratar datos personales sin consentimiento explícito?",
+      "options": [
+        "Cuando el responsable considera que le resulta rentable",
+        "Cuando los datos ya circulan por internet",
+        "Cuando es necesario para cumplir una obligación legal",
+        "Cuando el interesado reside fuera de la UE"
+      ],
+      "answer": 2,
+      "explanation": "Las excepciones son contrato, obligación legal, intereses vitales, interés público e interés legítimo.",
+      "source": "SBD UD3, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q045",
+      "type": "choice",
+      "prompt": "Se tratan datos por interés legítimo para prevenir el fraude. ¿Qué debe hacer el responsable?",
+      "options": [
+        "Pedir el consentimiento por escrito de todos modos",
+        "Notificarlo a la autoridad de control en 72 horas",
+        "Informar al interesado de que se basa en ese interés",
+        "Nada, no tiene ninguna obligación de informar"
+      ],
+      "answer": 2,
+      "explanation": "En los casos de interés legítimo el responsable debe informar al interesado de que realiza el tratamiento con esa base.",
+      "source": "SBD UD3, apartado 3.2",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q046",
+      "type": "match",
+      "prompt": "Relaciona cada derecho con su descripción.",
+      "pairs": [
+        [
+          "Derecho de acceso",
+          "Obtener copias de tus datos"
+        ],
+        [
+          "Derecho al olvido",
+          "Que tus datos se supriman del sistema"
+        ],
+        [
+          "Derecho de limitación",
+          "Impedir tratamientos adicionales"
+        ],
+        [
+          "Derecho a la portabilidad",
+          "Recibir tus datos en formato de lectura mecánica"
+        ]
+      ],
+      "explanation": "Son derechos de los interesados recogidos en el RGPD.",
+      "source": "SBD UD3, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q047",
+      "type": "choice",
+      "prompt": "Una persona pide que se eliminen sus datos de un fichero. ¿Qué derecho ejerce?",
+      "options": [
+        "El derecho al olvido",
+        "El derecho de acceso",
+        "El derecho de limitación",
+        "El derecho a la notificación"
+      ],
+      "answer": 0,
+      "explanation": "El derecho al olvido es el derecho a que los datos personales se supriman del fichero o sistema.",
+      "source": "SBD UD3, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q048",
+      "type": "choice",
+      "prompt": "Una persona quiere llevar sus datos a otro responsable en un formato de uso común y lectura por máquina. ¿Qué derecho ejerce?",
+      "options": [
+        "El derecho de rectificación de datos",
+        "El derecho al olvido de los datos",
+        "El derecho de acceso a los datos",
+        "El derecho a la portabilidad"
+      ],
+      "answer": 3,
+      "explanation": "La portabilidad permite exigir los datos en un formato de uso común y lectura por equipos y máquinas para transmitirlos a otro responsable.",
+      "source": "SBD UD3, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q049",
+      "type": "truefalse",
+      "prompt": "Con el RGPD desaparecen los derechos ARCO.",
+      "answer": false,
+      "explanation": "Se mantienen, en una versión más completa, y el RGPD recoge además derechos como limitación, portabilidad y notificación.",
+      "source": "SBD UD3, apartado 3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q050",
+      "type": "choice",
+      "prompt": "¿Qué significa aplicar la protección de datos por diseño y por defecto?",
+      "options": [
+        "Que solo se aplica cuando el interesado lo solicita",
+        "Que se aplica desde el diseño y como configuración de partida",
+        "Que la protección depende del tipo de empresa",
+        "Que se delega por completo en el delegado de protección de datos"
+      ],
+      "answer": 1,
+      "explanation": "Son las obligaciones de privacy by design y privacy by default que el RGPD impone a los responsables.",
+      "source": "SBD UD3, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q051",
+      "type": "choice",
+      "prompt": "¿En qué consiste la minimización de datos?",
+      "options": [
+        "En comprimir los datos personales para que ocupen menos espacio",
+        "En tratar solo los datos necesarios para la finalidad",
+        "En borrar los datos pasado un año desde cada tratamiento",
+        "En separar la identidad de la persona del resto de sus datos"
+      ],
+      "answer": 1,
+      "explanation": "Minimizar es limitar el tratamiento a lo imprescindible. Separar la identidad es la seudonimización.",
+      "source": "SBD UD3, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q052",
+      "type": "choice",
+      "prompt": "¿Qué es la seudonimización de datos?",
+      "options": [
+        "Eliminar de forma definitiva los datos del interesado",
+        "Guardar los datos personales con codificación hexadecimal",
+        "Impedir reconocer a una persona sin información adicional",
+        "Ocultar solo las fechas de nacimiento de las personas"
+      ],
+      "answer": 2,
+      "explanation": "Los datos dejan de identificar a la persona por sí solos, pero se puede volver a ella con la información adicional.",
+      "source": "SBD UD3, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q053",
+      "type": "choice",
+      "prompt": "Una empresa de marketing observa de forma habitual y sistemática a millones de usuarios. ¿Qué obligación tiene?",
+      "options": [
+        "Designar un delegado de protección de datos",
+        "Pedir permiso a la autoridad de control cada mes",
+        "Subcontratar siempre el tratamiento de los datos",
+        "Ninguna, solo las autoridades públicas deben hacerlo"
+      ],
+      "answer": 0,
+      "explanation": "La observación habitual y sistemática a gran escala (Big Data) obliga a designar un DPO, igual que ser organismo público o tratar datos sensibles a gran escala.",
+      "source": "SBD UD3, apartado 3.4",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q054",
+      "type": "truefalse",
+      "prompt": "Un encargado puede subcontratar el tratamiento de datos sin avisar si el subcontratado firma un contrato.",
+      "answer": false,
+      "explanation": "Necesita autorización previa y por escrito del responsable, y el contrato con el subencargado debe dar las mismas obligaciones.",
+      "source": "SBD UD3, apartado 3.5",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q055",
+      "type": "choice",
+      "prompt": "¿En qué plazo debe notificar el responsable una violación de seguridad a la autoridad de control, cuando sea posible?",
+      "options": [
+        "En las 24 horas posteriores a detectarla",
+        "En los 30 días posteriores a detectarla",
+        "En el momento en que la solicite un interesado",
+        "En las 72 horas posteriores a detectarla"
+      ],
+      "answer": 3,
+      "explanation": "Se notifica sin dilación indebida y, si es posible, en 72 horas, salvo que sea improbable que suponga riesgo para los derechos y libertades.",
+      "source": "SBD UD3, apartado 3.6",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q056",
+      "type": "truefalse",
+      "prompt": "El encargado debe informar al responsable de las violaciones de seguridad sin dilación indebida y en todos los casos.",
+      "answer": true,
+      "explanation": "A diferencia del responsable, que puede no notificar si el riesgo es improbable, el encargado siempre informa al responsable.",
+      "source": "SBD UD3, apartado 3.6",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q057",
+      "type": "choice",
+      "prompt": "¿Cuál de estas es una medida de seguridad que debe incluir el tratamiento de datos personales?",
+      "options": [
+        "La compresión de los datos personales",
+        "El cifrado de los datos personales",
+        "El borrado semanal de los registros",
+        "El traslado de los datos a otro país"
+      ],
+      "answer": 1,
+      "explanation": "El RGPD cita seudonimización, cifrado, capacidad de restaurar datos con rapidez y procesos de verificación y evaluación.",
+      "source": "SBD UD3, apartado 3.6",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q058",
+      "type": "choice",
+      "prompt": "Si necesitas asegurarte de cumplir la legislación más allá de lo que cubren los apuntes, ¿qué textos debes consultar?",
+      "options": [
+        "El RGPD y la LOPD de 1999, aún en vigor",
+        "Solo la LOPD-GDD, porque sustituye al RGPD",
+        "El RGPD (con correcciones de 2018) y la LOPD-GDD",
+        "Solo el artículo 18 de la Constitución de 1978"
+      ],
+      "answer": 2,
+      "explanation": "Los apuntes remiten a esos dos documentos. La LOPD de 1999 se sustituyó en 2018 por la LOPD-GDD, escrita para estar acorde con el RGPD, que sigue vigente.",
+      "source": "SBD UD3, apartado 3.7",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q059",
+      "type": "choice",
+      "prompt": "¿Qué relación hay entre Gobierno de Datos y Gestión de Datos?",
+      "options": [
+        "El gobierno supervisa la gestión para ver que es correcta",
+        "La gestión supervisa al gobierno para obtener valor",
+        "El gobierno es una de las tareas incluidas en la gestión",
+        "Son dos nombres para la misma actividad de la empresa"
+      ],
+      "answer": 0,
+      "explanation": "La gestión busca que la organización obtenga valor de los datos. El gobierno vigila que esa gestión sea la correcta.",
+      "source": "SBD UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q060",
+      "type": "truefalse",
+      "prompt": "El Gobierno de Datos incluye planificación, ejecución y seguimiento.",
+      "answer": true,
+      "explanation": "Son las tres partes que abarca el ejercicio de control y autoridad sobre la gestión de los datos.",
+      "source": "SBD UD3, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q061",
+      "type": "order",
+      "prompt": "Ordena las actividades que incluye el Gobierno de Datos.",
+      "steps": [
+        "Planificación",
+        "Ejecución",
+        "Seguimiento"
+      ],
+      "explanation": "Se planifica, se ejecuta y después se hace seguimiento de la gestión.",
+      "source": "SBD UD3, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q062",
+      "type": "choice",
+      "prompt": "¿Cuál de estos es un objetivo del Gobierno de Datos?",
+      "options": [
+        "Reducir el número de nodos del clúster de la organización",
+        "Evitar la necesidad de usar metadatos en la organización",
+        "Asegurar un ciclo de vida de los datos claro y controlado",
+        "Sustituir las políticas por decisiones individuales de cada equipo"
+      ],
+      "answer": 2,
+      "explanation": "Entre los objetivos por áreas están seguridad, privacidad, normativas, calidad, metadatos, procesos eficaces y ciclo de vida controlado.",
+      "source": "SBD UD3, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q063",
+      "type": "choice",
+      "prompt": "¿En qué actividad del marco de referencia entran el perfilado de datos y las guías de calidad?",
+      "options": [
+        "Datos maestros y de referencia",
+        "Gestión de documentos y contenido",
+        "Calidad de datos",
+        "Arquitectura de datos"
+      ],
+      "answer": 2,
+      "explanation": "Calidad de datos abarca perfilado, políticas, guías y monitorización. La arquitectura diseña la estructura lógica y física de los sistemas.",
+      "source": "SBD UD3, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q064",
+      "type": "match",
+      "prompt": "Relaciona cada rol del Gobierno de Datos con su descripción.",
+      "pairs": [
+        [
+          "CDO",
+          "Define la estrategia de datos con el consejo de gobierno"
+        ],
+        [
+          "Data owner",
+          "Responsable de un departamento y de la calidad exigida"
+        ],
+        [
+          "Data steward",
+          "Implementa las políticas y procesos definidos"
+        ],
+        [
+          "Data custodian",
+          "Perfil IT que atiende las peticiones de tecnología"
+        ]
+      ],
+      "explanation": "El CDO marca la estrategia, los owners y stewards son perfiles de negocio y el custodian es el perfil IT.",
+      "source": "SBD UD3, apartado 4.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q065",
+      "type": "choice",
+      "prompt": "¿Quién debe definir los objetivos de calidad de los datos de un departamento?",
+      "options": [
+        "El data owner",
+        "El data custodian",
+        "El data steward",
+        "La oficina de gobierno del dato"
+      ],
+      "answer": 0,
+      "explanation": "Los data owners son los responsables de los departamentos que usan o producen los datos y definen los objetivos de calidad.",
+      "source": "SBD UD3, apartado 4.3",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud03-q066",
+      "type": "choice",
+      "prompt": "¿Cuántos data stewards suele haber por dominio?",
+      "options": [
+        "Uno por sistema",
+        "Uno por departamento",
+        "Ninguno, lo asume el CDO",
+        "Entre 1 y 3"
+      ],
+      "answer": 3,
+      "explanation": "Suele haber entre 1 y 3 data stewards por dominio. Un data custodian por sistema y un data owner por dominio o departamento.",
+      "source": "SBD UD3, apartado 4.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud03-q067",
+      "type": "truefalse",
+      "prompt": "El data custodian es un perfil de negocio y suele haber uno por dominio.",
+      "answer": false,
+      "explanation": "Es un perfil IT y suele haber uno por sistema.",
+      "source": "SBD UD3, apartado 4.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q068",
+      "type": "choice",
+      "prompt": "¿Qué rol es el punto de contacto del CDO con la tecnología?",
+      "options": [
+        "El data owner",
+        "El data custodian",
+        "El data steward",
+        "La oficina de gobierno del dato"
+      ],
+      "answer": 1,
+      "explanation": "Los custodios atienden las peticiones tecnológicas de los propietarios y conectan al CDO con IT.",
+      "source": "SBD UD3, apartado 4.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud03-q069",
+      "type": "match",
+      "prompt": "Relaciona cada tipo de transformación con su ejemplo.",
+      "pairs": [
+        [
+          "Dividir un atributo",
+          "Una fecha en año, mes y día"
+        ],
+        [
+          "Crear un valor derivado",
+          "area = lado1 * lado2"
+        ],
+        [
+          "Calcular un agregado",
+          "Suma de totales o cálculo de medias"
+        ],
+        [
+          "Traducir una codificación",
+          "De «Válido» a 1"
+        ]
+      ],
+      "explanation": "Son ejemplos que citan los apuntes de la fase de transformación.",
+      "source": "SBD UD3, apartado 1.1.2",
+      "difficulty": 2
+    }
+  ]
+}

@@ -1,0 +1,1304 @@
+{
+  "id": "saa-ud03",
+  "moduleId": "saa",
+  "number": 3,
+  "title": "Algoritmos y herramientas para el aprendizaje no supervisado",
+  "lessons": [
+    {
+      "id": "saa-ud03-l01",
+      "kind": "read",
+      "title": "Supervisado frente a no supervisado",
+      "section": "1.1. Aprendizaje no supervisado",
+      "cards": [
+        {
+          "title": "Con etiquetas o sin ellas",
+          "body": "La diferencia fundamental: el **supervisado** usa datos **con etiquetas** (la salida esperada de cada instancia) y el **no supervisado** trabaja **sin etiquetas**, solo con las características."
+        },
+        {
+          "title": "Qué busca",
+          "body": "Sin salida que predecir, el objetivo es **reconocer patrones ocultos** y **agrupar instancias parecidas**. A ese agrupamiento se le llama **clustering**."
+        },
+        {
+          "title": "Ejemplo supervisado",
+          "body": "Predecir el **precio de un coche** a partir de marca, año o kilómetros. Es supervisado porque cada coche tiene su **etiqueta**, el precio."
+        },
+        {
+          "title": "Problemas que resuelve",
+          "body": "- **Clustering**: dividir los datos en grupos o clusters.\n- **Detección de anomalías**: buscar objetos que no concuerdan en grupos.\n- **Reducción de la dimensionalidad**: simplificar agregando atributos similares."
+        },
+        {
+          "title": "Homogéneos y heterogéneos",
+          "body": "Un buen clustering deja los datos de un mismo grupo **lo más homogéneos posible** y los de grupos distintos **lo más heterogéneos posible**. El de mayor importancia es el **clustering**."
+        },
+        {
+          "title": "Segmentar clientes",
+          "body": "Con clientes sin etiquetar, el clustering los divide **de forma automática**. El significado de cada grupo (buenos, malos…) lo decidimos **nosotros**. Es muy útil en **estudios de mercado**."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l02",
+      "kind": "practice",
+      "title": "Supervisado y no supervisado",
+      "section": "1.1. Aprendizaje no supervisado",
+      "questionIds": [
+        "saa-ud03-q001",
+        "saa-ud03-q002",
+        "saa-ud03-q003",
+        "saa-ud03-q004",
+        "saa-ud03-q005",
+        "saa-ud03-q006",
+        "saa-ud03-q007",
+        "saa-ud03-q008",
+        "saa-ud03-q009",
+        "saa-ud03-q010",
+        "saa-ud03-q064"
+      ]
+    },
+    {
+      "id": "saa-ud03-l03",
+      "kind": "read",
+      "title": "El problema del clustering",
+      "section": "1.2. El problema del clustering",
+      "cards": [
+        {
+          "title": "Qué es una partición",
+          "body": "Si partes un conjunto en trozos de modo que **cada elemento esté en un solo trozo** y **ninguno quede sin asignar**, tienes una **partición**."
+        },
+        {
+          "title": "Buscar la mejor partición",
+          "body": "Dado un conjunto hay muchas particiones. El clustering consiste en encontrar la que **maximice un índice de calidad**. Es un **problema de optimización**."
+        },
+        {
+          "title": "Variables y restricciones",
+          "body": "Con n objetos y k grupos, las **variables de decisión** dicen si un objeto pertenece o no a un grupo. Restricciones: un objeto **solo en un grupo** y cada grupo con **al menos un objeto**."
+        },
+        {
+          "title": "Centroide",
+          "body": "Un **centroide** es un punto que resume a otros, como un **centro de masa**. Se calcula con la **media aritmética** de los puntos, que son vectores."
+        },
+        {
+          "title": "Función objetivo",
+          "body": "La mejor partición es aquella con la **menor suma de distancias** de cada elemento al **centroide de su grupo**."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l04",
+      "kind": "practice",
+      "title": "El problema del clustering",
+      "section": "1.2. El problema del clustering",
+      "questionIds": [
+        "saa-ud03-q011",
+        "saa-ud03-q012",
+        "saa-ud03-q013",
+        "saa-ud03-q014",
+        "saa-ud03-q015",
+        "saa-ud03-q016",
+        "saa-ud03-q017",
+        "saa-ud03-q018",
+        "saa-ud03-q019"
+      ]
+    },
+    {
+      "id": "saa-ud03-l05",
+      "kind": "read",
+      "title": "Los algoritmos principales",
+      "section": "2. Algoritmos de aprendizaje no supervisado",
+      "cards": [
+        {
+          "title": "Tres algoritmos",
+          "body": "Los más importantes son **k-means (k-medias)**, los **algoritmos jerárquicos** y **PCA**."
+        },
+        {
+          "title": "k-means",
+          "body": "Divide los datos en **k grupos**, con elementos parecidos dentro y distintos entre grupos. Hay que **fijar k antes**, y su valor depende del problema."
+        },
+        {
+          "title": "Jerárquicos",
+          "body": "Construyen un árbol llamado **dendograma** que muestra cómo se agrupan las instancias. **No hace falta decidir k de antemano** y sirven para ver la estructura interna."
+        },
+        {
+          "title": "PCA",
+          "body": "**No es de agrupamiento.** Reduce la dimensionalidad. Símil: **k-means agrupa filas** (instancias) y **PCA agrupa columnas** (características)."
+        },
+        {
+          "title": "Ojo con kNN",
+          "body": "**k-Nearest Neighbors (kNN)** es un algoritmo **supervisado**, aunque se parezca en el nombre a k-means."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l06",
+      "kind": "practice",
+      "title": "Los algoritmos principales",
+      "section": "2. Algoritmos de aprendizaje no supervisado",
+      "questionIds": [
+        "saa-ud03-q020",
+        "saa-ud03-q021",
+        "saa-ud03-q022",
+        "saa-ud03-q023",
+        "saa-ud03-q024",
+        "saa-ud03-q032",
+        "saa-ud03-q063"
+      ]
+    },
+    {
+      "id": "saa-ud03-l07",
+      "kind": "read",
+      "title": "Algoritmo de las k-medias",
+      "section": "2.1. Algoritmo de las k-medias",
+      "cards": [
+        {
+          "title": "Voraz",
+          "body": "k-means es un algoritmo **voraz**: **eficiente**, pero **no siempre da la solución óptima**. Por eso se suele ejecutar **varias veces** con distintos centroides iniciales y se queda la mejor."
+        },
+        {
+          "title": "Pasos 1 y 2",
+          "body": "1. Elegir **k puntos** como centroides iniciales (normalmente **al azar**).\n2. Asignar cada instancia al centroide de **menor distancia**."
+        },
+        {
+          "title": "Pasos 3 y 4",
+          "body": "3. **Actualizar** cada centroide: la **media** de su grupo.\n4. Como los centroides se han movido, **repetir** la asignación."
+        },
+        {
+          "title": "Cuándo para",
+          "body": "El algoritmo termina cuando **ningún centroide se ha movido**. En el ejemplo gráfico, con k = 3, acaba separando los tres grupos esperados."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l08",
+      "kind": "practice",
+      "title": "Algoritmo de las k-medias",
+      "section": "2.1. Algoritmo de las k-medias",
+      "questionIds": [
+        "saa-ud03-q025",
+        "saa-ud03-q026",
+        "saa-ud03-q027",
+        "saa-ud03-q028",
+        "saa-ud03-q029",
+        "saa-ud03-q030",
+        "saa-ud03-q031"
+      ]
+    },
+    {
+      "id": "saa-ud03-l09",
+      "kind": "read",
+      "title": "Algoritmos jerárquicos",
+      "section": "2.2. Algoritmos jerárquicos",
+      "cards": [
+        {
+          "title": "La idea",
+          "body": "Agrupa cosas parecidas en una especie de árbol. Cada dato es su **propio grupo**; en cada paso se **unen los dos grupos más parecidos**, hasta que queda **uno solo**."
+        },
+        {
+          "title": "Medir entre grupos",
+          "body": "Con grupos de varios elementos hay varias formas de medir la distancia:\n- **Single linkage**: mínima.\n- **Complete linkage**: máxima.\n- **Average linkage**: promedio.\n- **Ward**: minimiza la **varianza** dentro de los grupos."
+        },
+        {
+          "title": "Ejemplo con 5 clientes",
+          "body": "Compras: A 2, B 4, C 5, D 8, E 10. La distancia menor es **B-C = 1**, así que se unen primero. Con promedio, [B-C] vale **4,5** y su distancia a D es |4,5 − 8| = **3,5**."
+        },
+        {
+          "title": "Dendograma",
+          "body": "Es un **diagrama en árbol** que muestra cómo se agrupan los elementos según su similitud. Cada unión es una rama y la **altura** de la unión indica la **distancia entre grupos**."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l10",
+      "kind": "practice",
+      "title": "Algoritmos jerárquicos",
+      "section": "2.2. Algoritmos jerárquicos",
+      "questionIds": [
+        "saa-ud03-q033",
+        "saa-ud03-q034",
+        "saa-ud03-q035",
+        "saa-ud03-q036",
+        "saa-ud03-q037",
+        "saa-ud03-q038",
+        "saa-ud03-q039",
+        "saa-ud03-q040",
+        "saa-ud03-q041"
+      ]
+    },
+    {
+      "id": "saa-ud03-l11",
+      "kind": "pc",
+      "title": "k-means con datos generados",
+      "section": "3. Kmeans",
+      "steps": [
+        {
+          "where": "Cuaderno de Python",
+          "text": "Importa NumPy y matplotlib, y fija la semilla para que los datos salgan siempre igual.",
+          "code": "import numpy as np\nimport matplotlib.pyplot as mpl\nnp.random.seed(1)",
+          "expected": "No sale nada: solo se cargan las librerías."
+        },
+        {
+          "where": "Cuaderno de Python",
+          "text": "Crea cuatro grupos de 10 puntos, desplazados de la esquina inferior izquierda a la superior derecha, y júntalos en uno solo.",
+          "code": "grupo1 = np.random.standard_normal((10, 2)) - 3 * np.ones((10, 2))\ngrupo2 = np.random.standard_normal((10, 2)) - np.ones((10, 2))\ngrupo3 = np.random.standard_normal((10, 2)) + np.ones((10, 2))\ngrupo4 = np.random.standard_normal((10, 2)) + 3 * np.ones((10, 2))\ndatos = np.concatenate((grupo1, grupo2, grupo3, grupo4), axis=0)",
+          "expected": "`datos` tiene 40 puntos en el plano."
+        },
+        {
+          "where": "Cuaderno de Python",
+          "text": "Aplica k-means con 4 grupos y guarda el grupo de cada punto.",
+          "code": "from sklearn.cluster import KMeans\nkmeans = KMeans(n_clusters=4, random_state=1)\nkmeans.fit(datos)\nprediccion = kmeans.predict(datos)",
+          "expected": "`prediccion` es un array con un número de grupo por cada punto."
+        },
+        {
+          "where": "Cuaderno de Python",
+          "text": "Dibuja dos gráficas: a la izquierda los datos originales por grupo y a la derecha el resultado de k-means. Marca los centroides con `+`.",
+          "code": "fig, (g1, g2) = mpl.subplots(1, 2)\nfig.set_size_inches(15, 6)\ng1.set_title(\"Datos\", fontsize=14)\ng1.plot(datos[:10, 0], datos[:10, 1], 'bo')\ng1.plot(datos[10:20, 0], datos[10:20, 1], 'ro')\ng1.plot(datos[20:30, 0], datos[20:30, 1], 'yo')\ng1.plot(datos[30:, 0], datos[30:, 1], 'go')\ng2.set_title(\"Resultado\", fontsize=14)\ng2.plot(datos[prediccion==0, 0], datos[prediccion==0, 1], 'ro', label=\"grupo 1\")\ng2.plot(datos[prediccion==1, 0], datos[prediccion==1, 1], 'yo', label=\"grupo 2\")\ng2.plot(datos[prediccion==2, 0], datos[prediccion==2, 1], 'bo', label=\"grupo 3\")\ng2.plot(datos[prediccion==3, 0], datos[prediccion==3, 1], 'go', label=\"grupo 4\")\ncentroides = kmeans.cluster_centers_\ng2.plot(centroides[:, 0], centroides[:, 1], 'k+')\nfig.show()",
+          "expected": "Dos gráficas: los cuatro grupos creados y los cuatro grupos que ha encontrado k-means, con un `+` en cada centroide."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l12",
+      "kind": "practice",
+      "title": "k-means con datos generados",
+      "section": "3. Kmeans",
+      "questionIds": [
+        "saa-ud03-q042",
+        "saa-ud03-q043",
+        "saa-ud03-q044",
+        "saa-ud03-q045",
+        "saa-ud03-q053"
+      ]
+    },
+    {
+      "id": "saa-ud03-l13",
+      "kind": "pc",
+      "title": "Segmentación de clientes con k-means",
+      "section": "3.1. Segmentación de clientes",
+      "steps": [
+        {
+          "where": "Cuaderno de Python",
+          "text": "Importa las librerías.",
+          "code": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler"
+        },
+        {
+          "where": "Cuaderno de Python",
+          "text": "Crea el DataFrame con la edad, los ingresos, la frecuencia de compras al mes y el gasto medio por compra de 10 clientes.",
+          "code": "datos = {\n 'Edad': [25, 45, 33, 28, 60, 40, 35, 50, 23, 38],\n 'Ingresos': [1200, 2800, 1500, 3000, 1000, 2200, 1800, 2500, 1100, 2400],\n 'Frecuencia': [6, 2, 4, 7, 1, 3, 5, 2, 6, 3],\n 'Gasto_medio': [20, 80, 35, 50, 15, 60, 40, 70, 25, 55]\n}\ndf = pd.DataFrame(datos)"
+        },
+        {
+          "where": "Cuaderno de Python",
+          "text": "Escala los datos, que es muy recomendable antes de agrupar.",
+          "code": "scaler = StandardScaler()\nX_scaled = scaler.fit_transform(df)"
+        },
+        {
+          "where": "Cuaderno de Python",
+          "text": "Aplica k-means con 3 grupos y guarda el grupo de cada cliente en una columna nueva.",
+          "code": "kmeans = KMeans(n_clusters=3, random_state=10)\nkmeans.fit(X_scaled)\ndf['Cluster'] = kmeans.labels_",
+          "expected": "El DataFrame tiene una columna `Cluster` con valores 0, 1 o 2."
+        },
+        {
+          "where": "Cuaderno de Python",
+          "text": "Ordena los clientes por grupo e interpreta cada uno.",
+          "code": "df.sort_values(by='Cluster')",
+          "expected": "Grupo 0: mediana edad, ingresos altos, compran ocasionalmente pero gastan mucho. Grupo 1: jóvenes, ingresos medios, compran mucho y gastan poco. Grupo 2: mayores, ingresos bajos, compran y gastan poco."
+        },
+        {
+          "where": "Cuaderno de Python",
+          "text": "Representa solo dos variables para poder verlas en un gráfico, con un color por grupo.",
+          "code": "plt.figure(figsize=(8, 5))\nplt.scatter(df['Ingresos'], df['Gasto_medio'], c=df['Cluster'], cmap='viridis', s=100)\nplt.xlabel('Ingresos (€)')\nplt.ylabel('Gasto medio por compra (€)')\nplt.title('Segmentación de clientes con K-means')\nplt.grid(True)\nplt.show()",
+          "expected": "Un diagrama de dispersión con los clientes coloreados según su grupo."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l14",
+      "kind": "practice",
+      "title": "Segmentación de clientes",
+      "section": "3.1. Segmentación de clientes",
+      "questionIds": [
+        "saa-ud03-q046",
+        "saa-ud03-q047",
+        "saa-ud03-q048",
+        "saa-ud03-q049",
+        "saa-ud03-q050",
+        "saa-ud03-q051",
+        "saa-ud03-q052",
+        "saa-ud03-q061"
+      ]
+    },
+    {
+      "id": "saa-ud03-l15",
+      "kind": "pc",
+      "title": "Clustering jerárquico y dendograma",
+      "section": "4. Algoritmos jerárquicos",
+      "steps": [
+        {
+          "where": "Cuaderno de Python",
+          "text": "Importa las librerías y define 10 clientes con su número de compras y su gasto total.",
+          "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy.cluster.hierarchy import linkage, dendrogram, fcluster\n\nclientes = np.array([\n [5, 500], [1, 100], [4, 450], [2, 200], [6, 520],\n [1, 120], [7, 800], [3, 250], [8, 850], [2, 150]\n])"
+        },
+        {
+          "where": "Cuaderno de Python",
+          "text": "Calcula el clustering jerárquico con el método Ward y dibuja el dendograma.",
+          "code": "linked = linkage(clientes, method='ward')\nplt.figure(figsize=(10, 5))\ndendrogram(linked,\n labels=np.arange(1, len(clientes)+1),\n distance_sort='descending',\n show_leaf_counts=True)\nplt.title(\"Dendrograma - Segmentación de Clientes\")\nplt.xlabel(\"Cliente\")\nplt.ylabel(\"Distancia\")\nplt.grid(True)\nplt.show()",
+          "expected": "Un árbol con los 10 clientes. Viéndolo se decide en cuántos grupos cortar, en este caso 3."
+        },
+        {
+          "where": "Cuaderno de Python",
+          "text": "Crea tres grupos y consulta a qué grupo va cada cliente.",
+          "code": "clusters = fcluster(linked, 3, criterion='maxclust')\nclusters",
+          "expected": "`array([3, 1, 3, 1, 3, 1, 2, 1, 2, 1], dtype=int32)`: el grupo 3 son los clientes 1, 3 y 5; el 2, los clientes 7 y 9; y el 1, los clientes 2, 4, 6, 8 y 10."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l16",
+      "kind": "practice",
+      "title": "Algoritmos jerárquicos en Python",
+      "section": "4. Algoritmos jerárquicos",
+      "questionIds": [
+        "saa-ud03-q054",
+        "saa-ud03-q055",
+        "saa-ud03-q056",
+        "saa-ud03-q057",
+        "saa-ud03-q058",
+        "saa-ud03-q059",
+        "saa-ud03-q060",
+        "saa-ud03-q062"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "saa-ud03-q001",
+      "type": "choice",
+      "prompt": "¿Qué diferencia fundamental hay entre el aprendizaje supervisado y el no supervisado?",
+      "options": [
+        "El supervisado usa datos con etiquetas y el no supervisado, sin ellas",
+        "El supervisado usa datos sin etiquetas y el no supervisado, con ellas",
+        "El supervisado trabaja solo con texto y el no supervisado, con imágenes",
+        "El supervisado agrupa los datos y el no supervisado predice salidas"
+      ],
+      "answer": 0,
+      "explanation": "Todo gira en torno a las etiquetas. Con ellas, el modelo aprende a predecir la salida esperada; sin ellas, solo puede buscar estructura en los datos.",
+      "source": "SAA UD3, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q002",
+      "type": "truefalse",
+      "prompt": "En el aprendizaje no supervisado cada instancia viene acompañada de su salida esperada.",
+      "answer": false,
+      "explanation": "Es justo lo contrario: no hay etiquetas, solo las características de cada instancia.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q003",
+      "type": "choice",
+      "prompt": "¿Cuál es el objetivo principal del aprendizaje no supervisado?",
+      "options": [
+        "Predecir la etiqueta de ejemplos nuevos",
+        "Medir el error de un modelo de regresión",
+        "Reconocer patrones ocultos y agrupar instancias parecidas",
+        "Separar los datos en entrenamiento y test"
+      ],
+      "answer": 2,
+      "explanation": "Al no haber salida que predecir, lo que se busca es descubrir patrones y agrupar instancias parecidas. Eso es el clustering.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q004",
+      "type": "choice",
+      "prompt": "Tienes una tabla de clientes con edad, compras y gustos, pero sin ninguna etiqueta. Quieres campañas personalizadas por perfil. ¿Qué haces?",
+      "options": [
+        "Entrenar un modelo supervisado de clasificación",
+        "Aplicar clustering para encontrar grupos parecidos",
+        "Predecir cuánto va a gastar cada cliente",
+        "Calcular el error absoluto medio por cliente"
+      ],
+      "answer": 1,
+      "explanation": "Sin etiquetas no hay supervisado posible. El clustering agrupa clientes con patrones parecidos y cada grupo se puede tratar con una campaña distinta.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud03-q005",
+      "type": "choice",
+      "prompt": "Tienes datos de coches con su precio y quieres estimar el de un coche nuevo. ¿De qué tipo de aprendizaje es el problema?",
+      "options": [
+        "Supervisado, porque el precio es la etiqueta de cada coche",
+        "No supervisado, porque hay muchas características de coche",
+        "No supervisado, porque el coche que se estima es nuevo",
+        "Supervisado, porque los coches se agrupan por marca y año"
+      ],
+      "answer": 0,
+      "explanation": "El precio es la salida esperada de cada instancia, así que hay etiquetas y el problema es supervisado. Que haya muchas características o que el coche sea nuevo no cambia eso.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q006",
+      "type": "match",
+      "prompt": "Relaciona cada término con su descripción.",
+      "pairs": [
+        [
+          "Clustering",
+          "Dividir los datos en grupos llamados clusters"
+        ],
+        [
+          "Detección de anomalías",
+          "Buscar objetos que no concuerdan en grupos"
+        ],
+        [
+          "Reducción de la dimensionalidad",
+          "Simplificar los datos agregando atributos similares"
+        ],
+        [
+          "Etiqueta",
+          "Salida esperada de cada instancia"
+        ]
+      ],
+      "explanation": "Los tres primeros son los problemas que resuelve el aprendizaje no supervisado. La etiqueta, en cambio, es lo que tienen los datos del supervisado y no los del no supervisado.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q007",
+      "type": "truefalse",
+      "prompt": "En un buen clustering, los datos de un mismo grupo deben ser lo más heterogéneos posible entre sí.",
+      "answer": false,
+      "explanation": "Dentro de un grupo los datos tienen que ser lo más homogéneos posible, y entre grupos distintos, lo más heterogéneos posible.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q008",
+      "type": "choice",
+      "prompt": "Después de aplicar clustering a los clientes, ¿quién decide qué significa cada grupo (clientes buenos, malos…)?",
+      "options": [
+        "El propio algoritmo, de forma automática",
+        "Nosotros, viendo los datos de cada grupo",
+        "El parámetro k que se haya elegido",
+        "La etiqueta que traen los datos"
+      ],
+      "answer": 1,
+      "explanation": "El algoritmo solo entrega los datos agrupados. La semántica de cada grupo la ponemos nosotros al mirarlos.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q009",
+      "type": "choice",
+      "prompt": "¿Qué problema del aprendizaje no supervisado es el más importante por sus muchas aplicaciones y su flexibilidad?",
+      "options": [
+        "La detección de anomalías",
+        "La reducción de la dimensionalidad",
+        "La regresión",
+        "El clustering"
+      ],
+      "answer": 3,
+      "explanation": "Los apuntes lo destacan por su uso en minería de datos, estadística, análisis de imágenes o bioinformática. La regresión, además, es supervisada.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q010",
+      "type": "truefalse",
+      "prompt": "Los algoritmos de clustering son especialmente útiles en estudios de mercado.",
+      "answer": true,
+      "explanation": "Permiten dividir clientes en grupos de forma automática, por ejemplo para segmentarlos.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q011",
+      "type": "choice",
+      "prompt": "En el problema del clustering, ¿qué es una partición?",
+      "options": [
+        "Un reparto en grupos donde cada elemento está en uno solo y ninguno queda sin asignar",
+        "Un reparto en grupos donde cada elemento puede estar en varios a la vez",
+        "Un subconjunto de datos que se reserva para comprobar el modelo",
+        "Una selección de los elementos más raros del conjunto de datos"
+      ],
+      "answer": 0,
+      "explanation": "Partir el conjunto en trozos: cada elemento va a un trozo y solo a uno, sin dejar ninguno fuera.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q012",
+      "type": "choice",
+      "prompt": "Planteado como optimización, ¿en qué consiste el problema del clustering?",
+      "options": [
+        "Etiquetar cada objeto con su salida esperada",
+        "Elegir el algoritmo con menos parámetros posibles",
+        "Reducir el número de columnas del conjunto",
+        "Hallar la partición que maximice un índice de calidad"
+      ],
+      "answer": 3,
+      "explanation": "De todas las particiones posibles del conjunto hay que encontrar la mejor según un índice de calidad.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q013",
+      "type": "match",
+      "prompt": "Relaciona cada elemento del problema de optimización con lo que significa en el clustering.",
+      "pairs": [
+        [
+          "Variables de decisión",
+          "Si un objeto pertenece o no a un grupo"
+        ],
+        [
+          "Primera restricción",
+          "Un objeto solo puede estar en un grupo"
+        ],
+        [
+          "Segunda restricción",
+          "Cada grupo tiene al menos un objeto"
+        ],
+        [
+          "Función objetivo",
+          "Mide lo buena o mala que es una partición"
+        ]
+      ],
+      "explanation": "Con n objetos y k grupos se decide la pertenencia de cada objeto a cada grupo, con dos restricciones, y la función objetivo puntúa la partición.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q014",
+      "type": "truefalse",
+      "prompt": "Una de las restricciones del clustering es que cada grupo tenga al menos un objeto.",
+      "answer": true,
+      "explanation": "La otra restricción es que un objeto solo puede pertenecer a un grupo.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q015",
+      "type": "choice",
+      "prompt": "¿Qué es un centroide?",
+      "options": [
+        "El punto más alejado de los demás de su grupo",
+        "El dato más frecuente de cada grupo",
+        "El primer punto que se asigna a un grupo",
+        "Un punto que resume a otros, como un centro de masa"
+      ],
+      "answer": 3,
+      "explanation": "Resume un conjunto de puntos (vectores) como si fuese su centro de masa.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q016",
+      "type": "choice",
+      "prompt": "¿Cómo se calcula el centroide de un grupo de puntos?",
+      "options": [
+        "Con la media aritmética de los puntos",
+        "Con la distancia máxima entre dos puntos",
+        "Con el punto que tenga el valor más alto",
+        "Con la suma de las etiquetas de los puntos"
+      ],
+      "answer": 0,
+      "explanation": "Se hace la media aritmética de los puntos, que son vectores. Por eso se compara con un centro de masa.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q017",
+      "type": "choice",
+      "prompt": "Para comparar dos particiones de los mismos datos, ¿cuál se considera mejor?",
+      "options": [
+        "La que tiene más grupos de un solo elemento",
+        "La que tiene la mayor suma de distancias a los centroides",
+        "La que tiene la menor suma de distancias de cada elemento al centroide de su grupo",
+        "La que tiene los grupos con más datos cada uno"
+      ],
+      "answer": 2,
+      "explanation": "Cuanto menor sea la suma de las distancias de cada elemento al centroide de su grupo, mejor es la partición.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q018",
+      "type": "truefalse",
+      "prompt": "El problema del clustering se plantea como un problema de optimización con variables de decisión, restricciones y función objetivo.",
+      "answer": true,
+      "explanation": "Esos tres elementos definen el problema: qué se decide, qué se debe cumplir y cómo se puntúa una partición.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q019",
+      "type": "choice",
+      "prompt": "Con n objetos y k grupos, ¿qué se decide en las variables de decisión?",
+      "options": [
+        "Cuántos objetos tiene cada grupo antes de empezar",
+        "Si cada objeto pertenece o no a cada grupo k",
+        "Qué distancia se usa entre dos centroides",
+        "Cuántas veces se repite el algoritmo"
+      ],
+      "answer": 1,
+      "explanation": "Para cada objeto y cada grupo se decide si pertenece o no a él.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q020",
+      "type": "choice",
+      "prompt": "¿Qué tres algoritmos se presentan como los más importantes del aprendizaje no supervisado?",
+      "options": [
+        "k-means, algoritmos jerárquicos y PCA",
+        "k-means, kNN y regresión lineal",
+        "Naive Bayes, PCA y dendogramas",
+        "Árboles de decisión, k-means y kNN"
+      ],
+      "answer": 0,
+      "explanation": "Son k-means, los jerárquicos y PCA. kNN es un algoritmo supervisado.",
+      "source": "SAA UD3, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q021",
+      "type": "truefalse",
+      "prompt": "En k-means tienes que fijar el número de grupos k antes de ejecutarlo.",
+      "answer": true,
+      "explanation": "Hay que establecer el parámetro k, y su valor depende del problema.",
+      "source": "SAA UD3, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q022",
+      "type": "choice",
+      "prompt": "Frente a k-means, ¿qué ventaja tienen los algoritmos jerárquicos con el número de grupos?",
+      "options": [
+        "No hace falta decidir de antemano cuántos grupos queremos",
+        "Siempre encuentran exactamente tres grupos",
+        "Obligan a elegir k mediante validación cruzada",
+        "El número de grupos lo marcan las etiquetas"
+      ],
+      "answer": 0,
+      "explanation": "Construyen un árbol (dendograma) y no necesitan k de antemano. Además sirven para visualizar la estructura interna de los datos.",
+      "source": "SAA UD3, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q023",
+      "type": "truefalse",
+      "prompt": "PCA es un algoritmo de agrupamiento de instancias.",
+      "answer": false,
+      "explanation": "PCA no agrupa instancias: reduce la dimensionalidad agrupando características.",
+      "source": "SAA UD3, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q024",
+      "type": "choice",
+      "prompt": "¿Qué agrupa PCA, en contraste con k-means?",
+      "options": [
+        "Las filas, igual que k-means",
+        "Las etiquetas de los datos de test",
+        "Las características, es decir, las columnas",
+        "Los centroides de cada iteración"
+      ],
+      "answer": 2,
+      "explanation": "Como símil: k-means agrupa las filas de la base de datos y PCA agrupa sus columnas.",
+      "source": "SAA UD3, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q025",
+      "type": "choice",
+      "prompt": "¿Por qué k-means no siempre da la solución óptima?",
+      "options": [
+        "Porque necesita datos con etiquetas",
+        "Porque es un algoritmo voraz: eficiente, pero no siempre óptimo",
+        "Porque solo funciona con dos grupos a la vez",
+        "Porque no calcula ninguna distancia a los centroides"
+      ],
+      "answer": 1,
+      "explanation": "Al ser voraz es eficiente, pero puede quedarse en una solución que no es la mejor.",
+      "source": "SAA UD3, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q026",
+      "type": "choice",
+      "prompt": "Como k-means puede no dar la mejor solución, ¿qué se suele hacer?",
+      "options": [
+        "Ejecutarlo una sola vez con una k muy grande",
+        "Eliminar los datos más alejados del centroide",
+        "Ejecutarlo varias veces con centroides iniciales distintos y quedarse con la mejor",
+        "Sustituirlo por un algoritmo supervisado"
+      ],
+      "answer": 2,
+      "explanation": "Se repite con distintos centroides iniciales y se conserva el mejor resultado.",
+      "source": "SAA UD3, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q027",
+      "type": "order",
+      "prompt": "Ordena los pasos del algoritmo k-means.",
+      "steps": [
+        "Elegir k puntos como centroides iniciales",
+        "Asignar cada instancia al centroide más cercano",
+        "Recalcular cada centroide como la media de su grupo",
+        "Repetir la asignación con los nuevos centroides",
+        "Parar cuando ningún centroide se mueve"
+      ],
+      "explanation": "Se parte de centroides iniciales (normalmente al azar), se asigna, se recalcula y se repite hasta que los centroides dejan de moverse.",
+      "source": "SAA UD3, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q028",
+      "type": "choice",
+      "prompt": "¿Cuándo termina el algoritmo k-means?",
+      "options": [
+        "Cuando se han usado todas las etiquetas",
+        "Cuando cada grupo tiene un solo elemento",
+        "Cuando ningún centroide se ha movido",
+        "Cuando se han formado k + 1 grupos"
+      ],
+      "answer": 2,
+      "explanation": "Si tras recalcular los centroides ninguno cambia de sitio, las asignaciones ya no cambian y el algoritmo acaba.",
+      "source": "SAA UD3, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q029",
+      "type": "choice",
+      "prompt": "En k-means, ¿a qué grupo se asigna cada instancia?",
+      "options": [
+        "Al grupo con más elementos",
+        "A uno al azar en cada iteración",
+        "Al grupo cuyo centroide está a menor distancia",
+        "Al grupo que tenga la misma etiqueta"
+      ],
+      "answer": 2,
+      "explanation": "Cada instancia va al centroide más cercano. No hay etiquetas en juego.",
+      "source": "SAA UD3, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q030",
+      "type": "choice",
+      "prompt": "Al actualizar los centroides en k-means, ¿qué se calcula para cada grupo?",
+      "options": [
+        "La media de sus elementos",
+        "La mediana de sus etiquetas",
+        "La distancia máxima al resto de grupos",
+        "El elemento más cercano al origen"
+      ],
+      "answer": 0,
+      "explanation": "El nuevo centroide es la media de los elementos que han quedado en el grupo.",
+      "source": "SAA UD3, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q031",
+      "type": "truefalse",
+      "prompt": "Los centroides iniciales de k-means se eligen normalmente al azar.",
+      "answer": true,
+      "explanation": "Por eso conviene ejecutarlo varias veces y quedarse con la mejor solución.",
+      "source": "SAA UD3, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q032",
+      "type": "truefalse",
+      "prompt": "k-Nearest Neighbors (kNN) es un algoritmo de aprendizaje no supervisado.",
+      "answer": false,
+      "explanation": "kNN, los k vecinos más cercanos, es supervisado. No lo confundas con k-means.",
+      "source": "SAA UD3, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q033",
+      "type": "order",
+      "prompt": "Ordena los pasos del clustering jerárquico.",
+      "steps": [
+        "Cada dato es su propio grupo",
+        "Calcular las distancias entre los grupos",
+        "Unir los dos grupos más parecidos",
+        "Recalcular las distancias con el nuevo grupo",
+        "Repetir hasta tener un solo grupo"
+      ],
+      "explanation": "Se parte de tantos grupos como datos y se van uniendo los más parecidos hasta que queda uno solo.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q034",
+      "type": "choice",
+      "prompt": "¿Qué es un dendograma?",
+      "options": [
+        "Un diagrama en árbol que muestra cómo se agrupan los elementos según su similitud",
+        "Una tabla con los centroides de cada iteración del algoritmo",
+        "Un gráfico de barras con el tamaño de cada grupo",
+        "Una lista con los datos que se consideran anomalías"
+      ],
+      "answer": 0,
+      "explanation": "Cada unión de grupos se dibuja como una rama del árbol.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q035",
+      "type": "choice",
+      "prompt": "En un dendograma, ¿qué indica la altura a la que se unen dos ramas?",
+      "options": [
+        "El número de elementos de cada grupo",
+        "La distancia entre los grupos que se unen",
+        "El valor de k elegido",
+        "La etiqueta del grupo resultante"
+      ],
+      "answer": 1,
+      "explanation": "Cuanto más arriba se unen, más distancia había entre los grupos.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q036",
+      "type": "match",
+      "prompt": "Relaciona cada método de enlace con cómo mide la distancia entre grupos.",
+      "pairs": [
+        [
+          "Single linkage",
+          "Distancia mínima entre dos puntos de cada grupo"
+        ],
+        [
+          "Complete linkage",
+          "Distancia máxima entre dos puntos de cada grupo"
+        ],
+        [
+          "Average linkage",
+          "Promedio de todas las distancias"
+        ],
+        [
+          "Ward",
+          "Minimiza la varianza dentro de los grupos"
+        ]
+      ],
+      "explanation": "Son las cuatro formas de medir la distancia cuando un grupo ya tiene varios elementos.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q037",
+      "type": "choice",
+      "prompt": "Cinco clientes han hecho 2, 4, 5, 8 y 10 compras (A, B, C, D y E). Cada punto es su propio grupo. ¿Qué par se une primero?",
+      "options": [
+        "A y B, a distancia 2",
+        "D y E, a distancia 2",
+        "C y D, a distancia 3",
+        "B y C, a distancia 1"
+      ],
+      "answer": 3,
+      "explanation": "Se une el par más cercano. B y C están a distancia 1, la menor de todas.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud03-q038",
+      "type": "choice",
+      "prompt": "En ese ejemplo, el grupo [B-C] tiene valor medio 4,5. Usando el promedio, ¿qué distancia hay entre [B-C] y D (8 compras)?",
+      "options": [
+        "3,5",
+        "3",
+        "8",
+        "4,5"
+      ],
+      "answer": 0,
+      "explanation": "|4,5 − 8| = 3,5.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud03-q039",
+      "type": "truefalse",
+      "prompt": "El clustering jerárquico sigue uniendo grupos hasta que todos los datos quedan en uno solo.",
+      "answer": true,
+      "explanation": "Es el final del proceso. El dendograma recoge todas esas uniones.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q040",
+      "type": "choice",
+      "prompt": "¿Cuál es el punto de partida del clustering jerárquico?",
+      "options": [
+        "Todos los datos en un único grupo",
+        "k centroides elegidos al azar",
+        "Cada punto o dato es su propio grupo",
+        "Dos grupos con los datos más extremos"
+      ],
+      "answer": 2,
+      "explanation": "Empieza con tantos grupos como datos y los va uniendo. No usa centroides iniciales ni k.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q041",
+      "type": "choice",
+      "prompt": "Según los apuntes, ¿para qué resultan útiles los algoritmos jerárquicos?",
+      "options": [
+        "Para visualizar la estructura interna de los datos",
+        "Para predecir la etiqueta de datos nuevos",
+        "Para reducir el número de columnas",
+        "Para calcular el error absoluto medio"
+      ],
+      "answer": 0,
+      "explanation": "El dendograma deja ver cómo se agrupan las instancias.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q042",
+      "type": "fill",
+      "prompt": "Completa para importar la clase que implementa k-means en scikit-learn.",
+      "code": "from sklearn.cluster import ___",
+      "answer": [
+        "KMeans"
+      ],
+      "explanation": "La clase se llama KMeans y vive en sklearn.cluster. Distingue mayúsculas.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q043",
+      "type": "fill",
+      "prompt": "Completa para que el modelo separe los datos en 4 grupos.",
+      "code": "kmeans = KMeans(n_clusters=___, random_state=1)",
+      "answer": [
+        "4"
+      ],
+      "explanation": "n_clusters es el parámetro k: el número de grupos que se quieren.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q044",
+      "type": "choice",
+      "prompt": "En este código, ¿qué contiene la variable prediccion?",
+      "code": "kmeans = KMeans(n_clusters=4, random_state=1)\nkmeans.fit(datos)\nprediccion = kmeans.predict(datos)",
+      "options": [
+        "Los centroides de los 4 grupos",
+        "El grupo asignado a cada punto de los datos",
+        "La distancia de cada punto a su centroide",
+        "Los datos originales ordenados por grupo"
+      ],
+      "answer": 1,
+      "explanation": "predict devuelve, para cada punto, el número de grupo. Los centroides están en cluster_centers_.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud03-q045",
+      "type": "choice",
+      "prompt": "¿Qué atributo del modelo guarda las posiciones de los centroides?",
+      "options": [
+        "labels_",
+        "random_state",
+        "cluster_centers_",
+        "n_clusters"
+      ],
+      "answer": 2,
+      "explanation": "En el ejemplo se usa kmeans.cluster_centers_ para dibujar los centroides con el signo +.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q046",
+      "type": "choice",
+      "prompt": "En el ejemplo de segmentación de clientes, ¿qué se hace con los datos antes de aplicar k-means?",
+      "options": [
+        "Se eliminan las columnas de ingresos",
+        "Se añade una etiqueta a cada cliente",
+        "Se ordenan los clientes por edad",
+        "Se escalan con StandardScaler"
+      ],
+      "answer": 3,
+      "explanation": "Los apuntes lo marcan como muy recomendable: scaler.fit_transform(df).",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q047",
+      "type": "fill",
+      "prompt": "Completa para ajustar el escalador y transformar el DataFrame en un solo paso.",
+      "code": "scaler = StandardScaler()\nX_scaled = scaler.___(df)",
+      "answer": [
+        "fit_transform"
+      ],
+      "explanation": "fit_transform calcula los parámetros del escalado y los aplica a la vez.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q048",
+      "type": "fill",
+      "prompt": "Completa para guardar en una columna el grupo asignado a cada cliente.",
+      "code": "kmeans.fit(X_scaled)\ndf['Cluster'] = kmeans.___",
+      "answer": [
+        "labels_"
+      ],
+      "explanation": "labels_ guarda el grupo de cada fila, en el mismo orden que el DataFrame.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q049",
+      "type": "choice",
+      "prompt": "En el ejemplo de clientes, ¿qué hace n_clusters=3 en KMeans?",
+      "options": [
+        "Fija en 3 el número de grupos",
+        "Ejecuta el algoritmo 3 veces",
+        "Usa 3 variables de cada cliente",
+        "Escala los datos con 3 decimales"
+      ],
+      "answer": 0,
+      "explanation": "Es el valor de k: se piden 3 grupos de clientes.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q050",
+      "type": "match",
+      "prompt": "Relaciona cada grupo del ejemplo de clientes con su interpretación.",
+      "pairs": [
+        [
+          "Grupo 0",
+          "Mediana edad, ingresos altos, compra ocasionalmente pero gasta mucho"
+        ],
+        [
+          "Grupo 1",
+          "Jóvenes, ingresos medios, compran mucho y gastan poco"
+        ],
+        [
+          "Grupo 2",
+          "Mayores, ingresos bajos, compran y gastan poco"
+        ]
+      ],
+      "explanation": "Esa interpretación la hacemos nosotros mirando los datos de cada grupo, no la da el algoritmo.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud03-q051",
+      "type": "choice",
+      "prompt": "En este código de dibujo, ¿para qué sirve c=df['Cluster']?",
+      "code": "plt.scatter(df['Ingresos'], df['Gasto_medio'], c=df['Cluster'], cmap='viridis', s=100)",
+      "options": [
+        "Para colorear cada punto según su grupo",
+        "Para fijar el tamaño de cada punto",
+        "Para escalar el eje de los ingresos",
+        "Para dibujar los centroides"
+      ],
+      "answer": 0,
+      "explanation": "c define el color de cada punto. El tamaño lo da s=100.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud03-q052",
+      "type": "truefalse",
+      "prompt": "En el ejemplo de segmentación se usan edad, ingresos mensuales, frecuencia de compras al mes y gasto medio por compra.",
+      "answer": true,
+      "explanation": "Son las cuatro columnas del DataFrame que se escala y se agrupa.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q053",
+      "type": "choice",
+      "prompt": "En el ejemplo con datos generados, ¿cómo se juntan los cuatro grupos en un solo conjunto?",
+      "options": [
+        "Con np.concatenate((grupo1, grupo2, grupo3, grupo4), axis=0)",
+        "Con np.random.seed(1) antes de crear los grupos",
+        "Con kmeans.fit(datos) sobre cada grupo por separado",
+        "Con mpl.subplots(1, 2) al dibujar las gráficas"
+      ],
+      "answer": 0,
+      "explanation": "concatenate con axis=0 apila los grupos uno debajo de otro. El resto de opciones hacen otras cosas.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud03-q054",
+      "type": "choice",
+      "prompt": "En el ejemplo jerárquico, ¿de qué librería salen linkage, dendrogram y fcluster?",
+      "options": [
+        "sklearn.cluster",
+        "scipy.cluster.hierarchy",
+        "matplotlib.pyplot",
+        "pandas"
+      ],
+      "answer": 1,
+      "explanation": "Se importan con from scipy.cluster.hierarchy import linkage, dendrogram, fcluster.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q055",
+      "type": "fill",
+      "prompt": "Completa para construir el clustering jerárquico minimizando la varianza dentro de los grupos.",
+      "code": "linked = linkage(clientes, method='___')",
+      "answer": [
+        "ward"
+      ],
+      "explanation": "Ward es el método de enlace que minimiza la varianza dentro de los grupos.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q056",
+      "type": "fill",
+      "prompt": "Completa para crear 3 grupos a partir del resultado de linkage, indicando el número de grupos que se quieren.",
+      "code": "clusters = fcluster(linked, 3, criterion='___')",
+      "answer": [
+        "maxclust"
+      ],
+      "explanation": "En el ejemplo, fcluster(linked, 3, criterion='maxclust') crea los tres grupos de clientes.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q057",
+      "type": "choice",
+      "prompt": "¿Para qué sirve la función dendrogram en el ejemplo?",
+      "options": [
+        "Para asignar cada cliente a su grupo",
+        "Para escalar los datos de los clientes",
+        "Para dibujar el árbol de uniones entre grupos",
+        "Para calcular la media de cada grupo"
+      ],
+      "answer": 2,
+      "explanation": "Dibuja el dendograma. La asignación a grupos la hace fcluster.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q058",
+      "type": "choice",
+      "prompt": "Según este resultado de fcluster, ¿qué clientes (por posición, desde 1) están en el grupo 2?",
+      "code": "clusters\narray([3, 1, 3, 1, 3, 1, 2, 1, 2, 1], dtype=int32)",
+      "options": [
+        "Los clientes 1, 3 y 5",
+        "Los clientes 2, 4, 6, 8 y 10",
+        "Los clientes 7 y 9",
+        "Los clientes 6 y 7"
+      ],
+      "answer": 2,
+      "explanation": "El grupo 2 aparece en las posiciones 7 y 9. El grupo 3 es el de 1, 3 y 5 y el grupo 1, el de 2, 4, 6, 8 y 10.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud03-q059",
+      "type": "choice",
+      "prompt": "En el ejemplo jerárquico, ¿cómo se decide en cuántos grupos se segmentan los clientes?",
+      "options": [
+        "Se prueban varios valores de k y se elige el de menor error",
+        "Se mira el dendograma y se decide, en este caso 3",
+        "Se usa siempre el número de columnas de los datos",
+        "Lo fijan las etiquetas de cada cliente"
+      ],
+      "answer": 1,
+      "explanation": "A diferencia de k-means, el número de grupos se decide viendo el dendograma.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q060",
+      "type": "truefalse",
+      "prompt": "En el ejemplo jerárquico, los datos de cada cliente son el número de compras y el gasto total.",
+      "answer": true,
+      "explanation": "Es un array con dos columnas por cliente, por ejemplo [5, 500].",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q061",
+      "type": "order",
+      "prompt": "Ordena los pasos del ejemplo de segmentación de clientes en Python.",
+      "steps": [
+        "Importar las librerías",
+        "Crear el DataFrame con los datos de clientes",
+        "Escalar los datos con StandardScaler",
+        "Ajustar KMeans con n_clusters=3",
+        "Guardar labels_ en la columna Cluster",
+        "Representar los grupos en un gráfico"
+      ],
+      "explanation": "Es el orden del cuaderno: primero preparas y escalas los datos, luego agrupas y al final interpretas y dibujas.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q062",
+      "type": "order",
+      "prompt": "Ordena los pasos del ejemplo jerárquico en Python.",
+      "steps": [
+        "Importar las librerías",
+        "Definir el array de clientes",
+        "Calcular linkage con method='ward'",
+        "Dibujar el dendograma",
+        "Crear los grupos con fcluster"
+      ],
+      "explanation": "Primero los datos, luego linkage, el dendograma para decidir cuántos grupos y por último fcluster para asignarlos.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q063",
+      "type": "match",
+      "prompt": "Relaciona cada algoritmo con su rasgo principal.",
+      "pairs": [
+        [
+          "k-means",
+          "Divide los datos en k grupos"
+        ],
+        [
+          "Algoritmos jerárquicos",
+          "Construyen un árbol llamado dendograma"
+        ],
+        [
+          "PCA",
+          "Reduce la dimensionalidad agrupando características"
+        ]
+      ],
+      "explanation": "k-means necesita k, los jerárquicos producen un dendograma y PCA no es de agrupamiento, sino de reducción de dimensionalidad.",
+      "source": "SAA UD3, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q064",
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su descripción.",
+      "pairs": [
+        [
+          "Aprendizaje supervisado",
+          "Datos con etiquetas para predecir salidas"
+        ],
+        [
+          "Aprendizaje no supervisado",
+          "Datos sin etiquetas para hallar agrupaciones"
+        ],
+        [
+          "Clustering",
+          "Dividir los datos en grupos parecidos"
+        ],
+        [
+          "Dendograma",
+          "Árbol que muestra uniones entre grupos"
+        ]
+      ],
+      "explanation": "Supervisado y no supervisado se distinguen por las etiquetas. El clustering es la tarea de agrupar y el dendograma es el árbol que usan los algoritmos jerárquicos.",
+      "source": "SAA UD3, apartado 1",
+      "difficulty": 1
+    }
+  ]
+}

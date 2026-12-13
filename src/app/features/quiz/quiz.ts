@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, injec
 import { Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { StudyStore } from '../../core/study.store';
-import { ChoiceQ, MatchQ, OrderQ, Question, TrueFalseQ, Unit } from '../../core/models';
+import { ChoiceQ, FillQ, MatchQ, OrderQ, Question, TrueFalseQ, Unit } from '../../core/models';
 import { QuizMode, buildQuiz } from '../../core/quiz-builder';
 import { localDay } from '../../core/dates';
 import { Icon } from '../../shared/icon';
@@ -10,6 +10,7 @@ import { RichTextPipe } from '../../shared/rich-text';
 import { ChoiceQuestion } from './questions/choice-question';
 import { MatchQuestion } from './questions/match-question';
 import { OrderQuestion } from './questions/order-question';
+import { FillQuestion } from './questions/fill-question';
 import { Answer } from './questions/answer';
 
 const SIM_MINUTES = 30;
@@ -17,7 +18,7 @@ const TITLES: Record<QuizMode, string> = { practice: 'Practica', exam: 'Examen d
 
 @Component({
   selector: 'app-quiz',
-  imports: [RouterLink, Icon, RichTextPipe, ChoiceQuestion, MatchQuestion, OrderQuestion],
+  imports: [RouterLink, Icon, RichTextPipe, ChoiceQuestion, MatchQuestion, OrderQuestion, FillQuestion],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .top { display: flex; align-items: center; gap: var(--s3); color: var(--on-page); margin-bottom: var(--s4); }
@@ -63,6 +64,7 @@ const TITLES: Record<QuizMode, string> = { practice: 'Practica', exam: 'Examen d
       <section class="leaf hinge" [attr.aria-label]="'Pregunta ' + (i() + 1)">
         @switch (q.type) {
           @case ('match') { <app-match-question [question]="asMatch(q)" [reveal]="reveal()" (answered)="onAnswer($event)" /> }
+          @case ('fill') { <app-fill-question [question]="asFill(q)" [reveal]="reveal()" (answered)="onAnswer($event)" /> }
           @case ('order') { <app-order-question [question]="asOrder(q)" [reveal]="reveal()" (answered)="onAnswer($event)" /> }
           @default { <app-choice-question [question]="asChoice(q)" [reveal]="reveal()" (answered)="onAnswer($event)" /> }
         }
@@ -175,6 +177,7 @@ export class Quiz {
   protected asChoice = (q: Question) => q as ChoiceQ | TrueFalseQ;
   protected asMatch = (q: Question) => q as MatchQ;
   protected asOrder = (q: Question) => q as OrderQ;
+  protected asFill = (q: Question) => q as FillQ;
 
   protected start(): void {
     if (this.timed()) this.deadline.set(Date.now() + SIM_MINUTES * 60_000);

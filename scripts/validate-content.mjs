@@ -47,6 +47,10 @@ function questionErrors(q) {
       if (!(q.steps?.length >= 3 && q.steps.length <= 6)) at('de 3 a 6 pasos');
       if (duplicateIds(q.steps ?? []).length) at('pasos repetidos');
       break;
+    case 'fill':
+      if ((q.code ?? '').split('___').length !== 2) at("'code' debe tener exactamente un hueco ___");
+      if (!Array.isArray(q.answer) || q.answer.length === 0 || q.answer.some(blank)) at("'answer' debe ser una lista de respuestas aceptadas");
+      break;
     default:
       at(`tipo desconocido '${q.type}'`);
   }

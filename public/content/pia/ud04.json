@@ -1,0 +1,1852 @@
+{
+  "id": "pia-ud04",
+  "moduleId": "pia",
+  "number": 4,
+  "title": "Aprendizaje Automático con Python",
+  "lessons": [
+    {
+      "id": "pia-ud04-l01",
+      "kind": "read",
+      "title": "Qué es el aprendizaje automático y sus tareas",
+      "section": "1 y 1.1",
+      "cards": [
+        {
+          "title": "Aprendizaje automático",
+          "body": "Rama de la IA que permite a las máquinas **aprender a partir de datos**, sin programar cada tarea. En vez de dar reglas paso a paso, das ejemplos y el modelo descubre los **patrones**."
+        },
+        {
+          "title": "Los tres tipos",
+          "body": "- **Supervisado**: datos con respuesta conocida; predice una etiqueta o valor.\n- **No supervisado**: sin respuestas; busca grupos o estructuras ocultas.\n- **Por refuerzo**: ensayo y error con recompensas y castigos (solo como referencia)."
+        },
+        {
+          "title": "Clasificación y regresión",
+          "body": "Las dos son tareas **supervisadas**. **Clasificación**: asigna una categoría (salida discreta, como sí/no). **Regresión**: estima un **valor numérico continuo**, como el precio de una vivienda o el tiempo de entrega."
+        },
+        {
+          "title": "Tareas no supervisadas",
+          "body": "**Agrupamiento (clustering)**: descubre grupos sin etiquetas, p. ej. segmentar clientes. **Reducción de dimensionalidad**: simplifica los datos reduciendo variables sin perder información importante."
+        },
+        {
+          "title": "Anomalías y recomendación",
+          "body": "La **detección de anomalías** (supervisada o no) busca valores atípicos: fraudes, averías. Los **sistemas de recomendación** combinan varios enfoques para sugerir contenido personalizado, como Netflix o Spotify."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l02",
+      "kind": "practice",
+      "title": "Tipos de aprendizaje y tareas",
+      "section": "1 y 1.1",
+      "questionIds": [
+        "pia-ud04-q001",
+        "pia-ud04-q002",
+        "pia-ud04-q003",
+        "pia-ud04-q004",
+        "pia-ud04-q005",
+        "pia-ud04-q006",
+        "pia-ud04-q007",
+        "pia-ud04-q008",
+        "pia-ud04-q009",
+        "pia-ud04-q010",
+        "pia-ud04-q011"
+      ]
+    },
+    {
+      "id": "pia-ud04-l03",
+      "kind": "read",
+      "title": "Flujo de trabajo en Machine Learning",
+      "section": "2",
+      "cards": [
+        {
+          "title": "Las siete fases",
+          "body": "1. Definición del problema.\n2. Recolección y exploración de datos.\n3. Elección del modelo y preparación de los datos.\n4. Entrenamiento.\n5. Evaluación.\n6. Ajuste y optimización.\n7. Despliegue y uso real."
+        },
+        {
+          "title": "Definir y explorar",
+          "body": "**Definición**: qué quieres predecir y cómo medirás el éxito. **Exploración**: extraer datos de distintas fuentes y evaluar su calidad con estudio estadístico, **valores perdidos**, **sesgos** y **correlaciones**."
+        },
+        {
+          "title": "Preparar los datos",
+          "body": "Se elige el modelo y se ajustan los datos: limpiar datos erróneos, **normalizar** valores, transformar variables **categóricas** y construir los subconjuntos de **entrenamiento y test**."
+        },
+        {
+          "title": "Entrenar, evaluar y ajustar",
+          "body": "Se prueban algoritmos con datos representativos. Después, la **precisión** y la **sensibilidad** dicen si el modelo es fiable. El **ajuste** cambia parámetros, selecciona características y valida con nuevas muestras."
+        },
+        {
+          "title": "Despliegue, sesgo y correlación",
+          "body": "**Despliegue**: guardar, recuperar y mantener el modelo, integrarlo en un proyecto real e interpretar los resultados. **Sesgo**: tendencia sistemática a predecir mal. **Correlación**: grado de relación entre dos variables."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l04",
+      "kind": "practice",
+      "title": "El flujo de trabajo",
+      "section": "2",
+      "questionIds": [
+        "pia-ud04-q012",
+        "pia-ud04-q013",
+        "pia-ud04-q014",
+        "pia-ud04-q015",
+        "pia-ud04-q016",
+        "pia-ud04-q017",
+        "pia-ud04-q018",
+        "pia-ud04-q019"
+      ]
+    },
+    {
+      "id": "pia-ud04-l05",
+      "kind": "read",
+      "title": "Scikit-learn: estructura de trabajo",
+      "section": "3",
+      "cards": [
+        {
+          "title": "Qué es Scikit-learn",
+          "body": "Biblioteca de **Machine Learning en Python** para clasificación, regresión, agrupamiento, reducción de dimensiones y evaluación. Nació como extensión (**scikit**) de **SciPy**; hoy es independiente."
+        },
+        {
+          "title": "Por qué se usa",
+          "body": "- **Fácil de usar**: todos los modelos siguen el mismo esquema.\n- **Todo en uno**: algoritmos, preprocesado, selección de características, validación cruzada y pipelines.\n- Compatible con **NumPy, Pandas y Matplotlib**.\n- Sirve para aprender y para producción."
+        },
+        {
+          "title": "Los tres métodos",
+          "body": "Todo modelo se ajusta con **`.fit()`**, predice con **`.predict()`** y se evalúa con **`.score()`**. Aprender un modelo te prepara para usar cualquier otro."
+        },
+        {
+          "title": "Los cinco pasos",
+          "body": "1. Importar el modelo desde `sklearn`.\n2. Instanciarlo con sus parámetros.\n3. Entrenarlo con `fit(X_train, y_train)`.\n4. Evaluarlo con `score(X_test, y_test)`.\n5. Predecir con `predict()`."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l06",
+      "kind": "read",
+      "title": "Carga y preprocesamiento de datos",
+      "section": "3.1",
+      "cards": [
+        {
+          "title": "X e y",
+          "body": "Un dataset se organiza en una **matriz de características X** (distancia, peso, clima…) y un **vector de etiquetas y** con la variable objetivo. Con Pandas: `X = df.drop(\"col\", axis=1)` e `y = df[\"col\"]`."
+        },
+        {
+          "title": "Datasets integrados",
+          "body": "Limpios y listos para practicar:\n- `load_iris()`: clasificación de flores;\n- `load_diabetes()`: regresión médica;\n- `load_wine()`: clasificación de vinos;\n- `load_digits()`: dígitos escritos a mano."
+        },
+        {
+          "title": "Entrenamiento y prueba",
+          "body": "**`train_test_split`** separa los datos. Con **`test_size=0.2`** se reserva el **20 %** para comprobar si el modelo generaliza bien. `random_state` fija la semilla para repetir el resultado."
+        },
+        {
+          "title": "Escalar variables",
+          "body": "Las diferencias de escala distorsionan el modelo.\n- **`StandardScaler`** (estandarización): media **0** y desviación **1**; bueno para KNN o SVM.\n- **`MinMaxScaler`** (normalización): rango fijo, normalmente **0 a 1**."
+        },
+        {
+          "title": "Valores nulos",
+          "body": "**`SimpleImputer`** reemplaza los valores ausentes por la **media**, la **mediana** o la **moda** (`most_frequent`), sin borrar filas. Se usa con `strategy='mean'`."
+        },
+        {
+          "title": "Variables categóricas",
+          "body": "Los algoritmos no entienden texto.\n- **`LabelEncoder`**: categorías a enteros; solo para la variable **objetivo**.\n- **`OneHotEncoder`**: una columna binaria por categoría; mejor para variables de **entrada**."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l07",
+      "kind": "practice",
+      "title": "Scikit-learn y carga de datos",
+      "section": "3 y 3.1",
+      "questionIds": [
+        "pia-ud04-q020",
+        "pia-ud04-q021",
+        "pia-ud04-q022",
+        "pia-ud04-q023",
+        "pia-ud04-q024",
+        "pia-ud04-q025",
+        "pia-ud04-q026",
+        "pia-ud04-q027",
+        "pia-ud04-q028"
+      ]
+    },
+    {
+      "id": "pia-ud04-l08",
+      "kind": "practice",
+      "title": "Preprocesamiento de datos",
+      "section": "3.1",
+      "questionIds": [
+        "pia-ud04-q029",
+        "pia-ud04-q030",
+        "pia-ud04-q031",
+        "pia-ud04-q032",
+        "pia-ud04-q033",
+        "pia-ud04-q034",
+        "pia-ud04-q035",
+        "pia-ud04-q090"
+      ]
+    },
+    {
+      "id": "pia-ud04-l09",
+      "kind": "read",
+      "title": "Optimizar el preprocesamiento",
+      "section": "3.1.1",
+      "cards": [
+        {
+          "title": "ColumnTransformer",
+          "body": "Aplica una transformación distinta a cada **tipo de columna** en un solo objeto: escalar las numéricas y codificar las categóricas. Cada paso es una tupla `(nombre, transformador, columnas)`."
+        },
+        {
+          "title": "Pipeline",
+          "body": "**Encadena** todos los pasos (escalar, codificar, seleccionar, entrenar) en **un solo objeto** que se comporta como un modelo. Encapsula el flujo y evita errores al combinar etapas."
+        },
+        {
+          "title": "SelectKBest",
+          "body": "Selecciona las **k mejores variables** según un criterio estadístico, como `f_classif` o `chi2`. Reduce el ruido, simplifica el modelo y mejora el rendimiento cuando hay muchas columnas."
+        },
+        {
+          "title": "f_classif",
+          "body": "Calcula el **valor F de ANOVA** de cada característica numérica respecto a la variable objetivo. Cuanto **mayor** es, más probable es que la variable sirva para separar las clases."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l10",
+      "kind": "practice",
+      "title": "ColumnTransformer, Pipeline y SelectKBest",
+      "section": "3.1.1",
+      "questionIds": [
+        "pia-ud04-q036",
+        "pia-ud04-q037",
+        "pia-ud04-q038",
+        "pia-ud04-q039",
+        "pia-ud04-q040",
+        "pia-ud04-q041",
+        "pia-ud04-q042",
+        "pia-ud04-q091",
+        "pia-ud04-q092"
+      ]
+    },
+    {
+      "id": "pia-ud04-l11",
+      "kind": "read",
+      "title": "Elección, entrenamiento y evaluación",
+      "section": "3.2",
+      "cards": [
+        {
+          "title": "Algoritmos de clasificación",
+          "body": "- **`KNeighborsClassifier`**: clase según los vecinos más cercanos.\n- **`RandomForestClassifier`**: combina muchos árboles; robusto y controla el sobreajuste.\n- **`LogisticRegression`**: clasifica pese al nombre; predice la probabilidad de una clase."
+        },
+        {
+          "title": "Regresión, agrupamiento y PCA",
+          "body": "- **`LinearRegression`**: ajusta una recta.\n- **`DecisionTreeRegressor`**: captura relaciones **no lineales**.\n- **`KMeans`**: clústeres compactos.\n- **`DBSCAN`**: clústeres por densidad y valores atípicos.\n- **`PCA`**: reduce variables conservando la variabilidad."
+        },
+        {
+          "title": "Entrenar y predecir",
+          "body": "**`modelo.fit(X_train, y_train)`** ajusta los parámetros internos. Después, **`modelo.predict(X_test)`** da predicciones sobre datos que el modelo no ha visto."
+        },
+        {
+          "title": "score()",
+          "body": "Devuelve la métrica estándar: en **clasificación**, la **accuracy** (porcentaje de aciertos); en **regresión**, el **coeficiente de determinación** (1.0 es ajuste perfecto)."
+        },
+        {
+          "title": "Métricas de clasificación",
+          "body": "**Accuracy**: aciertos sobre el total; engaña con clases desbalanceadas. **Precision**: aciertos cuando predice una clase. **Recall**: casos reales detectados. **F1**: equilibrio entre ambas. **Support**: muestras reales por clase."
+        },
+        {
+          "title": "Informe y matriz",
+          "body": "**`classification_report(y_test, y_pred)`** da todas las métricas. **macro avg** es el promedio simple; **weighted avg** pondera por support. **`confusion_matrix()`** muestra aciertos y errores por clase, y se dibuja como mapa de calor."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l12",
+      "kind": "practice",
+      "title": "Modelos y métricas",
+      "section": "3.2",
+      "questionIds": [
+        "pia-ud04-q044",
+        "pia-ud04-q045",
+        "pia-ud04-q046",
+        "pia-ud04-q047",
+        "pia-ud04-q048",
+        "pia-ud04-q049",
+        "pia-ud04-q050",
+        "pia-ud04-q051",
+        "pia-ud04-q052",
+        "pia-ud04-q053",
+        "pia-ud04-q054",
+        "pia-ud04-q055"
+      ]
+    },
+    {
+      "id": "pia-ud04-l13",
+      "kind": "read",
+      "title": "Validación y búsqueda de hiperparámetros",
+      "section": "3.2.1",
+      "cards": [
+        {
+          "title": "cross_val_score",
+          "body": "Entrena y prueba el modelo varias veces con **distintas divisiones** de los datos. Da una evaluación más estable que una sola partición. `cv=5` usa 5 subconjuntos."
+        },
+        {
+          "title": "RepeatedStratifiedKFold",
+          "body": "Repite varias veces la validación cruzada **estratificada**, manteniendo la proporción de clases. Útil con **clases desbalanceadas**. Se configura con `n_splits` y `n_repeats`."
+        },
+        {
+          "title": "GridSearchCV",
+          "body": "Prueba **todas las combinaciones** de hiperparámetros que indiques y elige la mejor con validación cruzada. Con 3 x 3 valores son **9** combinaciones. Muy costoso si crecen los hiperparámetros."
+        },
+        {
+          "title": "RandomizedSearchCV",
+          "body": "Explora una **muestra aleatoria** de combinaciones (`n_iter`) cuando el espacio es muy amplio. Ahorra tiempo de cálculo, aunque puede ser menos óptimo. Se consulta el resultado con `best_params_`."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l14",
+      "kind": "read",
+      "title": "Puesta en producción",
+      "section": "3.3",
+      "cards": [
+        {
+          "title": "Guardar y cargar",
+          "body": "No hace falta reentrenar cada vez: **`joblib.dump(modelo, 'archivo.pkl')`** guarda el modelo y **`joblib.load('archivo.pkl')`** lo recupera."
+        },
+        {
+          "title": "Integración",
+          "body": "En un sistema real el modelo **recibe datos** de una base de datos, una API o una interfaz, **predice** sobre las muestras nuevas y **almacena o devuelve** los resultados a otro sistema."
+        },
+        {
+          "title": "Buenas prácticas",
+          "body": "- Documentar cada paso (cuadernos **Jupyter**).\n- Usar **Pipeline**.\n- Entrenar offline y en producción usar solo **`.predict()`**.\n- Validar bien antes de desplegar.\n- **Versionar** modelo y datos.\n- Pensar en el **mantenimiento**."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l15",
+      "kind": "practice",
+      "title": "Validación y producción",
+      "section": "3.2.1 y 3.3",
+      "questionIds": [
+        "pia-ud04-q057",
+        "pia-ud04-q058",
+        "pia-ud04-q059",
+        "pia-ud04-q060",
+        "pia-ud04-q061",
+        "pia-ud04-q062",
+        "pia-ud04-q063",
+        "pia-ud04-q064",
+        "pia-ud04-q065",
+        "pia-ud04-q066",
+        "pia-ud04-q067",
+        "pia-ud04-q068"
+      ]
+    },
+    {
+      "id": "pia-ud04-l16",
+      "kind": "pc",
+      "title": "En Colab: ¿llegará a tiempo?",
+      "section": "3.4",
+      "steps": [
+        {
+          "where": "Google Colab",
+          "text": "Abre Google Colab, crea un cuaderno y genera el dataset simulado de Envíos Rápidos en una celda. El atributo objetivo sigue la regla: tiempo previsto mayor que distancia/4 + 5, clima menor que 2 y hora de salida menor que 17.",
+          "code": "import pandas as pd\nimport numpy as np\n\nnp.random.seed(42)\nn = 500\n\ndata = pd.DataFrame({\n    'tiempo_envio_previsto': np.random.normal(24, 5, n).round(1),\n    'distancia_km': np.random.uniform(1, 100, n).round(2),\n    'peso_paquete_kg': np.random.normal(2, 1, n).clip(0.1).round(2),\n    'hora_salida': np.random.randint(6, 20, n),\n    'tienda_origen': np.random.randint(1, 11, n),\n    'clima': np.random.choice([0, 1, 2], n, p=[0.7, 0.2, 0.1])\n})\n\ndata['entrega_a_tiempo'] = (\n    (data['tiempo_envio_previsto'] > data['distancia_km'] / 4 + 5) &\n    (data['clima'] < 2) &\n    (data['hora_salida'] < 17)\n).astype(int)\n\nprint(data.head().to_markdown())",
+          "expected": "|    |   tiempo_envio_previsto |   distancia_km |   peso_paquete_kg |   hora_salida |   tienda_origen |   clima |   entrega_a_tiempo |\n|---:|------------------------:|---------------:|------------------:|--------------:|----------------:|--------:|-------------------:|\n|  0 |                    26.5 |          64.95 |              1.83 |            13 |               6 |       0 |                  1 |\n(las 5 primeras filas, con entrega_a_tiempo 1 en todas)"
+        },
+        {
+          "where": "Google Colab",
+          "text": "En otra celda separa X de y, divide en entrenamiento y test (80/20), entrena un Random Forest y mira el informe de clasificación.",
+          "code": "from sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import classification_report, confusion_matrix\n\nX = data.drop('entrega_a_tiempo', axis=1)\ny = data['entrega_a_tiempo']\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nrfc = RandomForestClassifier(n_estimators=100, random_state=42)\nrfc.fit(X_train, y_train)\n\ny_pred = rfc.predict(X_test)\nprint(classification_report(y_test, y_pred))",
+          "expected": "              precision    recall  f1-score   support\n\n           0       0.93      1.00      0.96        41\n           1       1.00      0.95      0.97        59\n\n    accuracy                           0.97       100\n   macro avg       0.97      0.97      0.97       100\nweighted avg       0.97      0.97      0.97       100"
+        },
+        {
+          "where": "Google Colab",
+          "text": "Dibuja la matriz de confusión como mapa de calor.",
+          "code": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\ncm = confusion_matrix(y_test, y_pred)\n\nsns.heatmap(cm, annot=True, fmt=\"d\", cmap=\"Blues\",\n            xticklabels=[\"No\", \"Sí\"], yticklabels=[\"No\", \"Sí\"])\nplt.xlabel(\"Predicción\")\nplt.ylabel(\"Real\")\nplt.title(\"Matriz de Confusión - Entrega a Tiempo\")\nplt.show()",
+          "expected": "Un mapa de calor 2x2 con los aciertos en la diagonal principal."
+        },
+        {
+          "where": "Google Colab",
+          "text": "Averigua qué factores pesan más con feature_importances_. Los más relevantes deberían ser distancia_km, tiempo_envio_previsto, hora_salida y clima; peso_paquete_kg y tienda_origen apenas cuentan.",
+          "code": "importancias = pd.DataFrame({\n    'atributo': X.columns,\n    'importancia': np.array(rfc.feature_importances_ * 100).round(1)\n}).sort_values(by='importancia', ascending=False)\n\nprint(importancias)",
+          "expected": "Tabla ordenada por importancia: arriba distancia_km, tiempo_envio_previsto, hora_salida y clima; abajo peso_paquete_kg y tienda_origen."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l17",
+      "kind": "pc",
+      "title": "En Colab: tipos de entregas",
+      "section": "3.5",
+      "steps": [
+        {
+          "where": "Google Colab",
+          "text": "Genera datos de distancia y peso y escálalos. El escalado hace que ambas variables tengan la misma influencia.",
+          "code": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\nnp.random.seed(42)\nn = 500\n\ndata = pd.DataFrame({\n    'distancia_km': np.random.gamma(shape=2, scale=15, size=n),\n    'peso_kg': np.random.normal(loc=2.5, scale=1.0, size=n).clip(0.1)\n})\n\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(data[['distancia_km', 'peso_kg']])\nprint(X_scaled[:5])",
+          "expected": "[[ 0.30562889  1.86669999]\n [-0.36421608  0.71570386]\n [-0.44778231 -1.12161258]\n [-0.44776837 -2.52312887]\n [ 1.98619951 -0.92213578]]"
+        },
+        {
+          "where": "Google Colab",
+          "text": "Agrupa los envíos en tres clústeres con K-Means y añade el grupo a cada fila.",
+          "code": "kmeans = KMeans(n_clusters=3, random_state=42)\nkmeans.fit(X_scaled)\n\ndata['cluster'] = kmeans.labels_\nprint(data.head().to_markdown())",
+          "expected": "Las cinco primeras filas con una columna cluster (0, 1 o 2). Los números de clúster pueden variar entre versiones de scikit-learn."
+        },
+        {
+          "where": "Google Colab",
+          "text": "Dibuja los grupos.",
+          "code": "plt.figure(figsize=(8, 5))\nplt.scatter(data['distancia_km'], data['peso_kg'], c=data['cluster'], cmap='viridis', s=50)\nplt.xlabel('Distancia del envío (km)')\nplt.ylabel('Peso del paquete (kg)')\nplt.title('Segmentación de envíos por distancia y peso')\nplt.grid(True)\nplt.show()",
+          "expected": "Un grupo de envíos de larga distancia, sea cual sea el peso, y dos grupos de envíos cercanos: uno de más peso y otro de menos."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l18",
+      "kind": "pc",
+      "title": "En Colab: preparación de datos",
+      "section": "3.6",
+      "steps": [
+        {
+          "where": "Google Colab",
+          "text": "Simula la recogida de datos de tres fuentes y únelas con Pandas.",
+          "code": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nfrom sklearn.preprocessing import StandardScaler, OneHotEncoder\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.feature_selection import SelectKBest, f_classif\n\nnp.random.seed(42)\nn = 500\n\ndf_logistica = pd.DataFrame({\n    'distancia_km': np.random.uniform(1, 100, n),\n    'peso_kg': np.random.normal(2.5, 1.0, n).clip(0.1),\n    'hora_salida': np.random.randint(6, 20, n)\n})\ndf_clima = pd.DataFrame({\n    'clima': np.random.choice(['soleado', 'lluvioso', 'tormenta'], n, p=[0.6, 0.3, 0.1])\n})\ndf_entregas = pd.DataFrame({\n    'entrega_a_tiempo': np.random.choice([0, 1], n, p=[0.3, 0.7])\n})\n\ndf = pd.concat([df_logistica, df_clima, df_entregas], axis=1)\nprint(df.head())",
+          "expected": "   distancia_km   peso_kg  hora_salida    clima  entrega_a_tiempo\n0     38.079472  2.841756           18  soleado                 0\n1     95.120716  4.376171            6  soleado                 0\n2     73.467400  3.450424           11  soleado                 1\n3     60.267190  1.923096           13  soleado                 0\n4     16.445845  1.601585            8  soleado                 1"
+        },
+        {
+          "where": "Google Colab",
+          "text": "Estudia los datos: resumen estadístico, valores nulos y correlaciones. Clima se excluye del mapa de calor porque aún es texto.",
+          "code": "print(df.describe())\nprint(df.isnull().sum())\n\nplt.figure(figsize=(10, 8))\nsns.heatmap(df.drop(['clima'], axis=1).corr(), annot=True, cmap='coolwarm')\nplt.title('Mapa de Calor de Correlación')\nplt.show()",
+          "expected": "El resumen estadístico, 0 nulos en todas las columnas y un mapa de calor de correlaciones."
+        },
+        {
+          "where": "Google Colab",
+          "text": "Transforma los datos: numéricas con imputación de la media y estandarización, categórica con imputación de la moda y OneHot.",
+          "code": "features = df.drop('entrega_a_tiempo', axis=1)\nlabels = df['entrega_a_tiempo']\n\nnumeric_features = ['distancia_km', 'peso_kg', 'hora_salida']\ncategorical_features = ['clima']\n\nnumeric_transformer = Pipeline([\n    ('imputer', SimpleImputer(strategy='mean')),\n    ('scaler', StandardScaler())\n])\ncategorical_transformer = Pipeline([\n    ('imputer', SimpleImputer(strategy='most_frequent')),\n    ('onehot', OneHotEncoder(handle_unknown='ignore'))\n])\n\npreprocessor = ColumnTransformer([\n    ('num', numeric_transformer, numeric_features),\n    ('cat', categorical_transformer, categorical_features)\n])\n\nX_transformed = preprocessor.fit_transform(features)\nprint(X_transformed.shape)",
+          "expected": "(500, 6)"
+        },
+        {
+          "where": "Google Colab",
+          "text": "Selecciona las 3 mejores características con SelectKBest.",
+          "code": "selector = SelectKBest(score_func=f_classif, k=3)\nX_selected = selector.fit_transform(X_transformed, labels)\n\nprint(selector.scores_)\nprint(X_selected[:5])",
+          "expected": "[5.32079014 1.05396559 0.19488715 0.01602541 0.06051161 0.05129476]\nseguido de las 5 primeras filas con las 3 columnas seleccionadas."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l19",
+      "kind": "pc",
+      "title": "En Colab: OCR con scikit-learn",
+      "section": "3.7",
+      "steps": [
+        {
+          "where": "Google Colab",
+          "text": "Carga el dataset de dígitos y aplana las imágenes de 8x8 en vectores de 64 elementos.",
+          "code": "from sklearn.datasets import load_digits\n\ndigitos = load_digits()\nprint(digitos.data.shape)\n\nn_samples = len(digitos.images)\nmuestras = digitos.images.reshape((n_samples, -1))\nprint(muestras[0])",
+          "expected": "(1797, 64)\nseguido del primer dígito como vector de 64 valores entre 0 y 16."
+        },
+        {
+          "where": "Google Colab",
+          "text": "Divide en entrenamiento (70 %) y test (30 %), entrena un KNN y mira la precisión.",
+          "code": "from sklearn.model_selection import train_test_split\nfrom sklearn import neighbors\n\ntam_test = 0.3\nX_train, X_test, y_train, y_test = train_test_split(muestras, digitos.target, test_size=tam_test)\n\nalgoritmo_knn = neighbors.KNeighborsClassifier()\nalgoritmo_knn.fit(X_train, y_train)\n\nprint('Precisión KNN:{}'.format(algoritmo_knn.score(X_test, y_test)))",
+          "expected": "Una precisión alrededor de 0.98 o 0.99. Como no fijas semilla, varía en cada ejecución."
+        },
+        {
+          "where": "Google Colab",
+          "text": "Busca las muestras de test que el modelo clasifica mal.",
+          "code": "predicciones = algoritmo_knn.predict(X_test)\n\naciertos = 0\nfallos = 0\nfor n_real, p in zip(y_test, predicciones):\n    if n_real == p:\n        aciertos = aciertos + 1\n    else:\n        fallos = fallos + 1\n\nprint(\"Aciertos: \" + str(aciertos) + \" Fallos: \" + str(fallos))",
+          "expected": "Muy pocos fallos, por ejemplo: Aciertos: 537 Fallos: 3. Los números cambian entre ejecuciones."
+        },
+        {
+          "where": "Google Colab",
+          "text": "Prueba un dígito 3 poco claro, escrito a mano como matriz 8x8. Hay que aplanarlo con reshape antes de predecir.",
+          "code": "import numpy as np\n\nd = np.array([[0, 0, 4, 13, 10, 0, 0, 0],\n              [0, 3, 13, 3, 6, 14, 0, 0],\n              [0, 0, 0, 0, 0, 14, 0, 0],\n              [0, 0, 0, 3, 13, 6, 0, 0],\n              [0, 0, 0, 8, 13, 0, 0, 0],\n              [0, 0, 0, 0, 13, 0, 0, 0],\n              [3, 12, 12, 12, 9, 0, 0, 0],\n              [0, 5, 5, 0, 0, 0, 0, 0]])\n\nd_vector = d.reshape(1, -1)\nprediccion = algoritmo_knn.predict(d_vector)\nprint(\"El número 3 se ha clasificado como \" + str(prediccion[0]))",
+          "expected": "El número 3 se ha clasificado como 7"
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l20",
+      "kind": "practice",
+      "title": "Actividades 1 y 2",
+      "section": "3.4 y 3.5",
+      "questionIds": [
+        "pia-ud04-q056",
+        "pia-ud04-q069",
+        "pia-ud04-q070",
+        "pia-ud04-q071",
+        "pia-ud04-q072",
+        "pia-ud04-q073",
+        "pia-ud04-q074",
+        "pia-ud04-q075",
+        "pia-ud04-q076",
+        "pia-ud04-q077",
+        "pia-ud04-q078"
+      ]
+    },
+    {
+      "id": "pia-ud04-l21",
+      "kind": "practice",
+      "title": "Actividades 3 y 4",
+      "section": "3.6 y 3.7",
+      "questionIds": [
+        "pia-ud04-q043",
+        "pia-ud04-q079",
+        "pia-ud04-q080",
+        "pia-ud04-q081",
+        "pia-ud04-q082",
+        "pia-ud04-q083",
+        "pia-ud04-q084",
+        "pia-ud04-q085",
+        "pia-ud04-q086",
+        "pia-ud04-q087",
+        "pia-ud04-q088",
+        "pia-ud04-q089"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "pia-ud04-q001",
+      "type": "choice",
+      "prompt": "Para detectar spam, ¿qué distingue al aprendizaje automático de un programa tradicional?",
+      "options": [
+        "El programador escribe a mano una regla distinta para cada tipo de correo no deseado",
+        "El modelo descubre los patrones a partir de correos de ejemplo ya clasificados",
+        "El programa solo funciona si el usuario revisa y etiqueta cada correo nuevo que llega",
+        "El sistema copia las reglas de otro programa de correo que ya existía antes"
+      ],
+      "answer": 1,
+      "explanation": "En el aprendizaje automático das ejemplos y el modelo aprende solo qué distingue un correo de otro. Escribir reglas a mano es programación tradicional.",
+      "source": "PIA UD4, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q002",
+      "type": "choice",
+      "prompt": "Envíos Rápidos quiere predecir si un pedido llegará tarde usando entregas pasadas que ya tienen la respuesta. ¿Qué tipo de aprendizaje es?",
+      "options": [
+        "No supervisado, porque el modelo debe encontrar grupos por sí mismo entre los pedidos",
+        "Por refuerzo, porque el modelo recibe recompensas por cada acierto que consigue",
+        "No supervisado, porque no hay una variable concreta que se quiera predecir",
+        "Supervisado, porque los datos históricos ya traen la respuesta conocida"
+      ],
+      "answer": 3,
+      "explanation": "Si los datos incluyen la etiqueta (llegó o no a tiempo), el aprendizaje es supervisado.",
+      "source": "PIA UD4, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q003",
+      "type": "truefalse",
+      "prompt": "En el aprendizaje no supervisado el modelo parte de ejemplos con la respuesta correcta ya conocida.",
+      "answer": false,
+      "explanation": "Eso es el supervisado. En el no supervisado no hay respuestas conocidas y se buscan grupos o estructuras ocultas.",
+      "source": "PIA UD4, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q004",
+      "type": "choice",
+      "prompt": "Un robot aprende a caminar probando movimientos y recibiendo recompensas o castigos. ¿Qué tipo de aprendizaje usa?",
+      "options": [
+        "Aprendizaje supervisado",
+        "Aprendizaje no supervisado",
+        "Aprendizaje por refuerzo",
+        "Reducción de dimensionalidad"
+      ],
+      "answer": 2,
+      "explanation": "En el refuerzo un agente aprende por ensayo y error según las recompensas. Los apuntes lo mencionan solo como referencia.",
+      "source": "PIA UD4, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q005",
+      "type": "choice",
+      "prompt": "Se quiere estimar el precio de una vivienda a partir de sus características. ¿Qué tarea supervisada es?",
+      "options": [
+        "Regresión, porque la salida es un número continuo",
+        "Clasificación, porque hay que asignar una categoría de precio",
+        "Agrupamiento, porque se juntan viviendas con rasgos parecidos",
+        "Reducción de dimensionalidad, porque se simplifican las variables"
+      ],
+      "answer": 0,
+      "explanation": "Si la salida es un número real, es regresión. La clasificación devuelve una categoría discreta y las otras dos tareas no predicen una etiqueta.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q006",
+      "type": "choice",
+      "prompt": "Una app de música quiere agrupar canciones parecidas sin que nadie las haya etiquetado antes. ¿Qué técnica usa?",
+      "options": [
+        "Agrupamiento (clustering), que es no supervisado",
+        "Clasificación, entrenada con géneros ya asignados a mano",
+        "Regresión, para predecir el número de reproducciones",
+        "Refuerzo, con una recompensa por cada canción acertada"
+      ],
+      "answer": 0,
+      "explanation": "Sin etiquetas previas el modelo descubre los grupos él solo: es agrupamiento, una técnica no supervisada.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q007",
+      "type": "truefalse",
+      "prompt": "Decidir si un correo es spam o no es un problema de regresión.",
+      "answer": false,
+      "explanation": "Es clasificación: la salida es discreta (spam o no spam). La regresión devuelve un número continuo.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q008",
+      "type": "match",
+      "prompt": "Relaciona cada tarea de ML con su ejemplo típico.",
+      "pairs": [
+        [
+          "Clasificación",
+          "Decidir si un correo es spam"
+        ],
+        [
+          "Regresión",
+          "Predecir el precio de una vivienda"
+        ],
+        [
+          "Agrupamiento",
+          "Segmentar clientes por hábitos"
+        ],
+        [
+          "Detección de anomalías",
+          "Identificar fraudes"
+        ],
+        [
+          "Reducción de dimensionalidad",
+          "Visualizar datos en 2D"
+        ]
+      ],
+      "explanation": "Cada tarea se distingue por su salida: categoría, número, grupos, valores atípicos o menos variables.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q009",
+      "type": "choice",
+      "prompt": "¿Para qué sirve la reducción de dimensionalidad?",
+      "options": [
+        "Para asignar una categoría a cada muestra a partir de sus etiquetas ya conocidas",
+        "Para simplificar los datos reduciendo variables sin perder información importante",
+        "Para estimar un valor numérico continuo a partir de las variables de entrada",
+        "Para premiar o penalizar las decisiones que toma un agente en un entorno"
+      ],
+      "answer": 1,
+      "explanation": "Permite, por ejemplo, visualizar los datos en dos dimensiones o acelerar otros algoritmos.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q010",
+      "type": "truefalse",
+      "prompt": "La detección de anomalías puede abordarse tanto de forma supervisada como no supervisada.",
+      "answer": true,
+      "explanation": "Los apuntes indican que puede ser supervisada o no. Se usa en fraudes, supervisión de maquinaria o errores clínicos.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q011",
+      "type": "choice",
+      "prompt": "Ana quiere agrupar envíos similares para optimizar la logística. ¿Qué tipo de aprendizaje y qué algoritmo sugiere el caso práctico?",
+      "options": [
+        "No supervisado (clustering) con K-means",
+        "Supervisado (regresión) con regresión lineal",
+        "Supervisado (clasificación) con regresión logística",
+        "No supervisado (refuerzo) con un clasificador KNN"
+      ],
+      "answer": 0,
+      "explanation": "La tabla del caso práctico asigna clustering con K-means a agrupar envíos. La regresión lineal es para el tiempo de entrega.",
+      "source": "PIA UD4, apartado Introducción",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q012",
+      "type": "order",
+      "prompt": "Ordena las fases del flujo de trabajo en Machine Learning.",
+      "steps": [
+        "Definición del problema",
+        "Recolección y exploración de datos",
+        "Elección del modelo y preparación de los datos",
+        "Entrenamiento del modelo",
+        "Evaluación del modelo",
+        "Ajuste y optimización"
+      ],
+      "explanation": "Primero se define qué predecir, luego se exploran y preparan los datos, se entrena, se evalúa y por último se ajusta. El despliegue cierra el flujo.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q013",
+      "type": "choice",
+      "prompt": "El equipo comprueba que hay valores perdidos y que algunas zonas casi no tienen datos. ¿En qué fase está?",
+      "options": [
+        "Elección del modelo y preparación de los datos",
+        "Evaluación del modelo con datos de test",
+        "Recolección y exploración de datos",
+        "Ajuste y optimización de los hiperparámetros"
+      ],
+      "answer": 2,
+      "explanation": "Evaluar la calidad (valores perdidos, sesgos, correlaciones) es propio de la exploración. Limpiar y transformar viene después.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q014",
+      "type": "choice",
+      "prompt": "¿En qué fase se construye el subconjunto de entrenamiento y el de test?",
+      "options": [
+        "En la elección del modelo y preparación de los datos",
+        "En la recolección y exploración de datos de distintas fuentes",
+        "En la evaluación del modelo con las métricas de rendimiento",
+        "En el despliegue y uso real del modelo ya entrenado"
+      ],
+      "answer": 0,
+      "explanation": "Esa fase incluye limpiar, normalizar, transformar categóricas y, al final, separar entrenamiento y test.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q015",
+      "type": "choice",
+      "prompt": "¿Qué se hace en la fase de ajuste y optimización?",
+      "options": [
+        "Extraer los datos de distintas fuentes y estudiar sus valores perdidos y sesgos",
+        "Definir qué se quiere predecir y cómo se medirá el éxito del proyecto",
+        "Guardar el modelo y integrarlo en un proyecto real para su uso diario",
+        "Cambiar parámetros, elegir mejores características y validar con muestras nuevas"
+      ],
+      "answer": 3,
+      "explanation": "Es la fase de afinar el modelo ya evaluado. Las otras opciones son definición, recolección y despliegue.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q016",
+      "type": "choice",
+      "prompt": "Un equipo ya tiene un modelo entrenado y validado. ¿Qué tarea corresponde a la fase de despliegue y uso real?",
+      "options": [
+        "Limpiar los datos erróneos y normalizar los valores de entrada del modelo",
+        "Integrar el modelo en el sistema real e interpretar sus resultados",
+        "Probar varios algoritmos con un conjunto de datos representativo",
+        "Definir qué se quiere predecir y cómo se medirá el éxito"
+      ],
+      "answer": 1,
+      "explanation": "El despliegue es hacer que el modelo funcione en un entorno real. Limpiar, probar algoritmos y definir el problema son fases anteriores.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q017",
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su definición.",
+      "pairs": [
+        [
+          "Sesgo",
+          "Tendencia sistemática a predicciones erróneas o desequilibradas"
+        ],
+        [
+          "Correlación",
+          "Grado de relación entre dos variables"
+        ],
+        [
+          "Evaluación",
+          "Medir precisión y sensibilidad entre otros indicadores"
+        ],
+        [
+          "Despliegue",
+          "Integrar el modelo en un entorno real"
+        ]
+      ],
+      "explanation": "El sesgo viene de supuestos incorrectos o de una mala representación de la realidad. La correlación ayuda a detectar variables redundantes.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q018",
+      "type": "truefalse",
+      "prompt": "La correlación entre variables sirve para detectar variables redundantes o elegir las características más relevantes.",
+      "answer": true,
+      "explanation": "Así lo indican los apuntes: nos dice si una variable cambia cuando cambia otra y en qué dirección.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q019",
+      "type": "choice",
+      "prompt": "Un modelo se ha entrenado, pero aún no sabemos si es fiable con datos nuevos. ¿Qué fase toca?",
+      "options": [
+        "Evaluación del modelo",
+        "Definición del problema",
+        "Entrenamiento del modelo",
+        "Despliegue y uso real"
+      ],
+      "answer": 0,
+      "explanation": "Medir precisión y sensibilidad determina si el modelo es fiable. Se hace después de entrenar y antes de desplegar.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q020",
+      "type": "choice",
+      "prompt": "¿Qué tres métodos comparten todos los modelos de Scikit-learn para entrenar, predecir y evaluar?",
+      "options": [
+        "train(), predict() y accuracy()",
+        "fit(), transform() y predict()",
+        "fit(), predict() y score()",
+        "fit(), test() y score()"
+      ],
+      "answer": 2,
+      "explanation": "Se ajustan con fit(), predicen con predict() y se evalúan con score(). Esa uniformidad facilita cambiar de algoritmo.",
+      "source": "PIA UD4, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q021",
+      "type": "truefalse",
+      "prompt": "Scikit-learn nació como una extensión (scikit) para trabajar junto a SciPy, de ahí su nombre.",
+      "answer": true,
+      "explanation": "Hoy es una librería independiente, pero el nombre viene de esa extensión de SciPy.",
+      "source": "PIA UD4, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q022",
+      "type": "order",
+      "prompt": "Ordena los pasos básicos de trabajo con un modelo de Scikit-learn.",
+      "steps": [
+        "Importar el modelo desde sklearn",
+        "Instanciar el modelo con sus parámetros",
+        "Entrenarlo con fit(X_train, y_train)",
+        "Evaluarlo con score(X_test, y_test)",
+        "Hacer predicciones con predict()"
+      ],
+      "explanation": "Es la estructura común a todos los algoritmos: importar, instanciar, entrenar, evaluar y predecir.",
+      "source": "PIA UD4, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q023",
+      "type": "choice",
+      "prompt": "¿Qué contiene la variable resultado tras ejecutar este código?",
+      "code": "modelo = LogisticRegression(random_state=16)\nmodelo.fit(X_train, y_train)\nresultado = modelo.predict(X_test)",
+      "options": [
+        "La precisión global del modelo sobre los datos de test",
+        "Los parámetros internos que el modelo ha ajustado al entrenar",
+        "Las etiquetas reales de y_test que se usaron para evaluar",
+        "Las predicciones del modelo para las muestras de X_test"
+      ],
+      "answer": 3,
+      "explanation": "predict() devuelve la etiqueta predicha para cada muestra. La precisión sale de score().",
+      "source": "PIA UD4, apartado 3",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q024",
+      "type": "fill",
+      "prompt": "Completa para obtener la precisión del modelo con los datos de test.",
+      "code": "precision = modelo.___(X_test, y_test)",
+      "answer": [
+        "score",
+        "score()"
+      ],
+      "explanation": "score() devuelve la métrica estándar del modelo: la accuracy en clasificación y el coeficiente de determinación en regresión.",
+      "source": "PIA UD4, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q025",
+      "type": "choice",
+      "prompt": "En Scikit-learn, ¿qué representan X e y en un dataset?",
+      "options": [
+        "X es la variable objetivo e y son las características de entrada del modelo",
+        "X son las características de entrada e y la variable objetivo a predecir",
+        "X son los datos de entrenamiento e y son los datos de test reservados",
+        "X son las variables categóricas e y son las variables numéricas del dataset"
+      ],
+      "answer": 1,
+      "explanation": "X es la matriz de características (distancia, peso, clima…) e y el vector de etiquetas (si llegó a tiempo).",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q026",
+      "type": "choice",
+      "prompt": "¿Qué hace esta línea?",
+      "code": "X = df.drop(\"entrega_a_tiempo\", axis=1)",
+      "options": [
+        "Elimina la variable objetivo del archivo envios.csv para siempre",
+        "Guarda en X solo la columna de la variable objetivo del DataFrame",
+        "Elimina todas las filas que tengan algún valor perdido en el DataFrame",
+        "Guarda en X todas las columnas menos la variable objetivo"
+      ],
+      "answer": 3,
+      "explanation": "drop con axis=1 quita una columna del DataFrame. No toca el CSV original y el resultado queda en X.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q027",
+      "type": "fill",
+      "prompt": "Completa para separar los datos en entrenamiento y prueba con un 20 % de prueba.",
+      "code": "X_train, X_test, y_train, y_test = ___(X, y, test_size=0.2, random_state=42)",
+      "answer": [
+        "train_test_split"
+      ],
+      "explanation": "train_test_split reserva el 20 % de los datos para comprobar si el modelo generaliza bien.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q028",
+      "type": "match",
+      "prompt": "Relaciona cada dataset integrado con su uso.",
+      "pairs": [
+        [
+          "load_iris()",
+          "Clasificación de flores"
+        ],
+        [
+          "load_diabetes()",
+          "Regresión médica"
+        ],
+        [
+          "load_wine()",
+          "Clasificación de vinos"
+        ],
+        [
+          "load_digits()",
+          "Dígitos escritos a mano"
+        ]
+      ],
+      "explanation": "Son datasets limpios y listos para practicar sin tener que cargar archivos externos.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q029",
+      "type": "choice",
+      "prompt": "Un modelo KNN usa el sueldo (en euros) y la edad (en años) sin escalar. ¿Qué pasa en el cálculo de distancias?",
+      "options": [
+        "El sueldo domina porque sus valores son mucho mayores que los de la edad",
+        "La edad domina porque tiene menos valores distintos que el sueldo en euros",
+        "Las dos pesan igual porque KNN escala las variables por su cuenta",
+        "El modelo falla porque no admite variables con escalas distintas"
+      ],
+      "answer": 0,
+      "explanation": "Sin escalar, el modelo no falla, pero la variable con números grandes pesa más. Afecta sobre todo a los modelos basados en distancias.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q030",
+      "type": "choice",
+      "prompt": "¿Qué hace StandardScaler?",
+      "options": [
+        "Transforma las variables para que tengan media 0 y desviación estándar 1",
+        "Reescala los valores a un rango fijo, normalmente entre 0 y 1 en cada columna",
+        "Sustituye los valores ausentes por la media, la mediana o la moda",
+        "Crea una columna binaria por cada categoría de una variable"
+      ],
+      "answer": 0,
+      "explanation": "StandardScaler estandariza. El rango 0 a 1 es MinMaxScaler, y los valores ausentes los trata SimpleImputer.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q031",
+      "type": "choice",
+      "prompt": "¿Qué transformador reescala los valores a un rango fijo, normalmente entre 0 y 1?",
+      "options": [
+        "StandardScaler",
+        "SimpleImputer",
+        "OneHotEncoder",
+        "MinMaxScaler"
+      ],
+      "answer": 3,
+      "explanation": "MinMaxScaler normaliza al rango fijo. StandardScaler estandariza a media 0 y desviación 1.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q032",
+      "type": "choice",
+      "prompt": "¿Qué hace SimpleImputer(strategy='mean')?",
+      "options": [
+        "Elimina todas las filas que tienen algún valor ausente en alguna columna",
+        "Reemplaza los valores ausentes por la media de cada columna",
+        "Reemplaza los valores ausentes por el valor más frecuente",
+        "Reescala los valores de cada columna a un rango de 0 a 1"
+      ],
+      "answer": 1,
+      "explanation": "SimpleImputer imputa con media, mediana o moda sin tener que borrar filas. La moda se pide con most_frequent.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q033",
+      "type": "choice",
+      "prompt": "La columna clima tiene los valores soleado, lluvioso y tormenta y es una variable de entrada. ¿Qué codificador conviene?",
+      "options": [
+        "LabelEncoder, que es el recomendado para variables de entrada",
+        "OneHotEncoder, que crea una columna binaria por categoría",
+        "StandardScaler, que convierte el texto en números estandarizados",
+        "SimpleImputer, que convierte las categorías en números enteros"
+      ],
+      "answer": 1,
+      "explanation": "OneHotEncoder es mejor para variables de entrada. LabelEncoder se reserva para la variable objetivo.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q034",
+      "type": "truefalse",
+      "prompt": "LabelEncoder está pensado solo para la variable objetivo, no para las variables de entrada.",
+      "answer": true,
+      "explanation": "Convierte categorías en enteros. Para las variables de entrada se prefiere OneHotEncoder.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q035",
+      "type": "fill",
+      "prompt": "Completa para ajustar el escalador a los datos y transformarlos en un solo paso.",
+      "code": "X_estandarizado = estandarizador.___(X)",
+      "answer": [
+        "fit_transform"
+      ],
+      "explanation": "fit_transform aprende los parámetros (media y desviación) y aplica la transformación a la vez.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q036",
+      "type": "choice",
+      "prompt": "¿Para qué sirve ColumnTransformer?",
+      "options": [
+        "Para entrenar varios modelos a la vez con los mismos datos de entrada y compararlos",
+        "Para eliminar automáticamente las columnas duplicadas o redundantes del conjunto de datos",
+        "Para aplicar una transformación distinta a cada tipo de columna dentro de un solo objeto",
+        "Para encadenar el preprocesamiento y el entrenamiento del modelo como un único flujo"
+      ],
+      "answer": 2,
+      "explanation": "Escala las numéricas y codifica las categóricas manteniendo el proceso ordenado y reproducible. Encadenar el modelo es cosa de Pipeline.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q037",
+      "type": "choice",
+      "prompt": "En este código, ¿qué le ocurre a la columna tipo_paquete?",
+      "code": "preprocesador = ColumnTransformer([\n  ('numericos', StandardScaler(), ['distancia_km', 'peso_kg']),\n  ('categoricos', OneHotEncoder(), ['tipo_paquete'])\n])",
+      "options": [
+        "Se escala con StandardScaler",
+        "Se descarta del conjunto de datos",
+        "Se codifica con OneHotEncoder",
+        "Se imputa con la media de la columna"
+      ],
+      "answer": 2,
+      "explanation": "Cada tupla indica nombre, transformador y columnas. tipo_paquete va con OneHotEncoder; distancia_km y peso_kg, con StandardScaler.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q038",
+      "type": "choice",
+      "prompt": "¿Qué permite hacer Pipeline?",
+      "options": [
+        "Unir preprocesado y modelado en un único objeto que se comporta como un modelo",
+        "Elegir automáticamente el mejor algoritmo para el problema entre todos los disponibles",
+        "Probar todas las combinaciones de hiperparámetros de un modelo con validación cruzada",
+        "Seleccionar las k variables más relevantes según una prueba estadística sobre el objetivo"
+      ],
+      "answer": 0,
+      "explanation": "Pipeline encapsula todo el flujo. Probar combinaciones es GridSearchCV y seleccionar variables es SelectKBest.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q039",
+      "type": "fill",
+      "prompt": "Completa para encadenar el preprocesador y el clasificador en un solo objeto.",
+      "code": "modelo_completo = ___([('preproceso', preprocesador), ('clasificador', LogisticRegression())])",
+      "answer": [
+        "Pipeline"
+      ],
+      "explanation": "Pipeline recibe una lista de pasos (nombre, objeto) que se aplican en orden.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q040",
+      "type": "choice",
+      "prompt": "¿Qué hace SelectKBest(score_func=f_classif, k=3)?",
+      "options": [
+        "Divide el dataset en 3 subconjuntos de entrenamiento, validación y test",
+        "Se queda con las 3 variables que obtienen mejor puntuación según f_classif",
+        "Agrupa las muestras en 3 clústeres según su similitud",
+        "Entrena 3 modelos distintos y devuelve el que mejor puntúa"
+      ],
+      "answer": 1,
+      "explanation": "SelectKBest filtra las k mejores variables según una prueba estadística y reduce el ruido.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q041",
+      "type": "truefalse",
+      "prompt": "Cuanto mayor es el valor F que calcula f_classif para una variable, más probable es que sirva para separar las clases.",
+      "answer": true,
+      "explanation": "f_classif calcula el valor F de ANOVA de cada característica numérica respecto a la variable objetivo.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q042",
+      "type": "match",
+      "prompt": "Relaciona cada herramienta con su función.",
+      "pairs": [
+        [
+          "ColumnTransformer",
+          "Aplicar transformaciones según el tipo de columna"
+        ],
+        [
+          "Pipeline",
+          "Encadenar todos los pasos en un solo objeto"
+        ],
+        [
+          "SelectKBest",
+          "Quedarse con las variables más relevantes"
+        ],
+        [
+          "SimpleImputer",
+          "Rellenar los valores ausentes"
+        ]
+      ],
+      "explanation": "Las cuatro son piezas de preparación de datos y se pueden combinar dentro de un Pipeline.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q043",
+      "type": "choice",
+      "prompt": "¿Qué ventaja da usar Pipeline en la validación cruzada?",
+      "options": [
+        "Ayuda a evitar la fuga de datos y simplifica el código",
+        "Elimina la necesidad de separar entrenamiento y test",
+        "Acelera siempre el entrenamiento al ejecutar los pasos en paralelo",
+        "Garantiza que el modelo no sobreajuste con cualquier dataset"
+      ],
+      "answer": 0,
+      "explanation": "Define un flujo secuencial donde la salida de un paso es la entrada del siguiente, lo que evita errores al combinar etapas.",
+      "source": "PIA UD4, apartado 3.6",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q044",
+      "type": "match",
+      "prompt": "Relaciona cada algoritmo con su descripción.",
+      "pairs": [
+        [
+          "KNeighborsClassifier",
+          "Clasifica según los vecinos más cercanos"
+        ],
+        [
+          "RandomForestClassifier",
+          "Combina muchos árboles de decisión"
+        ],
+        [
+          "KMeans",
+          "Agrupa en un número definido de clústeres"
+        ],
+        [
+          "DBSCAN",
+          "Agrupa según la densidad de puntos"
+        ],
+        [
+          "PCA",
+          "Reduce las variables conservando la variabilidad"
+        ]
+      ],
+      "explanation": "Los dos primeros clasifican, KMeans y DBSCAN agrupan y PCA reduce la dimensionalidad.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q045",
+      "type": "choice",
+      "prompt": "¿Qué tipo de modelo es LogisticRegression?",
+      "options": [
+        "Un modelo de regresión que predice un valor numérico continuo como un precio",
+        "Un modelo de agrupamiento que descubre por sí solo grupos de muestras sin etiquetas previas",
+        "Un modelo de clasificación que predice la probabilidad de pertenecer a una clase",
+        "Un modelo de reducción de dimensionalidad para visualizar datos en 2D"
+      ],
+      "answer": 2,
+      "explanation": "Su nombre engaña: es de clasificación, útil sobre todo en problemas binarios.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q046",
+      "type": "choice",
+      "prompt": "Los datos muestran una relación con curvas y saltos bruscos entre las variables y una salida numérica. ¿Qué modelo conviene?",
+      "options": [
+        "DecisionTreeRegressor, que captura relaciones no lineales con facilidad",
+        "LinearRegression, que ajusta una recta a los datos disponibles",
+        "LogisticRegression, que predice un valor numérico continuo cualquiera",
+        "KNeighborsClassifier, que predice el valor numérico más cercano"
+      ],
+      "answer": 0,
+      "explanation": "El árbol de decisión captura relaciones no lineales. LinearRegression ajusta una recta, y LogisticRegression y KNeighborsClassifier son de clasificación.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q047",
+      "type": "choice",
+      "prompt": "¿Qué algoritmo de agrupamiento permite además detectar valores atípicos con más facilidad?",
+      "options": [
+        "KMeans",
+        "PCA",
+        "LinearRegression",
+        "DBSCAN"
+      ],
+      "answer": 3,
+      "explanation": "DBSCAN forma clústeres por densidad, admite formas irregulares y marca los puntos atípicos.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q048",
+      "type": "choice",
+      "prompt": "¿Qué devuelve score() en un modelo de clasificación y en uno de regresión?",
+      "options": [
+        "El F1-score en clasificación y el error medio en regresión",
+        "La accuracy en clasificación y el coeficiente de determinación en regresión",
+        "La precisión positiva en clasificación y la accuracy en regresión",
+        "El support en clasificación y el coeficiente de determinación en regresión"
+      ],
+      "answer": 1,
+      "explanation": "En regresión, 1.0 significa ajuste perfecto. En clasificación es el porcentaje de aciertos.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q049",
+      "type": "fill",
+      "prompt": "Completa para mostrar el informe con precision, recall y F1 de cada clase.",
+      "code": "print(___(y_test, y_predicho))",
+      "answer": [
+        "classification_report"
+      ],
+      "explanation": "classification_report recibe los valores reales y las predicciones y ofrece muchas métricas de una vez.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q050",
+      "type": "choice",
+      "prompt": "En el informe, un modelo ha acertado 90 de las 100 muestras de test. ¿Qué métrica expresa ese 0.90?",
+      "options": [
+        "Accuracy, porque mide las predicciones correctas sobre el total",
+        "Recall, porque mide los positivos reales que el modelo detecta",
+        "F1-score, porque equilibra la precisión y la sensibilidad del modelo",
+        "Support, porque cuenta las muestras reales que hay de cada clase"
+      ],
+      "answer": 0,
+      "explanation": "La accuracy es el porcentaje de predicciones correctas. Las otras tres son recall, F1-score y support.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q051",
+      "type": "choice",
+      "prompt": "Una clase representa el 90 % de los datos y el modelo predice siempre esa clase. ¿Qué ocurre con la accuracy?",
+      "options": [
+        "Sale alta aunque el modelo no distinga las clases",
+        "Sale baja porque el modelo ignora la clase minoritaria",
+        "Sale exactamente igual a 0.5 por ser dos clases",
+        "No se puede calcular si las clases están desbalanceadas"
+      ],
+      "answer": 0,
+      "explanation": "Con clases desbalanceadas la accuracy puede ser engañosa: acierta casi siempre sin haber aprendido nada útil.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q052",
+      "type": "choice",
+      "prompt": "No detectar una avería crítica sería grave. ¿Qué métrica interesa priorizar?",
+      "options": [
+        "Precision, para tener pocos falsos positivos entre las predicciones",
+        "Support, para conocer cuántas muestras reales hay en cada clase",
+        "Recall (sensibilidad), para detectar los casos positivos reales",
+        "Accuracy, porque siempre es la métrica más fiable en cualquier caso"
+      ],
+      "answer": 2,
+      "explanation": "El recall indica cuántos casos reales detecta el modelo. Es clave cuando no detectar un positivo es grave.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q053",
+      "type": "choice",
+      "prompt": "Acusar falsamente a un cliente de fraude es muy costoso. ¿Qué métrica conviene vigilar?",
+      "options": [
+        "Recall, porque mide cuántos fraudes reales detecta el modelo en total",
+        "Support, porque indica cuántos clientes hay en cada una de las clases",
+        "Precision, porque una precisión alta implica pocos falsos positivos",
+        "Accuracy, porque no se ve afectada por el desbalance de clases"
+      ],
+      "answer": 2,
+      "explanation": "La precisión indica cuántas veces acertó el modelo cada vez que predijo esa clase. Es crucial cuando las falsas alarmas cuestan.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q054",
+      "type": "truefalse",
+      "prompt": "El support es una métrica de rendimiento del modelo.",
+      "answer": false,
+      "explanation": "Es solo el número real de muestras de cada clase en el test. Sirve para interpretar las demás métricas.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q055",
+      "type": "choice",
+      "prompt": "¿En qué se diferencia weighted avg de macro avg en el informe de clasificación?",
+      "options": [
+        "macro avg pondera cada clase según su support y weighted avg es un promedio simple",
+        "weighted avg solo cuenta la clase mayoritaria y macro avg solo la minoritaria",
+        "macro avg es la accuracy global y weighted avg es el F1 de la primera clase",
+        "weighted avg pondera cada clase según su support y macro avg es un promedio simple"
+      ],
+      "answer": 3,
+      "explanation": "El ponderado es más representativo cuando las clases están desbalanceadas.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q056",
+      "type": "choice",
+      "prompt": "¿Qué proporciona confusion_matrix()?",
+      "options": [
+        "La lista de variables más importantes para el modelo",
+        "Los aciertos y errores que comete el modelo en cada clase",
+        "La media y la desviación estándar de cada variable",
+        "La combinación de hiperparámetros que mejor funciona"
+      ],
+      "answer": 1,
+      "explanation": "Se suele representar como mapa de calor con Matplotlib o Seaborn para analizar el rendimiento con más detalle.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q057",
+      "type": "choice",
+      "prompt": "¿Qué hace esta línea?",
+      "code": "puntuaciones = cross_val_score(modelo, X, y, cv=5)",
+      "options": [
+        "Divide los datos una sola vez en 5 partes iguales de test",
+        "Entrena y evalúa el modelo 5 veces con distintas divisiones de los datos",
+        "Entrena 5 modelos distintos y devuelve el que más acierta",
+        "Prueba 5 combinaciones de hiperparámetros del modelo"
+      ],
+      "answer": 1,
+      "explanation": "cv=5 indica 5 particiones. Da una evaluación más estable que depender de una sola partición.",
+      "source": "PIA UD4, apartado 3.2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q058",
+      "type": "choice",
+      "prompt": "¿Cuándo es útil RepeatedStratifiedKFold?",
+      "options": [
+        "Cuando hay muchos valores perdidos que imputar antes de entrenar el modelo",
+        "Cuando hay que codificar las clases como números enteros para el modelo",
+        "Cuando se quiere reducir el número de variables del dataset original",
+        "Con clases desbalanceadas, para repetir la validación manteniendo su proporción"
+      ],
+      "answer": 3,
+      "explanation": "Repite varias veces la validación cruzada estratificada y mejora la estabilidad de la evaluación.",
+      "source": "PIA UD4, apartado 3.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q059",
+      "type": "choice",
+      "prompt": "Con este param_grid y cv=5, ¿cuántas combinaciones de hiperparámetros evalúa GridSearchCV?",
+      "code": "param_grid = {\n  'n_estimators': [50, 100, 200],\n  'max_depth': [None, 5, 10]\n}",
+      "options": [
+        "9, y cada una se valida con 5 subconjuntos",
+        "6, porque suma los valores de cada hiperparámetro",
+        "5, porque solo prueba una combinación por subconjunto",
+        "3, porque solo prueba el mejor valor de n_estimators"
+      ],
+      "answer": 0,
+      "explanation": "Prueba todas las combinaciones: 3 valores por 3 valores son 9. Es muy costoso si crecen hiperparámetros y valores.",
+      "source": "PIA UD4, apartado 3.2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q060",
+      "type": "fill",
+      "prompt": "Completa para buscar los mejores hiperparámetros probando todas las combinaciones con validación cruzada.",
+      "code": "busqueda = ___(modelo, param_grid, cv=5)",
+      "answer": [
+        "GridSearchCV"
+      ],
+      "explanation": "GridSearchCV elige la mejor combinación por evidencia, no por intuición.",
+      "source": "PIA UD4, apartado 3.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q061",
+      "type": "choice",
+      "prompt": "El espacio de hiperparámetros es enorme y GridSearchCV tardaría demasiado. ¿Qué ofrece RandomizedSearchCV?",
+      "options": [
+        "Prueba solo una muestra aleatoria de combinaciones y ahorra tiempo de cálculo",
+        "Prueba todas las combinaciones posibles, pero ordenadas de forma aleatoria",
+        "Evita la validación cruzada para ir más rápido en cada combinación",
+        "Solo funciona con modelos de regresión y con pocos hiperparámetros"
+      ],
+      "answer": 0,
+      "explanation": "Muestrea un número limitado de combinaciones (n_iter). Puede ser menos óptimo que GridSearchCV, pero es más rápido.",
+      "source": "PIA UD4, apartado 3.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q062",
+      "type": "choice",
+      "prompt": "En el ejemplo de RandomizedSearchCV hay 152 combinaciones posibles y n_iter=10. ¿Cuántas se prueban?",
+      "options": [
+        "10 combinaciones elegidas al azar",
+        "152 combinaciones en orden aleatorio",
+        "10 combinaciones por cada hiperparámetro",
+        "15 combinaciones, una de cada diez posibles"
+      ],
+      "answer": 0,
+      "explanation": "n_iter fija cuántas combinaciones muestrea. El resto del espacio no se explora.",
+      "source": "PIA UD4, apartado 3.2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q063",
+      "type": "choice",
+      "prompt": "¿Qué hace joblib.dump(modelo_entrenado, 'modelo_entregas.pkl')?",
+      "options": [
+        "Carga en memoria un modelo guardado previamente en el disco duro",
+        "Entrena de nuevo el modelo con los datos que hay en el archivo",
+        "Mide la precisión del modelo y la guarda dentro del archivo",
+        "Guarda el modelo entrenado en un archivo para poder reutilizarlo"
+      ],
+      "answer": 3,
+      "explanation": "Guardar el modelo evita reentrenarlo cada vez que se quiera usar.",
+      "source": "PIA UD4, apartado 3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q064",
+      "type": "fill",
+      "prompt": "Completa para recuperar el modelo guardado.",
+      "code": "modelo_cargado = joblib.___('modelo_entregas.pkl')",
+      "answer": [
+        "load",
+        "load()"
+      ],
+      "explanation": "joblib.load devuelve el modelo que se guardó con joblib.dump.",
+      "source": "PIA UD4, apartado 3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q065",
+      "type": "truefalse",
+      "prompt": "Hay que volver a entrenar el modelo cada vez que se quiera hacer una predicción.",
+      "answer": false,
+      "explanation": "Se entrena offline, se guarda y en producción se carga y se usa solo predict().",
+      "source": "PIA UD4, apartado 3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q066",
+      "type": "order",
+      "prompt": "Ordena el uso de un modelo entrenado en producción.",
+      "steps": [
+        "Entrenar y validar el modelo offline",
+        "Guardarlo con joblib.dump()",
+        "Cargarlo con joblib.load() en el sistema real",
+        "Usar predict() con las muestras nuevas"
+      ],
+      "explanation": "Separar el entrenamiento del uso es una de las buenas prácticas: en producción solo se usa predict().",
+      "source": "PIA UD4, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q067",
+      "type": "choice",
+      "prompt": "Un modelo desplegado empieza a fallar y el equipo quiere saber con qué datos y parámetros se entrenó. ¿Qué buena práctica lo habría facilitado?",
+      "options": [
+        "Versionar el modelo, los datos y los parámetros utilizados",
+        "Reentrenar el modelo en producción con cada petición recibida",
+        "Guardar solo la precisión final del modelo, sin más detalles del proceso",
+        "Usar GridSearchCV en cada predicción para reajustar el modelo cada vez"
+      ],
+      "answer": 0,
+      "explanation": "Versionar permite rastrear cambios, reproducir resultados y mantener la consistencia del proyecto.",
+      "source": "PIA UD4, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q068",
+      "type": "choice",
+      "prompt": "¿Cuál es una buena práctica al llevar un modelo a un proyecto real?",
+      "options": [
+        "Reentrenar el modelo en producción con cada petición",
+        "Validar solo con el conjunto de entrenamiento para ahorrar tiempo",
+        "Usar Pipeline para mantener juntos el preprocesado y el modelo",
+        "Evitar documentar los pasos para no ralentizar el flujo"
+      ],
+      "answer": 2,
+      "explanation": "También se recomienda documentar cada paso con cuadernos Jupyter, validar bien antes de desplegar y pensar en el mantenimiento.",
+      "source": "PIA UD4, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q069",
+      "type": "choice",
+      "prompt": "En el dataset de Envíos Rápidos, ¿qué atributos son irrelevantes para calcular entrega_a_tiempo?",
+      "options": [
+        "distancia_km y tiempo_envio_previsto",
+        "hora_salida y clima",
+        "peso_paquete_kg y tienda_origen",
+        "clima y peso_paquete_kg"
+      ],
+      "answer": 2,
+      "explanation": "La lógica solo usa tiempo previsto, distancia, clima y hora de salida. El peso y la tienda no cuentan.",
+      "source": "PIA UD4, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q070",
+      "type": "choice",
+      "prompt": "Según la lógica del dataset, un pedido con estos valores, ¿llega a tiempo?",
+      "code": "tiempo_envio_previsto = 19\ndistancia_km = 60\nclima = 0\nhora_salida = 9",
+      "options": [
+        "No, porque el tiempo previsto (19) no supera el umbral de 60/4 + 5 = 20",
+        "Sí, porque el clima es bueno y el pedido sale antes de las 17 h",
+        "Sí, porque 19 es mayor que la distancia dividida entre 4",
+        "No, porque la hora de salida es posterior a las 17 h"
+      ],
+      "answer": 0,
+      "explanation": "Llega a tiempo solo si tiempo previsto > distancia/4 + 5, clima < 2 y hora < 17. Aquí falla la primera condición.",
+      "source": "PIA UD4, apartado 3.4",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q071",
+      "type": "truefalse",
+      "prompt": "Antes de entrenar hay que pasar la variable objetivo como una entrada más de X para que el modelo la conozca.",
+      "answer": false,
+      "explanation": "No tiene sentido darle como entrada lo que debe producir como salida: se separa de X.",
+      "source": "PIA UD4, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q072",
+      "type": "order",
+      "prompt": "Ordena las tareas de la actividad 1 antes de interpretar los resultados.",
+      "steps": [
+        "Separar la variable objetivo del resto de datos",
+        "Dividir en entrenamiento y test",
+        "Crear y entrenar el modelo con X_train e y_train",
+        "Evaluar con X_test e y_test"
+      ],
+      "explanation": "Es el flujo completo de la actividad con RandomForestClassifier, con una división 80/20.",
+      "source": "PIA UD4, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q073",
+      "type": "choice",
+      "prompt": "En el informe, la clase 0 (llega tarde) tiene precision 0.93. ¿Cómo se interpreta?",
+      "options": [
+        "De todos los pedidos que llegaron tarde, el modelo detectó el 93 %",
+        "Cuando el modelo predice que llegará tarde, acierta el 93 % de las veces",
+        "El modelo acierta el 93 % de todos los pedidos del conjunto de test",
+        "El 93 % de las muestras del test son pedidos que llegaron tarde"
+      ],
+      "answer": 1,
+      "explanation": "La precisión mira las predicciones de esa clase. Detectar los casos reales sería el recall (1.00 en la clase 0).",
+      "source": "PIA UD4, apartado 3.4",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q074",
+      "type": "choice",
+      "prompt": "¿Qué indica el atributo feature_importances_ de RandomForestClassifier?",
+      "options": [
+        "Qué filas del dataset se usaron para entrenar el modelo",
+        "Cuántos árboles de decisión forman el bosque",
+        "Qué variables tienen valores perdidos en el dataset",
+        "Cuánto contribuye cada variable al resultado del modelo"
+      ],
+      "answer": 3,
+      "explanation": "En la actividad confirma que distancia, tiempo previsto, hora de salida y clima son los relevantes.",
+      "source": "PIA UD4, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q075",
+      "type": "choice",
+      "prompt": "En la actividad 2 el modelo recibe distancia y peso, pero ninguna columna con la respuesta. ¿Qué aprendizaje y qué algoritmo usa?",
+      "options": [
+        "No supervisado, con K-Means para formar los grupos",
+        "Supervisado, con Random Forest para clasificar los envíos",
+        "Supervisado, con regresión lineal múltiple de distancia y peso",
+        "No supervisado, con PCA para reducir las variables a una"
+      ],
+      "answer": 0,
+      "explanation": "Sin etiquetas previas segmenta los envíos por similitud: agrupamiento no supervisado con K-Means.",
+      "source": "PIA UD4, apartado 3.5",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q076",
+      "type": "choice",
+      "prompt": "¿Por qué se aplica StandardScaler antes de K-Means en la actividad 2?",
+      "options": [
+        "Para que K-Means pueda trabajar con variables de texto sin transformarlas",
+        "Para que el algoritmo decida solo cuántos clústeres crear",
+        "Para que distancia y peso tengan la misma influencia en el agrupamiento",
+        "Para eliminar los valores perdidos de ambas columnas"
+      ],
+      "answer": 2,
+      "explanation": "Sin escalar, la variable con valores más grandes dominaría el cálculo de similitud.",
+      "source": "PIA UD4, apartado 3.5",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q077",
+      "type": "choice",
+      "prompt": "¿Qué contiene kmeans.labels_ tras entrenar el modelo?",
+      "code": "kmeans = KMeans(n_clusters=3, random_state=42)\nkmeans.fit(X_scaled)\ndata['cluster'] = kmeans.labels_",
+      "options": [
+        "Los nombres de las variables usadas en el agrupamiento",
+        "La distancia media de cada muestra a su vecino más cercano",
+        "El número de clúster asignado a cada muestra",
+        "El número de muestras que hay en cada clúster"
+      ],
+      "answer": 2,
+      "explanation": "En la actividad se guarda en data['cluster'] para ver el grupo de cada envío.",
+      "source": "PIA UD4, apartado 3.5",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q078",
+      "type": "truefalse",
+      "prompt": "En la actividad 2 K-Means identifica un grupo de envíos de larga distancia, sea cual sea su peso.",
+      "answer": true,
+      "explanation": "Los otros dos grupos son envíos cercanos, uno de más peso y otro de menos peso.",
+      "source": "PIA UD4, apartado 3.5",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q079",
+      "type": "choice",
+      "prompt": "¿Qué hace pd.concat([df_logistica, df_clima, df_entregas], axis=1)?",
+      "options": [
+        "Apila las filas de las tres fuentes en un DataFrame más largo, sin más columnas",
+        "Calcula la correlación entre las tres fuentes de datos",
+        "Elimina las columnas repetidas de las tres fuentes",
+        "Une las tres fuentes en un solo DataFrame añadiendo sus columnas"
+      ],
+      "answer": 3,
+      "explanation": "Con axis=1 las fuentes se pegan como columnas. En casos complejos sería más adecuado combinar por índices.",
+      "source": "PIA UD4, apartado 3.6",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q080",
+      "type": "choice",
+      "prompt": "En la actividad 3, ¿qué se hace con df.isnull().sum()?",
+      "options": [
+        "Sustituir los nulos de cada columna por su media",
+        "Comprobar cuántos valores nulos hay en cada columna",
+        "Contar cuántas filas están repetidas en el DataFrame",
+        "Calcular la suma de los valores de cada columna"
+      ],
+      "answer": 1,
+      "explanation": "Forma parte del estudio de los datos, junto con describe(), antes de transformarlos.",
+      "source": "PIA UD4, apartado 3.6",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q081",
+      "type": "choice",
+      "prompt": "¿Por qué se excluye clima al calcular el mapa de calor de correlación?",
+      "options": [
+        "Porque tiene demasiados valores perdidos para calcularla",
+        "Porque todavía es texto y no se puede calcular su correlación",
+        "Porque es la variable objetivo que se quiere predecir",
+        "Porque su correlación con el resto siempre es cero"
+      ],
+      "answer": 1,
+      "explanation": "Solo se pueden correlacionar columnas numéricas. Después de OneHotEncoder ya sería numérica.",
+      "source": "PIA UD4, apartado 3.6",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q082",
+      "type": "choice",
+      "prompt": "Tras el preprocesado, X_transformed tiene forma (500, 6). ¿De dónde salen las 6 columnas?",
+      "options": [
+        "3 numéricas escaladas más 3 columnas que genera SelectKBest al elegir",
+        "5 columnas de partida más una nueva para la variable objetivo",
+        "6 columnas numéricas escaladas, ya que clima se descarta del todo",
+        "3 numéricas escaladas más 3 columnas de OneHotEncoder para clima"
+      ],
+      "answer": 3,
+      "explanation": "Había 5 columnas; al quitar el objetivo quedan 4. Las 3 numéricas se escalan y clima, con tres categorías, pasa a tres columnas.",
+      "source": "PIA UD4, apartado 3.6",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q083",
+      "type": "choice",
+      "prompt": "En la actividad 3, ¿qué estrategia de SimpleImputer se usa para la columna categórica?",
+      "options": [
+        "most_frequent, que rellena con el valor más frecuente",
+        "mean, que rellena con la media de la columna entera",
+        "median, que rellena con la mediana de la columna entera",
+        "constant, que rellena con un valor fijo de cero"
+      ],
+      "answer": 0,
+      "explanation": "Para las numéricas se usa la media y para las categóricas la moda, porque la media no existe en texto.",
+      "source": "PIA UD4, apartado 3.6",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q084",
+      "type": "choice",
+      "prompt": "¿Qué contiene digitos.data.shape = (1797, 64) en el dataset load_digits()?",
+      "options": [
+        "1797 atributos de 64 muestras con dígitos escritos a mano",
+        "1797 imágenes de 64x64 píxeles con valores de 0 a 255 en cada uno",
+        "1797 muestras con 64 atributos, uno por cada píxel de una imagen de 8x8",
+        "1797 dígitos distintos agrupados en 64 clases diferentes entre sí"
+      ],
+      "answer": 2,
+      "explanation": "Cada punto de la imagen toma valores entre 0 y 16.",
+      "source": "PIA UD4, apartado 3.7",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q085",
+      "type": "choice",
+      "prompt": "¿Qué hace esta línea en la actividad de OCR?",
+      "code": "muestras = digitos.images.reshape((n_samples, -1))",
+      "options": [
+        "Convierte cada imagen en una matriz de 64 filas y 8 columnas",
+        "Reduce las imágenes de 8x8 a 4x4 para acelerar el modelo",
+        "Aplana cada imagen 8x8 en un vector de 64 elementos",
+        "Divide las imágenes en entrenamiento y test al 70 y 30 %"
+      ],
+      "answer": 2,
+      "explanation": "reshape((n_samples, -1)) deja una fila por muestra, de modo que cada píxel es un atributo.",
+      "source": "PIA UD4, apartado 3.7",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q086",
+      "type": "choice",
+      "prompt": "En load_digits(), digitos.data guarda los píxeles de cada imagen. ¿Qué guarda digitos.target?",
+      "options": [
+        "El dígito real (de 0 a 9) de cada imagen, que el modelo debe predecir",
+        "La intensidad del píxel central de cada una de las imágenes",
+        "El número de imágenes que hay de cada uno de los dígitos",
+        "Un índice con la posición de cada muestra dentro del dataset"
+      ],
+      "answer": 0,
+      "explanation": "Es la variable objetivo: el modelo la predice a partir de los píxeles.",
+      "source": "PIA UD4, apartado 3.7",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q087",
+      "type": "choice",
+      "prompt": "¿Qué modelo se entrena en la actividad 4 para reconocer los dígitos?",
+      "options": [
+        "RandomForestClassifier",
+        "KMeans",
+        "LogisticRegression",
+        "KNeighborsClassifier (KNN)"
+      ],
+      "answer": 3,
+      "explanation": "La actividad 1 usa Random Forest y la 2 usa K-Means. El OCR usa KNN.",
+      "source": "PIA UD4, apartado 3.7",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q088",
+      "type": "choice",
+      "prompt": "Para pasar al modelo un png propio, ¿qué hay que hacer con sus valores?",
+      "options": [
+        "Dejarlos de 0 a 255 y pasárselos tal cual al modelo",
+        "Normalizarlos de 0 a 16, aplanarlos y pasárselos al modelo",
+        "Convertirlos a texto y codificarlos con OneHotEncoder",
+        "Escalarlos con StandardScaler a media 0 y desviación 1 antes de predecir"
+      ],
+      "answer": 1,
+      "explanation": "El modelo se entrenó con valores de 0 a 16, así que la imagen debe tener las mismas dimensiones y la misma escala.",
+      "source": "PIA UD4, apartado 3.7",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q089",
+      "type": "truefalse",
+      "prompt": "En la actividad 4 el dígito 3 poco claro se clasifica correctamente como 3.",
+      "answer": false,
+      "explanation": "El modelo lo clasifica como 7. Algunas muestras pueden inducir al error, incluso a una persona.",
+      "source": "PIA UD4, apartado 3.7",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q090",
+      "type": "truefalse",
+      "prompt": "StandardScaler es especialmente útil con algoritmos basados en distancias, como KNN o SVM.",
+      "answer": true,
+      "explanation": "Estos algoritmos son sensibles a la escala: sin estandarizar, la variable con valores más altos domina el cálculo de distancias.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q091",
+      "type": "truefalse",
+      "prompt": "Un Pipeline se comporta como si fuera un único modelo, aunque encadene varios pasos de preprocesado.",
+      "answer": true,
+      "explanation": "Encapsula todo el flujo en un solo objeto, así que se entrena y se usa como cualquier otro modelo.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q092",
+      "type": "fill",
+      "prompt": "Completa para que SelectKBest puntúe las variables con el valor F de ANOVA.",
+      "code": "selector = SelectKBest(score_func=___, k=3)",
+      "answer": [
+        "f_classif"
+      ],
+      "explanation": "f_classif calcula el valor F de ANOVA de cada característica respecto a la variable objetivo; cuanto mayor, más útil para separar las clases.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    }
+  ]
+}

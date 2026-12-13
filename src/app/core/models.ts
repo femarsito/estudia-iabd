@@ -88,7 +88,14 @@ export interface OrderQ extends QBase {
   steps: string[];
 }
 
-export type Question = ChoiceQ | TrueFalseQ | MatchQ | OrderQ;
+/** Completa el código: `code` lleva un único hueco ___ y `answer` las formas aceptadas. */
+export interface FillQ extends QBase {
+  type: 'fill';
+  code: string;
+  answer: string[];
+}
+
+export type Question = ChoiceQ | TrueFalseQ | MatchQ | OrderQ | FillQ;
 
 export interface AnswerRecord {
   q: string;

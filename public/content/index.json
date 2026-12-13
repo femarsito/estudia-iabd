@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-13",
   "modules": [
     {
       "id": "saa",
@@ -19,6 +19,13 @@
           "number": 2,
           "title": "Algoritmos y herramientas para el aprendizaje supervisado",
           "file": "saa/ud02.json",
+          "exam": "feb"
+        },
+        {
+          "id": "saa-ud03",
+          "number": 3,
+          "title": "Algoritmos y herramientas para el aprendizaje no supervisado",
+          "file": "saa/ud03.json",
           "exam": "feb"
         }
       ]
@@ -41,6 +48,13 @@
           "number": 2,
           "title": "Almacenamiento de datos y MongoDB",
           "file": "sbd/ud02.json",
+          "exam": "feb"
+        },
+        {
+          "id": "sbd-ud03",
+          "number": 3,
+          "title": "Gestión de Datos",
+          "file": "sbd/ud03.json",
           "exam": "feb"
         }
       ]
@@ -92,6 +106,13 @@
           "number": 3,
           "title": "Desarrollo de aplicaciones inteligentes con Python",
           "file": "pia/ud03.json",
+          "exam": "feb"
+        },
+        {
+          "id": "pia-ud04",
+          "number": 4,
+          "title": "Aprendizaje Automático con Python",
+          "file": "pia/ud04.json",
           "exam": "feb"
         }
       ]

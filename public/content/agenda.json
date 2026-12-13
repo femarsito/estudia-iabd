@@ -1,0 +1,115 @@
+{
+  "checked": "2026-12-13",
+  "deadlines": [
+    { "id": "pia-t3", "module": "pia", "title": "Tarea 3 · Python", "due": "2026-12-16T23:55", "optimal": "2026-12-09", "note": "Sube la carpeta entera y el enlace al cuaderno ejecutado, con las salidas, en el comentario de la entrega." },
+    { "id": "bda-t2", "module": "bda", "title": "Tarea 2 · Hadoop en Proxmox", "due": "2026-12-21T23:55", "optimal": "2026-12-14" },
+    { "id": "mia-t2", "module": "mia", "title": "Tarea 2 · Modelos y n8n", "due": "2026-12-21T23:55", "optimal": "2026-12-14" },
+    { "id": "saa-t2", "module": "saa", "title": "Tarea 2 · KNN y árbol de decisión", "due": "2026-12-21T23:55", "optimal": "2026-12-14" },
+    { "id": "pia-t4", "module": "pia", "title": "Tarea 4 · Aprendizaje automático con Python", "due": "2027-01-18T23:55", "optimal": "2027-01-11" },
+    { "id": "saa-t3", "module": "saa", "title": "Tarea 3 · Aprendizaje no supervisado", "due": "2027-01-25T23:55", "optimal": "2027-01-18", "note": "Abre el 15 de diciembre." },
+    { "id": "sbd-t3", "module": "sbd", "title": "Tarea 3 · Gestión de datos", "due": "2027-02-07T23:55", "optimal": "2027-01-17", "note": "Abre el 14 de diciembre." },
+    { "id": "pia-exam", "module": "pia", "title": "Examen presencial de febrero", "due": "2027-02-03T18:00", "exam": true, "note": "Fecha confirmada en la programación de PIA." }
+  ],
+  "exams": {
+    "summary": "Los presenciales de febrero son opcionales y eliminan materia: con un 5 o más, esa parte no se repite en junio. El de junio es obligatorio.",
+    "facts": [
+      "Fechas: del 1 al 4 de febrero de 2027 según la resolución de sedes. Solo PIA está confirmado: miércoles 3, a las 18:00.",
+      "Sede: un mes antes, más o menos, sale un cuestionario en la portada de cada módulo. Hay que elegirla módulo a módulo; vale cualquiera de las ocho provincias.",
+      "Formato: ningún profesor lo ha dicho. En PIA puede haber un ejercicio de Python (López Montero colgó un examen de Pandas de 2024 para practicar).",
+      "Copiar supone un 0 en todo lo que entraba en esa prueba.",
+      "Muchos exámenes se hacen en ordenador: lee las instrucciones de cada uno antes de ir. Si falla el equipo, se puede hacer en papel."
+    ],
+    "modules": [
+      { "module": "pia", "units": "UD1 a UD4", "date": "Miércoles 3 de febrero, 18:00" },
+      { "module": "bda", "units": "UD1 y UD2", "date": "Sin confirmar (1-4 feb)" },
+      { "module": "mia", "units": "UD1 a UD3", "date": "Sin confirmar (1-4 feb)" },
+      { "module": "saa", "units": "UD1 a UD3", "date": "Sin confirmar (1-4 feb)" },
+      { "module": "sbd", "units": "UD1 a UD3", "date": "Sin confirmar (1-4 feb)" }
+    ]
+  },
+  "notes": [
+    { "module": "pia", "items": [
+      "Tarea 3: basta compartir el cuaderno en modo lectura. Si usas los ficheros del enunciado no hace falta mandarlos, pero el cuaderno tiene que ir ejecutado.",
+      "Tarea 3, apartado 3.2: las consultas se hacen sobre todos los registros y se enseñan solo los diez primeros. Mejor por separado y explicadas.",
+      "Tarea 3, apartado 7: el JSON está en «Información de interés» de la unidad.",
+      "Errata del cuaderno UD3c5: el comentario dice «multiplicar por dos» y el código eleva al cuadrado. El que está mal es el comentario.",
+      "No acepta tareas fuera de plazo salvo causas avisadas antes. Las dudas, por mensaje de Moodle."
+    ]},
+    { "module": "bda", "items": [
+      "Proxmox: la contraseña inicial es tu usuario y hay que cambiarla al primer inicio.",
+      "No hace falta documentar la clonación ni la instalación de los nodos. Al principio van capturas de SSH funcionando entre los tres nodos, y el nodo 4 entero (pregunta 18).",
+      "La pregunta 16 es solo de razonar: tres formas de aprovechar los CSV, JSON y logs con MapReduce, Hive o Spark. Sin comandos ni capturas.",
+      "Una tarea en «Borrador» no cuenta: tiene que quedar en «Enviado para calificar»."
+    ]},
+    { "module": "mia", "items": [
+      "Tarea 2, actividad 1: vídeo con audio y pantalla, sin cara. En algún momento tiene que verse tu usuario de Moodle.",
+      "Parte 3 (n8n): lo mínimo es lo del enunciado; para la nota máxima, lo que se hizo en los vídeos de las sesiones.",
+      "El apartado C (MCP, comunicación entre agentes) es opcional y suma.",
+      "La profesora pidió en el foro de la unidad 2 («Correos para práctica con n8n») que cada alumno deje nombre y correo de pruebas. Mira si tu tarea lo necesita."
+    ]},
+    { "module": "saa", "items": [
+      "Tarea 2: un solo dataset (corazón para clasificación o viviendas de California para regresión) y sobre él KNN y árbol de decisión, en un solo cuaderno.",
+      "El enlace de Colab va en el comentario de la entrega.",
+      "La columna de texto ocean_proximity se pasa a números, por ejemplo con LabelEncoder, como en el cuaderno de Bayes.",
+      "Libro recomendado: Aprende Machine Learning con Scikit-Learn, Keras y TensorFlow, de Aurélien Géron (3.ª edición)."
+    ]},
+    { "module": "sbd", "items": [
+      "En las preguntas de verdadero o falso que se escriben, se pone «v» o «f».",
+      "En el examen online de la UD2 sacaste un 4: es lo primero que conviene repasar de SBD."
+    ]}
+  ],
+  "plan": {
+    "note": "Entre semana, una hora larga en el ordenador y 20 minutos de app en el móvil. Fines de semana y días libres, tres o cuatro horas. Si trabajas un fin de semana, pasa ese bloque al siguiente día libre. Si algo no llega, se cae el repaso, nunca una entrega.",
+    "days": [
+      { "date": "2026-12-14", "items": ["PIA T3: lee el enunciado entero y prepara el cuaderno con los ficheros", "App: PIA UD3, la siguiente lección que te toque"] },
+      { "date": "2026-12-15", "items": ["PIA T3: haz la mitad de los apartados y ve ejecutando cada celda", "App: repaso de hoy"] },
+      { "date": "2026-12-16", "items": ["PIA T3: termina, ejecuta todo y entrégala antes de las 23:55 (carpeta + enlace en el comentario)", "Comprueba que pone «Enviado para calificar»"] },
+      { "date": "2026-12-17", "items": ["SAA T2: elige dataset y haz el KNN en Colab", "App: SAA UD2, lecciones de KNN"] },
+      { "date": "2026-12-18", "items": ["SAA T2: árbol de decisión y compara con el KNN", "App: SAA UD2, práctica de árboles"] },
+      { "date": "2026-12-19", "free": true, "items": ["BDA T2: Proxmox, cambia la contraseña y deja SSH funcionando entre los tres nodos con capturas", "BDA T2: nodo 4 entero (pregunta 18)"] },
+      { "date": "2026-12-20", "free": true, "items": ["MIA T2: graba el vídeo de la actividad 1 (audio, pantalla y usuario de Moodle a la vista)", "MIA T2: parte 3 con n8n", "BDA T2: escribe la pregunta 16 (solo razonar)"] },
+      { "date": "2026-12-21", "items": ["Repasa y entrega SAA T2 (enlace de Colab en el comentario)", "Repasa y entrega BDA T2 y MIA T2", "Las tres en «Enviado para calificar» antes de las 23:55"] },
+      { "date": "2026-12-22", "items": ["App: repaso de hoy", "Moodle: examen online 2 de SAA, como comprobación"] },
+      { "date": "2026-12-23", "items": ["App: PIA UD4, primeras lecciones de lectura"] },
+      { "date": "2026-12-24", "items": ["App: 20 minutos de repaso y listo"] },
+      { "date": "2026-12-25", "free": true, "rest": true, "items": ["Descanso. Si te apetece, el repaso de hoy en el móvil"] },
+      { "date": "2026-12-26", "free": true, "items": ["PIA UD4: apartados 3.1 y 3.2 en la app", "PIA UD4: práctica de Colab del 3.4 (clasificación)"] },
+      { "date": "2026-12-27", "free": true, "items": ["PIA UD4: apartado 3.3 y prácticas de Colab del 3.5 al 3.7", "Lee el enunciado de la PIA T4"] },
+      { "date": "2026-12-28", "free": true, "items": ["PIA T4: hazla entera", "App: Completa el código de PIA UD4"] },
+      { "date": "2026-12-29", "free": true, "items": ["SAA UD3 en la app: lecturas y prácticas", "SAA UD3: k-means y clustering jerárquico en Colab", "Lee el enunciado de la SAA T3"] },
+      { "date": "2026-12-30", "free": true, "items": ["SBD UD3 en la app", "Repasa SBD UD2 (te salió un 4 en el online)", "Lee el enunciado de la SBD T3"] },
+      { "date": "2026-12-31", "items": ["App: repaso de hoy"] },
+      { "date": "2027-01-01", "free": true, "rest": true, "items": ["Descanso"] },
+      { "date": "2027-01-02", "free": true, "items": ["SAA T3: hazla", "App: mis fallos de SAA"] },
+      { "date": "2027-01-03", "free": true, "items": ["SAA T3: termina y entrégala", "PIA UD2 (R): repasa la unidad en la app"] },
+      { "date": "2027-01-04", "items": ["PIA T4: revísala y entrégala sin esperar al 11"] },
+      { "date": "2027-01-05", "items": ["SBD T3: empieza (primera mitad)"] },
+      { "date": "2027-01-06", "free": true, "items": ["SBD T3: termina y entrégala", "Examen de Pandas de 2024 sin mirar soluciones (90 minutos)"] },
+      { "date": "2027-01-07", "items": ["App: BDA UD1 entera de repaso"] },
+      { "date": "2027-01-08", "items": ["App: BDA UD2 de repaso", "Moodle: examen online 2 de BDA"] },
+      { "date": "2027-01-09", "free": true, "items": ["App: MIA UD1 y UD2 de repaso", "Moodle: examen online 2 de MIA", "Mira si ha abierto MIA UD3"] },
+      { "date": "2027-01-10", "free": true, "items": ["App: PIA UD1 y UD3 de repaso", "Simulacro de PIA en la app"] },
+      { "date": "2027-01-11", "items": ["App: SAA UD1 de repaso"] },
+      { "date": "2027-01-12", "items": ["App: SAA UD2 de repaso", "Moodle: examen online 3 de SAA"] },
+      { "date": "2027-01-13", "items": ["App: SBD UD1 de repaso"] },
+      { "date": "2027-01-14", "items": ["App: SBD UD2 de repaso", "Moodle: examen online 3 de SBD"] },
+      { "date": "2027-01-15", "items": ["MIA UD3 si ya ha abierto; si no, mis fallos de MIA"] },
+      { "date": "2027-01-16", "free": true, "items": ["MIA UD3 y su tarea si ha abierto", "Simulacros de BDA y MIA con tiempo"] },
+      { "date": "2027-01-17", "free": true, "items": ["Simulacros de SAA y SBD con tiempo", "Mira en cada módulo si ya está el cuestionario de sede y elígela"] },
+      { "date": "2027-01-18", "items": ["Hoy vence la PIA T4: comprueba que está enviada", "App: mis fallos de PIA"] },
+      { "date": "2027-01-19", "items": ["Moodle: exámenes online 3 y 4 de PIA"] },
+      { "date": "2027-01-20", "items": ["App: mis fallos de BDA y MIA"] },
+      { "date": "2027-01-21", "items": ["App: mis fallos de SAA y SBD"] },
+      { "date": "2027-01-22", "items": ["App: PIA UD4, práctica de Completa el código otra vez"] },
+      { "date": "2027-01-23", "free": true, "items": ["Repite el examen de Pandas de 2024 sin mirar", "Rehaz sin mirar un ejercicio de cada tarea entregada"] },
+      { "date": "2027-01-24", "free": true, "items": ["Simulacro de cada módulo que vayas a presentar", "Apunta en una hoja lo que sigues fallando"] },
+      { "date": "2027-01-25", "items": ["Hoy vence la SAA T3: comprueba que está enviada", "Última semana: solo repaso, nada nuevo"] },
+      { "date": "2027-01-26", "items": ["Repaso de PIA: mis fallos y simulacro"] },
+      { "date": "2027-01-27", "items": ["Repaso de SAA: mis fallos y simulacro"] },
+      { "date": "2027-01-28", "items": ["Repaso de SBD y BDA: mis fallos"] },
+      { "date": "2027-01-29", "items": ["Repaso de MIA: mis fallos y simulacro"] },
+      { "date": "2027-01-30", "free": true, "items": ["Simulacro con tiempo de cada módulo", "Repasa la hoja de fallos"] },
+      { "date": "2027-01-31", "free": true, "items": ["Repaso ligero y a dormir pronto", "Prepara DNI, sede y cómo llegar"] }
+    ]
+  }
+}

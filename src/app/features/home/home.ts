@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { StudyStore } from '../../core/study.store';
+import { AgendaService, daysBetween, leftLabel, planKey, upcoming } from '../../core/agenda';
 import { Icon } from '../../shared/icon';
 import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
 
@@ -35,6 +36,8 @@ import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
     .review small { display: block; color: var(--ink-soft); font-size: 14px; font-weight: 500; }
     .review .count { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 22px; }
     .review.empty .count { color: var(--ok-text); }
+    .review.urgent { box-shadow: inset 0 0 0 3px var(--ko), var(--shadow-leaf); }
+    .review.urgent .count { color: var(--ko-text); }
     .done h1 { font-size: 36px; }
     .after { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
     .after li { display: grid; grid-template-columns: 22px 1fr; gap: var(--s3); align-items: start; }
@@ -86,6 +89,12 @@ import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
       }
 
       <div class="side">
+        @if (agendaCard(); as c) {
+          <a class="review" [class.urgent]="c.urgent" routerLink="/agenda">
+            <span><strong>{{ c.title }}</strong><small>{{ c.sub }}</small></span>
+            <span class="count"><app-icon name="calendar" /> {{ c.badge }}</span>
+          </a>
+        }
         @if (store.reviewIds().length) {
           <a class="review" routerLink="/quiz/review/hoy">
             <span><strong>Repaso de hoy</strong><small>Lo que fallaste y toca ver otra vez</small></span>
@@ -153,6 +162,29 @@ export class Home {
     return { lesson, after, moduleCode: mod.code, moduleId: mod.id, unitNumber: unit.number, link: lessonLink(lesson) };
   });
 
+  private readonly agenda = inject(AgendaService);
+  /** Lo primero que hay que ver: la entrega que corre prisa o, si no, lo que toca hoy en el plan. */
+  protected readonly agendaCard = computed(() => {
+    const a = this.agenda.agenda();
+    if (!a) return null;
+    const today = this.store.today();
+    const due = upcoming(a.deadlines, today).find((d) => !d.exam);
+    const days = due ? daysBetween(today, due.due) : Infinity;
+    const plan = a.plan.days.find((d) => d.date === today);
+    const done = this.store.progress.progress().lessonsDone;
+    const left = plan ? plan.items.filter((_, i) => !done[planKey(today, i)]).length : 0;
+    if (due && (days <= 3 || !plan)) {
+      return { title: `${due.module.toUpperCase()}: ${due.title}`, sub: `${leftLabel(days)} · límite el ${due.due.slice(8, 10)}/${due.due.slice(5, 7)} a las ${due.due.slice(11)}`, badge: days, urgent: days <= 3 };
+    }
+    if (!plan) return null;
+    return {
+      title: 'Plan de hoy',
+      sub: left ? plan.items[plan.items.findIndex((_, i) => !done[planKey(today, i)])] : 'Hecho. Mañana más.',
+      badge: left ? `${plan.items.length - left}/${plan.items.length}` : '✓',
+      urgent: false,
+    };
+  });
+
   protected readonly modules = computed(() =>
     (this.store.index()?.modules ?? []).map((m) => ({ id: m.id, code: m.code, name: m.name, percent: this.store.moduleLessons(m.id).percent })),
   );
@@ -164,6 +196,7 @@ export class Home {
   });
 
   constructor() {
+    void this.agenda.load();
     effect(() => {
       const n = this.next();
       if (n) this.store.board.set(n.moduleId);

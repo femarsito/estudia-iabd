@@ -47,6 +47,16 @@ Mezcla aproximada:
 
 Para un hueco, un `choice` con `___` en el `prompt`.
 
+**Completa el código (`fill`)**, solo en unidades con código (Python, R, comandos de HDFS o mongosh): en torno al 10 % de las preguntas, sacadas del cupo de `choice`. El alumno escribe lo que falta en un trozo de código.
+- `code`: el trozo de código, de 1 a 6 líneas, con **un solo** hueco `___`. El hueco es algo corto que se escribe en el móvil sin sufrir: el nombre de una función o método (`head`), un argumento (`axis=1`), un operador o un comando (`-put`). Nunca una línea entera.
+- `prompt`: qué hace el código y qué falta, para que solo haya una respuesta («Completa para ver las 5 primeras filas del DataFrame»).
+- `answer`: lista con todas las formas válidas, por ejemplo `["head", "head()"]` si el hueco va antes de los paréntesis y alguien podría escribirlos. La app ignora los espacios y trata igual las comillas simples y dobles, pero distingue mayúsculas.
+- Tiene que salir de los apuntes o de sus ejemplos, igual que el resto.
+
+```json
+{ "id": "pia-ud04-q050", "type": "fill", "prompt": "Completa para separar los datos en entrenamiento y prueba con un 20 % de prueba.", "code": "X_train, X_test, y_train, y_test = ___(X, y, test_size=0.2)", "answer": ["train_test_split"], "explanation": "…", "source": "PIA UD4, apartado 3.2", "difficulty": 2 }
+```
+
 Estilo, el de los exámenes de práctica del curso:
 - enunciado corto y directo, en español de España y de tú;
 - preguntas de concepto («¿Qué indica la diagonal principal de la matriz de confusión?»), de aplicar a un caso («¿Qué tamaño tiene la matriz si hay 4 clases?») y de leer código;

@@ -14,6 +14,7 @@ const WIDE_PAGES = new Set(['/']);
 const NAV:{ path: string; label: string; icon: IconName }[] = [
   { path: '/', label: 'Inicio', icon: 'home' },
   { path: '/modulos', label: 'Módulos', icon: 'binder' },
+  { path: '/agenda', label: 'Agenda', icon: 'calendar' },
   { path: '/progreso', label: 'Progreso', icon: 'chart' },
   { path: '/ajustes', label: 'Ajustes', icon: 'gear' },
 ];
@@ -39,7 +40,7 @@ const NAV:{ path: string; label: string; icon: IconName }[] = [
     app-tab-rail { position: sticky; top: 76px; align-self: start; margin-top: 60px; }
     nav {
       position: fixed; inset: auto 0 0 0; z-index: 3;
-      display: grid; grid-template-columns: repeat(4, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       height: calc(var(--nav-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
       background: #121418;
     }
