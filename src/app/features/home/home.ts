@@ -41,6 +41,16 @@ import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
     .after li strong { display: block; font-stretch: 90%; font-size: 17px; line-height: 1.25; }
     .after li small { color: var(--ink-soft); font-size: 14px; }
     .after app-icon { --icon-size: 20px; color: var(--ink-soft); margin-top: 2px; }
+    /* Cómo vas en cada módulo, de un vistazo: una barra por separador. */
+    .mods { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
+    .mods a { display: grid; grid-template-columns: 44px 1fr; gap: var(--s3); align-items: center; min-height: 48px; color: inherit; text-decoration: none; border-radius: var(--radius); }
+    .mods .code { display: grid; place-items: center; height: 28px; border-radius: 6px; font-weight: 800; font-stretch: 85%; font-size: 13px; letter-spacing: 0.04em; color: #fff; }
+    .mods .code.ink { color: #121418; }
+    .mods .name { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--s3); min-width: 0; }
+    .mods .label { font-weight: 700; font-stretch: 90%; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mods .track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+    .mods .track i { display: block; height: 100%; border-radius: 3px; }
+    .mods .pct { font-weight: 800; font-size: 15px; text-align: right; }
   `,
   template: `
     <header>
@@ -105,6 +115,24 @@ import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
             </section>
           }
         }
+        @if (modules().length) {
+          <section class="leaf" aria-labelledby="mods-title">
+            <h2 id="mods-title">Tus módulos</h2>
+            <ul class="mods">
+              @for (m of modules(); track m.id) {
+                <li>
+                  <a [routerLink]="['/modulo', m.id]" [attr.aria-label]="m.name + ': ' + m.percent + ' por ciento de las lecciones hechas'">
+                    <span class="code" [class.ink]="m.id === 'pia' || m.id === 'bda'" [style.background]="'var(--mod-' + m.id + ')'">{{ m.code }}</span>
+                    <span class="name">
+                      <span class="label" [title]="m.name">{{ m.name }}</span><span class="pct" aria-hidden="true">{{ m.percent }} %</span>
+                      <span class="track" aria-hidden="true"><i [style.width.%]="m.percent" [style.background]="'var(--mod-' + m.id + ')'"></i></span>
+                    </span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
+        }
       </div>
     </div>
   `,
@@ -124,6 +152,10 @@ export class Home {
     const after = unit.lessons.slice(at + 1, at + 4);
     return { lesson, after, moduleCode: mod.code, moduleId: mod.id, unitNumber: unit.number, link: lessonLink(lesson) };
   });
+
+  protected readonly modules = computed(() =>
+    (this.store.index()?.modules ?? []).map((m) => ({ id: m.id, code: m.code, name: m.name, percent: this.store.moduleLessons(m.id).percent })),
+  );
 
   protected readonly goalSegments = computed(() => {
     const goal = this.store.goal();

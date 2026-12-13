@@ -92,6 +92,25 @@ body {
   min-height: 100%;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+// Sin retardo de doble toque y sin seleccionar el texto de un botón al mantenerlo pulsado.
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+button,
+.btn,
+nav a {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
 body {
   background: var(--board);
   color: var(--ink);
@@ -229,8 +248,11 @@ pre {
   transition: transform var(--hinge), filter var(--hinge);
 }
 
-.btn:hover {
-  filter: brightness(1.06);
+// En pantallas táctiles el :hover se queda pegado tras tocar: solo con ratón.
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    filter: brightness(1.06);
+  }
 }
 
 .btn:active {

@@ -29,12 +29,14 @@ const TITLES: Record<QuizMode, string> = { practice: 'Practica', exam: 'Examen d
     .slip { padding: var(--s3) var(--s4); border-radius: var(--radius); display: grid; gap: var(--s1); }
     .slip.ok { background: var(--ok-wash); box-shadow: inset 0 0 0 2px var(--ok); }
     .slip.ko { background: var(--ko-wash); box-shadow: inset 0 0 0 2px var(--ko); }
-    .slip strong { display: inline-flex; gap: 6px; align-items: center; font-size: 18px; }
+    .slip strong { display: flex; gap: 6px; align-items: center; font-size: 18px; }
     .slip.ok strong app-icon { color: var(--ok); }
     .slip.ko strong app-icon { color: var(--ko); }
+    .combo { margin-left: auto; padding: 2px 10px; border-radius: 999px; background: #1b7a39; color: #fff; font-size: 14px; font-weight: 800; animation: pop 220ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+    @keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
     .foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: var(--s3); }
     .flag { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; border: 0; background: transparent; color: var(--ink-soft); font: inherit; cursor: pointer; padding: 0 var(--s2); }
-    .flag:hover { color: var(--ink); }
+    @media (hover: hover) and (pointer: fine) { .flag:hover { color: var(--ink); } }
     .intro h1 { font-size: 36px; }
     label.toggle { display: flex; gap: var(--s3); align-items: center; min-height: 44px; font-weight: 600; }
     label.toggle input { width: 22px; height: 22px; accent-color: var(--board); }
@@ -68,7 +70,9 @@ const TITLES: Record<QuizMode, string> = { practice: 'Practica', exam: 'Examen d
         @if (last(); as a) {
           @if (reveal()) {
             <div class="slip" [class.ok]="a.ok" [class.ko]="!a.ok" role="status">
-              <strong><app-icon [name]="a.ok ? 'check' : 'cross'" /> {{ a.ok ? 'Bien' : 'No es esa' }}</strong>
+              <strong><app-icon [name]="a.ok ? 'check' : 'cross'" /> {{ a.ok ? 'Bien' : 'No es esa' }}
+                @if (combo() >= 3) { <span class="combo">{{ combo() }} seguidas</span> }
+              </strong>
               <div class="rich" [innerHTML]="q.explanation | richText"></div>
             </div>
           }
@@ -115,6 +119,13 @@ export class Quiz {
   private built = false;
 
   protected readonly current = computed(() => this.questions()[this.i()]);
+  /** Aciertos seguidos hasta la última respuesta: a partir de 3 se celebra. */
+  protected readonly combo = computed(() => {
+    const r = this.results();
+    let n = 0;
+    while (n < r.length && r[r.length - 1 - n].ok) n++;
+    return n;
+  });
   protected readonly reveal = computed(() => this.mode() === 'practice' || this.mode() === 'review' || this.mode() === 'misses');
   protected readonly remaining = computed(() => {
     const left = Math.max(0, (this.deadline() ?? 0) - this.now());

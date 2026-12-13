@@ -12,7 +12,7 @@ export const QUESTION_STYLES = `
     background: var(--leaf-solid); border: 0; border-radius: var(--radius-btn);
     box-shadow: inset 0 0 0 2px var(--rule); cursor: pointer; transition: box-shadow var(--hinge);
   }
-  .opt:hover:not(:disabled) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--board) 60%, transparent); }
+  @media (hover: hover) and (pointer: fine) { .opt:hover:not(:disabled) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--board) 60%, transparent); } }
   .opt .hole { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--rule); }
   .opt[aria-pressed='true'] { box-shadow: inset 0 0 0 3px var(--board); }
   .opt[aria-pressed='true'] .hole { background: var(--board); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4); }

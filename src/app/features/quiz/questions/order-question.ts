@@ -19,7 +19,7 @@ import { Answer, startTimer } from './answer';
       li.ko { box-shadow: inset 0 0 0 3px var(--ko); background: var(--ko-wash); }
       .n { font-weight: 800; font-size: 18px; color: var(--ink-soft); }
       .move { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
-      .move:hover:not(:disabled) { background: color-mix(in srgb, var(--board) 14%, transparent); }
+      @media (hover: hover) and (pointer: fine) { .move:hover:not(:disabled) { background: color-mix(in srgb, var(--board) 14%, transparent); } }
       .move:disabled { opacity: 0.25; cursor: default; }
     `,
   ],

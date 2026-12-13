@@ -28,6 +28,8 @@ const NAV:{ path: string; label: string; icon: IconName }[] = [
     .frame {
       max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px;
       padding: var(--s4) 0 calc(var(--nav-h) + var(--s5) + env(safe-area-inset-bottom)) var(--s4);
+      /* El giro 3D de la hoja al entrar dejaba en Chrome un ancho fantasma y la página se movía de lado (visto en iPad). */
+      overflow-x: clip;
     }
     /* Sin regla de pestañas (todo menos Inicio): una sola columna con margen a ambos lados. */
     .frame.solo { grid-template-columns: minmax(0, 1fr); padding-right: var(--s4); }
@@ -46,6 +48,11 @@ const NAV:{ path: string; label: string; icon: IconName }[] = [
       color: #9aa1ae; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
     }
     nav a.active { color: #fff; }
+    /* En el móvil, durante una lección o un test no hay barra: más sitio y ningún toque sin querer que saque del examen. */
+    @media (max-width: 899.98px) {
+      nav.focus { display: none; }
+      .frame.focus { padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom)); }
+    }
     nav a.active app-icon { color: var(--board); filter: brightness(1.35); }
     @media (min-width: 900px) {
       .frame { max-width: 1180px; padding: var(--s6) var(--s6) var(--s6) calc(96px + var(--s6)); }
@@ -57,14 +64,14 @@ const NAV:{ path: string; label: string; icon: IconName }[] = [
     }
   `,
   template: `
-    <div class="frame" [class.narrow]="narrow()" [class.solo]="narrow()">
+    <div class="frame" [class.narrow]="narrow()" [class.solo]="narrow()" [class.focus]="focus()">
       <main [class.swap]="swap()" (animationend)="swap.set(false)">
         @if (store.progress.loadError(); as error) { <p class="alert" role="alert">{{ error }}</p> }
         <router-outlet />
       </main>
       @if (!narrow()) { <app-tab-rail /> }
     </div>
-    <nav aria-label="Principal">
+    <nav aria-label="Principal" [class.focus]="focus()">
       @for (item of nav; track item.path) {
         <a [routerLink]="item.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.path === '/' }"
            ariaCurrentWhenActive="page">
@@ -90,6 +97,7 @@ export class App {
   );
   /** Solo Inicio usa la carpeta abierta y la regla de pestañas; el resto, una sola hoja (Fernando, 2026-11-23: las pestañas en todas partes cansaban la vista). */
   protected readonly narrow = computed(() => !WIDE_PAGES.has(this.url().split('?')[0]));
+  protected readonly focus = computed(() => /^\/(quiz|leccion)\//.test(this.url()));
 
   constructor() {
     this.store.load();

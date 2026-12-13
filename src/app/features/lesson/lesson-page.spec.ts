@@ -1,0 +1,78 @@
+import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { StudyStore } from '../../core/study.store';
+import { Unit } from '../../core/models';
+import { LessonPage } from './lesson-page';
+
+const unit: Unit = {
+  id: 'saa-ud01',
+  moduleId: 'saa',
+  number: 1,
+  title: 'Unidad',
+  lessons: [{ id: 'saa-ud01-l01', kind: 'read', title: 'Lee', section: '1', cards: [{ body: 'uno' }, { body: 'dos' }, { body: 'tres' }] }],
+  questions: [],
+};
+
+function open(t?: string) {
+  TestBed.resetTestingModule();
+  TestBed.configureTestingModule({ providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()] });
+  const store = TestBed.inject(StudyStore);
+  store.index.set({ modules: [] });
+  store.units.set(new Map([[unit.id, unit]]));
+  const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+  const fixture = TestBed.createComponent(LessonPage);
+  fixture.componentRef.setInput('lessonId', 'saa-ud01-l01');
+  if (t !== undefined) fixture.componentRef.setInput('t', t);
+  fixture.detectChanges();
+  const el = fixture.nativeElement as HTMLElement;
+  const swipe = (dx: number, dy = 0) => {
+    const card = el.querySelector('article')!;
+    card.dispatchEvent(new PointerEvent('pointerdown', { clientX: 200, clientY: 300, pointerType: 'touch' }));
+    card.dispatchEvent(new PointerEvent('pointerup', { clientX: 200 + dx, clientY: 300 + dy, pointerType: 'touch' }));
+  };
+  return { el, navigate, swipe };
+}
+
+const lastT = (navigate: ReturnType<typeof open>['navigate']) => navigate.mock.calls.at(-1)?.[1]?.queryParams?.['t'];
+
+describe('LessonPage, tarjetas', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('al entrar sin ?t= retoma la última tarjeta guardada, sin dejar entrada en el historial', () => {
+    localStorage.setItem('estudia-iabd:tarjeta:saa-ud01-l01', '2');
+    const { navigate } = open();
+    expect(navigate).toHaveBeenCalledWith([], { queryParams: { t: 2 }, replaceUrl: true });
+  });
+
+  it('enseña la tarjeta de la dirección y la guarda', () => {
+    const { el } = open('1');
+    expect(el.textContent).toContain('dos');
+    expect(localStorage.getItem('estudia-iabd:tarjeta:saa-ud01-l01')).toBe('1');
+  });
+
+  it('una ?t= fuera de rango se queda en la última tarjeta', () => {
+    expect(open('99').el.textContent).toContain('tres');
+  });
+
+  it('deslizar a la izquierda pasa y a la derecha vuelve; un gesto vertical no hace nada', () => {
+    const { navigate, swipe } = open('1');
+    swipe(-120);
+    expect(lastT(navigate)).toBe(2);
+    swipe(120);
+    expect(lastT(navigate)).toBe(0);
+    navigate.mockClear();
+    swipe(-80, 200);
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('las flechas del teclado pasan de tarjeta y no salen de los límites', () => {
+    const { navigate } = open('0');
+    navigate.mockClear();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+    expect(navigate).not.toHaveBeenCalled();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    expect(lastT(navigate)).toBe(1);
+  });
+});

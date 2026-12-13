@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { StudyStore } from '../../core/study.store';
@@ -7,11 +7,14 @@ import { RichTextPipe } from '../../shared/rich-text';
 import { lessonLink } from '../../shared/lesson-meta';
 import { PcStep } from '../../core/models';
 
+const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
+
 /** Lecciones «Lee» (tarjetas) y «En el PC» (pasos). Las prácticas van por el test. */
 @Component({
   selector: 'app-lesson-page',
   imports: [RouterLink, Icon, RichTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown)': 'onKey($event)' },
   styles: `
     .top { display: flex; align-items: center; gap: var(--s3); color: var(--on-page); margin-bottom: var(--s4); }
     .top a { color: inherit; display: inline-flex; padding: var(--s2); margin-left: calc(-1 * var(--s2)); }
@@ -19,6 +22,8 @@ import { PcStep } from '../../core/models';
     .progress i { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--on-page) 30%, transparent); }
     .progress i.on { background: var(--on-page); }
     .leaf { min-height: 56dvh; display: flex; flex-direction: column; gap: var(--s4); }
+    /* El navegador conserva el desplazamiento vertical; el horizontal pasa la tarjeta. */
+    article.cards { touch-action: pan-y; }
     h1 { font-size: clamp(26px, 6.5vw, 36px); }
     .card-body { font-family: var(--font-read); font-size: 19px; line-height: 1.6; max-width: 62ch; }
     .map { display: block; border-radius: var(--radius); overflow: hidden; box-shadow: inset 0 0 0 1px var(--rule); }
@@ -49,7 +54,7 @@ import { PcStep } from '../../core/models';
       </div>
 
       @if (l.kind === 'read' && card(); as c) {
-        <article class="leaf hinge" [attr.aria-label]="'Tarjeta ' + (page() + 1) + ' de ' + l.cards!.length">
+        <article class="leaf hinge cards" (pointerdown)="swipeStart($event)" (pointerup)="swipeEnd($event)" [attr.aria-label]="'Tarjeta ' + (page() + 1) + ' de ' + l.cards!.length">
           <h1>{{ c.title || l.title }}</h1>
           @if (page() === 0 && conceptMap(); as map) {
             <a class="map" [href]="'content/' + map.src" target="_blank" rel="noopener">
@@ -59,9 +64,9 @@ import { PcStep } from '../../core/models';
           }
           <div class="card-body rich" [innerHTML]="c.body | richText"></div>
           <div class="actions">
-            @if (page() > 0) { <button class="btn btn--ghost" type="button" (click)="page.set(page() - 1)"><app-icon name="back" /> Atrás</button> }
+            @if (page() > 0) { <button class="btn btn--ghost" type="button" (click)="goTo(page() - 1)"><app-icon name="back" /> Atrás</button> }
             @if (page() < l.cards!.length - 1) {
-              <button class="btn" type="button" (click)="page.set(page() + 1)">Siguiente <app-icon name="arrow" /></button>
+              <button class="btn" type="button" (click)="goTo(page() + 1)">Siguiente <app-icon name="arrow" /></button>
             } @else {
               <button class="btn" type="button" (click)="finish()">Hecho <app-icon name="check" /></button>
             }
@@ -110,10 +115,16 @@ export class LessonPage {
   private readonly router = inject(Router);
   private readonly title = inject(Title);
 
-  // Al pasar a la siguiente lección se reutiliza el componente: la tarjeta vuelve a la primera.
-  protected readonly page = linkedSignal({ source: this.lessonId, computation: () => 0 });
+  /** Tarjeta actual, en la dirección (?t=2): atrás del navegador y el gesto del iPad vuelven a la anterior. */
+  readonly t = input<string>();
   protected readonly copied = signal<number | null>(null);
   protected readonly lesson = computed(() => this.store.lesson(this.lessonId()));
+  protected readonly page = computed(() => {
+    const n = Number(this.t() ?? 0);
+    const last = (this.lesson()?.cards?.length ?? 1) - 1;
+    return Number.isInteger(n) ? Math.min(Math.max(n, 0), last) : 0;
+  });
+  private swipeFrom: { x: number; y: number } | null = null;
   protected readonly unitId = computed(() => this.store.unitOfLesson(this.lessonId())?.id ?? '');
   protected readonly card = computed(() => this.lesson()?.cards?.[this.page()]);
   protected readonly conceptMap = computed(() => {
@@ -132,6 +143,44 @@ export class LessonPage {
       const l = this.lesson();
       if (l) this.title.setTitle(`${l.title} · Estudia IABD`);
     });
+    // Al entrar, la dirección pasa a llevar la tarjeta (la última vista si la lección quedó a medias).
+    // Así nunca queda en el historial una entrada sin ?t= que, al volver atrás, saltaría a la tarjeta guardada.
+    effect(() => {
+      const id = this.lessonId();
+      if (this.t() !== undefined || this.lesson()?.kind !== 'read') return;
+      const saved = Number(localStorage.getItem(cardKey(id))) || 0;
+      untracked(() => this.router.navigate([], { queryParams: { t: saved }, replaceUrl: true }));
+    });
+    effect(() => {
+      if (this.lesson()?.kind === 'read' && this.t() !== undefined) localStorage.setItem(cardKey(this.lessonId()), String(this.page()));
+    });
+  }
+
+  protected goTo(n: number): void {
+    const last = (this.lesson()?.cards?.length ?? 1) - 1;
+    if (n < 0 || n > last || n === this.page()) return;
+    this.router.navigate([], { queryParams: { t: n } });
+  }
+
+  protected onKey(e: KeyboardEvent): void {
+    if (this.lesson()?.kind !== 'read' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target instanceof Element && e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowRight') this.goTo(this.page() + 1);
+    if (e.key === 'ArrowLeft') this.goTo(this.page() - 1);
+  }
+
+  protected swipeStart(e: PointerEvent): void {
+    this.swipeFrom = e.pointerType === 'mouse' ? null : { x: e.clientX, y: e.clientY };
+  }
+
+  /** Deslizar a la izquierda pasa a la siguiente tarjeta y a la derecha vuelve; solo si el gesto es claramente horizontal. */
+  protected swipeEnd(e: PointerEvent): void {
+    const from = this.swipeFrom;
+    this.swipeFrom = null;
+    if (!from) return;
+    const dx = e.clientX - from.x;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(e.clientY - from.y)) return;
+    this.goTo(this.page() + (dx < 0 ? 1 : -1));
   }
 
   /** La herramienta se nombra dentro de la frase y solo cuando cambia: «En Colab, abre un cuaderno…». */
@@ -152,6 +201,7 @@ export class LessonPage {
   }
 
   protected finish(): void {
+    localStorage.removeItem(cardKey(this.lessonId()));
     this.store.progress.completeLesson(this.lessonId());
     const next = this.store.lessonAfter(this.lessonId());
     this.router.navigate(next ? lessonLink(next) : ['/unidad', this.unitId()]);

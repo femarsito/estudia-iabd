@@ -23,7 +23,7 @@ import { StudyStore } from '../../core/study.store';
       background: inherit; border-radius: 8px 8px 0 0;
       font-weight: 800; font-stretch: 85%; font-size: 14px; letter-spacing: 0.06em;
     }
-    a.sep:hover { transform: translateY(-2px); }
+    @media (hover: hover) and (pointer: fine) { a.sep:hover { transform: translateY(-2px); } }
     a.sep.ink { color: #121418; }
     a.sep.current { box-shadow: var(--shadow-leaf), inset 0 0 0 3px rgb(255 255 255 / 0.55); }
     a.sep.ink.current { box-shadow: var(--shadow-leaf), inset 0 0 0 3px rgb(18 20 24 / 0.35); }
