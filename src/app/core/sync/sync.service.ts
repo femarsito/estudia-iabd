@@ -37,6 +37,14 @@ function writeSaved(saved: SavedSync): void {
   }
 }
 
+/** Qué decirle a la persona cuando falla la ventana de Google; el código del fallo ayuda a saber qué pasó. */
+function signInMessage(error: unknown): string {
+  const code = (error as { code?: string } | null)?.code;
+  if (code === 'auth/popup-blocked') return 'El navegador ha bloqueado la ventana de Google. Permite las ventanas emergentes para esta web y vuelve a pulsar.';
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return 'Has cerrado la ventana de Google antes de terminar. Vuelve a pulsar para intentarlo.';
+  return `No se pudo iniciar sesión con Google${code ? ` (${code})` : ''}.`;
+}
+
 const hasProgress = (p: Progress) => p.answers.length > 0 || Object.keys(p.lessonsDone).length > 0 || Object.keys(p.flags).length > 0;
 
 /**
@@ -67,6 +75,14 @@ export class SyncService {
     });
   }
 
+  /**
+   * Carga Firebase antes de que se pulse «Sincronizar»: si se descarga después del toque, el móvil da por pasado el gesto
+   * del usuario y bloquea la ventana de Google sin avisar.
+   */
+  prepare(): void {
+    if (this.available && !this.remote) void this.load().catch(() => undefined);
+  }
+
   /** Se llama al abrir la app: si ya había sesión, sincroniza; si no, no carga nada. */
   start(): void {
     if (this.started) return;
@@ -81,10 +97,10 @@ export class SyncService {
   async signIn(joinOtherAccount = false): Promise<'ok' | 'other-account' | 'error'> {
     let uid: string;
     try {
-      this.remote = await this.factory();
+      this.remote = await this.load();
       uid = await this.remote.signIn();
     } catch (e) {
-      this.message.set(e instanceof RemoteNotConfiguredError ? e.message + '.' : 'No se pudo iniciar sesión con Google.');
+      this.message.set(e instanceof RemoteNotConfiguredError ? e.message + '.' : signInMessage(e));
       return 'error';
     }
     const known = this.saved;

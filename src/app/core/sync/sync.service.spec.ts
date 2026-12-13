@@ -183,6 +183,14 @@ describe('SyncService', () => {
     expect(sync.status()).toBe('off');
   });
 
+  it('si el navegador bloquea la ventana de Google lo explica', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: REMOTE_STORE, useValue: () => Promise.reject(Object.assign(new Error('x'), { code: 'auth/popup-blocked' })) }] });
+    const sync = TestBed.inject(SyncService);
+    expect(await sync.signIn()).toBe('error');
+    expect(sync.message()).toContain('bloqueado la ventana');
+  });
+
   it('si falla el inicio de sesión avisa y no queda activa la sincronización', async () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({ providers: [{ provide: REMOTE_STORE, useValue: () => Promise.reject(new Error('sin SDK')) }] });

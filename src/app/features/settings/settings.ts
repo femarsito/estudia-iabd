@@ -119,6 +119,7 @@ export class Settings {
   });
   protected readonly message = signal<{ text: string; ko: boolean } | null>(null);
   protected readonly sync = inject(SyncService);
+  private readonly warmUp = this.sync.prepare();
   protected readonly otherAccount = signal(false);
   protected readonly busy = signal(false);
   protected readonly lastSync = computed(() => {

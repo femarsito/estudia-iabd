@@ -16,6 +16,7 @@ function setup(status: SyncStatus = 'off', available = true) {
     signIn: vi.fn((): Promise<'ok' | 'other-account' | 'error'> => Promise.resolve('ok')),
     signOut: vi.fn(() => Promise.resolve()),
     syncNow: vi.fn(() => Promise.resolve()),
+    prepare: vi.fn(),
   };
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), { provide: SyncService, useValue: fake }] });
