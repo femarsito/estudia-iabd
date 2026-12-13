@@ -398,7 +398,7 @@
       "prompt": "¿Cuál es el objetivo principal del aprendizaje no supervisado?",
       "options": [
         "Predecir la etiqueta de ejemplos nuevos",
-        "Medir el error de un modelo de regresión",
+        "Medir el error cometido por un modelo de regresión sobre datos nuevos",
         "Reconocer patrones ocultos y agrupar instancias parecidas",
         "Separar los datos en entrenamiento y test"
       ],
@@ -414,7 +414,7 @@
       "options": [
         "Entrenar un modelo supervisado de clasificación",
         "Aplicar clustering para encontrar grupos parecidos",
-        "Predecir cuánto va a gastar cada cliente",
+        "Predecir cuánto va a gastar cada cliente el próximo mes con su historial",
         "Calcular el error absoluto medio por cliente"
       ],
       "answer": 1,
@@ -519,7 +519,7 @@
         "Un reparto en grupos donde cada elemento está en uno solo y ninguno queda sin asignar",
         "Un reparto en grupos donde cada elemento puede estar en varios a la vez",
         "Un subconjunto de datos que se reserva para comprobar el modelo",
-        "Una selección de los elementos más raros del conjunto de datos"
+        "Una selección de los elementos más raros del conjunto que se separan para estudiarlos aparte"
       ],
       "answer": 0,
       "explanation": "Partir el conjunto en trozos: cada elemento va a un trozo y solo a uno, sin dejar ninguno fuera.",
@@ -532,7 +532,7 @@
       "prompt": "Planteado como optimización, ¿en qué consiste el problema del clustering?",
       "options": [
         "Etiquetar cada objeto con su salida esperada",
-        "Elegir el algoritmo con menos parámetros posibles",
+        "Elegir el algoritmo con menos parámetros posibles para el conjunto de datos",
         "Reducir el número de columnas del conjunto",
         "Hallar la partición que maximice un índice de calidad"
       ],
@@ -583,7 +583,7 @@
       "options": [
         "El punto más alejado de los demás de su grupo",
         "El dato más frecuente de cada grupo",
-        "El primer punto que se asigna a un grupo",
+        "El primer punto que se asigna a un grupo al empezar cada iteración",
         "Un punto que resume a otros, como un centro de masa"
       ],
       "answer": 3,
@@ -612,7 +612,7 @@
       "prompt": "Para comparar dos particiones de los mismos datos, ¿cuál se considera mejor?",
       "options": [
         "La que tiene más grupos de un solo elemento",
-        "La que tiene la mayor suma de distancias a los centroides",
+        "La que tiene la mayor suma de distancias de cada elemento al centroide de otro grupo",
         "La que tiene la menor suma de distancias de cada elemento al centroide de su grupo",
         "La que tiene los grupos con más datos cada uno"
       ],
@@ -676,7 +676,7 @@
       "options": [
         "No hace falta decidir de antemano cuántos grupos queremos",
         "Siempre encuentran exactamente tres grupos",
-        "Obligan a elegir k mediante validación cruzada",
+        "Obligan a elegir k de antemano mediante validación cruzada con los datos",
         "El número de grupos lo marcan las etiquetas"
       ],
       "answer": 0,
@@ -701,7 +701,7 @@
         "Las filas, igual que k-means",
         "Las etiquetas de los datos de test",
         "Las características, es decir, las columnas",
-        "Los centroides de cada iteración"
+        "Los centroides obtenidos en cada iteración del algoritmo"
       ],
       "answer": 2,
       "explanation": "Como símil: k-means agrupa las filas de la base de datos y PCA agrupa sus columnas.",
@@ -716,7 +716,7 @@
         "Porque necesita datos con etiquetas",
         "Porque es un algoritmo voraz: eficiente, pero no siempre óptimo",
         "Porque solo funciona con dos grupos a la vez",
-        "Porque no calcula ninguna distancia a los centroides"
+        "Porque no calcula ninguna distancia entre las instancias y los centroides"
       ],
       "answer": 1,
       "explanation": "Al ser voraz es eficiente, pero puede quedarse en una solución que no es la mejor.",
@@ -729,7 +729,7 @@
       "prompt": "Como k-means puede no dar la mejor solución, ¿qué se suele hacer?",
       "options": [
         "Ejecutarlo una sola vez con una k muy grande",
-        "Eliminar los datos más alejados del centroide",
+        "Eliminar los datos más alejados del centroide y volver a ejecutarlo una vez",
         "Ejecutarlo varias veces con centroides iniciales distintos y quedarse con la mejor",
         "Sustituirlo por un algoritmo supervisado"
       ],
@@ -776,7 +776,7 @@
         "Al grupo con más elementos",
         "A uno al azar en cada iteración",
         "Al grupo cuyo centroide está a menor distancia",
-        "Al grupo que tenga la misma etiqueta"
+        "Al grupo que tenga la misma etiqueta que la instancia que se asigna"
       ],
       "answer": 2,
       "explanation": "Cada instancia va al centroide más cercano. No hay etiquetas en juego.",
@@ -837,7 +837,7 @@
       "prompt": "¿Qué es un dendograma?",
       "options": [
         "Un diagrama en árbol que muestra cómo se agrupan los elementos según su similitud",
-        "Una tabla con los centroides de cada iteración del algoritmo",
+        "Una tabla con los centroides de cada iteración del algoritmo de agrupamiento",
         "Un gráfico de barras con el tamaño de cada grupo",
         "Una lista con los datos que se consideran anomalías"
       ],
@@ -851,7 +851,7 @@
       "type": "choice",
       "prompt": "En un dendograma, ¿qué indica la altura a la que se unen dos ramas?",
       "options": [
-        "El número de elementos de cada grupo",
+        "El número de elementos que tiene cada uno de los grupos",
         "La distancia entre los grupos que se unen",
         "El valor de k elegido",
         "La etiqueta del grupo resultante"
@@ -947,7 +947,7 @@
       "prompt": "Según los apuntes, ¿para qué resultan útiles los algoritmos jerárquicos?",
       "options": [
         "Para visualizar la estructura interna de los datos",
-        "Para predecir la etiqueta de datos nuevos",
+        "Para predecir la etiqueta de datos nuevos a partir de ejemplos",
         "Para reducir el número de columnas",
         "Para calcular el error absoluto medio"
       ],
@@ -1172,7 +1172,7 @@
       "prompt": "¿Para qué sirve la función dendrogram en el ejemplo?",
       "options": [
         "Para asignar cada cliente a su grupo",
-        "Para escalar los datos de los clientes",
+        "Para escalar los datos de los clientes antes de agruparlos",
         "Para dibujar el árbol de uniones entre grupos",
         "Para calcular la media de cada grupo"
       ],
