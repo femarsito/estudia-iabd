@@ -34,11 +34,12 @@ interface PlanRow extends PlanDay {
     .spread, .col { display: grid; gap: var(--s4); min-width: 0; }
     .leaf { display: grid; gap: var(--s4); }
     h2 { font-size: 24px; }
-    .sub { color: var(--ink-soft); font-size: 15px; }
+    .sub { color: var(--ink-soft); font-size: 15px; max-width: 65ch; text-wrap: pretty; }
     .code { display: inline-grid; place-items: center; min-width: 44px; height: 26px; padding: 0 6px; border-radius: 6px; font-weight: 800; font-stretch: 85%; font-size: 13px; letter-spacing: 0.04em; color: #fff; }
     .code.ink { color: #121418; }
 
-    .items { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+    .items { list-style: none; margin: 0; padding: 0; display: grid; }
+    .items li + li { border-top: 1px solid var(--rule); }
     .review {
       display: flex; justify-content: space-between; align-items: center; gap: var(--s4); min-height: 64px;
       padding: var(--s3) var(--s4); border-radius: var(--radius-btn); color: var(--ink); text-decoration: none;
@@ -46,23 +47,26 @@ interface PlanRow extends PlanDay {
     }
     .review strong { font-size: 17px; }
     .review small { display: block; color: var(--ink-soft); font-size: 14px; }
-    .review .count { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 20px; color: var(--board); }
+    .review .count { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
     .daytag { display: inline-flex; gap: 6px; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: color-mix(in srgb, var(--board) 14%, transparent); color: var(--ink); }
     .today-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); flex-wrap: wrap; }
     .today-head h2::first-letter { text-transform: uppercase; }
-    .late { padding: var(--s3) var(--s4); border-radius: var(--radius); background: var(--ko-wash); box-shadow: inset 0 0 0 2px var(--ko); display: grid; gap: var(--s2); }
-    .late strong { color: var(--ko-text); }
+    .late { padding: var(--s3) var(--s4) var(--s1); border-radius: var(--radius); background: color-mix(in srgb, var(--board) 10%, transparent); display: grid; gap: var(--s1); }
+    .late strong { display: flex; gap: var(--s2); align-items: center; }
 
     /* Entregas */
-    .due { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
-    .due li { display: grid; grid-template-columns: auto 1fr; gap: var(--s2) var(--s3); align-items: center; padding: var(--s3) var(--s4); border-radius: var(--radius); box-shadow: inset 0 0 0 2px var(--rule); }
-    .due li.urgent { box-shadow: inset 0 0 0 3px var(--ko); background: var(--ko-wash); }
-    .due li.exam { box-shadow: inset 0 0 0 3px var(--board); }
+    /* Filas separadas por raya; la que corre prisa lleva fondo del módulo (rojo y verde son solo para fallo y acierto). */
+    .due { list-style: none; margin: 0; padding: 0; display: grid; }
+    .due li { display: grid; grid-template-columns: auto 1fr; gap: var(--s1) var(--s3); align-items: center; padding: var(--s3) var(--s2); border-top: 1px solid var(--rule); }
+    .due li:first-child { border-top: 0; }
+    .due li.urgent { background: color-mix(in srgb, var(--board) 14%, transparent); border-radius: var(--radius); border-top-color: transparent; }
+    .due li.urgent + li { border-top-color: transparent; }
     .due .t { font-weight: 800; font-stretch: 90%; font-size: 17px; line-height: 1.2; }
     .due .left { grid-column: 2; font-weight: 800; font-size: 15px; }
-    .due li.urgent .left { color: var(--ko-text); }
+    .due .left { display: inline-flex; gap: 6px; align-items: center; }
+    .due .left app-icon { --icon-size: 18px; }
     .due .when, .due .note { grid-column: 2 / -1; font-size: 14px; color: var(--ink-soft); }
-    .due .note { color: var(--ink); }
+    .due .note { color: var(--ink); max-width: 65ch; }
 
     /* Plan completo */
     details { border-top: 1px solid var(--rule); }
@@ -77,9 +81,9 @@ interface PlanRow extends PlanDay {
     .day h3::first-letter { text-transform: uppercase; }
     .day h3 small { margin-left: auto; font-weight: 600; }
     .day.past h3 { color: var(--ink-soft); }
-    .day.now h3 { color: var(--board); }
+    .day.now h3::after { content: 'Hoy'; padding: 2px 10px; border-radius: 999px; font-size: 13px; background: var(--board); color: var(--on-board); }
 
-    .facts { margin: 0; padding-left: 1.2em; display: grid; gap: var(--s2); font-size: 16px; line-height: 1.45; }
+    .facts { margin: 0; padding-left: 1.2em; max-width: 65ch; text-wrap: pretty; display: grid; gap: var(--s2); font-size: 16px; line-height: 1.45; }
     table { width: 100%; border-collapse: collapse; font-size: 15px; }
     th, td { text-align: left; padding: var(--s2) var(--s2) var(--s2) 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
     th { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
@@ -113,7 +117,7 @@ interface PlanRow extends PlanDay {
             }
             @if (lateItems().length) {
               <div class="late" role="status">
-                <strong>Te quedan {{ lateItems().length }} cosas de días anteriores</strong>
+                <strong><app-icon name="clock" /> Te quedan {{ lateItems().length }} cosas de días anteriores</strong>
                 <ul class="items">
                   @for (l of lateItems(); track l.key) {
                     <li><app-plan-item [item]="l.item" [late]="short(l.date)" (toggle)="toggle(l.date, l.item)" /></li>
@@ -131,7 +135,7 @@ interface PlanRow extends PlanDay {
                 <li [class.urgent]="d.urgent" [class.exam]="d.exam">
                   <span class="code" [class.ink]="d.module === 'pia' || d.module === 'bda'" [style.background]="'var(--mod-' + d.module + ')'">{{ d.module.toUpperCase() }}</span>
                   <span class="t">{{ d.title }}</span>
-                  <span class="left">{{ d.left }}</span>
+                  <span class="left">@if (d.urgent) { <app-icon name="clock" /> }{{ d.left }}</span>
                   <span class="when">{{ d.exam ? 'El' : 'Límite:' }} {{ short(d.due) }}, {{ d.due.slice(11) }}@if (d.optimal) { · óptima el {{ short(d.optimal) }} }</span>
                   @if (d.note) { <span class="note">{{ d.note }}</span> }
                 </li>

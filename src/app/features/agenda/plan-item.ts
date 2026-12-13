@@ -9,27 +9,29 @@ import { Icon } from '../../shared/icon';
   imports: [RouterLink, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
-    :host { display: flex; align-items: stretch; gap: var(--s2); border-radius: var(--radius-btn); background: var(--leaf-solid); box-shadow: inset 0 0 0 2px var(--rule); }
-    :host(.done) { background: color-mix(in srgb, var(--ok) 8%, var(--leaf-solid)); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ok) 40%, transparent); }
+    /* Fila plana dentro de la hoja: la separa una raya, no una caja. */
+    :host { display: flex; align-items: stretch; gap: var(--s2); }
     button {
       flex: 1; min-width: 0; min-height: 52px; display: grid; grid-template-columns: 26px 1fr; gap: var(--s3); align-items: center;
-      padding: var(--s3) 0 var(--s3) var(--s4); text-align: left; font: inherit; font-size: 16px; line-height: 1.35; color: var(--ink);
-      background: none; border: 0; border-radius: var(--radius-btn); cursor: pointer; transition: transform 120ms ease-out;
+      padding: var(--s3) 0; text-align: left; font: inherit; font-size: 16px; line-height: 1.35; color: var(--ink);
+      background: none; border: 0; border-radius: var(--radius-btn); cursor: pointer;
     }
-    button:active { transform: scale(0.98); }
-    .box { width: 24px; height: 24px; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--ink-soft); display: grid; place-items: center; color: #fff; }
+    .box { width: 24px; height: 24px; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--ink-soft); display: grid; place-items: center; transition: transform var(--hinge); }
+    button:active .box { transform: scale(0.85); }
     .box app-icon { --icon-size: 18px; }
-    :host(.done) .box { background: var(--ok); box-shadow: none; animation: tick 200ms cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+    /* Hecho: la casilla se rellena con el color del módulo, como las fichas marcadas de los tests. */
+    :host(.done) .box { background: var(--board); color: var(--on-board); box-shadow: none; }
     :host(.done) .txt { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink-soft) 60%, transparent); }
-    .meta { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--ink-soft); text-decoration: none; }
-    @keyframes tick { from { transform: scale(0.5); } to { transform: none; } }
-    @media (prefers-reduced-motion: reduce) { :host(.done) .box { animation: none; } button:active { transform: none; } }
+    .meta { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) { .box { transition: none; } button:active .box { transform: none; } }
     a.go {
-      flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 0 var(--s3); min-width: 56px; justify-content: center;
-      font-weight: 800; font-size: 15px; color: var(--board); text-decoration: none; border-left: 1px solid var(--rule);
+      flex: none; align-self: center; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 var(--s3);
+      font-weight: 800; font-size: 15px; color: var(--ink); text-decoration: none; border-radius: var(--radius-btn);
+      box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--board) 70%, transparent);
     }
     a.go app-icon { --icon-size: 18px; }
-    @media (hover: hover) and (pointer: fine) { a.go:hover { background: color-mix(in srgb, var(--board) 8%, transparent); } }
+    a.go:active { background: color-mix(in srgb, var(--board) 16%, transparent); }
+    @media (hover: hover) and (pointer: fine) { a.go:hover { background: color-mix(in srgb, var(--board) 12%, transparent); } }
   `,
   host: { '[class.done]': 'done()' },
   template: `

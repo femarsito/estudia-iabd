@@ -36,8 +36,7 @@ import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
     .review small { display: block; color: var(--ink-soft); font-size: 14px; font-weight: 500; }
     .review .count { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 22px; }
     .review.empty .count { color: var(--ok-text); }
-    .review.urgent { box-shadow: inset 0 0 0 3px var(--ko), var(--shadow-leaf); }
-    .review.urgent .count { color: var(--ko-text); }
+    .review.urgent { box-shadow: inset 0 0 0 3px var(--board), var(--shadow-leaf); }
     .done h1 { font-size: 36px; }
     .after { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
     .after li { display: grid; grid-template-columns: 22px 1fr; gap: var(--s3); align-items: start; }
