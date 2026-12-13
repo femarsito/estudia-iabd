@@ -6,6 +6,9 @@ import { planDone } from '../../core/stats';
 import { Icon } from '../../shared/icon';
 import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
 
+/** «mié, 16 dic, 23:55» */
+const DUE = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
 @Component({
   selector: 'app-home',
   imports: [RouterLink, Icon],
@@ -176,7 +179,7 @@ export class Home {
     const pending = plan ? plan.items.filter((_, i) => !planDone(p, planKey(today, i))) : [];
     const left = pending.length;
     if (due && (days <= 3 || !plan)) {
-      return { title: `${due.module.toUpperCase()}: ${due.title}`, sub: `${leftLabel(days)} · límite el ${due.due.slice(8, 10)}/${due.due.slice(5, 7)} a las ${due.due.slice(11)}`, badge: days, urgent: days <= 3 };
+      return { title: `${due.module.toUpperCase()}: ${due.title}`, sub: `${leftLabel(days)} · límite el ${DUE.format(new Date(due.due))}`, badge: days, urgent: days <= 3 };
     }
     if (!plan) return null;
     return {

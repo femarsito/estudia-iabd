@@ -21,9 +21,9 @@ export function normalizeCode(s: string): string {
     pre { white-space: pre-wrap; word-break: break-word; }
     input {
       font: inherit; font-size: 16px; color: #fff; background: #2a2f3a; border: 0; border-bottom: 2px solid #8fb4ff;
-      border-radius: 4px 4px 0 0; padding: 0 6px; min-width: 6ch; field-sizing: content; outline: none;
+      border-radius: 4px 4px 0 0; padding: 0 6px; min-width: 6ch; field-sizing: content;
     }
-    input:focus-visible { background: #343b4a; border-bottom-color: #fff; }
+    input:focus-visible { background: #343b4a; border-bottom-color: #fff; outline: 2px solid #8fb4ff; outline-offset: 2px; }
     input.ok { border-bottom-color: #5fd38a; background: #1f3a2a; }
     input.ko { border-bottom-color: #ff8a80; background: #43262a; text-decoration: line-through; }
     .sol { display: flex; gap: var(--s2); align-items: center; font-size: 16px; }
@@ -33,7 +33,7 @@ export function normalizeCode(s: string): string {
   ],
   template: `
     <div class="prompt rich" [innerHTML]="question().prompt | richText"></div>
-    <pre><code>{{ parts()[0] }}<input #box type="text" aria-label="Lo que falta en el hueco" autocomplete="off" autocapitalize="off"
+    <pre translate="no"><code>{{ parts()[0] }}<input #box type="text" name="hueco" aria-label="Lo que falta en el hueco" autocomplete="off" autocapitalize="off"
       autocorrect="off" spellcheck="false" enterkeyhint="done" [value]="text()" [disabled]="checked()"
       [class.ok]="showMarks() && ok()" [class.ko]="showMarks() && !ok()"
       (input)="text.set(box.value)" (keydown.enter)="text().trim() && !checked() && check()" />{{ parts()[1] }}</code></pre>

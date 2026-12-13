@@ -70,6 +70,7 @@ interface PlanRow extends PlanDay {
     summary::-webkit-details-marker { display: none; }
     summary::after { content: '+'; font-size: 22px; color: var(--ink-soft); }
     details[open] > summary::after { content: '−'; }
+    summary small, .day h3 small, .due .left { font-variant-numeric: tabular-nums; }
     summary small { margin-left: auto; color: var(--ink-soft); font-weight: 600; font-size: 14px; }
     .day { display: grid; gap: var(--s2); padding: var(--s3) 0; }
     .day h3 { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; font-size: 16px; font-weight: 800; }
