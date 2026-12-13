@@ -1,7 +1,12 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { ModuleId } from './models';
+import { ModuleId, Progress } from './models';
+import { planDone } from './stats';
+
+/** «mié, 16 dic, 23:55» */
+const DUE = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+export const URGENT_DAYS = 3;
 
 export interface Deadline {
   id: string;
@@ -58,8 +63,34 @@ export function leftLabel(days: number): string {
   return `Faltan ${days} días`;
 }
 
-/** Clave de una casilla del plan dentro de `progress.plan`. */
-export const planKey = (date: string, i: number) => `plan:${date}:${i}`;
+/** Clave de una casilla dentro de `progress.plan`: con el texto y no la posición, para que meter una tarea en un día no mueva las marcas a otra. */
+export const planKey = (date: string, item: PlanItem) => `plan:${date}:${item.t}`;
+
+export interface AgendaCard {
+  title: string;
+  sub: string;
+  badge: string | number;
+  urgent: boolean;
+}
+
+/** La tarjeta de Inicio: la entrega que corre prisa (3 días o menos) o, si no, lo que queda del plan de hoy. */
+export function agendaCard(a: Agenda, today: string, p: Progress): AgendaCard | null {
+  const due = upcoming(a.deadlines, today).find((d) => !d.exam);
+  const days = due ? daysBetween(today, due.due) : Infinity;
+  const plan = a.plan.days.find((d) => d.date === today);
+  if (due && (days <= URGENT_DAYS || !plan)) {
+    return { title: `${due.module.toUpperCase()}: ${due.title}`, sub: `${leftLabel(days)} · límite el ${DUE.format(new Date(due.due))}`, badge: days, urgent: days <= URGENT_DAYS };
+  }
+  if (!plan) return null;
+  const pending = plan.items.filter((it) => !planDone(p, planKey(today, it)));
+  const n = plan.items.length;
+  return {
+    title: 'Plan de hoy',
+    sub: pending.length ? pending[0].t : n ? 'Hecho. Mañana más.' : 'Hoy toca descansar.',
+    badge: pending.length ? `${n - pending.length}/${n}` : '✓',
+    urgent: false,
+  };
+}
 
 @Injectable({ providedIn: 'root' })
 export class AgendaService {

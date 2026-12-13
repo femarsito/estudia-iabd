@@ -57,11 +57,11 @@ describe('AgendaPage', () => {
     const box = () => el.querySelector<HTMLButtonElement>('[aria-labelledby="today-title"] app-plan-item button')!;
     box().click();
     fixture.detectChanges();
-    expect(progress().plan?.['plan:2026-12-14:0']?.done).toBe(true);
+    expect(progress().plan?.['plan:2026-12-14:Lee PIA UD3']?.done).toBe(true);
     expect(box().getAttribute('aria-pressed')).toBe('true');
     box().click();
     fixture.detectChanges();
-    expect(progress().plan?.['plan:2026-12-14:0']?.done).toBe(false);
+    expect(progress().plan?.['plan:2026-12-14:Lee PIA UD3']?.done).toBe(false);
     expect(box().getAttribute('aria-pressed')).toBe('false');
   });
 

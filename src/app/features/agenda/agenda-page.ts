@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AgendaService, PlanDay, daysBetween, leftLabel, planKey, upcoming } from '../../core/agenda';
+import { AgendaService, PlanDay, PlanItem, URGENT_DAYS, daysBetween, leftLabel, planKey, upcoming } from '../../core/agenda';
 import { planDone } from '../../core/stats';
 import { PlanItemView } from './plan-item';
 import { ProgressService } from '../../core/progress.service';
@@ -8,8 +8,8 @@ import { StudyStore } from '../../core/study.store';
 import { Icon } from '../../shared/icon';
 
 const DAY = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+const DAY_MONTH = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' });
 const LONG = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
-const URGENT_DAYS = 3;
 
 function toDate(day: string): Date {
   const [y, m, d] = day.slice(0, 10).split('-').map(Number);
@@ -99,7 +99,7 @@ interface PlanRow extends PlanDay {
               <p class="sub">{{ t.items.length ? 'Unos ' + minutes(t.total) + ' en total.' : 'Hoy toca descansar.' }}</p>
               <ul class="items">
                 @for (it of t.items; track $index) {
-                  <li><app-plan-item [item]="it" [done]="t.done[$index]" (toggle)="toggle(t.date, $index)" /></li>
+                  <li><app-plan-item [item]="it" [done]="t.done[$index]" (toggle)="toggle(t.date, it)" /></li>
                 }
               </ul>
               <a class="review" routerLink="/quiz/review/hoy">
@@ -116,7 +116,7 @@ interface PlanRow extends PlanDay {
                 <strong>Te quedan {{ lateItems().length }} cosas de días anteriores</strong>
                 <ul class="items">
                   @for (l of lateItems(); track l.key) {
-                    <li><app-plan-item [item]="l.item" [late]="short(l.date)" (toggle)="toggle(l.date, l.i)" /></li>
+                    <li><app-plan-item [item]="l.item" [late]="short(l.date)" (toggle)="toggle(l.date, l.item)" /></li>
                   }
                 </ul>
               </div>
@@ -158,7 +158,7 @@ interface PlanRow extends PlanDay {
                         @if (d.total) { <small class="sub">{{ minutes(d.total) }}</small> }</h3>
                       <ul class="items">
                         @for (it of d.items; track $index) {
-                          <li><app-plan-item [item]="it" [done]="d.done[$index]" (toggle)="toggle(d.date, $index)" /></li>
+                          <li><app-plan-item [item]="it" [done]="d.done[$index]" (toggle)="toggle(d.date, it)" /></li>
                         }
                       </ul>
                     </div>
@@ -222,7 +222,7 @@ export class AgendaPage {
       ...d,
       label: DAY.format(toDate(d.date)),
       total: d.items.reduce((n, it) => n + it.min, 0),
-      done: d.items.map((_, i) => planDone(p, planKey(d.date, i))),
+      done: d.items.map((it) => planDone(p, planKey(d.date, it))),
       past: d.date < today,
       today: d.date === today,
     }));
@@ -234,7 +234,7 @@ export class AgendaPage {
   protected readonly lateItems = computed(() =>
     this.rows()
       .filter((r) => r.past && !r.rest)
-      .flatMap((r) => r.items.map((item, i) => ({ item, i, date: r.date, key: planKey(r.date, i), done: r.done[i] })))
+      .flatMap((r) => r.items.map((item, i) => ({ item, date: r.date, key: planKey(r.date, item), done: r.done[i] })))
       .filter((x) => !x.done),
   );
   protected readonly planTotal = computed(() => this.rows().reduce((n, r) => n + r.items.length, 0));
@@ -245,7 +245,7 @@ export class AgendaPage {
     const weeks: { label: string; days: PlanRow[]; current: boolean; done: number; total: number }[] = [];
     for (const r of this.rows()) {
       const monday = (toDate(r.date).getDay() + 6) % 7 === 0;
-      if (monday || !weeks.length) weeks.push({ label: `Semana del ${DAY.format(toDate(r.date)).replace(/^\w+\.?,?\s*/, '')}`, days: [], current: false, done: 0, total: 0 });
+      if (monday || !weeks.length) weeks.push({ label: `Semana del ${DAY_MONTH.format(toDate(r.date))}`, days: [], current: false, done: 0, total: 0 });
       const w = weeks[weeks.length - 1];
       w.days.push(r);
       w.current ||= r.today;
@@ -282,8 +282,8 @@ export class AgendaPage {
     return m ? `${h} h ${m} min` : `${h} h`;
   }
 
-  protected toggle(date: string, i: number): void {
-    const key = planKey(date, i);
+  protected toggle(date: string, item: PlanItem): void {
+    const key = planKey(date, item);
     this.progress.setPlanMark(key, !planDone(this.progress.progress(), key));
   }
 }

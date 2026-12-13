@@ -1,13 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { StudyStore } from '../../core/study.store';
-import { AgendaService, daysBetween, leftLabel, planKey, upcoming } from '../../core/agenda';
-import { planDone } from '../../core/stats';
+import { AgendaService, agendaCard } from '../../core/agenda';
 import { Icon } from '../../shared/icon';
 import { LESSON_ICON, LESSON_VERB, lessonLink } from '../../shared/lesson-meta';
-
-/** «mié, 16 dic, 23:55» */
-const DUE = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 @Component({
   selector: 'app-home',
@@ -167,27 +163,9 @@ export class Home {
   });
 
   private readonly agenda = inject(AgendaService);
-  /** Lo primero que hay que ver: la entrega que corre prisa o, si no, lo que toca hoy en el plan. */
   protected readonly agendaCard = computed(() => {
     const a = this.agenda.agenda();
-    if (!a) return null;
-    const today = this.store.today();
-    const due = upcoming(a.deadlines, today).find((d) => !d.exam);
-    const days = due ? daysBetween(today, due.due) : Infinity;
-    const plan = a.plan.days.find((d) => d.date === today);
-    const p = this.store.progress.progress();
-    const pending = plan ? plan.items.filter((_, i) => !planDone(p, planKey(today, i))) : [];
-    const left = pending.length;
-    if (due && (days <= 3 || !plan)) {
-      return { title: `${due.module.toUpperCase()}: ${due.title}`, sub: `${leftLabel(days)} · límite el ${DUE.format(new Date(due.due))}`, badge: days, urgent: days <= 3 };
-    }
-    if (!plan) return null;
-    return {
-      title: 'Plan de hoy',
-      sub: left ? pending[0].t : plan.items.length ? 'Hecho. Mañana más.' : 'Hoy toca descansar.',
-      badge: left ? `${plan.items.length - left}/${plan.items.length}` : '✓',
-      urgent: false,
-    };
+    return a ? agendaCard(a, this.store.today(), this.store.progress.progress()) : null;
   });
 
   protected readonly modules = computed(() =>
