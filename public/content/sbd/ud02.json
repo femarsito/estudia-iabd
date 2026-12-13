@@ -238,7 +238,10 @@
         "sbd-ud02-q041",
         "sbd-ud02-q042",
         "sbd-ud02-q043",
-        "sbd-ud02-q044"
+        "sbd-ud02-q044",
+        "sbd-ud02-q108",
+        "sbd-ud02-q109",
+        "sbd-ud02-q110"
       ]
     },
     {
@@ -579,7 +582,8 @@
         "sbd-ud02-q089",
         "sbd-ud02-q091",
         "sbd-ud02-q092",
-        "sbd-ud02-q093"
+        "sbd-ud02-q093",
+        "sbd-ud02-q115"
       ]
     },
     {
@@ -595,7 +599,11 @@
         "sbd-ud02-q104",
         "sbd-ud02-q105",
         "sbd-ud02-q106",
-        "sbd-ud02-q107"
+        "sbd-ud02-q107",
+        "sbd-ud02-q111",
+        "sbd-ud02-q112",
+        "sbd-ud02-q113",
+        "sbd-ud02-q114"
       ]
     }
   ],
@@ -2081,6 +2089,103 @@
       ],
       "answer": 0,
       "explanation": "sort con 1 ordena de menor a mayor duración y limit(3) se queda con los tres primeros resultados. Con -1 saldrían las más largas.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q108",
+      "type": "fill",
+      "prompt": "Completa para imprimir el último kB del fichero de HDFS.",
+      "code": "hadoop fs -___ /logs/app.log",
+      "answer": [
+        "tail"
+      ],
+      "explanation": "En HDFS, -tail imprime el último kB del fichero; -cat lo imprime entero.",
+      "source": "SBD UD2, apartado 1.3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q109",
+      "type": "fill",
+      "prompt": "Completa para copiar ventas.csv del disco local a /datos en HDFS.",
+      "code": "hadoop fs ___ ventas.csv /datos",
+      "answer": [
+        "-copyFromLocal",
+        "-put"
+      ],
+      "explanation": "-copyFromLocal copia desde tu disco local hacia HDFS; -copyToLocal hace el camino contrario.",
+      "source": "SBD UD2, apartado 1.3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q110",
+      "type": "fill",
+      "prompt": "Completa para crear con Snakebite /datos/2024 y las carpetas padre que falten.",
+      "code": "client.___(['/datos/2024'], create_parent=True)",
+      "answer": [
+        "mkdir"
+      ],
+      "explanation": "El método mkdir de Snakebite crea directorios y, con create_parent=True, también los padres que falten.",
+      "source": "SBD UD2, apartado 1.3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q111",
+      "type": "fill",
+      "prompt": "Completa para insertar un documento en la colección notas.",
+      "code": "db.notas.___({ alumno: \"Luis\", nota: 7 })",
+      "answer": [
+        "insertOne"
+      ],
+      "explanation": "insertOne inserta un solo documento en la colección.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q112",
+      "type": "fill",
+      "prompt": "Completa para insertar los dos documentos de golpe.",
+      "code": "db.cursos.___([\n  { nombre: \"SBD\" },\n  { nombre: \"BDA\" }\n])",
+      "answer": [
+        "insertMany"
+      ],
+      "explanation": "insertMany recibe un array de documentos y los inserta todos en una sola llamada.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q113",
+      "type": "fill",
+      "prompt": "Completa para cambiar a 8 la nota de Ana sin tocar el resto del documento.",
+      "code": "db.notas.updateOne({ alumno: \"Ana\" }, { ___: { nota: 8 } })",
+      "answer": [
+        "$set"
+      ],
+      "explanation": "$set modifica solo los campos indicados y deja el resto del documento como estaba.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q114",
+      "type": "fill",
+      "prompt": "Completa para contar las películas de más de 500 minutos.",
+      "code": "db.movies.countDocuments({ runtime: { ___: 500 } })",
+      "answer": [
+        "$gt"
+      ],
+      "explanation": "$gt significa mayor que; $lt, menor que.",
+      "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q115",
+      "type": "fill",
+      "prompt": "Completa para quedarte solo con las cinco películas más largas.",
+      "code": "db.movies.find({ runtime: { $gt: 500 } }).sort({ runtime: -1 }).___(5)",
+      "answer": [
+        "limit"
+      ],
+      "explanation": "sort({ runtime: -1 }) ordena de mayor a menor duración y limit(5) se queda con los cinco primeros.",
       "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
       "difficulty": 3
     }

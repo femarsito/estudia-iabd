@@ -224,7 +224,8 @@
         "pia-ud02-q029",
         "pia-ud02-q030",
         "pia-ud02-q031",
-        "pia-ud02-q032"
+        "pia-ud02-q032",
+        "pia-ud02-q107"
       ]
     },
     {
@@ -264,7 +265,9 @@
         "pia-ud02-q037",
         "pia-ud02-q038",
         "pia-ud02-q039",
-        "pia-ud02-q040"
+        "pia-ud02-q040",
+        "pia-ud02-q108",
+        "pia-ud02-q109"
       ]
     },
     {
@@ -339,7 +342,8 @@
         "pia-ud02-q045",
         "pia-ud02-q046",
         "pia-ud02-q047",
-        "pia-ud02-q048"
+        "pia-ud02-q048",
+        "pia-ud02-q110"
       ]
     },
     {
@@ -510,7 +514,8 @@
         "pia-ud02-q070",
         "pia-ud02-q071",
         "pia-ud02-q072",
-        "pia-ud02-q101"
+        "pia-ud02-q101",
+        "pia-ud02-q111"
       ]
     },
     {
@@ -588,7 +593,8 @@
         "pia-ud02-q079",
         "pia-ud02-q080",
         "pia-ud02-q102",
-        "pia-ud02-q103"
+        "pia-ud02-q103",
+        "pia-ud02-q112"
       ]
     },
     {
@@ -669,7 +675,8 @@
         "pia-ud02-q086",
         "pia-ud02-q087",
         "pia-ud02-q104",
-        "pia-ud02-q105"
+        "pia-ud02-q105",
+        "pia-ud02-q113"
       ]
     },
     {
@@ -769,7 +776,8 @@
         "pia-ud02-q093",
         "pia-ud02-q094",
         "pia-ud02-q095",
-        "pia-ud02-q096"
+        "pia-ud02-q096",
+        "pia-ud02-q114"
       ]
     },
     {
@@ -2334,6 +2342,102 @@
       "explanation": "El primer NA solo tiene el 3 a su derecha y el último solo el 8 a su izquierda. El tercero tiene el 3 a la izquierda y un NA a la derecha, así que toma el 3; el cuarto ve a su izquierda ese 3 ya relleno y a su derecha el 8, y queda 5.5. mean(..., na.rm = TRUE) ignora el vecino que falta.",
       "source": "PIA UD2, apartado 1.7",
       "difficulty": 3
+    },
+    {
+      "id": "pia-ud02-q107",
+      "type": "fill",
+      "prompt": "Completa para convertir el número en una cadena de texto.",
+      "code": "numero <- 123\ncadena <- ___(numero)",
+      "answer": [
+        "as.character"
+      ],
+      "explanation": "as.character() convierte el valor a cadena, así que cadena guarda \"123\". as.numeric() haría el camino contrario.",
+      "source": "PIA UD02, apartado 1.3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud02-q108",
+      "type": "fill",
+      "prompt": "Completa para quedarte con los caracteres del 6 al 10 del texto.",
+      "code": "texto <- \"Hola Mundo!\"\nsub_texto <- ___(texto, 6, 10)",
+      "answer": [
+        "substr"
+      ],
+      "explanation": "substr() recibe el texto, la posición de inicio y la de fin, ambas incluidas, y devuelve ese trozo.",
+      "source": "PIA UD02, apartado 1.3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud02-q109",
+      "type": "fill",
+      "prompt": "Completa para obtener las posiciones de los elementos del vector que contienen la letra n.",
+      "code": "vector <- c(\"maiz\", \"arena\", \"pez\", \"mono\")\nposiciones_n <- ___(\"n\", vector)",
+      "answer": [
+        "grep"
+      ],
+      "explanation": "grep() busca el patrón en cada elemento del vector y devuelve las posiciones donde aparece, aquí 2 y 4.",
+      "source": "PIA UD02, apartado 1.3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud02-q110",
+      "type": "fill",
+      "prompt": "Completa para saber en qué trimestre cae la fecha.",
+      "code": "fecha <- as.Date(\"2024-10-1\")\ntrimestre <- ___(fecha)",
+      "answer": [
+        "quarters"
+      ],
+      "explanation": "quarters() devuelve el trimestre de una fecha como texto, aquí \"Q4\". Es de R base, no hace falta lubridate.",
+      "source": "PIA UD02, apartado 1.3.5",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud02-q111",
+      "type": "fill",
+      "prompt": "Completa para que la media ignore los NA del vector.",
+      "code": "numeros <- c(4, 3, NA, 21, NA, 4, 3, 6, NA, 8)\nmean(numeros, ___ = TRUE)",
+      "answer": [
+        "na.rm"
+      ],
+      "explanation": "Con na.rm = TRUE mean() descarta los NA antes de calcular. Sin él, el resultado sería NA.",
+      "source": "PIA UD02, apartado 1.5.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud02-q112",
+      "type": "fill",
+      "prompt": "Completa para resolver el sistema A x = b.",
+      "code": "A <- matrix(c(2, 3, 3, 4), nrow = 2, byrow = TRUE)\nb <- c(-1, 0)\nx <- ___(A, b)",
+      "answer": [
+        "solve"
+      ],
+      "explanation": "solve(A, b) resuelve el sistema de ecuaciones lineales. Con un solo argumento, solve(A) devolvería la inversa.",
+      "source": "PIA UD02, apartado 1.5.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud02-q113",
+      "type": "fill",
+      "prompt": "Completa para quedarte con los socios de más de 30 años.",
+      "code": "socios_mayores_30 <- ___(socios, Edad > 30)",
+      "answer": [
+        "subset"
+      ],
+      "explanation": "subset() filtra las filas de un data frame con una condición, y puedes escribir Edad sin el prefijo socios$.",
+      "source": "PIA UD02, apartado 1.5.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud02-q114",
+      "type": "fill",
+      "prompt": "Completa para que resultado valga \"Mayor\" o \"Menor\" según cada elemento del vector edad.",
+      "code": "edad <- c(15, 30, 24, 50)\nresultado <- ___(edad >= 18, \"Mayor\", \"Menor\")",
+      "answer": [
+        "ifelse"
+      ],
+      "explanation": "ifelse() evalúa la condición para cada elemento del vector y elige uno de los dos valores. Un if normal solo mira un valor.",
+      "source": "PIA UD02, apartado 1.6",
+      "difficulty": 2
     }
   ]
 }

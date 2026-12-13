@@ -336,7 +336,8 @@
         "saa-ud01-q062",
         "saa-ud01-q063",
         "saa-ud01-q064",
-        "saa-ud01-q065"
+        "saa-ud01-q065",
+        "saa-ud01-q108"
       ]
     },
     {
@@ -535,7 +536,11 @@
         "saa-ud01-q096",
         "saa-ud01-q097",
         "saa-ud01-q098",
-        "saa-ud01-q099"
+        "saa-ud01-q099",
+        "saa-ud01-q101",
+        "saa-ud01-q102",
+        "saa-ud01-q103",
+        "saa-ud01-q104"
       ]
     },
     {
@@ -595,7 +600,10 @@
         "saa-ud01-q086",
         "saa-ud01-q088",
         "saa-ud01-q089",
-        "saa-ud01-q100"
+        "saa-ud01-q100",
+        "saa-ud01-q105",
+        "saa-ud01-q106",
+        "saa-ud01-q107"
       ]
     }
   ],
@@ -2004,6 +2012,103 @@
       "explanation": "Cada columna va de su mínimo (0) a su máximo (1). -0,5 está a un cuarto del camino entre -1 y 1, y 6, a un cuarto entre 2 y 18. [0, 10] queda en 0.5, [-1, 2] en 0 y [1, 18] en 1.",
       "source": "SAA UD1, apartado 4.2",
       "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q101",
+      "type": "fill",
+      "prompt": "Completa para cargar el CSV del Titanic en un DataFrame.",
+      "code": "import pandas as pd\ntitanic = pd.___(\"https://raw.githubusercontent.com/pandas-dev/pandas/master/doc/data/titanic.csv\")",
+      "answer": [
+        "read_csv"
+      ],
+      "explanation": "pandas lee un CSV con read_csv y devuelve un DataFrame.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q102",
+      "type": "fill",
+      "prompt": "Completa para ver solo las 3 primeras filas del DataFrame.",
+      "code": "titanic.___(3)",
+      "answer": [
+        "head"
+      ],
+      "explanation": "head(n) devuelve las primeras n filas; sin argumento salen 5.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q103",
+      "type": "fill",
+      "prompt": "Completa para seleccionar los nombres de los pasajeros mayores de 35 años.",
+      "code": "titanic.___[titanic[\"Age\"] > 35, \"Name\"]",
+      "answer": [
+        "loc"
+      ],
+      "explanation": "loc filtra filas con una condición y elige columnas por su nombre.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q104",
+      "type": "fill",
+      "prompt": "Completa para calcular la edad media de cada sexo.",
+      "code": "titanic[['Sex', 'Age']].groupby('Sex').___()",
+      "answer": [
+        "mean"
+      ],
+      "explanation": "groupby agrupa por Sex y mean calcula la media de Age en cada grupo.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q105",
+      "type": "fill",
+      "prompt": "Completa para calcular el primer cuartil (Q1) de los datos.",
+      "code": "q1 = np.quantile(datos, ___)",
+      "answer": [
+        "0.25",
+        ".25"
+      ],
+      "explanation": "Q1 es el cuantil 0,25. Con 0.75 se obtiene Q3.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q106",
+      "type": "fill",
+      "prompt": "Completa para obtener la lista de datos sin el elemento de la posición i, como en el método Jackknife.",
+      "code": "datos_sin_i = np.___(datos, i)\nmedias[i] = np.mean(datos_sin_i)",
+      "answer": [
+        "delete"
+      ],
+      "explanation": "np.delete quita el elemento i y deja calcular la media sin ese dato.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q107",
+      "type": "fill",
+      "prompt": "Completa para que el escalador aprenda el mínimo y el máximo de cada columna.",
+      "code": "scaler = MinMaxScaler()\nscaler.___(datos)\nprint(scaler.transform(datos))",
+      "answer": [
+        "fit"
+      ],
+      "explanation": "fit calcula el mínimo y el máximo de cada columna; transform los usa después para escalar.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q108",
+      "type": "fill",
+      "prompt": "Completa para que la función devuelva la probabilidad de la palabra en esa clase.",
+      "code": "def probabilidad_palabra(palabra, datos, total_clase):\n    ___ datos[palabra] / total_clase",
+      "answer": [
+        "return"
+      ],
+      "explanation": "return devuelve el resultado de la división a quien llama a la función.",
+      "source": "SAA UD1, apartado 3",
+      "difficulty": 1
     }
   ]
 }

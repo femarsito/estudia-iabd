@@ -244,7 +244,8 @@
         "pia-ud03-q023",
         "pia-ud03-q024",
         "pia-ud03-q025",
-        "pia-ud03-q026"
+        "pia-ud03-q026",
+        "pia-ud03-q116"
       ]
     },
     {
@@ -289,7 +290,9 @@
         "pia-ud03-q032",
         "pia-ud03-q033",
         "pia-ud03-q034",
-        "pia-ud03-q035"
+        "pia-ud03-q035",
+        "pia-ud03-q117",
+        "pia-ud03-q118"
       ]
     },
     {
@@ -361,7 +364,9 @@
         "pia-ud03-q040",
         "pia-ud03-q041",
         "pia-ud03-q042",
-        "pia-ud03-q043"
+        "pia-ud03-q043",
+        "pia-ud03-q119",
+        "pia-ud03-q120"
       ]
     },
     {
@@ -533,7 +538,9 @@
         "pia-ud03-q060",
         "pia-ud03-q061",
         "pia-ud03-q062",
-        "pia-ud03-q063"
+        "pia-ud03-q063",
+        "pia-ud03-q121",
+        "pia-ud03-q122"
       ]
     },
     {
@@ -719,7 +726,8 @@
         "pia-ud03-q077",
         "pia-ud03-q079",
         "pia-ud03-q080",
-        "pia-ud03-q081"
+        "pia-ud03-q081",
+        "pia-ud03-q123"
       ]
     },
     {
@@ -814,7 +822,8 @@
         "pia-ud03-q090",
         "pia-ud03-q091",
         "pia-ud03-q109",
-        "pia-ud03-q110"
+        "pia-ud03-q110",
+        "pia-ud03-q124"
       ]
     },
     {
@@ -909,7 +918,8 @@
         "pia-ud03-q096",
         "pia-ud03-q097",
         "pia-ud03-q098",
-        "pia-ud03-q099"
+        "pia-ud03-q099",
+        "pia-ud03-q125"
       ]
     }
   ],
@@ -2657,6 +2667,126 @@
       "answer": 0,
       "explanation": "describe() da el resumen estadístico: count, mean, std, min, 25 %, 50 %, 75 % y max. La media por departamento se saca con groupby().",
       "source": "PIA UD3, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud03-q116",
+      "type": "fill",
+      "prompt": "Completa para quitar los espacios del principio y del final de la cadena.",
+      "code": "cadena = \" EstO Es UnA cAdEnA. \"\nprint(cadena.___())",
+      "answer": [
+        "strip"
+      ],
+      "explanation": "strip() elimina los espacios de los extremos, pero no los del interior de la cadena.",
+      "source": "PIA UD03, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud03-q117",
+      "type": "fill",
+      "prompt": "Completa para que lista2 sea una copia independiente de apellidos.",
+      "code": "apellidos = [\"López\", \"Rodríguez\", \"González\"]\nlista2 = apellidos.___()",
+      "answer": [
+        "copy"
+      ],
+      "explanation": "Con = solo creas otro nombre para la misma lista. copy() crea una lista nueva, así que borrar en la original no afecta a lista2.",
+      "source": "PIA UD03, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud03-q118",
+      "type": "fill",
+      "prompt": "Completa para meter \"Montero\" en la posición 1 sin sustituir ningún elemento.",
+      "code": "apellidos = [\"López\", \"Pérez\", \"Gil\"]\napellidos.___(1, \"Montero\")",
+      "answer": [
+        "insert"
+      ],
+      "explanation": "insert(posición, valor) coloca el valor en esa posición y desplaza el resto hacia la derecha. append() solo añade al final.",
+      "source": "PIA UD03, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud03-q119",
+      "type": "fill",
+      "prompt": "Completa para obtener los elementos que están en los dos conjuntos.",
+      "code": "frutas = {\"manzana\", \"pera\", \"tomate\"}\nverduras = {\"pimiento\", \"zanahoria\", \"tomate\"}\nprint(frutas.___(verduras))",
+      "answer": [
+        "intersection"
+      ],
+      "explanation": "intersection() devuelve los elementos comunes, aquí solo {'tomate'}. union() devuelve todos sin repetir.",
+      "source": "PIA UD03, apartado 2.3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud03-q120",
+      "type": "fill",
+      "prompt": "Completa para leer la clave \"direccion\" y obtener \"No disponible\" si no existe, sin dar error.",
+      "code": "envio = {\"id\": 123, \"cliente\": \"Ana\"}\nprint(envio.___(\"direccion\", \"No disponible\"))",
+      "answer": [
+        "get"
+      ],
+      "explanation": "get(clave, valor_por_defecto) devuelve el valor por defecto cuando la clave no existe. Con envio[\"direccion\"] saltaría un KeyError.",
+      "source": "PIA UD03, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud03-q121",
+      "type": "fill",
+      "prompt": "Completa para que la función acepte un número indeterminado de argumentos y los reciba en una tupla.",
+      "code": "def suma(___tupla):\n    total = 0\n    for i in tupla:\n        total = total + i\n    return total",
+      "answer": [
+        "*"
+      ],
+      "explanation": "Un asterisco antes del nombre recoge los argumentos posicionales en una tupla. Dos asteriscos (**) recogerían argumentos con nombre en un diccionario.",
+      "source": "PIA UD03, apartado 2.5",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q122",
+      "type": "fill",
+      "prompt": "Completa para que la función sea generadora y devuelva un número cada vez que se le pide.",
+      "code": "def contar_hasta(n):\n    for i in range(1, n + 1):\n        ___ i",
+      "answer": [
+        "yield"
+      ],
+      "explanation": "yield entrega un valor y deja la función en pausa hasta la siguiente petición. return terminaría la función en el primer valor.",
+      "source": "PIA UD03, apartado 2.5",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud03-q123",
+      "type": "fill",
+      "prompt": "Completa para dibujar un histograma de 30 intervalos con los datos.",
+      "code": "datos = np.random.randn(1000)\nplt.___(datos, bins=30)\nplt.show()",
+      "answer": [
+        "hist"
+      ],
+      "explanation": "plt.hist() agrupa los valores en intervalos (bins) y dibuja cuántos caen en cada uno. plt.bar() es para categorías.",
+      "source": "PIA UD03, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud03-q124",
+      "type": "fill",
+      "prompt": "Completa para calcular el salario medio de cada departamento.",
+      "code": "print(df.___('Departamento')['Salario'].mean())",
+      "answer": [
+        "groupby"
+      ],
+      "explanation": "groupby() agrupa las filas por los valores de la columna y mean() calcula la media de cada grupo.",
+      "source": "PIA UD03, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud03-q125",
+      "type": "fill",
+      "prompt": "Completa para escalar la imagen a 100x100 píxeles.",
+      "code": "img_resized = cv2.___(img, (100, 100))",
+      "answer": [
+        "resize"
+      ],
+      "explanation": "cv2.resize() cambia el tamaño de la imagen al ancho y alto indicados. Por eso cambia su shape.",
+      "source": "PIA UD03, apartado 3.4",
       "difficulty": 2
     }
   ]

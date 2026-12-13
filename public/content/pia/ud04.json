@@ -853,8 +853,7 @@
       "prompt": "Completa para obtener la precisión del modelo con los datos de test.",
       "code": "precision = modelo.___(X_test, y_test)",
       "answer": [
-        "score",
-        "score()"
+        "score"
       ],
       "explanation": "score() devuelve la métrica estándar del modelo: la accuracy en clasificación y el coeficiente de determinación en regresión.",
       "source": "PIA UD4, apartado 3",
@@ -1459,8 +1458,7 @@
       "prompt": "Completa para recuperar el modelo guardado.",
       "code": "modelo_cargado = joblib.___('modelo_entregas.pkl')",
       "answer": [
-        "load",
-        "load()"
+        "load"
       ],
       "explanation": "joblib.load devuelve el modelo que se guardó con joblib.dump.",
       "source": "PIA UD4, apartado 3.3",

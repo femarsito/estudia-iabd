@@ -205,7 +205,12 @@
         "saa-ud02-q032",
         "saa-ud02-q091",
         "saa-ud02-q092",
-        "saa-ud02-q093"
+        "saa-ud02-q093",
+        "saa-ud02-q095",
+        "saa-ud02-q096",
+        "saa-ud02-q097",
+        "saa-ud02-q098",
+        "saa-ud02-q099"
       ]
     },
     {
@@ -312,7 +317,8 @@
         "saa-ud02-q048",
         "saa-ud02-q049",
         "saa-ud02-q051",
-        "saa-ud02-q052"
+        "saa-ud02-q052",
+        "saa-ud02-q100"
       ]
     },
     {
@@ -412,7 +418,8 @@
         "saa-ud02-q066",
         "saa-ud02-q067",
         "saa-ud02-q068",
-        "saa-ud02-q069"
+        "saa-ud02-q069",
+        "saa-ud02-q101"
       ]
     },
     {
@@ -518,7 +525,8 @@
         "saa-ud02-q087",
         "saa-ud02-q088",
         "saa-ud02-q089",
-        "saa-ud02-q090"
+        "saa-ud02-q090",
+        "saa-ud02-q102"
       ]
     }
   ],
@@ -1870,6 +1878,102 @@
       "answer": 0,
       "explanation": "P(Regular) es la P(Ai) de una clase, y los apuntes llaman a P(Ai) probabilidad a priori. P(Ai | B) es la a posteriori y P(B | Ai), la de las respuestas dentro de cada clase.",
       "source": "SAA UD2, apartados 2 y 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q095",
+      "type": "fill",
+      "prompt": "Completa para importar la función que separa los datos en entrenamiento y prueba.",
+      "code": "from sklearn.model_selection import ___",
+      "answer": [
+        "train_test_split"
+      ],
+      "explanation": "train_test_split vive en sklearn.model_selection.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q096",
+      "type": "fill",
+      "prompt": "Completa para importar la clase de Naive Bayes que se usa con iris.",
+      "code": "from sklearn.naive_bayes import ___",
+      "answer": [
+        "GaussianNB"
+      ],
+      "explanation": "En el ejemplo de iris se usa GaussianNB. Distingue mayúsculas.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q097",
+      "type": "fill",
+      "prompt": "Completa para entrenar el modelo con los datos de entrenamiento.",
+      "code": "modelo = GaussianNB()\nmodelo.___(x_train, y_train)",
+      "answer": [
+        "fit"
+      ],
+      "explanation": "fit entrena el modelo con las entradas y sus etiquetas de entrenamiento.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q098",
+      "type": "fill",
+      "prompt": "Completa para crear el codificador que convierte las especies en números.",
+      "code": "le = preprocessing.___()",
+      "answer": [
+        "LabelEncoder"
+      ],
+      "explanation": "LabelEncoder transforma etiquetas de texto en números enteros.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q099",
+      "type": "fill",
+      "prompt": "Completa para ajustar el codificador y convertir la columna species a números en un solo paso.",
+      "code": "datos['species'] = le.___(datos.species.values)",
+      "answer": [
+        "fit_transform"
+      ],
+      "explanation": "fit_transform aprende las clases y las codifica a la vez. Luego inverse_transform las deshace.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q100",
+      "type": "fill",
+      "prompt": "Completa para importar la clase del clasificador de vecinos más cercanos.",
+      "code": "from sklearn.neighbors import ___",
+      "answer": [
+        "KNeighborsClassifier"
+      ],
+      "explanation": "El clasificador kNN de scikit-learn es KNeighborsClassifier y está en sklearn.neighbors.",
+      "source": "SAA UD2, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q101",
+      "type": "fill",
+      "prompt": "Completa para limitar el árbol a una profundidad máxima de 2.",
+      "code": "modelo = DecisionTreeClassifier(criterion='gini', max_depth=___)",
+      "answer": [
+        "2"
+      ],
+      "explanation": "max_depth limita los niveles del árbol; en el ejemplo vale 2.",
+      "source": "SAA UD2, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q102",
+      "type": "fill",
+      "prompt": "Completa para entrenar la regresión lineal con X e y.",
+      "code": "reg = LinearRegression().___(X, y)",
+      "answer": [
+        "fit"
+      ],
+      "explanation": "fit ajusta el modelo y devuelve el propio objeto, por eso se puede encadenar con LinearRegression().",
+      "source": "SAA UD2, apartado 5",
       "difficulty": 2
     }
   ]

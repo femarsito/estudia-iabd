@@ -93,7 +93,11 @@
         "bda-ud02-q013",
         "bda-ud02-q014",
         "bda-ud02-q015",
-        "bda-ud02-q016"
+        "bda-ud02-q016",
+        "bda-ud02-q105",
+        "bda-ud02-q106",
+        "bda-ud02-q107",
+        "bda-ud02-q108"
       ]
     },
     {
@@ -338,7 +342,8 @@
         "bda-ud02-q041",
         "bda-ud02-q043",
         "bda-ud02-q101",
-        "bda-ud02-q102"
+        "bda-ud02-q102",
+        "bda-ud02-q104"
       ]
     },
     {
@@ -591,7 +596,8 @@
         "bda-ud02-q084",
         "bda-ud02-q085",
         "bda-ud02-q097",
-        "bda-ud02-q098"
+        "bda-ud02-q098",
+        "bda-ud02-q111"
       ]
     },
     {
@@ -679,7 +685,9 @@
         "bda-ud02-q093",
         "bda-ud02-q094",
         "bda-ud02-q096",
-        "bda-ud02-q100"
+        "bda-ud02-q100",
+        "bda-ud02-q109",
+        "bda-ud02-q110"
       ]
     }
   ],
@@ -2129,6 +2137,103 @@
       "prompt": "Al arrancar, el Namenode añade a FsImage los cambios guardados en EditLog para recuperar el estado del sistema de archivos.",
       "answer": true,
       "explanation": "FsImage es la instantánea de los metadatos y EditLog registra los cambios posteriores. Al arrancar se juntan para recuperar el estado."
+    },
+    {
+      "id": "bda-ud02-q104",
+      "type": "fill",
+      "prompt": "Completa para borrar de forma recursiva el directorio y todo lo que contiene.",
+      "code": "hadoop fs -rm ___ /tmp/pruebas",
+      "answer": [
+        "-R",
+        "-r"
+      ],
+      "explanation": "-rm borra y la opción -R lo hace de forma recursiva: el directorio y su contenido.",
+      "source": "BDA UD2, apartado 1.4",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q105",
+      "type": "fill",
+      "prompt": "Completa para listar /tmp/pruebas y todos sus subdirectorios.",
+      "code": "hadoop fs -ls ___ /tmp/pruebas",
+      "answer": [
+        "-R"
+      ],
+      "explanation": "-ls lista el directorio y la opción -R añade, de forma recursiva, el contenido de los subdirectorios.",
+      "source": "BDA UD2, apartado 1.4",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q106",
+      "type": "fill",
+      "prompt": "Completa para subir prueba.txt del disco local a HDFS con el comando corto de tres letras.",
+      "code": "hadoop fs ___ prueba.txt /tmp/pruebas",
+      "answer": [
+        "-put"
+      ],
+      "explanation": "-put copia del disco local a HDFS, igual que -copyFromLocal, que es el nombre largo.",
+      "source": "BDA UD2, apartado 1.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q107",
+      "type": "fill",
+      "prompt": "Completa para dejar el factor de replicación del fichero en 2.",
+      "code": "hadoop fs -setrep ___ /tmp/pruebas/datos/prueba.txt",
+      "answer": [
+        "2"
+      ],
+      "explanation": "-setrep recibe primero el nuevo factor de replicación y después la ruta del fichero.",
+      "source": "BDA UD2, apartado 1.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q108",
+      "type": "fill",
+      "prompt": "Completa para mostrar en pantalla el contenido del fichero.",
+      "code": "hadoop fs ___ /tmp/pruebas/prueba.txt",
+      "answer": [
+        "-cat"
+      ],
+      "explanation": "-cat imprime el contenido del fichero de HDFS en la terminal.",
+      "source": "BDA UD2, apartado 1.4",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q109",
+      "type": "fill",
+      "prompt": "Completa para lanzar el trabajo MapReduce a partir del fichero .jar.",
+      "code": "hadoop ___ quotation-analyzer.jar QuotationAnalyzer /tmp/cotizaciones/cotizaciones.csv /tmp/cotizaciones/salida",
+      "answer": [
+        "jar"
+      ],
+      "explanation": "hadoop jar recibe el .jar, la clase con el método main, la ruta de entrada y la de salida, en ese orden.",
+      "source": "BDA UD2, apartado 3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q110",
+      "type": "fill",
+      "prompt": "Completa para indicar al trabajo la clase que hace de reduce.",
+      "code": "job.___(IntSumReducer.class);",
+      "answer": [
+        "setReducerClass"
+      ],
+      "explanation": "En main, setReducerClass le dice al trabajo qué clase hace de reduce; setMapperClass hace lo mismo con map.",
+      "source": "BDA UD2, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q111",
+      "type": "fill",
+      "prompt": "Completa para separar la línea de cotización en campos por el punto y coma.",
+      "code": "String[] datos = value.toString().___(\";\");",
+      "answer": [
+        "split"
+      ],
+      "explanation": "split(\";\") divide la línea en fecha y hora, empresa, valor actual y valor anterior.",
+      "source": "BDA UD2, apartado 3.3",
+      "difficulty": 2
     }
   ]
 }
