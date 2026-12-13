@@ -126,6 +126,35 @@ export function validateUnit(unit, ref, { exists }) {
   return { errors, warnings };
 }
 
+/** La agenda: fechas bien escritas, módulos que existen y enlaces del plan que llevan a algo. */
+export function validateAgenda(agenda, index) {
+  const errors = [];
+  const units = new Set(index.modules.flatMap((m) => m.units.filter((u) => u.file).map((u) => u.id)));
+  const day = /^\d{4}-\d{2}-\d{2}$/;
+  for (const d of agenda.deadlines ?? []) {
+    if (!MODULES.includes(d.module)) errors.push(`${d.id}: módulo desconocido '${d.module}'`);
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(d.due ?? '')) errors.push(`${d.id}: 'due' debe ser YYYY-MM-DDTHH:mm`);
+  }
+  const route = (go) => {
+    const [, kind, x, y] = go.split('/');
+    if (kind === 'unidad') return units.has(x);
+    if (kind !== 'quiz') return false;
+    if (x === 'exam') return units.has(y);
+    if (x === 'review') return true;
+    return (x === 'sim' || x === 'misses') && (MODULES.includes(y) || (x === 'misses' && y === 'todo'));
+  };
+  let prev = '';
+  for (const d of agenda.plan?.days ?? []) {
+    if (!day.test(d.date) || d.date <= prev) errors.push(`plan ${d.date}: fecha mal escrita o fuera de orden`);
+    prev = d.date;
+    for (const it of d.items ?? []) {
+      if (blank(it.t) || typeof it.min !== 'number') errors.push(`plan ${d.date}: cada tarea necesita 't' y 'min'`);
+      if (it.go !== undefined && !route(it.go)) errors.push(`plan ${d.date}: el enlace '${it.go}' no lleva a nada`);
+    }
+  }
+  return errors;
+}
+
 function main(dir) {
   const read = (rel) => JSON.parse(readFileSync(join(dir, rel), 'utf8'));
   const index = read('index.json');
@@ -139,6 +168,7 @@ function main(dir) {
     allIds.push(...unit.questions.map((q) => q.id), ...unit.lessons.map((l) => l.id));
   }
   problems.push(...duplicateIds(allIds).map((id) => `${id}: id repetido entre unidades`));
+  if (existsSync(join(dir, 'agenda.json'))) problems.push(...validateAgenda(read('agenda.json'), index).map((e) => `agenda.json: ${e}`));
   for (const p of problems) console.error(p);
   console.log(problems.length ? `${problems.length} errores` : 'Contenido válido');
   return problems.length ? 1 : 0;

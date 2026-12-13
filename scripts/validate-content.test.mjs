@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateUnit, validateIndex } from './validate-content.mjs';
+import { validateUnit, validateIndex, validateAgenda } from './validate-content.mjs';
 
 const q = (n, extra = {}) => ({
   id: `saa-ud01-q${String(n).padStart(3, '0')}`,
@@ -120,4 +120,18 @@ test('el índice exige módulos con unidades numeradas', () => {
   assert.deepEqual(validateIndex({ modules: [{ id: 'saa', code: 'SAA', name: 'x', color: '#000', units: [ref] }] }), [
     "saa-ud01: falta 'number' o 'title'",
   ]);
+});
+
+test('agenda: enlaces del plan y fechas', () => {
+  const index = { modules: [{ id: 'pia', units: [{ id: 'pia-ud03', file: 'pia/ud03.json' }, { id: 'pia-ud09' }] }] };
+  const ok = {
+    deadlines: [{ id: 't3', module: 'pia', due: '2026-12-16T23:55' }],
+    plan: { days: [{ date: '2026-12-14', items: [{ t: 'a', min: 5, go: '/unidad/pia-ud03' }, { t: 'b', min: 5, go: '/quiz/misses/pia' }] }] },
+  };
+  assert.deepEqual(validateAgenda(ok, index), []);
+  const bad = {
+    deadlines: [{ id: 't3', module: 'xyz', due: '16/12' }],
+    plan: { days: [{ date: '2026-12-14', items: [{ t: 'a', min: 5, go: '/unidad/pia-ud09' }, { t: '', min: 5 }] }, { date: '2026-12-13', items: [] }] },
+  };
+  assert.equal(validateAgenda(bad, index).length, 5);
 });
