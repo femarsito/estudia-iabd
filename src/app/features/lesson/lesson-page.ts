@@ -5,15 +5,16 @@ import { StudyStore } from '../../core/study.store';
 import { Icon } from '../../shared/icon';
 import { RichTermsPipe } from '../../shared/rich-text';
 import { ExplainSheet } from './explain-sheet';
+import { CardCheck } from './card-check';
 import { lessonLink } from '../../shared/lesson-meta';
-import { Explain, PcStep } from '../../core/models';
+import { Card, Explain, PcStep } from '../../core/models';
 
 const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
 
 /** Lecciones «Lee» (tarjetas) y «En el PC» (pasos). Las prácticas van por el test. */
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, Icon, RichTermsPipe, ExplainSheet],
+  imports: [RouterLink, Icon, RichTermsPipe, ExplainSheet, CardCheck],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown)': 'onKey($event)' },
   styles: `
@@ -42,6 +43,9 @@ const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
     .copy { justify-self: end; min-height: 44px; padding: 0 var(--s3); font-size: 14px; background: #2a2e37; color: #fff; border: 0; border-radius: 6px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
     .expected { font-size: 15px; color: var(--ink-soft); }
     .expected strong { color: var(--ink); }
+    .card-code { display: grid; gap: var(--s2); min-width: 0; }
+    .card-code .out { margin: 0; display: grid; gap: var(--s1); font-size: 15px; color: var(--ink-soft); }
+    .card-code .out pre { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
   `,
   template: `
     @if (lesson(); as l) {
@@ -64,6 +68,15 @@ const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
             <p class="credit">{{ map.credit }}</p>
           }
           <div class="card-body rich" (click)="openExplain($event)" [innerHTML]="c.body | richTerms: terms()"></div>
+          @if (c.code) {
+            <div class="card-code">
+              <pre><code>{{ c.code }}</code></pre>
+              @if (c.output) { <div class="out"><strong>Sale:</strong><pre><code>{{ c.output }}</code></pre></div> }
+            </div>
+          }
+          @if (checkOf(c); as q) {
+            @for (x of [q]; track x.id) { <app-card-check [question]="x" /> }
+          }
           <div class="actions">
             @if (page() > 0) { <button class="btn btn--ghost" type="button" (click)="goTo(page() - 1)"><app-icon name="back" /> Atrás</button> }
             @if (page() < l.cards!.length - 1) {
@@ -172,6 +185,10 @@ export class LessonPage {
     if (e.target instanceof Element && e.target.closest('input, textarea, select')) return;
     if (e.key === 'ArrowRight') this.goTo(this.page() + 1);
     if (e.key === 'ArrowLeft') this.goTo(this.page() - 1);
+  }
+
+  protected checkOf(c: Card) {
+    return c.check ? this.store.question(c.check) : undefined;
   }
 
   /** Los términos son botones dentro del HTML del contenido: se escucha el clic en su bloque. */

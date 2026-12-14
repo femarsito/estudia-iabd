@@ -108,3 +108,34 @@ describe('LessonPage, explicaciones', () => {
     expect(open('0').el.querySelector('button.explain')).toBeNull();
   });
 });
+
+describe('LessonPage, tarjetas que enseñan', () => {
+  const q1 = { id: 'saa-ud01-q001', type: 'truefalse' as const, prompt: '¿Sale 3?', answer: true, explanation: 'Porque 1 + 2 es 3.', source: 'SAA UD1', difficulty: 1 as const };
+  const teaching: Unit = {
+    ...unit,
+    lessons: [{ id: 'saa-ud01-l01', kind: 'read', title: 'Lee', section: '1', cards: [
+      { body: 'Suma.', code: 'print(1 + 2)', output: '3', check: q1.id },
+      { body: 'dos' },
+    ] }],
+    questions: [q1],
+  };
+  beforeEach(() => localStorage.clear());
+
+  it('una tarjeta con código enseña el código y lo que sale', () => {
+    const { el } = open('0', teaching);
+    expect(el.querySelector('.card-code pre')?.textContent).toContain('print(1 + 2)');
+    expect(el.querySelector('.card-code .out')?.textContent).toContain('3');
+  });
+
+  it('la pregunta intercalada se responde, se guarda y enseña la explicación', () => {
+    const { el } = open('0', teaching);
+    const record = vi.spyOn(TestBed.inject(StudyStore).progress, 'recordAnswer');
+    const opts = el.querySelectorAll<HTMLButtonElement>('app-card-check .opt');
+    opts[0].click();
+    TestBed.tick();
+    (el.querySelector('app-card-check [data-action="check"]') as HTMLButtonElement).click();
+    TestBed.tick();
+    expect(record).toHaveBeenCalledWith(q1.id, true, expect.any(Number));
+    expect(el.querySelector('app-card-check')?.textContent).toContain('Porque 1 + 2 es 3.');
+  });
+});
