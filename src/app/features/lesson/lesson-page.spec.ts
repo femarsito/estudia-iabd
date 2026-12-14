@@ -15,12 +15,12 @@ const unit: Unit = {
   questions: [],
 };
 
-function open(t?: string) {
+function open(t?: string, u: Unit = unit) {
   TestBed.resetTestingModule();
   TestBed.configureTestingModule({ providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()] });
   const store = TestBed.inject(StudyStore);
   store.index.set({ modules: [] });
-  store.units.set(new Map([[unit.id, unit]]));
+  store.units.set(new Map([[u.id, u]]));
   const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
   const fixture = TestBed.createComponent(LessonPage);
   fixture.componentRef.setInput('lessonId', 'saa-ud01-l01');
@@ -74,5 +74,37 @@ describe('LessonPage, tarjetas', () => {
     expect(navigate).not.toHaveBeenCalled();
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
     expect(lastT(navigate)).toBe(1);
+  });
+});
+
+describe('LessonPage, explicaciones', () => {
+  const withExplain: Unit = {
+    ...unit,
+    lessons: [{ id: 'saa-ud01-l01', kind: 'read', title: 'Lee', section: '1', cards: [{ body: 'Usa `append(x)`.' }, { body: 'dos' }] }],
+    explain: [{ term: 'append(x)', what: 'Añade x al final.', steps: [{ say: 'Después', boxes: ['a', 'x'], mark: [1] }] }],
+  };
+  beforeEach(() => localStorage.clear());
+
+  it('al tocar un término se abre la hoja con su explicación', () => {
+    const { el } = open('0', withExplain);
+    (el.querySelector('button.explain') as HTMLButtonElement).click();
+    TestBed.tick();
+    const sheet = el.querySelector('dialog')!;
+    expect(sheet.textContent).toContain('Añade x al final.');
+    expect(sheet.querySelectorAll('.box').length).toBe(2);
+    expect(sheet.querySelector('.box.mark')?.textContent).toContain('x');
+  });
+
+  it('con la hoja abierta la flecha derecha no pasa de tarjeta', () => {
+    const { el, navigate } = open('0', withExplain);
+    (el.querySelector('button.explain') as HTMLButtonElement).click();
+    TestBed.tick();
+    navigate.mockClear();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }));
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('sin explain en la unidad no hay botones', () => {
+    expect(open('0').el.querySelector('button.explain')).toBeNull();
   });
 });

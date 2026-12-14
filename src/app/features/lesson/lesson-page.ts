@@ -3,16 +3,17 @@ import { Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { StudyStore } from '../../core/study.store';
 import { Icon } from '../../shared/icon';
-import { RichTextPipe } from '../../shared/rich-text';
+import { RichTermsPipe } from '../../shared/rich-text';
+import { ExplainSheet } from './explain-sheet';
 import { lessonLink } from '../../shared/lesson-meta';
-import { PcStep } from '../../core/models';
+import { Explain, PcStep } from '../../core/models';
 
 const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
 
 /** Lecciones «Lee» (tarjetas) y «En el PC» (pasos). Las prácticas van por el test. */
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, Icon, RichTextPipe],
+  imports: [RouterLink, Icon, RichTermsPipe, ExplainSheet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown)': 'onKey($event)' },
   styles: `
@@ -62,7 +63,7 @@ const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
             </a>
             <p class="credit">{{ map.credit }}</p>
           }
-          <div class="card-body rich" [innerHTML]="c.body | richText"></div>
+          <div class="card-body rich" (click)="openExplain($event)" [innerHTML]="c.body | richTerms: terms()"></div>
           <div class="actions">
             @if (page() > 0) { <button class="btn btn--ghost" type="button" (click)="goTo(page() - 1)"><app-icon name="back" /> Atrás</button> }
             @if (page() < l.cards!.length - 1) {
@@ -84,7 +85,7 @@ const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
                 <div class="step-head">
                   <span class="num" aria-hidden="true">{{ $index + 1 }}</span>
                   <div>
-                    <div class="rich" [innerHTML]="stepText(l.steps!, $index) | richText"></div>
+                    <div class="rich" (click)="openExplain($event)" [innerHTML]="stepText(l.steps!, $index) | richTerms: terms()"></div>
                   </div>
                 </div>
                 @if (s.code) {
@@ -104,6 +105,7 @@ const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
           </div>
         </article>
       }
+      @if (explaining(); as x) { <app-explain-sheet [explain]="x" (closed)="explaining.set(null)" /> }
     } @else if (store.index()) {
       <section class="leaf"><p>No se puede cargar esta lección. Si estás sin conexión, ábrela una vez con internet.</p></section>
     }
@@ -126,6 +128,9 @@ export class LessonPage {
   });
   private swipeFrom: { x: number; y: number } | null = null;
   protected readonly unitId = computed(() => this.store.unitOfLesson(this.lessonId())?.id ?? '');
+  /** Términos del glosario de la unidad: en las tarjetas y pasos se pueden tocar. */
+  protected readonly terms = computed(() => this.store.unitOfLesson(this.lessonId())?.explain?.map((e) => e.term) ?? []);
+  protected readonly explaining = signal<Explain | null>(null);
   protected readonly card = computed(() => this.lesson()?.cards?.[this.page()]);
   protected readonly conceptMap = computed(() => {
     const unit = this.store.unitOfLesson(this.lessonId());
@@ -163,10 +168,17 @@ export class LessonPage {
   }
 
   protected onKey(e: KeyboardEvent): void {
-    if (this.lesson()?.kind !== 'read' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (this.explaining() || this.lesson()?.kind !== 'read' || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.target instanceof Element && e.target.closest('input, textarea, select')) return;
     if (e.key === 'ArrowRight') this.goTo(this.page() + 1);
     if (e.key === 'ArrowLeft') this.goTo(this.page() - 1);
+  }
+
+  /** Los términos son botones dentro del HTML del contenido: se escucha el clic en su bloque. */
+  protected openExplain(e: Event): void {
+    const button = e.target instanceof Element ? e.target.closest<HTMLElement>('button.explain') : null;
+    const explain = button && this.store.unitOfLesson(this.lessonId())?.explain?.[Number(button.dataset['term'])];
+    if (explain) this.explaining.set(explain);
   }
 
   protected swipeStart(e: PointerEvent): void {
