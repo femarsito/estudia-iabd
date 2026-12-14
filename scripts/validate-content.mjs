@@ -64,7 +64,12 @@ function lessonErrors(l, questionIds) {
   if (blank(l.title)) at("'title' vacío");
   const cards = l.cards?.length ?? 0;
   const qs = l.questionIds?.length ?? 0;
-  if (l.kind === 'read' && (cards < 1 || cards > 6)) at('una lección de leer lleva de 1 a 6 tarjetas');
+  if (l.kind === 'read' && (cards < 1 || cards > 16)) at('una lección de leer lleva de 1 a 16 tarjetas');
+  for (const [i, c] of (l.cards ?? []).entries()) {
+    if (c.check !== undefined && !questionIds.has(c.check)) at(`tarjeta ${i + 1}: la pregunta ${c.check} no existe`);
+    if (blank(c.code) && c.run) at(`tarjeta ${i + 1}: 'run' sin 'code'`);
+    if (blank(c.code) && c.output !== undefined) at(`tarjeta ${i + 1}: 'output' sin 'code'`);
+  }
   if (l.kind === 'practice' && (qs < 5 || qs > 12)) at('una práctica lleva de 5 a 12 preguntas');
   if (l.kind === 'pc' && !(l.steps?.length >= 1)) at('una práctica de PC lleva al menos un paso');
   for (const id of l.questionIds ?? []) if (!questionIds.has(id)) at(`la pregunta ${id} no existe`);

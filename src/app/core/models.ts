@@ -65,6 +65,14 @@ export interface Lesson {
 export interface Card {
   title?: string;
   body: string;
+  /** Código que acompaña a la tarjeta. */
+  code?: string;
+  /** Lo que sale al ejecutar `code`. */
+  output?: string;
+  /** El código se puede editar y ejecutar en la app (Python, con Pyodide). */
+  run?: boolean;
+  /** Id de una pregunta de la unidad que se hace justo después de la tarjeta. */
+  check?: string;
 }
 
 export interface PcStep {

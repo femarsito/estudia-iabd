@@ -171,3 +171,31 @@ test('un término en negrita con código dentro se escribe sin comillas invertid
   u.lessons[0].cards = [{ body: 'Usa **`pop(i)`**.' }];
   assert.deepEqual(validateUnit(u, ref, opts).errors, []);
 });
+
+const studyUnit = (card) => {
+  const u = validUnit();
+  u.lessons[0].cards = [card];
+  return u;
+};
+
+test('una tarjeta con código, salida, Pruébalo y pregunta intercalada es válida', () => {
+  const card = { body: 'Texto', code: 'print(1)', output: '1', run: true, check: q(1).id };
+  assert.deepEqual(validateUnit(studyUnit(card), ref, opts).errors, []);
+});
+
+test('detecta una pregunta intercalada que no existe', () => {
+  const errors = validateUnit(studyUnit({ body: 'Texto', check: 'saa-ud01-q999' }), ref, opts).errors;
+  assert.ok(errors.some((e) => e.includes('saa-ud01-q999')));
+});
+
+test('detecta run u output sin código', () => {
+  assert.equal(validateUnit(studyUnit({ body: 'Texto', run: true, output: '1' }), ref, opts).errors.length, 2);
+});
+
+test('una lección de leer admite hasta 16 tarjetas', () => {
+  const u = validUnit();
+  u.lessons[0].cards = Array.from({ length: 16 }, (_, i) => ({ body: `t${i}` }));
+  assert.deepEqual(validateUnit(u, ref, opts).errors, []);
+  u.lessons[0].cards.push({ body: 'una más' });
+  assert.equal(validateUnit(u, ref, opts).errors.length, 1);
+});
