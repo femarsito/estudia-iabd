@@ -102,6 +102,25 @@ function longestShare(questions) {
   return longest.length / choice.length;
 }
 
+/** Glosario de explicaciones: cada término sale como `código` o **negrita** en las tarjetas o pasos de la unidad. */
+function explainErrors(unit) {
+  const e = [];
+  const texts = unit.lessons.flatMap((l) => [...(l.cards ?? []).map((c) => c.body), ...(l.steps ?? []).map((s) => s.text)]);
+  const marked = new Set(texts.flatMap((t) => [...(t ?? '').matchAll(/`([^`]+)`|\*\*(.+?)\*\*/g)].map((m) => m[1] ?? m[2])));
+  for (const t of duplicateIds((unit.explain ?? []).map((x) => x.term))) e.push(`${unit.id}: explicación repetida '${t}'`);
+  for (const x of unit.explain ?? []) {
+    const at = (msg) => e.push(`${unit.id}, explicación '${x.term}': ${msg}`);
+    if (!marked.has(x.term)) at('el término no sale como código ni negrita en la unidad');
+    if (blank(x.what)) at("'what' vacío");
+    if (blank(x.example) && !(x.steps?.length > 0)) at("lleva 'example' o 'steps'");
+    for (const s of x.steps ?? []) {
+      if (blank(s.say)) at("un paso sin 'say'");
+      if ((s.mark ?? []).some((i) => !Number.isInteger(i) || i < 0 || i >= (s.boxes?.length ?? 0))) at('un mark fuera de las cajitas');
+    }
+  }
+  return e;
+}
+
 /** @returns {{errors: string[], warnings: string[]}} */
 export function validateUnit(unit, ref, { exists }) {
   const errors = [];
@@ -114,6 +133,7 @@ export function validateUnit(unit, ref, { exists }) {
   for (const q of unit.questions) errors.push(...questionErrors(q));
   const qSet = new Set(qIds);
   for (const l of unit.lessons) errors.push(...lessonErrors(l, qSet));
+  errors.push(...explainErrors(unit));
   if (unit.conceptMap && !exists(unit.conceptMap.src)) errors.push(`${unit.id}: no existe el mapa ${unit.conceptMap.src}`);
 
   const practiced = new Set(unit.lessons.filter((l) => l.kind === 'practice').flatMap((l) => l.questionIds ?? []));

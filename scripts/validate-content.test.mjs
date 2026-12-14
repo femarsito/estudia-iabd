@@ -135,3 +135,33 @@ test('agenda: enlaces del plan y fechas', () => {
   };
   assert.equal(validateAgenda(bad, index).length, 5);
 });
+
+const explainUnit = (explain) => {
+  const u = validUnit();
+  u.lessons[0].cards = [{ body: 'Usa `append(x)` y **cola**.' }];
+  u.explain = explain;
+  return u;
+};
+const ex = (extra = {}) => ({ term: 'append(x)', what: 'Añade x al final.', steps: [{ say: 'Antes', boxes: ['a'] }], ...extra });
+
+test('una explicación bien hecha no da errores', () => {
+  assert.deepEqual(validateUnit(explainUnit([ex(), ex({ term: 'cola' })]), ref, opts).errors, []);
+});
+
+test('detecta un término de explicación que no sale en la unidad', () => {
+  const errors = validateUnit(explainUnit([ex({ term: 'pop()' })]), ref, opts).errors;
+  assert.ok(errors.some((e) => e.includes('pop()')));
+});
+
+test('detecta una explicación sin ejemplo ni pasos', () => {
+  assert.equal(validateUnit(explainUnit([ex({ steps: undefined })]), ref, opts).errors.length, 1);
+});
+
+test('detecta un mark fuera de las cajitas', () => {
+  const errors = validateUnit(explainUnit([ex({ steps: [{ say: 'x', boxes: ['a', 'b'], mark: [2] }] })]), ref, opts).errors;
+  assert.equal(errors.length, 1);
+});
+
+test('detecta un término de explicación repetido', () => {
+  assert.equal(validateUnit(explainUnit([ex(), ex()]), ref, opts).errors.length, 1);
+});

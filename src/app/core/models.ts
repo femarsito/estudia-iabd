@@ -32,6 +32,22 @@ export interface Unit {
   conceptMap?: { src: string; credit: string };
   lessons: Lesson[];
   questions: Question[];
+  /** Glosario: el `código` o la **negrita** con este texto se puede tocar para ver la explicación. */
+  explain?: Explain[];
+}
+
+export interface Explain {
+  term: string;
+  what: string;
+  example?: string;
+  steps?: ExplainStep[];
+}
+
+/** Un momento del paso a paso: qué pasa y, si hace falta, la fila de cajitas con las resaltadas en `mark`. */
+export interface ExplainStep {
+  say: string;
+  boxes?: string[];
+  mark?: number[];
 }
 
 export type LessonKind = 'read' | 'practice' | 'pc';
