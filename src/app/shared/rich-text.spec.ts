@@ -1,4 +1,4 @@
-import { RichTextPipe } from './rich-text';
+import { RichTextPipe, richText } from './rich-text';
 
 describe('RichTextPipe', () => {
   const pipe = new RichTextPipe();
@@ -26,5 +26,30 @@ describe('RichTextPipe', () => {
 
   it('separa párrafos', () => {
     expect(pipe.transform('uno\n\ndos').match(/<p>/g)?.length).toBe(2);
+  });
+});
+
+describe('richText con términos', () => {
+  it('marca el código que tiene explicación', () => {
+    expect(richText('usa `append(x)`', ['append(x)'])).toBe(
+      '<p>usa <button type="button" class="explain" data-term="0"><code>append(x)</code></button></p>',
+    );
+  });
+
+  it('marca la negrita que tiene explicación', () => {
+    expect(richText('una **cola**', ['pila', 'cola'])).toContain('<button type="button" class="explain" data-term="1"><strong>cola</strong></button>');
+  });
+
+  it('no marca lo que no está en la lista', () => {
+    expect(richText('`pop()` y **pila**', ['append(x)'])).not.toContain('<button');
+  });
+
+  it('marca todas las apariciones', () => {
+    expect(richText('`x` y `x`', ['x']).match(/<button/g)?.length).toBe(2);
+  });
+
+  it('un término con < y & coincide y sigue escapado', () => {
+    const html = richText('mira `a < b & c`', ['a < b & c']);
+    expect(html).toContain('data-term="0"><code>a &lt; b &amp; c</code>');
   });
 });
