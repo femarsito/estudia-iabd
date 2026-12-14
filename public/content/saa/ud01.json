@@ -2110,5 +2110,519 @@
       "source": "SAA UD1, apartado 3",
       "difficulty": 1
     }
+  ],
+  "explain": [
+    {
+      "term": "range([start,] stop [,step])",
+      "what": "Genera una secuencia de números desde `start` hasta `stop`, pero sin llegar a `stop`, saltando de `step` en `step`.",
+      "example": "for i in range(1, 10, 2):\n    print(i)",
+      "steps": [
+        {
+          "say": "`range(1, 10, 2)` empieza en 1, salta de 2 en 2 y para antes de llegar a 10."
+        },
+        {
+          "say": "Vuelta 1: `i` vale 1 → imprime 1.",
+          "boxes": [
+            "1"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Vuelta 2: `i` vale 3 → imprime 3.",
+          "boxes": [
+            "1",
+            "3"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Vuelta 3: `i` vale 5, y así hasta el 9.",
+          "boxes": [
+            "1",
+            "3",
+            "5",
+            "7",
+            "9"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Después del 9 vendría el 11, que ya pasa de 10 y no entra. Salen 1, 3, 5, 7 y 9.",
+          "boxes": [
+            "1",
+            "3",
+            "5",
+            "7",
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "s[2:7]",
+      "what": "Una rebanada: coge los caracteres desde la posición 2 hasta la 6. La posición final (7) no se incluye.",
+      "example": "s = \"hola mundo\"\nprint(s[2:7])\nprint(s[-1])\nprint(s[:4])",
+      "steps": [
+        {
+          "say": "Cada letra tiene su posición, contando desde 0. El espacio también cuenta.",
+          "boxes": [
+            "h",
+            "o",
+            "l",
+            "a",
+            " ",
+            "m",
+            "u",
+            "n",
+            "d",
+            "o"
+          ]
+        },
+        {
+          "say": "`s[2:7]` empieza en la posición 2 (`l`) y llega hasta la 6 (`u`). La 7 se queda fuera.",
+          "boxes": [
+            "h",
+            "o",
+            "l",
+            "a",
+            " ",
+            "m",
+            "u",
+            "n",
+            "d",
+            "o"
+          ],
+          "mark": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "say": "Sale `la mu`."
+        },
+        {
+          "say": "`s[-1]` cuenta desde el final: el último, `o`. Y `s[:4]` va desde el principio hasta la posición 3: `hola`.",
+          "boxes": [
+            "h",
+            "o",
+            "l",
+            "a",
+            " ",
+            "m",
+            "u",
+            "n",
+            "d",
+            "o"
+          ],
+          "mark": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "term": "pop(i)",
+      "what": "Quita de la lista el elemento que está en la posición `i` y te lo devuelve. Los de detrás se corren un hueco a la izquierda.",
+      "example": "lista = [10, 20, 30, 40]\nx = lista.pop(1)\nprint(x)\nprint(lista)",
+      "steps": [
+        {
+          "say": "Antes: cuatro elementos, posiciones 0 a 3.",
+          "boxes": [
+            "10",
+            "20",
+            "30",
+            "40"
+          ]
+        },
+        {
+          "say": "`pop(1)` saca el de la posición 1, que es 20, y lo guarda en `x`.",
+          "boxes": [
+            "10",
+            "20",
+            "30",
+            "40"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "La lista se cierra sin el hueco: ahora es `[10, 30, 40]`.",
+          "boxes": [
+            "10",
+            "30",
+            "40"
+          ]
+        },
+        {
+          "say": "`print(x)` saca 20 y `print(lista)` saca `[10, 30, 40]`."
+        }
+      ]
+    },
+    {
+      "term": "insert(i, x)",
+      "what": "Mete `x` en la posición `i` y desplaza a la derecha todo lo que había desde ahí.",
+      "example": "nombres = [\"Ana\", \"Kiko\"]\nnombres.insert(1, \"Paco\")\nprint(nombres)",
+      "steps": [
+        {
+          "say": "Antes: dos elementos, en las posiciones 0 y 1.",
+          "boxes": [
+            "Ana",
+            "Kiko"
+          ]
+        },
+        {
+          "say": "`insert(1, \"Paco\")`: Paco entra en la posición 1 y Kiko pasa a la 2.",
+          "boxes": [
+            "Ana",
+            "Paco",
+            "Kiko"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Sale `['Ana', 'Paco', 'Kiko']`."
+        }
+      ]
+    },
+    {
+      "term": "[x**2 for x in range(10)]",
+      "what": "Una lista por comprensión: un bucle escrito en una línea que va construyendo la lista con el resultado de cada vuelta.",
+      "example": "cuadrados = [x**2 for x in range(10)]\nprint(cuadrados)",
+      "steps": [
+        {
+          "say": "`range(10)` da 0, 1, 2… hasta 9. Por cada `x` se calcula `x**2` y se añade a la lista nueva."
+        },
+        {
+          "say": "Vuelta 1: `x` es 0 → 0.",
+          "boxes": [
+            "0"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Vuelta 2: `x` es 1 → 1.",
+          "boxes": [
+            "0",
+            "1"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Vuelta 3: `x` es 2 → 4.",
+          "boxes": [
+            "0",
+            "1",
+            "4"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Última vuelta: `x` es 9 → 81.",
+          "boxes": [
+            "0",
+            "1",
+            "4",
+            "9",
+            "16",
+            "25",
+            "36",
+            "49",
+            "64",
+            "81"
+          ],
+          "mark": [
+            9
+          ]
+        },
+        {
+          "say": "Sale `[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]`."
+        }
+      ]
+    },
+    {
+      "term": "zip()",
+      "what": "Junta dos listas por posición y las recorre a la vez: en cada vuelta te da un elemento de cada una.",
+      "example": "numeros = [1, 2, 3]\nletras = ['a', 'b', 'c']\nfor n, l in zip(numeros, letras):\n    print(n, l)",
+      "steps": [
+        {
+          "say": "Dos listas con tres elementos cada una.",
+          "boxes": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "say": "Vuelta 1: `n` vale 1 y `l` vale `a` → imprime `1 a`.",
+          "boxes": [
+            "1",
+            "2",
+            "3"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Vuelta 2: `n` vale 2 y `l` vale `b` → imprime `2 b`.",
+          "boxes": [
+            "1",
+            "2",
+            "3"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Vuelta 3: `n` vale 3 y `l` vale `c` → imprime `3 c`. Se acaba.",
+          "boxes": [
+            "1",
+            "2",
+            "3"
+          ],
+          "mark": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "titanic.loc[titanic['Age'] > 35, 'Name']",
+      "what": "Con `loc` eliges filas y columnas por nombre. Antes de la coma, qué filas (aquí, las que cumplen la condición); después, qué columna.",
+      "example": "import pandas as pd\ntitanic = pd.DataFrame({'Name': ['Ana', 'Luis', 'Marta', 'Pedro'],\n                        'Sex': ['female', 'male', 'female', 'male'],\n                        'Age': [22, 40, 38, 30]})\nprint(titanic.loc[titanic['Age'] > 35, 'Name'])",
+      "steps": [
+        {
+          "say": "Las edades de las 4 filas, de la 0 a la 3.",
+          "boxes": [
+            "22",
+            "40",
+            "38",
+            "30"
+          ]
+        },
+        {
+          "say": "`titanic['Age'] > 35` da verdadero o falso por fila: falso, verdadero, verdadero, falso.",
+          "boxes": [
+            "22",
+            "40",
+            "38",
+            "30"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Antes de la coma se quedan solo las filas verdaderas: Luis y Marta.",
+          "boxes": [
+            "Luis",
+            "Marta"
+          ]
+        },
+        {
+          "say": "Después de la coma, `'Name'` elige la columna. Resultado: Luis y Marta."
+        }
+      ]
+    },
+    {
+      "term": "titanic.iloc[0:, 3:6]",
+      "what": "Con `iloc` eliges por posición, no por nombre. Antes de la coma, filas; después, columnas, y el final de cada rebanada no entra.",
+      "example": "# columnas del Titanic: 0 PassengerId, 1 Survived, 2 Pclass,\n# 3 Name, 4 Sex, 5 Age...\ntitanic.iloc[0:, 3:6]",
+      "steps": [
+        {
+          "say": "Las columnas tienen posición, empezando en 0.",
+          "boxes": [
+            "PassengerId",
+            "Survived",
+            "Pclass",
+            "Name",
+            "Sex",
+            "Age",
+            "SibSp"
+          ]
+        },
+        {
+          "say": "`0:` antes de la coma: todas las filas, desde la 0 hasta el final."
+        },
+        {
+          "say": "`3:6` después de la coma: las columnas 3, 4 y 5. La 6 no entra.",
+          "boxes": [
+            "PassengerId",
+            "Survived",
+            "Pclass",
+            "Name",
+            "Sex",
+            "Age",
+            "SibSp"
+          ],
+          "mark": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "say": "Resultado: una tabla con Name, Sex y Age de todos los pasajeros."
+        }
+      ]
+    },
+    {
+      "term": "titanic[['Sex', 'Age']].groupby('Sex').mean()",
+      "what": "Reparte las filas en grupos según `Sex` y calcula la media de `Age` dentro de cada grupo.",
+      "example": "import pandas as pd\ntitanic = pd.DataFrame({'Sex': ['female', 'male', 'female', 'male'],\n                        'Age': [22, 40, 38, 30]})\nprint(titanic[['Sex', 'Age']].groupby('Sex').mean())",
+      "steps": [
+        {
+          "say": "Cuatro filas con sexo y edad.",
+          "boxes": [
+            "F 22",
+            "M 40",
+            "F 38",
+            "M 30"
+          ]
+        },
+        {
+          "say": "`groupby('Sex')` las reparte en dos montones: las dos mujeres y los dos hombres.",
+          "boxes": [
+            "F 22",
+            "F 38",
+            "M 40",
+            "M 30"
+          ]
+        },
+        {
+          "say": "`mean()` hace la media de cada montón. Mujeres: (22 + 38) / 2 = 30.",
+          "boxes": [
+            "F 22",
+            "F 38"
+          ]
+        },
+        {
+          "say": "Hombres: (40 + 30) / 2 = 35. Sale 30 para `female` y 35 para `male`."
+        }
+      ]
+    },
+    {
+      "term": "inferior = q1 - k (q3 - q1)",
+      "what": "`q3 - q1` es la anchura de la caja central de los datos. Se resta k veces esa anchura a q1 por abajo y se suma a q3 por arriba (`superior`). Lo que cae fuera del rango es outlier.",
+      "example": "import numpy as np\ndatos = [10, 12, 11, 13, 12, 14, 11, 13, 12, 50]\nq1, q3 = np.percentile(datos, [25, 75])\nk = 1.5\nprint(q1 - k * (q3 - q1), q3 + k * (q3 - q1))",
+      "steps": [
+        {
+          "say": "Datos de juguete: casi todo ronda 12, pero hay un 50.",
+          "boxes": [
+            "10",
+            "12",
+            "11",
+            "13",
+            "12",
+            "14",
+            "11",
+            "13",
+            "12",
+            "50"
+          ],
+          "mark": [
+            9
+          ]
+        },
+        {
+          "say": "Con NumPy, el primer cuartil q1 es 11,25 y el tercero q3 es 13. Otros métodos de cuartiles dan valores algo distintos."
+        },
+        {
+          "say": "La anchura es q3 − q1 = 13 − 11,25 = 1,75. Con k = 1,5, se alejan 1,5 · 1,75 = 2,625 por cada lado."
+        },
+        {
+          "say": "`inferior` = 11,25 − 2,625 = 8,625 y `superior` = 13 + 2,625 = 15,625."
+        },
+        {
+          "say": "El 50 queda fuera de [8,625, 15,625]: es outlier. El 10 está dentro, así que no.",
+          "boxes": [
+            "10",
+            "12",
+            "11",
+            "13",
+            "12",
+            "14",
+            "11",
+            "13",
+            "12",
+            "50"
+          ],
+          "mark": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "term": "MinMaxScaler",
+      "what": "Cambia cada valor para que el mínimo pase a ser 0 y el máximo, 1. Lo de en medio se reparte proporcionalmente.",
+      "example": "from sklearn.preprocessing import MinMaxScaler\nimport numpy as np\ndatos = np.array([[10], [20], [40]])\nesc = MinMaxScaler()\nesc.fit(datos)\nprint(esc.transform(datos))",
+      "steps": [
+        {
+          "say": "Tres valores: el mínimo es 10 y el máximo, 40.",
+          "boxes": [
+            "10",
+            "20",
+            "40"
+          ]
+        },
+        {
+          "say": "`fit` apunta el mínimo y el máximo. `transform` aplica (valor − 10) / (40 − 10)."
+        },
+        {
+          "say": "10 → 0. El mínimo siempre pasa a 0.",
+          "boxes": [
+            "0",
+            "20",
+            "40"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "20 → 10 / 30 = 0,33. Va a un tercio del camino.",
+          "boxes": [
+            "0",
+            "0.33",
+            "40"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "40 → 1. Queda `[[0], [0.333...], [1]]`.",
+          "boxes": [
+            "0",
+            "0.33",
+            "1"
+          ],
+          "mark": [
+            2
+          ]
+        }
+      ]
+    }
   ]
 }

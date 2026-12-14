@@ -1798,5 +1798,248 @@
       "source": "SBD UD1, apartado 4.5",
       "difficulty": 2
     }
+  ],
+  "explain": [
+    {
+      "term": "ingestión → colección → almacenamiento → procesamiento → consulta y analítica → visualización",
+      "what": "El camino que sigue un dato desde que se obtiene hasta que alguien lo ve en pantalla. Cada capa hace una sola cosa y se apoya en la anterior; **seguridad** y **monitorización** acompañan a todas.",
+      "steps": [
+        {
+          "say": "Ingestión: llegan pagos con tarjeta de varias fuentes, cada una con su protocolo y su formato.",
+          "boxes": [
+            "Ingestión",
+            "Colección",
+            "Almacenamiento",
+            "Procesamiento",
+            "Consulta y analítica",
+            "Visualización"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Colección: se unifican en un único conjunto con el mismo formato, casi listo para usar.",
+          "boxes": [
+            "Ingestión",
+            "Colección",
+            "Almacenamiento",
+            "Procesamiento",
+            "Consulta y analítica",
+            "Visualización"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Almacenamiento: se guardan en un sistema de almacenamiento distribuido.",
+          "boxes": [
+            "Ingestión",
+            "Colección",
+            "Almacenamiento",
+            "Procesamiento",
+            "Consulta y analítica",
+            "Visualización"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Procesamiento: pone la infraestructura para tratar muchos pagos a la vez, pero solo hace lo que le pide la capa de arriba.",
+          "boxes": [
+            "Ingestión",
+            "Colección",
+            "Almacenamiento",
+            "Procesamiento",
+            "Consulta y analítica",
+            "Visualización"
+          ],
+          "mark": [
+            3
+          ]
+        },
+        {
+          "say": "Consulta y analítica: aquí se empieza a sacar valor, por ejemplo detectando posibles fraudes.",
+          "boxes": [
+            "Ingestión",
+            "Colección",
+            "Almacenamiento",
+            "Procesamiento",
+            "Consulta y analítica",
+            "Visualización"
+          ],
+          "mark": [
+            4
+          ]
+        },
+        {
+          "say": "Visualización: el usuario final lo ve en un cuadro de mando y decide.",
+          "boxes": [
+            "Ingestión",
+            "Colección",
+            "Almacenamiento",
+            "Procesamiento",
+            "Consulta y analítica",
+            "Visualización"
+          ],
+          "mark": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "term": "A+P",
+      "what": "Si se corta la comunicación entre nodos y eliges disponibilidad, cada nodo responde con lo que tiene, aunque esté desfasado. Es la elección de las bases BASE.",
+      "example": "Nodos N1 y N2 con x = 1.\nSe corta la red entre ellos.\nUn cliente escribe x = 2 en N1.\nOtro cliente lee x en N2.",
+      "steps": [
+        {
+          "say": "Al principio los dos nodos tienen x = 1.",
+          "boxes": [
+            "N1: x=1",
+            "N2: x=1"
+          ]
+        },
+        {
+          "say": "Se corta la comunicación entre N1 y N2 (particionamiento).",
+          "boxes": [
+            "N1: x=1",
+            "N2: x=1"
+          ]
+        },
+        {
+          "say": "Se escribe x = 2 en N1. N2 no se entera.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=1"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Se lee x en N2. Con A+P responde 1: contesta (disponibilidad) pero con un dato desfasado (sin consistencia).",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=1"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "C+P",
+      "what": "Si se corta la comunicación entre nodos y eliges consistencia, un nodo que no puede asegurar que tiene lo último prefiere no contestar: devuelve un error.",
+      "steps": [
+        {
+          "say": "Mismo punto de partida: N1 y N2 con x = 1 y la red entre ellos cortada.",
+          "boxes": [
+            "N1: x=1",
+            "N2: x=1"
+          ]
+        },
+        {
+          "say": "Se escribe x = 2 en N1. N2 sigue con x = 1.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=1"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Se lee x en N2. Con C+P no devuelve 1, porque podría no ser lo último: responde con un error.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=1"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Se cumple la consistencia (nunca se ve un dato desfasado) y se pierde la disponibilidad (esa lectura no recibe respuesta válida)."
+        }
+      ]
+    },
+    {
+      "term": "Consistencia eventual",
+      "what": "Tras una escritura, durante un rato los nodos pueden dar valores distintos. La consistencia llega cuando el cambio se ha propagado a todos los nodos.",
+      "steps": [
+        {
+          "say": "Los tres nodos tienen x = 1.",
+          "boxes": [
+            "N1: x=1",
+            "N2: x=1",
+            "N3: x=1"
+          ]
+        },
+        {
+          "say": "Se escribe x = 2 en N1. Aún no se ha propagado.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=1",
+            "N3: x=1"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Si ahora lees en N3, te sale 1: otro valor que en N1, sin que nadie haya escrito nada más.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=1",
+            "N3: x=1"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "El cambio llega a N2.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=2",
+            "N3: x=1"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "El cambio llega a N3. Ya hay consistencia: los tres dan 2.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=2",
+            "N3: x=2"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "Atomicidad",
+      "what": "Todo o nada: las operaciones de una transacción se consolidan juntas o no se consolida ninguna.",
+      "example": "BEGIN;\nINSERT INTO pedidos VALUES (1, 'Ana');\nINSERT INTO lineas VALUES (1, 'lápiz', 3);  -- supón que esta falla\nROLLBACK;  -- el pedido 1 no queda guardado",
+      "steps": [
+        {
+          "say": "Empieza la transacción con dos inserciones."
+        },
+        {
+          "say": "La primera inserción funciona, pero de momento no está consolidada."
+        },
+        {
+          "say": "La segunda falla."
+        },
+        {
+          "say": "Por atomicidad se deshace todo: la primera inserción tampoco queda. No hay pedidos a medias."
+        }
+      ]
+    }
   ]
 }

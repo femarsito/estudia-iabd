@@ -2235,5 +2235,460 @@
       "source": "BDA UD2, apartado 3.3",
       "difficulty": 2
     }
+  ],
+  "explain": [
+    {
+      "term": "128 MB por defecto",
+      "what": "HDFS corta cada fichero en bloques del mismo tamaño y cada bloque se guarda por separado.",
+      "steps": [
+        {
+          "say": "Un fichero de 512 MB.",
+          "boxes": [
+            "512 MB"
+          ]
+        },
+        {
+          "say": "HDFS lo divide en bloques de 128 MB: salen 4.",
+          "boxes": [
+            "Bloque 1 (128 MB)",
+            "Bloque 2 (128 MB)",
+            "Bloque 3 (128 MB)",
+            "Bloque 4 (128 MB)"
+          ]
+        },
+        {
+          "say": "El bloque es la unidad mínima de lectura: aunque un fichero ocupe 1 KB, se leen o escriben 128 MB."
+        }
+      ]
+    },
+    {
+      "term": "factor de replicación",
+      "what": "Cuántas copias hay de cada bloque, siempre en nodos distintos. Por defecto son 3.",
+      "steps": [
+        {
+          "say": "El fichero de 512 MB son 4 bloques: B1, B2, B3 y B4."
+        },
+        {
+          "say": "Con factor 3, cada bloque está en 3 nodos distintos (reparto de ejemplo).",
+          "boxes": [
+            "Nodo A: B1 B2 B4",
+            "Nodo B: B1 B3 B4",
+            "Nodo C: B1 B2 B3",
+            "Nodo D: B2 B3 B4"
+          ]
+        },
+        {
+          "say": "Si cae el nodo C, de cada bloque quedan otras dos copias: B1 en A y B, B2 en A y D, B3 en B y D.",
+          "boxes": [
+            "Nodo A: B1 B2 B4",
+            "Nodo B: B1 B3 B4",
+            "Nodo C: caído",
+            "Nodo D: B2 B3 B4"
+          ],
+          "mark": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "latido",
+      "what": "Cada Datanode avisa al Namenode de que sigue vivo. Cuando dejan de llegar avisos, el Namenode reacciona.",
+      "steps": [
+        {
+          "say": "Cada 3 segundos, cada Datanode manda un latido al Namenode.",
+          "boxes": [
+            "Namenode",
+            "Datanode 1",
+            "Datanode 2"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "El Datanode 2 se cae y deja de mandar latidos.",
+          "boxes": [
+            "Namenode",
+            "Datanode 1",
+            "Datanode 2 (caído)"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Pasan 10 minutos sin ningún latido suyo: el Namenode lo da por caído.",
+          "boxes": [
+            "Namenode",
+            "Datanode 1",
+            "Datanode 2 (caído)"
+          ],
+          "mark": [
+            0,
+            2
+          ]
+        },
+        {
+          "say": "El Namenode programa nuevas réplicas de sus bloques en otros Datanodes.",
+          "boxes": [
+            "Namenode",
+            "Datanode 1 (recibe réplicas)",
+            "Datanode 2 (caído)"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "cada bloque directamente",
+      "what": "En la lectura, el Namenode solo dice dónde está cada bloque. Los datos van directos entre el cliente y los Datanodes.",
+      "steps": [
+        {
+          "say": "El cliente quiere leer un fichero, por ejemplo con `hadoop fs -cat /tmp/pruebas/prueba.txt`.",
+          "boxes": [
+            "Cliente",
+            "Namenode",
+            "Datanode 1",
+            "Datanode 2"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Pregunta al Namenode qué bloques lo forman y qué Datanodes los tienen.",
+          "boxes": [
+            "Cliente",
+            "Namenode",
+            "Datanode 1",
+            "Datanode 2"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "El Namenode devuelve la lista, con los Datanodes de cada bloque ordenados por distancia al cliente.",
+          "boxes": [
+            "Cliente",
+            "Namenode",
+            "Datanode 1",
+            "Datanode 2"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "El cliente pide cada bloque directamente a un Datanode que lo tiene. El Namenode no toca los datos.",
+          "boxes": [
+            "Cliente",
+            "Namenode",
+            "Datanode 1",
+            "Datanode 2"
+          ],
+          "mark": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "primer Datanode",
+      "what": "Al escribir, el cliente solo habla con el primer Datanode de la lista; los demás copian en cadena.",
+      "steps": [
+        {
+          "say": "Para un bloque, el cliente pregunta al Namenode en qué Datanodes escribirlo. Con factor 3, le salen tres.",
+          "boxes": [
+            "Cliente",
+            "Datanode 1",
+            "Datanode 2",
+            "Datanode 3"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "El cliente escribe el bloque en el primer Datanode de la lista.",
+          "boxes": [
+            "Cliente",
+            "Datanode 1",
+            "Datanode 2",
+            "Datanode 3"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "El Datanode 1 pasa la copia al siguiente de la cadena.",
+          "boxes": [
+            "Cliente",
+            "Datanode 1",
+            "Datanode 2",
+            "Datanode 3"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "El Datanode 2 la pasa al Datanode 3.",
+          "boxes": [
+            "Cliente",
+            "Datanode 1",
+            "Datanode 2",
+            "Datanode 3"
+          ],
+          "mark": [
+            3
+          ]
+        },
+        {
+          "say": "Cuando todos tienen su réplica, el cliente recibe un OK y sigue con el siguiente bloque.",
+          "boxes": [
+            "Cliente (OK)",
+            "Datanode 1",
+            "Datanode 2",
+            "Datanode 3"
+          ],
+          "mark": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "term": "crea un bloque nuevo",
+      "what": "HDFS no modifica lo escrito: un cambio pequeño obliga a reescribir el bloque entero.",
+      "steps": [
+        {
+          "say": "Un fichero de 256 MB son dos bloques de 128 MB.",
+          "boxes": [
+            "Bloque 1 (128 MB)",
+            "Bloque 2 (128 MB)"
+          ]
+        },
+        {
+          "say": "Cambias un solo carácter del primer bloque: HDFS crea un bloque nuevo con el cambio y lo escribe entero.",
+          "boxes": [
+            "Bloque 1 (anterior)",
+            "Bloque 2",
+            "Bloque 1 (nuevo)"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Después borra el bloque anterior.",
+          "boxes": [
+            "Bloque 1 (nuevo)",
+            "Bloque 2"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Por eso HDFS rinde mal con operaciones sencillas sobre registros sueltos."
+        }
+      ]
+    },
+    {
+      "term": "-mv",
+      "what": "`-cp` copia y el original se queda; `-mv` mueve y el fichero desaparece del origen.",
+      "steps": [
+        {
+          "say": "Al principio solo está el original en /tmp/pruebas.",
+          "boxes": [
+            "/tmp/pruebas/prueba.txt"
+          ]
+        },
+        {
+          "say": "`hadoop fs -cp /tmp/pruebas/prueba.txt /tmp/pruebas/datos`: hay dos ficheros, el original se queda.",
+          "boxes": [
+            "/tmp/pruebas/prueba.txt",
+            "/tmp/pruebas/datos/prueba.txt"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "`hadoop fs -mv /tmp/pruebas/prueba.txt /tmp/pruebas/datos/movido.txt`: el original desaparece del origen y aparece con otro nombre.",
+          "boxes": [
+            "/tmp/pruebas/datos/prueba.txt",
+            "/tmp/pruebas/datos/movido.txt"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "720 TB",
+      "what": "La capacidad bruta es la suma de los discos y la real es bastante menor, por la replicación y por el espacio reservado.",
+      "example": "bruta = 20 * 12 * 3\nprint(bruta, bruta / 3, bruta / 3 * 0.6, bruta / 3 * 0.7)",
+      "steps": [
+        {
+          "say": "Cada nodo tiene 12 discos de 3 TB: 36 TB por nodo."
+        },
+        {
+          "say": "Con 20 nodos son 20 x 36 = 720 TB de capacidad bruta."
+        },
+        {
+          "say": "Con factor 3 cada fichero ocupa el triple: 720 / 3 = 240 TB."
+        },
+        {
+          "say": "Se reserva un 30 o 40 % para datos parciales, logs, etc.: quedan entre 144 y 168 TB, unos 150 TB reales."
+        }
+      ]
+    },
+    {
+      "term": "[empresa, 1]",
+      "what": "Es lo que emite map: una pareja clave-valor por cada línea en la que la empresa sube. Cada fragmento del fichero lo procesa una tarea map distinta, en paralelo.",
+      "example": "2024-01-02;BETA;7;5\n2024-01-02;ACME;10;9\n2024-01-03;CORP;3;3\n2024-01-03;ACME;11;10\n2024-01-04;BETA;5;6\n2024-01-04;ACME;9;11",
+      "steps": [
+        {
+          "say": "El fichero (`fecha;empresa;valor actual;valor anterior`) se parte en 2 fragmentos de 3 líneas (ejemplo reducido). Marcado, el fragmento 1: las tres primeras líneas.",
+          "boxes": [
+            "2024-01-02;BETA;7;5",
+            "2024-01-02;ACME;10;9",
+            "2024-01-03;CORP;3;3",
+            "2024-01-03;ACME;11;10",
+            "2024-01-04;BETA;5;6",
+            "2024-01-04;ACME;9;11"
+          ],
+          "mark": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Map del fragmento 1: BETA sube (7 > 5), ACME sube (10 > 9), CORP no (3 no supera a 3).",
+          "boxes": [
+            "[BETA, 1]",
+            "[ACME, 1]"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Map del fragmento 2, a la vez en otro nodo: ACME sube (11 > 10); BETA (5 < 6) y ACME (9 < 11) no.",
+          "boxes": [
+            "[ACME, 1]"
+          ],
+          "mark": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "term": "shuffle y sort",
+      "what": "Reúne los resultados de todos los map, los ordena por clave y junta los valores de cada clave.",
+      "steps": [
+        {
+          "say": "Salida de los map, tal cual salen.",
+          "boxes": [
+            "[BETA, 1]",
+            "[ACME, 1]",
+            "[ACME, 1]"
+          ]
+        },
+        {
+          "say": "Se ordena por la clave, el nombre de la empresa.",
+          "boxes": [
+            "[ACME, 1]",
+            "[ACME, 1]",
+            "[BETA, 1]"
+          ]
+        },
+        {
+          "say": "Se juntan todos los valores de cada empresa.",
+          "boxes": [
+            "ACME: 1, 1",
+            "BETA: 1"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "[empresa, número de subidas]",
+      "what": "Es lo que emite reduce: una pareja por empresa con la suma de sus valores.",
+      "steps": [
+        {
+          "say": "Llega a reduce cada empresa con su lista de valores.",
+          "boxes": [
+            "ACME: 1, 1",
+            "BETA: 1"
+          ]
+        },
+        {
+          "say": "Reduce de ACME suma 1 + 1 y emite `[ACME, 2]`.",
+          "boxes": [
+            "[ACME, 2]"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Reduce de BETA suma 1 y emite `[BETA, 1]`.",
+          "boxes": [
+            "[ACME, 2]",
+            "[BETA, 1]"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "MapReduce une los resultados de todas las reduce en la salida. CORP no aparece: no subió ninguna vez."
+        }
+      ]
+    },
+    {
+      "term": "encadenar varios trabajos MapReduce",
+      "what": "La salida de un trabajo es la entrada del siguiente. Así se resuelve un problema que no cabe en un solo map y reduce.",
+      "steps": [
+        {
+          "say": "Trabajo 1, el de las cotizaciones: sale una pareja por empresa con sus subidas.",
+          "boxes": [
+            "[ACME, 2]",
+            "[BETA, 1]"
+          ]
+        },
+        {
+          "say": "Trabajo 2 (ejemplo inventado: ordenar las empresas por subidas). Su map recibe la salida del trabajo 1 y le da la vuelta.",
+          "boxes": [
+            "[2, ACME]",
+            "[1, BETA]"
+          ]
+        },
+        {
+          "say": "Su shuffle y sort ordena por esa nueva clave y su reduce escribe el resultado final.",
+          "boxes": [
+            "[1, BETA]",
+            "[2, ACME]"
+          ]
+        }
+      ]
+    }
   ]
 }

@@ -1436,5 +1436,135 @@
       "source": "SBD UD3, apartado 1.1.2",
       "difficulty": 2
     }
+  ],
+  "explain": [
+    {
+      "term": "Extraer, Transformar, Cargar",
+      "what": "Tres pasos seguidos: sacar los datos de las fuentes, dejarlos en el formato que se quiere (limpiar, traducir, quitar duplicados) y meterlos en el destino.",
+      "example": "origen = [(1, \"Ana\", \"Válido\"), (2, \"Luis\", \"No válido\"), (2, \"Luis\", \"No válido\")]\nsin_duplicados = sorted(set(origen))\ncodigo = {\"Válido\": 1, \"No válido\": 0}\ndestino = [(i, nombre, codigo[estado]) for i, nombre, estado in sin_duplicados]\nprint(destino)",
+      "steps": [
+        {
+          "say": "Extraer: se leen tres filas del origen. Una está repetida.",
+          "boxes": [
+            "1, Ana, Válido",
+            "2, Luis, No válido",
+            "2, Luis, No válido"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Transformar (1): se elimina el duplicado.",
+          "boxes": [
+            "1, Ana, Válido",
+            "2, Luis, No válido"
+          ]
+        },
+        {
+          "say": "Transformar (2): se traduce la codificación, «Válido» a 1 y «No válido» a 0.",
+          "boxes": [
+            "1, Ana, 1",
+            "2, Luis, 0"
+          ]
+        },
+        {
+          "say": "Cargar: las dos filas ya transformadas se escriben en el destino. Sale `[(1, 'Ana', 1), (2, 'Luis', 0)]`.",
+          "boxes": [
+            "1, Ana, 1",
+            "2, Luis, 0"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "incremental",
+      "what": "Una de las tres formas de cargar: en cada carga se añaden los datos nuevos y se actualizan los ya cargados que han cambiado. No se borra nada de lo anterior.",
+      "steps": [
+        {
+          "say": "El destino tiene dos clientes cargados antes.",
+          "boxes": [
+            "1: Ana, 10",
+            "2: Luis, 20"
+          ]
+        },
+        {
+          "say": "Llega una nueva carga: el cliente 2 ha cambiado (Luis, 30) y hay un cliente nuevo, el 3.",
+          "boxes": [
+            "1: Ana, 10",
+            "2: Luis, 20"
+          ]
+        },
+        {
+          "say": "Cargar todo cada vez: se borra el destino y se vuelve a cargar todo lo que llega desde el origen."
+        },
+        {
+          "say": "Cargar solo datos nuevos: se añade el 3 y el 2 se queda como estaba (20).",
+          "boxes": [
+            "1: Ana, 10",
+            "2: Luis, 20",
+            "3: Eva, 5"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Carga incremental: se añade el 3 y además se actualiza el 2 a 30.",
+          "boxes": [
+            "1: Ana, 10",
+            "2: Luis, 30",
+            "3: Eva, 5"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "envoltorios de intermediación (wrappers)",
+      "what": "En la integración virtual los datos se quedan en el origen. Cada consulta pasa por un wrapper, que sabe hablar con una fuente concreta, y el sistema junta las respuestas.",
+      "steps": [
+        {
+          "say": "Dos bases de datos en producción: ventas (clientes) y soporte (incidencias). No se copia nada."
+        },
+        {
+          "say": "El esquema mediado define cómo queremos ver los datos: un cliente con su número de incidencias."
+        },
+        {
+          "say": "Un usuario consulta la base de datos virtual."
+        },
+        {
+          "say": "El sistema usa un wrapper por cada origen y le pide la parte que le toca: un wrapper a ventas y otro a soporte."
+        },
+        {
+          "say": "Junta las dos respuestas con el esquema mediado y se las devuelve al usuario. Si un dato cambia en el origen, la vista ya lo refleja."
+        },
+        {
+          "say": "Contrapartida: cada consulta carga los orígenes y no hay histórico, porque no hay almacenamiento propio."
+        }
+      ]
+    },
+    {
+      "term": "Seudonimización",
+      "what": "Se sustituye lo que identifica a una persona por un código, y la tabla que lo relaciona con la persona se guarda aparte. Sin esa información adicional, no se puede reconocer a nadie.",
+      "steps": [
+        {
+          "say": "Datos originales: `Ana García, diabetes`. Se ve quién es."
+        },
+        {
+          "say": "Se sustituye el nombre por un código: `P-017, diabetes`."
+        },
+        {
+          "say": "La relación `P-017 = Ana García` se guarda en otra tabla, separada y protegida."
+        },
+        {
+          "say": "Quien analiza `P-017, diabetes` no puede saber que es Ana sin esa tabla. Con ella, sí."
+        }
+      ]
+    }
   ]
 }

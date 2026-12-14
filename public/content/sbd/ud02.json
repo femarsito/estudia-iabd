@@ -2189,5 +2189,457 @@
       "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
       "difficulty": 3
     }
+  ],
+  "explain": [
+    {
+      "term": "RAID 0, conjunto dividido",
+      "what": "Reparte los datos a trozos entre dos discos, de modo que se leen y escriben a la vez. Suma la capacidad y casi duplica la velocidad, pero no hay copia de nada.",
+      "example": "Dos discos de 1 TB -> RAID 0 -> una unidad de 2 TB",
+      "steps": [
+        {
+          "say": "Un fichero que se parte en cuatro trozos: A, B, C y D.",
+          "boxes": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "say": "A y C van al disco 1; B y D, al disco 2. Se escriben a la vez, por eso casi el doble de rápido.",
+          "boxes": [
+            "D1: A",
+            "D2: B",
+            "D1: C",
+            "D2: D"
+          ]
+        },
+        {
+          "say": "Si falla un disco se pierde la mitad de los trozos y el fichero no se puede recuperar: sin redundancia.",
+          "boxes": [
+            "D1: A",
+            "D2: B (perdido)",
+            "D1: C",
+            "D2: D (perdido)"
+          ],
+          "mark": [
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "term": "Conjunto dividido con paridad distribuida",
+      "what": "Es RAID 5. Reparte los datos entre al menos 3 discos y, en cada franja, uno de los trozos es de paridad, un dato de control que permite reconstruir los otros. La paridad va rotando de disco en disco.",
+      "example": "Tres discos de 1 TB -> RAID 5 -> una unidad de 2 TB\n(un tercio del espacio se gasta en paridad)",
+      "steps": [
+        {
+          "say": "Franja 1: los datos A1 y A2 van a los discos 1 y 2; la paridad de A, al disco 3.",
+          "boxes": [
+            "D1: A1",
+            "D2: A2",
+            "D3: paridad A"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Franja 2: los datos B1 y B2 van a los discos 1 y 3; la paridad de B, al disco 2. Por eso se llama distribuida.",
+          "boxes": [
+            "D1: B1",
+            "D2: paridad B",
+            "D3: B2"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Falla el disco 2. En la franja 1 falta A2, pero con A1 y la paridad de A se recalcula.",
+          "boxes": [
+            "D1: A1",
+            "D2: perdido",
+            "D3: paridad A"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "El conjunto sigue funcionando con un disco caído. Si cayeran dos a la vez, no habría forma de reconstruir."
+        }
+      ]
+    },
+    {
+      "term": "128 MB por defecto",
+      "what": "HDFS corta cada fichero en bloques de ese tamaño y los reparte por el clúster. Un fichero que no llena el último bloque no desperdicia espacio.",
+      "example": "Fichero de 300 MB, bloque de 128 MB:\n128 + 128 + 44 = 300",
+      "steps": [
+        {
+          "say": "Entra un fichero de 300 MB.",
+          "boxes": [
+            "300 MB"
+          ]
+        },
+        {
+          "say": "Se parte en tres bloques: dos completos y uno con lo que sobra.",
+          "boxes": [
+            "B1: 128 MB",
+            "B2: 128 MB",
+            "B3: 44 MB"
+          ]
+        },
+        {
+          "say": "El último bloque ocupa solo 44 MB en disco, no 128.",
+          "boxes": [
+            "B1: 128 MB",
+            "B2: 128 MB",
+            "B3: 44 MB"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Cada bloque se copia en varios nodos (aquí, replicación 2) y se reparte por el clúster.",
+          "boxes": [
+            "N1: B1 B3",
+            "N2: B1 B2",
+            "N3: B2 B3"
+          ]
+        },
+        {
+          "say": "Si cae N2, todos los bloques siguen estando en algún otro nodo.",
+          "boxes": [
+            "N1: B1 B3",
+            "N2: caído",
+            "N3: B2 B3"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "Sharding",
+      "what": "Parte los datos en trozos (shards) y pone cada trozo en un nodo distinto. Cada nodo guarda solo una parte, pero una consulta tiene que preguntar a todos los que puedan tener datos.",
+      "steps": [
+        {
+          "say": "Seis clientes, ids del 1 al 6. Se reparten en tres shards, uno por nodo.",
+          "boxes": [
+            "Nodo A: 1,2",
+            "Nodo B: 3,4",
+            "Nodo C: 5,6"
+          ]
+        },
+        {
+          "say": "Consulta: clientes de Sevilla. Son el 2 y el 5, pero el reparto es por id y no por ciudad, así que no se sabe en qué nodo están.",
+          "boxes": [
+            "Nodo A: 1,2",
+            "Nodo B: 3,4",
+            "Nodo C: 5,6"
+          ]
+        },
+        {
+          "say": "La consulta va a los tres nodos. A devuelve el 2, B no devuelve nada y C devuelve el 5.",
+          "boxes": [
+            "Nodo A: 1,2",
+            "Nodo B: 3,4",
+            "Nodo C: 5,6"
+          ],
+          "mark": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Se fusionan las respuestas: 2 y 5. Si cayera el nodo B, solo quedarían sin dar los clientes 3 y 4."
+        }
+      ]
+    },
+    {
+      "term": "escrituras van al maestro",
+      "what": "En la replicación maestro-esclavo solo el maestro acepta escrituras, y luego las copia a los esclavos. Se puede leer de cualquiera, pero un esclavo puede ir un poco por detrás.",
+      "steps": [
+        {
+          "say": "Un maestro y dos esclavos, todos con x = 1.",
+          "boxes": [
+            "Maestro: x=1",
+            "Esclavo 1: x=1",
+            "Esclavo 2: x=1"
+          ]
+        },
+        {
+          "say": "Se escribe x = 2. La escritura solo se acepta en el maestro.",
+          "boxes": [
+            "Maestro: x=2",
+            "Esclavo 1: x=1",
+            "Esclavo 2: x=1"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Si ahora lees del esclavo 2, te da 1: aún no ha recibido el cambio.",
+          "boxes": [
+            "Maestro: x=2",
+            "Esclavo 1: x=1",
+            "Esclavo 2: x=1"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "El maestro replica el cambio y los esclavos ya dan 2.",
+          "boxes": [
+            "Maestro: x=2",
+            "Esclavo 1: x=2",
+            "Esclavo 2: x=2"
+          ]
+        },
+        {
+          "say": "Si el maestro cae, nadie acepta escrituras: es el punto único de fallo.",
+          "boxes": [
+            "Maestro: caído",
+            "Esclavo 1: x=2",
+            "Esclavo 2: x=2"
+          ],
+          "mark": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "term": "replica en varios nodos",
+      "what": "Con sharding y replicación a la vez, cada shard tiene copias en otros nodos. Así cada nodo guarda su shard y réplicas de otros.",
+      "steps": [
+        {
+          "say": "Tres shards, S1, S2 y S3, repartidos en tres nodos.",
+          "boxes": [
+            "N1: S1",
+            "N2: S2",
+            "N3: S3"
+          ]
+        },
+        {
+          "say": "Cada shard se replica en otro nodo: cada nodo acaba con su shard y la réplica de otro.",
+          "boxes": [
+            "N1: S1 + copia S3",
+            "N2: S2 + copia S1",
+            "N3: S3 + copia S2"
+          ]
+        },
+        {
+          "say": "Cae N1. S1 sigue disponible en N2 y S3 sigue en N3.",
+          "boxes": [
+            "N1: caído",
+            "N2: S2 + copia S1",
+            "N3: S3 + copia S2"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Sin replicación, la caída de N1 habría dejado sin datos a todo S1."
+        }
+      ]
+    },
+    {
+      "term": "por columnas",
+      "what": "Una base columnar guarda juntos los valores de cada columna, en vez de juntar los de cada fila. Leer una sola columna es rápido, porque no hay que pasar por el resto.",
+      "example": "id | nombre | ciudad\n1  | Ana    | Sevilla\n2  | Luis   | Cádiz\n3  | Eva    | Jaén",
+      "steps": [
+        {
+          "say": "Guardado por filas: cada registro entero, uno tras otro.",
+          "boxes": [
+            "1",
+            "Ana",
+            "Sevilla",
+            "2",
+            "Luis",
+            "Cádiz",
+            "3",
+            "Eva",
+            "Jaén"
+          ]
+        },
+        {
+          "say": "Guardado por columnas: primero todos los ids, luego todos los nombres, luego todas las ciudades.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "Ana",
+            "Luis",
+            "Eva",
+            "Sevilla",
+            "Cádiz",
+            "Jaén"
+          ]
+        },
+        {
+          "say": "Consulta: solo los nombres. En el guardado por columnas se leen de un tirón, sin tocar ids ni ciudades.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "Ana",
+            "Luis",
+            "Eva",
+            "Sevilla",
+            "Cádiz",
+            "Jaén"
+          ],
+          "mark": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "term": "{ $gt: 100 }",
+      "what": "Condición «mayor que 100» sobre un campo. Con `$gt` el 100 no entra; el que vale justo 100 no cumple.",
+      "example": "// colección peliculas\n{ titulo: \"Alfa\", duracion: 90 }\n{ titulo: \"Beta\", duracion: 100 }\n{ titulo: \"Gamma\", duracion: 140 }\n\ndb.peliculas.find({ duracion: { $gt: 100 } })",
+      "steps": [
+        {
+          "say": "Alfa dura 90. No es mayor que 100: no entra.",
+          "boxes": [
+            "Alfa: 90",
+            "Beta: 100",
+            "Gamma: 140"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Beta dura 100. No es mayor que 100 (es igual): no entra.",
+          "boxes": [
+            "Alfa: 90",
+            "Beta: 100",
+            "Gamma: 140"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Gamma dura 140. Sí cumple.",
+          "boxes": [
+            "Alfa: 90",
+            "Beta: 100",
+            "Gamma: 140"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Devuelve un solo documento: `{ titulo: \"Gamma\", duracion: 140, ... }` (con su `_id`)."
+        }
+      ]
+    },
+    {
+      "term": "\"premios.victorias\"",
+      "what": "El punto entra en un documento anidado: mira el campo `victorias` que está dentro de `premios`. Se escribe entre comillas.",
+      "example": "// colección equipos\n{ nombre: \"Rojos\", premios: { victorias: 12, nominaciones: 3 } }\n{ nombre: \"Azules\", premios: { victorias: 2, nominaciones: 5 } }\n\ndb.equipos.find({ \"premios.victorias\": { $gt: 5 } })",
+      "steps": [
+        {
+          "say": "Rojos tiene `premios.victorias` = 12. Es mayor que 5: entra.",
+          "boxes": [
+            "Rojos: 12",
+            "Azules: 2"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Azules tiene `premios.victorias` = 2. No es mayor que 5: no entra.",
+          "boxes": [
+            "Rojos: 12",
+            "Azules: 2"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Devuelve el documento completo de Rojos, no solo el campo de victorias."
+        }
+      ]
+    },
+    {
+      "term": "$or: [ {...}, {...} ]",
+      "what": "Devuelve los documentos que cumplen alguna de las condiciones de la lista: basta con una.",
+      "example": "// colección peliculas\n{ titulo: \"Aurora\", year: 1925 }\n{ titulo: \"Brisa\", year: 1950 }\n{ titulo: \"Cenit\", year: 2018 }\n\ndb.peliculas.find({ $or: [ { year: { $lt: 1930 } }, { year: { $gt: 2016 } } ] })",
+      "steps": [
+        {
+          "say": "Aurora, 1925: cumple la primera condición (menor que 1930).",
+          "boxes": [
+            "Aurora: 1925",
+            "Brisa: 1950",
+            "Cenit: 2018"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Brisa, 1950: no cumple ninguna de las dos.",
+          "boxes": [
+            "Aurora: 1925",
+            "Brisa: 1950",
+            "Cenit: 2018"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Cenit, 2018: cumple la segunda (mayor que 2016).",
+          "boxes": [
+            "Aurora: 1925",
+            "Brisa: 1950",
+            "Cenit: 2018"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Devuelve Aurora y Cenit. Con `countDocuments` en vez de `find`, el resultado sería 2."
+        }
+      ]
+    },
+    {
+      "term": "updateOne(filtro, { $set: {...} })",
+      "what": "Busca un documento con el filtro y le cambia solo los campos de `$set`. Si el campo ya existe lo sobrescribe y si no existe lo crea; el resto del documento queda igual.",
+      "example": "// colección alumnos\n{ nombre: \"Ana\", curso: 1 }\n\ndb.alumnos.updateOne({ nombre: \"Ana\" }, { $set: { nota: 7 } })",
+      "steps": [
+        {
+          "say": "Antes: `{ nombre: \"Ana\", curso: 1 }`."
+        },
+        {
+          "say": "El filtro `{ nombre: \"Ana\" }` encuentra el documento."
+        },
+        {
+          "say": "`$set: { nota: 7 }` añade el campo `nota`, que no existía. `nombre` y `curso` no se tocan."
+        },
+        {
+          "say": "Después: `{ nombre: \"Ana\", curso: 1, nota: 7 }`. mongosh responde con `matchedCount: 1` y `modifiedCount: 1`."
+        }
+      ]
+    }
   ]
 }

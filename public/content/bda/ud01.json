@@ -1769,5 +1769,185 @@
       "answer": 1,
       "explanation": "Los masters guardan poco, solo la operativa del clúster, y deben ser resistentes: 2 o 4 discos en RAID 1, 10 o 5. Los 10-12 discos en JBOD son de los workers."
     }
+  ],
+  "explain": [
+    {
+      "term": "escalado horizontal",
+      "what": "Para crecer añades servidores iguales a los que ya tienes. El coste sube en línea recta; en vertical, cambiando el servidor por uno mayor, suele subir mucho más.",
+      "steps": [
+        {
+          "say": "Partes de un clúster con 1 PB de capacidad (ejemplo simplificado: un solo servidor).",
+          "boxes": [
+            "Servidor 1 PB"
+          ]
+        },
+        {
+          "say": "Necesitas 2 PB: añades otro servidor igual. Pasar de 1 PB a 2 PB cuesta el doble (coste lineal).",
+          "boxes": [
+            "Servidor 1 PB",
+            "Servidor 1 PB"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "En vertical sería cambiar un servidor de 1 TB por uno de 2 TB, y eso puede costar 3 veces más.",
+          "boxes": [
+            "1 TB",
+            "2 TB (3 veces más caro)"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "activo-pasivo",
+      "what": "Cada servicio tiene dos masters: el activo trabaja y el pasivo copia todo lo que hace, para poder sustituirlo.",
+      "steps": [
+        {
+          "say": "Funcionamiento normal: el activo hace la operativa y el pasivo copia lo que hace.",
+          "boxes": [
+            "Master activo",
+            "Master pasivo"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Cae el master activo.",
+          "boxes": [
+            "Master activo (caído)",
+            "Master pasivo"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "El pasivo toma el control y sigue hasta que se arregle el error.",
+          "boxes": [
+            "Master activo (caído)",
+            "Master pasivo (ahora activo)"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "rebalancear",
+      "what": "Al añadir nodos, el master reparte de nuevo el trabajo para que los nuevos lo asuman. Con nodos que se quitan, hace lo mismo para los que quedan.",
+      "steps": [
+        {
+          "say": "Tres workers con 4 trozos de trabajo cada uno (ejemplo inventado).",
+          "boxes": [
+            "Nodo 1: 4",
+            "Nodo 2: 4",
+            "Nodo 3: 4"
+          ]
+        },
+        {
+          "say": "Añades un cuarto worker: está vacío y los otros siguen igual de cargados.",
+          "boxes": [
+            "Nodo 1: 4",
+            "Nodo 2: 4",
+            "Nodo 3: 4",
+            "Nodo 4: 0"
+          ],
+          "mark": [
+            3
+          ]
+        },
+        {
+          "say": "El master rebalancea y lo reparte para que el nuevo asuma trabajo: 3 trozos para cada nodo.",
+          "boxes": [
+            "Nodo 1: 3",
+            "Nodo 2: 3",
+            "Nodo 3: 3",
+            "Nodo 4: 3"
+          ],
+          "mark": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "term": "11 discos al día",
+      "what": "Con tantos discos, que alguno se rompa cada día es lo normal. Por eso Hadoop supone que el hardware falla.",
+      "example": "print(1000 * 12 / (3 * 365))",
+      "steps": [
+        {
+          "say": "Son 1.000 servidores con 12 discos cada uno: 12.000 discos."
+        },
+        {
+          "say": "Cada disco dura unos 3 años, que son unos 1.095 días."
+        },
+        {
+          "say": "12.000 discos entre 1.095 días da unos 11 discos rotos al día."
+        }
+      ]
+    },
+    {
+      "term": "schema-on-read",
+      "what": "Hadoop guarda el dato tal cual llega y la estructura se decide al leerlo. En una relacional (schema-on-write) la estructura se define antes de meter datos.",
+      "steps": [
+        {
+          "say": "Llega un fichero con líneas como `2024-01-02;ACME;10;9` (ejemplo inventado). Hadoop lo guarda así, sin definir antes columnas ni tipos (raw data)."
+        },
+        {
+          "say": "Al leerlo decides cómo interpretarlo: por ejemplo, campos separados por `;`."
+        },
+        {
+          "say": "En una relacional, primero habría que crear la tabla con sus columnas y solo entonces se podrían cargar los datos."
+        },
+        {
+          "say": "Si el formato cambia, el dato original sigue guardado y solo cambias cómo lo lees."
+        }
+      ]
+    },
+    {
+      "term": "Clon vinculado",
+      "what": "Un clon que reutiliza parte de la plantilla en lugar de copiarla entera: se crea más rápido y ocupa menos.",
+      "steps": [
+        {
+          "say": "Partes de la plantilla del contenedor.",
+          "boxes": [
+            "bda-hadoop-base (plantilla)"
+          ]
+        },
+        {
+          "say": "Clonas en modo Clon vinculado los siguientes nodos: comparten parte de la plantilla.",
+          "boxes": [
+            "bda-hadoop-base (plantilla)",
+            "nodo 2",
+            "nodo 3"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Por eso no se borra la plantilla mientras haya clones vinculados.",
+          "boxes": [
+            "bda-hadoop-base (plantilla)",
+            "nodo 2",
+            "nodo 3"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Al arrancar cada clon, revisa el nombre, la dirección, las claves SSH y el identificador de máquina."
+        }
+      ]
+    }
   ]
 }

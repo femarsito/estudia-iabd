@@ -1976,5 +1976,355 @@
       "source": "SAA UD2, apartado 5",
       "difficulty": 2
     }
+  ],
+  "explain": [
+    {
+      "term": "P(a1…an | clase)",
+      "what": "La probabilidad de que un cliente tenga todas esas respuestas dado que es de una clase. Se calcula multiplicando la de cada respuesta por separado, y ese producto se multiplica por la probabilidad de la clase.",
+      "example": "print(0.75 * 0.66 * 0.83 * 0.6)\nprint(0.17 * 0.5 * 0.83 * 0.3)\nprint(0.5 * 0.75 * 0.25 * 0.1)",
+      "steps": [
+        {
+          "say": "Cliente que responde todo verdadero. Hay que dar una puntuación a cada clase."
+        },
+        {
+          "say": "Bueno: 0,75 · 0,66 · 0,83 son las tres respuestas; el 0,6 es P(Bueno). Sale 0,2465.",
+          "boxes": [
+            "Bueno 0.2465",
+            "Regular",
+            "Malo"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Regular: 0,17 · 0,5 · 0,83 · 0,3 = 0,0212.",
+          "boxes": [
+            "Bueno 0.2465",
+            "Regular 0.0212",
+            "Malo"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Malo: 0,5 · 0,75 · 0,25 · 0,1 = 0,0094.",
+          "boxes": [
+            "Bueno 0.2465",
+            "Regular 0.0212",
+            "Malo 0.0094"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Gana la clase con el valor mayor: Bueno.",
+          "boxes": [
+            "Bueno 0.2465",
+            "Regular 0.0212",
+            "Malo 0.0094"
+          ],
+          "mark": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "term": "train_test_split(x_datos, y_datos, random_state=1)",
+      "what": "Baraja las filas y las reparte en dos lotes: unas para entrenar y otras para probar. Devuelve cuatro cosas: x_train, x_test, y_train e y_test, en ese orden. `random_state=1` fija el azar, así que sale el mismo reparto cada vez.",
+      "example": "x_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)",
+      "steps": [
+        {
+          "say": "Ocho filas de ejemplo (la 0 a la 7), cada una con sus características y su etiqueta.",
+          "boxes": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ]
+        },
+        {
+          "say": "Se barajan al azar. El reparto de la imagen es solo un ejemplo: el real depende de `random_state` y del tamaño de los datos.",
+          "boxes": [
+            "5",
+            "2",
+            "7",
+            "0",
+            "3",
+            "6",
+            "1",
+            "4"
+          ]
+        },
+        {
+          "say": "Las primeras filas barajadas van a entrenamiento.",
+          "boxes": [
+            "5",
+            "2",
+            "7",
+            "0",
+            "3",
+            "6"
+          ],
+          "mark": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "say": "Las últimas quedan para test. El modelo no las verá hasta evaluar.",
+          "boxes": [
+            "1",
+            "4"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Cada lote se devuelve partido en características (`x_`) y etiqueta (`y_`), con las mismas filas en las dos."
+        }
+      ]
+    },
+    {
+      "term": "ConfusionMatrixDisplay.from_predictions(y_test, y_predict)",
+      "what": "Dibuja una tabla que cuenta, para cada etiqueta real, qué clase predijo el modelo. Los aciertos caen en la diagonal.",
+      "example": "from collections import Counter\nreal = ['setosa']*3 + ['versicolor']*4 + ['virginica']*3\npred = ['setosa']*3 + ['versicolor']*3 + ['virginica']*4\nprint(Counter(zip(real, pred)))",
+      "steps": [
+        {
+          "say": "Diez casos de juguete: 3 setosa, 4 versicolor y 3 virginica."
+        },
+        {
+          "say": "Setosa: las 3 reales se predijeron como setosa. Diagonal: 3.",
+          "boxes": [
+            "setosa → setosa: 3"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Versicolor: 4 reales; 3 acertadas y 1 predicha como virginica.",
+          "boxes": [
+            "versicolor → versicolor: 3",
+            "versicolor → virginica: 1"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Virginica: las 3 reales acertadas. Diagonal: 3.",
+          "boxes": [
+            "virginica → virginica: 3"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Diagonal: 3 + 3 + 3 = 9 aciertos de 10, es decir, 0,9. El único fallo está fuera de la diagonal."
+        }
+      ]
+    },
+    {
+      "term": "le.fit_transform(...)",
+      "what": "Aprende qué etiquetas distintas hay y devuelve cada una como un número. Con `le.inverse_transform(...)` se vuelve a los nombres.",
+      "example": "from sklearn import preprocessing\nle = preprocessing.LabelEncoder()\nnum = le.fit_transform(['setosa', 'virginica', 'versicolor', 'setosa'])\nprint(num)\nprint(le.inverse_transform(num))",
+      "steps": [
+        {
+          "say": "Etiquetas de texto: setosa, virginica, versicolor, setosa.",
+          "boxes": [
+            "setosa",
+            "virginica",
+            "versicolor",
+            "setosa"
+          ]
+        },
+        {
+          "say": "`fit` apunta las especies distintas en orden alfabético: setosa 0, versicolor 1, virginica 2.",
+          "boxes": [
+            "setosa 0",
+            "versicolor 1",
+            "virginica 2"
+          ]
+        },
+        {
+          "say": "`transform` sustituye cada texto por su número.",
+          "boxes": [
+            "0",
+            "2",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "say": "Sale `[0 2 1 0]`. Con `inverse_transform` vuelven los textos."
+        }
+      ]
+    },
+    {
+      "term": "|x1 − x2| + |y1 − y2|",
+      "what": "La distancia Manhattan: se resta cada coordenada, se quita el signo y se suma.",
+      "example": "nuevo = (5, 7)\nfor bateria, camara, clase in [(8, 6, 'Bueno'), (8, 5, 'Bueno'), (4, 4, 'Malo'), (2, 4, 'Malo')]:\n    print(abs(5 - bateria) + abs(7 - camara), clase)",
+      "steps": [
+        {
+          "say": "Móvil nuevo (5, 7), k = 3. Distancia a cada móvil de entrenamiento."
+        },
+        {
+          "say": "Al (8, 6) Bueno: |5 − 8| + |7 − 6| = 3 + 1 = 4.",
+          "boxes": [
+            "4 Bueno",
+            "5 Bueno",
+            "4 Malo",
+            "6 Malo"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Al (8, 5) Bueno: 3 + 2 = 5. Al (4, 4) Malo: 1 + 3 = 4. Al (2, 4) Malo: 3 + 3 = 6.",
+          "boxes": [
+            "4 Bueno",
+            "5 Bueno",
+            "4 Malo",
+            "6 Malo"
+          ],
+          "mark": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "Con k = 3 se miran los tres más cercanos: 4 (Bueno), 4 (Malo) y 5 (Bueno).",
+          "boxes": [
+            "4 Bueno",
+            "5 Bueno",
+            "4 Malo",
+            "6 Malo"
+          ],
+          "mark": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Dos Bueno contra un Malo: gana Bueno. Con k = 4 entraría el 6 (Malo) y sería 2 a 2."
+        }
+      ]
+    },
+    {
+      "term": "DecisionTreeClassifier(criterion='gini', max_depth=2)",
+      "what": "Crea un árbol que se hace preguntas sobre los datos. `max_depth=2` limita el árbol a dos niveles de preguntas, y `gini` es el criterio para elegir cada pregunta.",
+      "example": "modelo = DecisionTreeClassifier(criterion='gini', max_depth=2)\nmodelo.fit(x_train, y_train)",
+      "steps": [
+        {
+          "say": "Tomamos el árbol del tiempo de los apuntes. Primera pregunta, en la raíz: ¿qué tiempo hace?"
+        },
+        {
+          "say": "Nivel 1: se divide por Tiempo en soleado, nublado y lluvioso.",
+          "boxes": [
+            "Soleado",
+            "Nublado",
+            "Lluvioso"
+          ]
+        },
+        {
+          "say": "Nivel 2: soleado pregunta por la humedad y lluvioso, por el viento. Nublado ya es Sí.",
+          "boxes": [
+            "Humedad",
+            "Sí",
+            "Viento"
+          ],
+          "mark": [
+            0,
+            2
+          ]
+        },
+        {
+          "say": "Con `max_depth=2` el árbol se para aquí. Con `max_depth=1` solo tendría la primera pregunta."
+        }
+      ]
+    },
+    {
+      "term": "reg.predict([[3, 5]])",
+      "what": "Aplica la recta que ha aprendido a un dato nuevo: multiplica cada característica por su coeficiente y suma el término independiente.",
+      "example": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nX = np.array([[1, 1], [1, 2], [2, 2], [2, 3]])\ny = np.dot(X, np.array([1, 2])) + 3\nreg = LinearRegression().fit(X, y)\nprint(reg.coef_, reg.intercept_)\nprint(reg.predict(np.array([[3, 5]])))",
+      "steps": [
+        {
+          "say": "Los datos cumplen `y = X · [1, 2] + 3`, así que tras `fit` los coeficientes son [1, 2] y el término independiente 3."
+        },
+        {
+          "say": "Dato nuevo [3, 5]: primera característica 3, segunda 5.",
+          "boxes": [
+            "3",
+            "5"
+          ]
+        },
+        {
+          "say": "Se multiplica cada una por su coeficiente: 3 · 1 = 3 y 5 · 2 = 10.",
+          "boxes": [
+            "3 · 1 = 3",
+            "5 · 2 = 10"
+          ]
+        },
+        {
+          "say": "Se suman con el término independiente: 3 + 10 + 3 = 16. `predict` devuelve `[16.]`."
+        }
+      ]
+    },
+    {
+      "term": "vectores soporte",
+      "what": "Son los puntos de cada clase más cercanos a la frontera. Solo ellos fijan dónde se coloca la recta.",
+      "example": "# una sola característica, dos clases\nclase_A = [1, 2]\nclase_B = [6, 7]\n# los mas cercanos entre si: 2 y 6\nprint((2 + 6) / 2)",
+      "steps": [
+        {
+          "say": "Cuatro puntos en una línea: 1 y 2 son de la clase A; 6 y 7, de la B.",
+          "boxes": [
+            "1 A",
+            "2 A",
+            "6 B",
+            "7 B"
+          ]
+        },
+        {
+          "say": "Los más cercanos a la frontera son el 2 y el 6: esos son los vectores soporte.",
+          "boxes": [
+            "1 A",
+            "2 A",
+            "6 B",
+            "7 B"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "La frontera va equidistante de ellos: a mitad de camino, en (2 + 6) / 2 = 4."
+        },
+        {
+          "say": "El margen es la distancia de la frontera a los vectores soporte: 2 por cada lado, 4 en total. El 1 y el 7 no influyen."
+        },
+        {
+          "say": "Un dato nuevo se clasifica según el lado: un 3 cae a la izquierda del 4 y es de A."
+        }
+      ]
+    }
   ]
 }

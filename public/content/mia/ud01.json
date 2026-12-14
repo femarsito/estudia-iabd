@@ -1778,5 +1778,363 @@
       "source": "MIA UD1, apartado 1.1.4",
       "difficulty": 2
     }
+  ],
+  "explain": [
+    {
+      "term": "Anchura (BFS)",
+      "what": "Visita primero todos los nodos de un nivel y luego los del siguiente. Los pendientes esperan en una **cola FIFO**: el primero que entra es el primero que sale.",
+      "example": "arbol = {\"A\": [\"B\", \"C\"], \"B\": [\"D\", \"E\"], \"C\": [\"F\"]}\ncola = [\"A\"]\nwhile cola:\n    n = cola.pop(0)\n    print(n)\n    cola += arbol.get(n, [])",
+      "steps": [
+        {
+          "say": "Árbol del ejemplo: A tiene hijos B y C; B tiene D y E; C tiene F. Cola de abiertos (sale por la izquierda): solo A.",
+          "boxes": [
+            "A"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Sale A, se visita y entran sus hijos B y C al final de la cola.",
+          "boxes": [
+            "B",
+            "C"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Sale B (visitados: A, B). Entran D y E detrás de C.",
+          "boxes": [
+            "C",
+            "D",
+            "E"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Sale C (visitados: A, B, C). Entra F al final.",
+          "boxes": [
+            "D",
+            "E",
+            "F"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Salen D, E y F, que no tienen hijos. Orden de visita: A, B, C, D, E, F: primero los hermanos, luego los hijos."
+        }
+      ]
+    },
+    {
+      "term": "Profundidad (DFS)",
+      "what": "Se baja por una rama hasta el final antes de probar la siguiente. Los pendientes van en una **pila LIFO**: sale el último que entró.",
+      "example": "arbol = {\"A\": [\"B\", \"C\"], \"B\": [\"D\", \"E\"], \"C\": [\"F\"]}\npila = [\"A\"]\nwhile pila:\n    n = pila.pop()\n    print(n)\n    pila += reversed(arbol.get(n, []))",
+      "steps": [
+        {
+          "say": "Árbol del ejemplo: A tiene hijos B y C; B tiene D y E; C tiene F. Pila de abiertos (la cima es la caja de la derecha): solo A.",
+          "boxes": [
+            "A"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Sale A. Se meten sus hijos de modo que B quede arriba: primero C, luego B.",
+          "boxes": [
+            "C",
+            "B"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Sale B (visitados: A, B). Entran E y luego D, así que D queda arriba.",
+          "boxes": [
+            "C",
+            "E",
+            "D"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Sale D, que no tiene hijos. Luego sale E, tampoco tiene.",
+          "boxes": [
+            "C"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Sale C y entra su hijo F, que sale justo después. Orden de visita: A, B, D, E, C, F: los hijos antes que los hermanos."
+        }
+      ]
+    },
+    {
+      "term": "f(n) = g(n) + h(n)",
+      "what": "A* suma lo que ya has gastado (**g**) y lo que estimas que falta (**h**), y expande siempre el nodo con la **f** más baja.",
+      "example": "import heapq\nvec = {\"S\": [(\"A\", 1), (\"B\", 4)], \"A\": [(\"G\", 6)], \"B\": [(\"G\", 2)], \"G\": []}\nh = {\"S\": 5, \"A\": 4, \"B\": 2, \"G\": 0}\nab = [(h[\"S\"], 0, \"S\")]\nwhile ab:\n    f, g, n = heapq.heappop(ab)\n    print(n, g, f)\n    if n == \"G\": break\n    for m, c in vec[n]: heapq.heappush(ab, (g + c + h[m], g + c, m))",
+      "steps": [
+        {
+          "say": "Mapa: S→A cuesta 1, S→B cuesta 4, A→G cuesta 6, B→G cuesta 2. Estimaciones h: S=5, A=4, B=2, G=0. Todas son menores o iguales que la distancia real, así que son admisibles."
+        },
+        {
+          "say": "Se expande S. A: g=1, h=4, f=5. B: g=4, h=2, f=6. Abiertos ordenados por f.",
+          "boxes": [
+            "A f=5",
+            "B f=6"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Se expande A, el de menor f. Aparece G por A: g=7, h=0, f=7.",
+          "boxes": [
+            "B f=6",
+            "G f=7"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Se expande B (f=6). G por B: g=6, h=0, f=6, mejor que el anterior.",
+          "boxes": [
+            "G f=6",
+            "G f=7"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Sale G con f=6. Camino S→B→G con coste 6, el óptimo. Por A parecía mejor al principio (f=5), pero acababa costando 7."
+        }
+      ]
+    },
+    {
+      "term": "función de aptitud (fitness)",
+      "what": "Da una nota a cada solución para saber cuáles se parecen más a lo que buscas y elegirlas como progenitores.",
+      "steps": [
+        {
+          "say": "Soluciones codificadas en binario. Aptitud inventada para el ejemplo: cuántos unos tiene cada una.",
+          "boxes": [
+            "1011",
+            "0100",
+            "1110",
+            "0001"
+          ]
+        },
+        {
+          "say": "Se mide la aptitud de cada individuo: 3, 1, 3 y 1.",
+          "boxes": [
+            "1011: 3",
+            "0100: 1",
+            "1110: 3",
+            "0001: 1"
+          ]
+        },
+        {
+          "say": "Se seleccionan como progenitores los de mayor aptitud, el primero y el tercero.",
+          "boxes": [
+            "1011: 3",
+            "0100: 1",
+            "1110: 3",
+            "0001: 1"
+          ],
+          "mark": [
+            0,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "cruce",
+      "what": "Mezcla los genes de dos progenitores para crear descendientes. Después, la mutación cambia algún gen al azar.",
+      "steps": [
+        {
+          "say": "Dos progenitores en binario.",
+          "boxes": [
+            "1100",
+            "0011"
+          ]
+        },
+        {
+          "say": "Se cortan por la mitad y se intercambian las partes finales.",
+          "boxes": [
+            "11|00",
+            "00|11"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Descendientes: la primera mitad de uno con la segunda del otro.",
+          "boxes": [
+            "1111",
+            "0000"
+          ]
+        },
+        {
+          "say": "Mutación: en un descendiente cambia un bit al azar y 1111 pasa a 1011.",
+          "boxes": [
+            "1011",
+            "0000"
+          ],
+          "mark": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "term": "80 % para entrenar y 20 % para probar",
+      "what": "Los datos se reparten en dos grupos. El modelo aprende con el grupo grande y se evalúa con datos que no ha visto.",
+      "example": "datos = list(range(1, 11))\nn = int(len(datos) * 0.8)\nprint(datos[:n])\nprint(datos[n:])",
+      "steps": [
+        {
+          "say": "Diez datos numerados del 1 al 10.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "say": "El 80 % son 8 datos: del 1 al 8 para entrenar.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "say": "El 20 % restante, el 9 y el 10, son la prueba: el modelo no los ha visto al aprender.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "term": "regresión lineal",
+      "what": "Busca la recta y = c + mx que mejor se ajusta a los puntos. Los **mínimos cuadrados** eligen la recta que hace más pequeña la suma de los errores al cuadrado.",
+      "example": "xs = [1, 2, 3, 4]\nys = [2, 3, 3, 4]\nmx, my = sum(xs) / 4, sum(ys) / 4\nm = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)\nc = my - m * mx\nprint(m, c, c + m * 5)",
+      "steps": [
+        {
+          "say": "Cuatro puntos (x, y): (1,2), (2,3), (3,3), (4,4).",
+          "boxes": [
+            "(1,2)",
+            "(2,3)",
+            "(3,3)",
+            "(4,4)"
+          ]
+        },
+        {
+          "say": "Medias: x=2,5 e y=3. Pendiente por mínimos cuadrados: m=0,6.",
+          "boxes": [
+            "x medio 2,5",
+            "y medio 3",
+            "m = 0,6"
+          ]
+        },
+        {
+          "say": "c = 3 − 0,6·2,5 = 1,5. La recta es y = 1,5 + 0,6x.",
+          "boxes": [
+            "y = 1,5 + 0,6x"
+          ]
+        },
+        {
+          "say": "Para predecir x=5: y = 1,5 + 0,6·5 = 4,5."
+        }
+      ]
+    },
+    {
+      "term": "recompensa",
+      "what": "En el aprendizaje por refuerzo el robot prueba acciones y recibe un premio o un castigo según el resultado. Con el tiempo se queda con lo que da premio.",
+      "steps": [
+        {
+          "say": "Robot ante una puerta. Acciones que puede probar:",
+          "boxes": [
+            "empujar",
+            "girar pomo y empujar"
+          ]
+        },
+        {
+          "say": "Intento 1: empuja y la puerta no se abre. Recibe una penalización.",
+          "boxes": [
+            "empujar",
+            "girar pomo y empujar"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Intento 2: gira el pomo y empuja. La puerta se abre y recibe una recompensa.",
+          "boxes": [
+            "empujar",
+            "girar pomo y empujar"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Tras muchos intentos, repite la secuencia que le dio recompensa y evita la penalizada."
+        }
+      ]
+    }
   ]
 }

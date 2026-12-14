@@ -1300,5 +1300,201 @@
       "source": "SAA UD3, apartado 1",
       "difficulty": 1
     }
+  ],
+  "explain": [
+    {
+      "term": "k-means (k-medias)",
+      "what": "Reparte los datos en k grupos repitiendo dos movimientos: asignar cada dato al centroide más cercano y mover cada centroide a la media de su grupo. Para cuando los centroides ya no se mueven.",
+      "example": "datos = [1, 2, 4, 9, 10, 12]\ncentroides = [1, 4]\nfor _ in range(5):\n    grupos = [0 if abs(x - centroides[0]) <= abs(x - centroides[1]) else 1 for x in datos]\n    nuevos = [sum(x for x, g in zip(datos, grupos) if g == k) / grupos.count(k) for k in (0, 1)]\n    print(grupos, nuevos)\n    if nuevos == centroides:\n        break\n    centroides = nuevos",
+      "steps": [
+        {
+          "say": "Seis datos y k = 2. Centroides iniciales: 1 y 4.",
+          "boxes": [
+            "1",
+            "2",
+            "4",
+            "9",
+            "10",
+            "12"
+          ]
+        },
+        {
+          "say": "Asignar: el 1 y el 2 están más cerca del centroide que vale 1; el 4, 9, 10 y 12, del que vale 4.",
+          "boxes": [
+            "1",
+            "2",
+            "4",
+            "9",
+            "10",
+            "12"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Actualizar: el primer centroide pasa a 1,5 (media de 1 y 2) y el segundo, a 8,75 (media de 4, 9, 10 y 12)."
+        },
+        {
+          "say": "Vuelta 2, asignar: el 4 está a 2,5 de 1,5 y a 4,75 de 8,75, así que cambia de grupo.",
+          "boxes": [
+            "1",
+            "2",
+            "4",
+            "9",
+            "10",
+            "12"
+          ],
+          "mark": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Actualizar: los centroides pasan a 2,33 (1, 2, 4) y 10,33 (9, 10, 12)."
+        },
+        {
+          "say": "Vuelta 3: las asignaciones no cambian y los centroides tampoco. Fin: grupos [1, 2, 4] y [9, 10, 12].",
+          "boxes": [
+            "1",
+            "2",
+            "4",
+            "9",
+            "10",
+            "12"
+          ],
+          "mark": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "term": "centroide",
+      "what": "Un punto que resume a un grupo: sale de hacer la media de cada coordenada de los puntos.",
+      "example": "import numpy as np\npuntos = np.array([[1, 2], [3, 4], [5, 0]])\nprint(puntos.mean(axis=0))",
+      "steps": [
+        {
+          "say": "Tres puntos con dos coordenadas: (1, 2), (3, 4) y (5, 0).",
+          "boxes": [
+            "(1, 2)",
+            "(3, 4)",
+            "(5, 0)"
+          ]
+        },
+        {
+          "say": "Primera coordenada: (1 + 3 + 5) / 3 = 3."
+        },
+        {
+          "say": "Segunda coordenada: (2 + 4 + 0) / 3 = 2."
+        },
+        {
+          "say": "El centroide es el punto (3, 2). No tiene por qué coincidir con ninguno de los puntos."
+        }
+      ]
+    },
+    {
+      "term": "B-C = 1",
+      "what": "En los jerárquicos se unen primero los dos elementos más cercanos. Aquí, B y C, que están a 1 de distancia.",
+      "example": "compras = {'A': 2, 'B': 4, 'C': 5, 'D': 8, 'E': 10}\nprint(abs(compras['B'] - compras['C']))\nprint((compras['B'] + compras['C']) / 2)",
+      "steps": [
+        {
+          "say": "Cinco valores en una recta: A 2, B 4, C 5, D 8, E 10. Al principio cada uno es su grupo.",
+          "boxes": [
+            "A 2",
+            "B 4",
+            "C 5",
+            "D 8",
+            "E 10"
+          ]
+        },
+        {
+          "say": "La distancia menor es entre B y C: |4 − 5| = 1. Se unen en un grupo.",
+          "boxes": [
+            "A 2",
+            "B 4",
+            "C 5",
+            "D 8",
+            "E 10"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Con promedio, el grupo [B-C] vale (4 + 5) / 2 = 4,5.",
+          "boxes": [
+            "A 2",
+            "[B-C] 4,5",
+            "D 8",
+            "E 10"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Su distancia a D es |4,5 − 8| = 3,5. Con los grupos nuevos, se repite: se busca otra vez el par más cercano.",
+          "boxes": [
+            "A 2",
+            "[B-C] 4,5",
+            "D 8",
+            "E 10"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "Single linkage",
+      "what": "Cuando los grupos tienen varios elementos, hay que decidir cómo medir la distancia entre ellos. Single linkage coge la mínima, la de los dos puntos más cercanos. Complete, la máxima; average, el promedio.",
+      "example": "from itertools import product\ng1 = [2, 4]\ng2 = [8, 10]\nd = [abs(a - b) for a, b in product(g1, g2)]\nprint(min(d), max(d), sum(d) / len(d))",
+      "steps": [
+        {
+          "say": "Dos grupos: {2, 4} y {8, 10}. Se calculan las cuatro distancias entre un elemento de cada uno: 6, 8, 4 y 6.",
+          "boxes": [
+            "6",
+            "8",
+            "4",
+            "6"
+          ]
+        },
+        {
+          "say": "Single linkage: la mínima, 4 (de 4 a 8).",
+          "boxes": [
+            "6",
+            "8",
+            "4",
+            "6"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Complete linkage: la máxima, 8 (de 2 a 10).",
+          "boxes": [
+            "6",
+            "8",
+            "4",
+            "6"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Average linkage: el promedio, (6 + 8 + 4 + 6) / 4 = 6."
+        }
+      ]
+    }
   ]
 }
