@@ -1846,5 +1846,611 @@
       "source": "PIA UD4, apartado 3.1.1",
       "difficulty": 2
     }
+  ],
+  "explain": [
+    {
+      "term": "normalizar",
+      "what": "Poner las variables en una escala parecida para que una con valores grandes no pese más que otra con valores pequeños. La normalización (`MinMaxScaler`) las deja entre 0 y 1; la estandarización (`StandardScaler`), con media 0 y desviación 1.",
+      "example": "valores = [10, 20, 40]\nminimo = min(valores)\nmaximo = max(valores)\nprint([(v - minimo) / (maximo - minimo) for v in valores])",
+      "steps": [
+        {
+          "say": "Tres valores de una misma variable.",
+          "boxes": [
+            "10",
+            "20",
+            "40"
+          ]
+        },
+        {
+          "say": "Con el mínimo (10) y el máximo (40), a cada valor se le resta el mínimo y se divide entre 30, que es el rango.",
+          "boxes": [
+            "10",
+            "20",
+            "40"
+          ],
+          "mark": [
+            0,
+            2
+          ]
+        },
+        {
+          "say": "El 10 pasa a 0, el 20 pasa a 10/30 = 0.33 y el 40 pasa a 1.",
+          "boxes": [
+            "0",
+            "0.33",
+            "1"
+          ]
+        },
+        {
+          "say": "Con la estandarización (`StandardScaler`) se resta la media (23.33) y se divide entre la desviación (12.47): salen aproximadamente -1.07, -0.27 y 1.34.",
+          "boxes": [
+            "-1.07",
+            "-0.27",
+            "1.34"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "strategy='mean'",
+      "what": "`SimpleImputer` rellena cada hueco con un valor sacado de los datos que sí hay en esa columna. Con `strategy='mean'` es la media; con `'median'`, la mediana; con `'most_frequent'`, la moda.",
+      "example": "import statistics\ncolumna = [2, None, 3, 3, 12]\nconocidos = [x for x in columna if x is not None]\nprint(sum(conocidos) / len(conocidos))\nprint(statistics.median(conocidos))\nprint(statistics.mode(conocidos))",
+      "steps": [
+        {
+          "say": "Una columna de cinco valores con un hueco (NaN) en la posición 1.",
+          "boxes": [
+            "2",
+            "NaN",
+            "3",
+            "3",
+            "12"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Solo cuentan los cuatro que existen: 2, 3, 3 y 12.",
+          "boxes": [
+            "2",
+            "NaN",
+            "3",
+            "3",
+            "12"
+          ],
+          "mark": [
+            0,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "say": "`mean`: (2 + 3 + 3 + 12) / 4 = 5. El hueco pasa a 5.",
+          "boxes": [
+            "2",
+            "5",
+            "3",
+            "3",
+            "12"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "`median`: ordenados son 2, 3, 3, 12 y la mediana es 3. El hueco pasa a 3.",
+          "boxes": [
+            "2",
+            "3",
+            "3",
+            "3",
+            "12"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "`most_frequent`: el valor que más se repite es el 3. También queda 3. Con un 12 muy alto, la media se dispara y las otras dos no."
+        }
+      ]
+    },
+    {
+      "term": "cv=5",
+      "what": "Divide los datos en 5 bloques y entrena 5 veces. En cada vuelta, un bloque distinto hace de test y los otros cuatro de entrenamiento. La puntuación final es el promedio de las cinco.",
+      "example": "bloques = [\"A\", \"B\", \"C\", \"D\", \"E\"]\nfor i in range(5):\n    test = bloques[i]\n    entreno = bloques.copy()\n    entreno.remove(test)\n    print(\"ronda\", i + 1, \"test:\", test, \"entreno:\", entreno)",
+      "steps": [
+        {
+          "say": "Los datos se reparten en cinco bloques iguales.",
+          "boxes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "say": "Ronda 1: el bloque A es el test; B, C, D y E, el entrenamiento.",
+          "boxes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Ronda 2: ahora el test es B, y entrenan A, C, D y E.",
+          "boxes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Ronda 3: el test es C. Y así hasta la ronda 5, con E de test.",
+          "boxes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Cada dato se usa una vez como test y cuatro como entrenamiento. Salen cinco puntuaciones y se promedian; por ejemplo, 0.90, 0.85, 0.95, 0.80 y 0.90 dan 0.88."
+        }
+      ]
+    },
+    {
+      "term": "todas las combinaciones",
+      "what": "`GridSearchCV` hace una cuadrícula con los valores que le das de cada hiperparámetro y prueba cada casilla. Cada combinación se evalúa con validación cruzada.",
+      "example": "profundidades = [2, 4, 6]\narboles = [10, 50, 100]\nn = 0\nfor p in profundidades:\n    for a in arboles:\n        n += 1\n        print(n, p, a)",
+      "steps": [
+        {
+          "say": "Dos hiperparámetros con tres valores cada uno: profundidad 2, 4 o 6, y 10, 50 o 100 árboles."
+        },
+        {
+          "say": "Con la profundidad 2 se prueban los tres números de árboles.",
+          "boxes": [
+            "2/10",
+            "2/50",
+            "2/100"
+          ],
+          "mark": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Después la profundidad 4 con los tres.",
+          "boxes": [
+            "2/10",
+            "2/50",
+            "2/100",
+            "4/10",
+            "4/50",
+            "4/100"
+          ],
+          "mark": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "say": "Y la 6. Son 3 x 3 = 9 combinaciones.",
+          "boxes": [
+            "2/10",
+            "2/50",
+            "2/100",
+            "4/10",
+            "4/50",
+            "4/100",
+            "6/10",
+            "6/50",
+            "6/100"
+          ],
+          "mark": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "say": "Si cada una se evalúa con `cv=5`, son 9 x 5 = 45 entrenamientos. Por eso crece tanto si añades valores o hiperparámetros."
+        }
+      ]
+    },
+    {
+      "term": "Precision",
+      "what": "De todo lo que el modelo dijo que era de una clase, qué parte lo era de verdad: aciertos divididos entre los avisos que dio.",
+      "example": "real = \"RRRRNNNNNN\"\npred = \"RRNNRNNNNN\"\naciertos = 0\navisos = 0\nfor r, p in zip(real, pred):\n    if p == \"R\":\n        avisos += 1\n        if r == \"R\":\n            aciertos += 1\nprint(aciertos / avisos)",
+      "steps": [
+        {
+          "say": "10 envíos. Cada cajita lleva primero lo real y después lo que predijo el modelo (R = retraso, N = a tiempo): `R/N` es un retraso real que el modelo dio por a tiempo.",
+          "boxes": [
+            "R/R",
+            "R/R",
+            "R/N",
+            "R/N",
+            "N/R",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N"
+          ]
+        },
+        {
+          "say": "El modelo avisó de retraso en tres envíos: los de las posiciones 0, 1 y 4.",
+          "boxes": [
+            "R/R",
+            "R/R",
+            "R/N",
+            "R/N",
+            "N/R",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N"
+          ],
+          "mark": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "say": "En dos de ellos (0 y 1) de verdad hubo retraso. El de la posición 4 fue una falsa alarma.",
+          "boxes": [
+            "R/R",
+            "R/R",
+            "R/N",
+            "R/N",
+            "N/R",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Precision = 2 / 3 = 0.67: cuando dice «retraso», acierta dos de cada tres veces."
+        }
+      ]
+    },
+    {
+      "term": "Recall",
+      "what": "De todo lo que de verdad era de una clase, qué parte detectó el modelo: aciertos divididos entre los casos reales.",
+      "example": "real = \"RRRRNNNNNN\"\npred = \"RRNNRNNNNN\"\naciertos = 0\nreales = 0\nfor r, p in zip(real, pred):\n    if r == \"R\":\n        reales += 1\n        if p == \"R\":\n            aciertos += 1\nprint(aciertos / reales)",
+      "steps": [
+        {
+          "say": "Los mismos 10 envíos, con lo real y lo predicho en ese orden (R = retraso, N = a tiempo).",
+          "boxes": [
+            "R/R",
+            "R/R",
+            "R/N",
+            "R/N",
+            "N/R",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N"
+          ]
+        },
+        {
+          "say": "Hubo cuatro retrasos de verdad: las posiciones 0, 1, 2 y 3.",
+          "boxes": [
+            "R/R",
+            "R/R",
+            "R/N",
+            "R/N",
+            "N/R",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N"
+          ],
+          "mark": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "El modelo solo detectó dos (0 y 1). Los de las posiciones 2 y 3 se le escaparon.",
+          "boxes": [
+            "R/R",
+            "R/R",
+            "R/N",
+            "R/N",
+            "N/R",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Recall = 2 / 4 = 0.5: pilló la mitad de los retrasos reales."
+        }
+      ]
+    },
+    {
+      "term": "Accuracy",
+      "what": "Es el porcentaje de aciertos sobre el total. Engaña cuando una clase es mucho más rara que la otra, porque un modelo que no hace nada puede sacar una nota alta.",
+      "example": "real = \"NNNNNNNNNR\"\npred = \"NNNNNNNNNN\"\naciertos = sum(r == p for r, p in zip(real, pred))\nprint(aciertos / len(real))",
+      "steps": [
+        {
+          "say": "10 envíos: nueve a tiempo (N) y uno con retraso (R), el último.",
+          "boxes": [
+            "N",
+            "N",
+            "N",
+            "N",
+            "N",
+            "N",
+            "N",
+            "N",
+            "N",
+            "R"
+          ],
+          "mark": [
+            9
+          ]
+        },
+        {
+          "say": "Un modelo perezoso responde siempre «a tiempo».",
+          "boxes": [
+            "N",
+            "N",
+            "N",
+            "N",
+            "N",
+            "N",
+            "N",
+            "N",
+            "N",
+            "N"
+          ]
+        },
+        {
+          "say": "Comparamos cada envío (real/predicho): acierta los nueve a tiempo y falla el único retraso. Accuracy = 9 / 10 = 0.9.",
+          "boxes": [
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "N/N",
+            "R/N"
+          ],
+          "mark": [
+            9
+          ]
+        },
+        {
+          "say": "Parece buen resultado y no detecta ningún retraso: su recall es 0. Por eso hay que mirar también precision y recall."
+        }
+      ]
+    },
+    {
+      "term": "StandardScaler",
+      "what": "Estandariza cada variable: resta la media y divide entre la desviación. Queda con media 0 y desviación 1, así que los valores dicen a cuántas desviaciones están de la media.",
+      "example": "valores = [2, 4, 6]\nmedia = sum(valores) / len(valores)\ndesv = (sum((v - media) ** 2 for v in valores) / len(valores)) ** 0.5\nprint(media, round(desv, 2))\nprint([round((v - media) / desv, 2) for v in valores])",
+      "steps": [
+        {
+          "say": "Tres valores de una variable.",
+          "boxes": [
+            "2",
+            "4",
+            "6"
+          ]
+        },
+        {
+          "say": "La media es 4 y la desviación, 1.63.",
+          "boxes": [
+            "2",
+            "4",
+            "6"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "A cada valor se le resta la media: -2, 0 y 2.",
+          "boxes": [
+            "-2",
+            "0",
+            "2"
+          ]
+        },
+        {
+          "say": "Y se divide entre 1.63: salen -1.22, 0 y 1.22. El del medio, que era la media, queda en 0.",
+          "boxes": [
+            "-1.22",
+            "0",
+            "1.22"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "train_test_split",
+      "what": "Reparte las filas al azar en un grupo para entrenar y otro para probar. El modelo no ve el de prueba hasta el final, y por eso su nota dice si generaliza.",
+      "example": "from sklearn.model_selection import train_test_split\nX = list(range(10))\ny = [0, 1] * 5\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)\nprint(len(X_train), len(X_test))",
+      "steps": [
+        {
+          "say": "Diez filas, cada una con su etiqueta. `test_size=0.2` reserva el 20 %: 2 de 10.",
+          "boxes": [
+            "f0",
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+            "f6",
+            "f7",
+            "f8",
+            "f9"
+          ]
+        },
+        {
+          "say": "`train_test_split` baraja las filas y aparta dos. Aquí, por ejemplo, f2 y f7; cuáles toquen depende de `random_state`.",
+          "boxes": [
+            "f0",
+            "f1",
+            "f2",
+            "f3",
+            "f4",
+            "f5",
+            "f6",
+            "f7",
+            "f8",
+            "f9"
+          ],
+          "mark": [
+            2,
+            7
+          ]
+        },
+        {
+          "say": "Las ocho restantes son el entrenamiento: `X_train` e `y_train`. Las dos apartadas son `X_test` e `y_test`. `print` muestra `8 2`."
+        },
+        {
+          "say": "Con el mismo `random_state`, el reparto sale igual cada vez."
+        }
+      ]
+    },
+    {
+      "term": "confusion_matrix()",
+      "what": "Una tabla que cuenta, para cada clase real, qué predijo el modelo. Las filas son lo real, las columnas lo predicho, y la diagonal son los aciertos.",
+      "example": "real = \"RRRRNNNNNN\"\npred = \"RRNNRNNNNN\"\nfor r in \"NR\":\n    print([sum(1 for a, b in zip(real, pred) if a == r and b == p) for p in \"NR\"])",
+      "steps": [
+        {
+          "say": "Los mismos 10 envíos de antes: 4 retrasos reales (R) y 6 a tiempo (N). Se ordenan las clases N y R."
+        },
+        {
+          "say": "Fila N (real a tiempo): 5 los dio por a tiempo y 1 por retraso (falsa alarma). Sale `[5, 1]`.",
+          "boxes": [
+            "5",
+            "1",
+            "2",
+            "2"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Fila R (real retraso): 2 los dio por a tiempo (se le escaparon) y 2 por retraso. Sale `[2, 2]`.",
+          "boxes": [
+            "5",
+            "1",
+            "2",
+            "2"
+          ],
+          "mark": [
+            2,
+            3
+          ]
+        },
+        {
+          "say": "La diagonal (5 y 2) son los aciertos: 7 de 10. El resto son los errores.",
+          "boxes": [
+            "5",
+            "1",
+            "2",
+            "2"
+          ],
+          "mark": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "term": "KMeans",
+      "what": "Agrupa puntos sin etiquetas. Pones k centros, cada punto se asigna al centro más cercano, cada centro pasa al medio de los suyos, y se repite hasta que nada cambia.",
+      "example": "from sklearn.cluster import KMeans\nX = [[1], [2], [10], [11]]\netiquetas = KMeans(n_clusters=2, n_init=10, random_state=0).fit_predict(X)\nprint(etiquetas)",
+      "steps": [
+        {
+          "say": "Cuatro puntos en una recta y k = 2.",
+          "boxes": [
+            "1",
+            "2",
+            "10",
+            "11"
+          ]
+        },
+        {
+          "say": "Se colocan dos centros al azar. Digamos en 1 y en 10.",
+          "boxes": [
+            "1",
+            "2",
+            "10",
+            "11"
+          ],
+          "mark": [
+            0,
+            2
+          ]
+        },
+        {
+          "say": "Cada punto va con el centro más cercano: 1 y 2 con el primero, 10 y 11 con el segundo.",
+          "boxes": [
+            "1",
+            "2",
+            "10",
+            "11"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Cada centro se mueve a la media de los suyos: 1.5 y 10.5. Si se repite la asignación no cambia nada, así que termina."
+        },
+        {
+          "say": "`fit_predict` da un grupo por punto: `[0 0 1 1]` o `[1 1 0 0]`. Qué número recibe cada grupo es arbitrario."
+        }
+      ]
+    }
   ]
 }

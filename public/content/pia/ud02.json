@@ -2439,5 +2439,344 @@
       "source": "PIA UD02, apartado 1.6",
       "difficulty": 2
     }
+  ],
+  "explain": [
+    {
+      "term": "rep(c(1, 2, 3), each = 3)",
+      "what": "`rep()` repite elementos. Con `times` repite el vector entero; con `each` repite cada elemento seguido, uno por uno.",
+      "example": "rep(c(1, 2, 3), times = 3)\nrep(c(1, 2, 3), each = 3)",
+      "steps": [
+        {
+          "say": "El vector de partida tiene tres elementos.",
+          "boxes": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "say": "`times = 3`: repite el vector entero tres veces. Sale `1 2 3 1 2 3 1 2 3`.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "1",
+            "2",
+            "3",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "say": "`each = 3`: repite cada elemento tres veces antes de pasar al siguiente. Sale `1 1 1 2 2 2 3 3 3`.",
+          "boxes": [
+            "1",
+            "1",
+            "1",
+            "2",
+            "2",
+            "2",
+            "3",
+            "3",
+            "3"
+          ],
+          "mark": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "c(5, TRUE, \"Aprobado\", 6.2)",
+      "what": "Un vector solo guarda un tipo. Si mezclas tipos, R los pasa todos al más general: lógico, luego número, luego cadena.",
+      "example": "x <- c(5, TRUE, \"Aprobado\", 6.2)\nprint(x)\ny <- c(5, 7.9, 0, TRUE)\nprint(y)",
+      "steps": [
+        {
+          "say": "Entran cuatro valores de tres tipos: número, lógico, cadena y número.",
+          "boxes": [
+            "5",
+            "TRUE",
+            "\"Aprobado\"",
+            "6.2"
+          ]
+        },
+        {
+          "say": "Hay una cadena, así que todo se convierte en texto. `print(x)` da `\"5\" \"TRUE\" \"Aprobado\" \"6.2\"`.",
+          "boxes": [
+            "\"5\"",
+            "\"TRUE\"",
+            "\"Aprobado\"",
+            "\"6.2\""
+          ]
+        },
+        {
+          "say": "Sin la cadena, `c(5, 7.9, 0, TRUE)` pasa todo a número: TRUE vale 1. `print(y)` da `5.0 7.9 0.0 1.0`.",
+          "boxes": [
+            "5.0",
+            "7.9",
+            "0.0",
+            "1.0"
+          ],
+          "mark": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "term": "array(c(23, 56, 45, 23, 23, 53, 63, 67), dim = c(2, 4))",
+      "what": "Crea un array de 2 filas y 4 columnas. Los ocho valores se reparten **por columnas**, de dos en dos. Los apuntes dicen «por filas», pero es una errata que confirmó el profesor.",
+      "example": "a <- array(c(23, 56, 45, 23, 23, 53, 63, 67), dim = c(2, 4))\nprint(a)",
+      "steps": [
+        {
+          "say": "Los ocho valores, tal cual los das.",
+          "boxes": [
+            "23",
+            "56",
+            "45",
+            "23",
+            "23",
+            "53",
+            "63",
+            "67"
+          ]
+        },
+        {
+          "say": "Columna 1: los dos primeros, 23 y 56.",
+          "boxes": [
+            "23",
+            "56",
+            "45",
+            "23",
+            "23",
+            "53",
+            "63",
+            "67"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Columna 2: los dos siguientes, 45 y 23.",
+          "boxes": [
+            "23",
+            "56",
+            "45",
+            "23",
+            "23",
+            "53",
+            "63",
+            "67"
+          ],
+          "mark": [
+            2,
+            3
+          ]
+        },
+        {
+          "say": "Columnas 3 y 4: 23 y 53, y 63 y 67.",
+          "boxes": [
+            "23",
+            "56",
+            "45",
+            "23",
+            "23",
+            "53",
+            "63",
+            "67"
+          ],
+          "mark": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "say": "Resultado: la fila 1 es `23 45 23 63` y la fila 2 es `56 23 53 67`."
+        }
+      ]
+    },
+    {
+      "term": "order(v1)",
+      "what": "`order()` no devuelve los valores ordenados, sino **en qué posición está** cada uno, de menor a mayor. R cuenta las posiciones desde 1.",
+      "example": "v1 <- c(20, 30, 10, 40)\norder(v1)\nsort(v1)\nv1[order(v1)]",
+      "steps": [
+        {
+          "say": "`v1` vale `20 30 10 40`, con los valores en las posiciones 1, 2, 3 y 4."
+        },
+        {
+          "say": "El más pequeño es 10 y está en la posición 3. Es el primero de `order`."
+        },
+        {
+          "say": "Después va 20 (posición 1), luego 30 (posición 2) y por último 40 (posición 4)."
+        },
+        {
+          "say": "`order(v1)` da `3 1 2 4`. `sort(v1)` da los valores, `10 20 30 40`."
+        },
+        {
+          "say": "`v1[order(v1)]` usa esas posiciones para sacar los valores ordenados sin mover `v1`: `10 20 30 40`."
+        }
+      ]
+    },
+    {
+      "term": "which(is.na(numeros))",
+      "what": "`is.na()` marca con TRUE cada NA y `which()` te dice en qué posiciones está cada TRUE.",
+      "example": "numeros <- c(4, 3, NA, 21, NA, 4, 3, 6, NA, 8)\nis.na(numeros)\nwhich(is.na(numeros))",
+      "steps": [
+        {
+          "say": "`numeros` tiene diez elementos y los NA están en las posiciones 3, 5 y 9."
+        },
+        {
+          "say": "`is.na(numeros)` da un TRUE o FALSE por elemento: `FALSE FALSE TRUE FALSE TRUE FALSE FALSE FALSE TRUE FALSE`."
+        },
+        {
+          "say": "`which()` se queda solo con las posiciones de los TRUE: `3 5 9`. R cuenta desde 1."
+        }
+      ]
+    },
+    {
+      "term": "numeros[posNA] <- mean(numeros, na.rm = TRUE)",
+      "what": "Cambia cada NA por la media de los valores que sí existen. Con `na.rm = TRUE`, `mean()` se salta los NA; sin eso, la media sería NA.",
+      "example": "numeros <- c(4, 3, NA, 21, NA, 4, 3, 6, NA, 8)\nposNA <- which(is.na(numeros))\nmean(numeros, na.rm = TRUE)\nnumeros[posNA] <- mean(numeros, na.rm = TRUE)\nnumeros",
+      "steps": [
+        {
+          "say": "`posNA` guarda las posiciones de los NA: `3 5 9`."
+        },
+        {
+          "say": "`mean(numeros, na.rm = TRUE)` ignora los tres NA y promedia los otros siete: 4 + 3 + 21 + 4 + 3 + 6 + 8 = 49, y 49 / 7 = 7."
+        },
+        {
+          "say": "`numeros[posNA] <- 7` escribe ese 7 en las posiciones 3, 5 y 9."
+        },
+        {
+          "say": "Queda `4 3 7 21 7 4 3 6 7 8`."
+        }
+      ]
+    },
+    {
+      "term": "%*%",
+      "what": "Multiplicación de matrices. Cada elemento del resultado es una fila de la primera multiplicada, casilla a casilla y sumando, por una columna de la segunda. Por eso la primera necesita tantas columnas como filas tiene la segunda.",
+      "example": "A <- matrix(1:8, nrow = 2, byrow = TRUE)\nB <- matrix(c(1, 0, 1, 0, 0, 1, 0, 1), nrow = 4)\nA %*% B",
+      "steps": [
+        {
+          "say": "`A` es 2x4: sus filas son `1 2 3 4` y `5 6 7 8`. `B` es 4x2: sus columnas son `1 0 1 0` y `0 1 0 1`. El resultado será 2x2."
+        },
+        {
+          "say": "Fila 1 de A por columna 1 de B: 1·1 + 2·0 + 3·1 + 4·0 = 4."
+        },
+        {
+          "say": "Fila 1 de A por columna 2 de B: 1·0 + 2·1 + 3·0 + 4·1 = 6."
+        },
+        {
+          "say": "Fila 2 de A por columna 1: 5 + 7 = 12. Por columna 2: 6 + 8 = 14."
+        },
+        {
+          "say": "Sale la matriz con filas `4 6` y `12 14`."
+        }
+      ]
+    },
+    {
+      "term": "solve(A, b)",
+      "what": "Resuelve el sistema de ecuaciones Ax = b: A lleva los coeficientes y b los términos de la derecha.",
+      "example": "A <- matrix(c(2, 1, 3, -1), nrow = 2, byrow = TRUE)\nb <- c(8, -1)\nsolve(A, b)",
+      "steps": [
+        {
+          "say": "`A` rellena por filas: la primera fila `2 1` y la segunda `3 -1`. El sistema es 2x + y = 8 y 3x − y = −1."
+        },
+        {
+          "say": "Sumando las dos ecuaciones desaparece la y: 5x = 7, así que x = 1.4."
+        },
+        {
+          "say": "En la primera, y = 8 − 2 · 1.4 = 5.2."
+        },
+        {
+          "say": "Comprobación con la segunda: 3 · 1.4 − 5.2 = −1. `solve(A, b)` da `1.4 5.2`."
+        }
+      ]
+    },
+    {
+      "term": "socios[order(socios$Edad), ]",
+      "what": "`order(socios$Edad)` da el orden en que hay que leer las filas; con la coma final se piden todas las columnas. Las filas conservan su número original.",
+      "example": "nombres <- c(\"Ana\", \"Luis\", \"Marta\", \"Juan\")\nedades <- c(23, 34, 28, 45)\nsocios <- data.frame(Nombre = nombres, Edad = edades)\nsocios[order(socios$Edad), ]",
+      "steps": [
+        {
+          "say": "Las edades, por filas, son 23 (Ana, fila 1), 34 (Luis, fila 2), 28 (Marta, fila 3) y 45 (Juan, fila 4)."
+        },
+        {
+          "say": "De menor a mayor edad hay que leer las filas 1, 3, 2 y 4: `order(socios$Edad)` da `1 3 2 4`."
+        },
+        {
+          "say": "El resultado sale en ese orden, y cada fila mantiene su número de antes.",
+          "boxes": [
+            "Ana (1)",
+            "Marta (3)",
+            "Luis (2)",
+            "Juan (4)"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "ifelse(c(15, 30, 24, 50) >= 18, \"Mayor\", \"Menor\")",
+      "what": "`ifelse()` hace la pregunta a cada elemento del vector a la vez y devuelve un resultado por elemento, sin bucle.",
+      "example": "edades <- c(15, 30, 24, 50)\nifelse(edades >= 18, \"Mayor\", \"Menor\")",
+      "steps": [
+        {
+          "say": "El vector de edades.",
+          "boxes": [
+            "15",
+            "30",
+            "24",
+            "50"
+          ]
+        },
+        {
+          "say": "`edades >= 18` compara cada una con 18.",
+          "boxes": [
+            "FALSE",
+            "TRUE",
+            "TRUE",
+            "TRUE"
+          ]
+        },
+        {
+          "say": "Donde da TRUE se pone \"Mayor\" y donde da FALSE, \"Menor\".",
+          "boxes": [
+            "Menor",
+            "Mayor",
+            "Mayor",
+            "Mayor"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "while (numero %% divisor != 0)",
+      "what": "Repite mientras el resto de dividir `numero` entre `divisor` no sea 0. Cuando es 0, `divisor` divide exactamente a `numero` y el bucle para.",
+      "example": "numero <- 221\ndivisor <- 2\nwhile (numero %% divisor != 0) {\n  divisor <- divisor + 1\n}\ncat(\"El\", numero, \"es divisible por\", divisor, \"\\n\")",
+      "steps": [
+        {
+          "say": "Empieza con `divisor` en 2. `221 %% 2` es 1, distinto de 0: entra y `divisor` pasa a 3."
+        },
+        {
+          "say": "Vuelta 2: `221 %% 3` es 2, distinto de 0: `divisor` pasa a 4."
+        },
+        {
+          "say": "Vuelta 3: `221 %% 4` es 1: `divisor` pasa a 5. Y así sigue: con 5, 6, 7, 8, 9, 10, 11 y 12 los restos son 1, 5, 4, 5, 5, 1, 1 y 5, nunca 0, hasta llegar a 13."
+        },
+        {
+          "say": "Con `divisor` en 13, `221 %% 13` es 0 porque 13 · 17 = 221. La condición ya no se cumple y el bucle termina."
+        },
+        {
+          "say": "Sale «El 221 es divisible por 13»."
+        }
+      ]
+    }
   ]
 }

@@ -2789,5 +2789,732 @@
       "source": "PIA UD03, apartado 3.4",
       "difficulty": 2
     }
+  ],
+  "explain": [
+    {
+      "term": "cadena[12:18]",
+      "what": "Corta la cadena desde la posición 12 hasta la 18 sin incluir la 18. Se cuenta desde 0 y los espacios también ocupan posición (aquí se ven como un punto).",
+      "example": "cadena = \"Esta es una bonita frase.\"\nprint(cadena[12:18])",
+      "steps": [
+        {
+          "say": "La cadena tiene 25 caracteres, de la posición 0 a la 24.",
+          "boxes": [
+            "E",
+            "s",
+            "t",
+            "a",
+            "·",
+            "e",
+            "s",
+            "·",
+            "u",
+            "n",
+            "a",
+            "·",
+            "b",
+            "o",
+            "n",
+            "i",
+            "t",
+            "a",
+            "·",
+            "f",
+            "r",
+            "a",
+            "s",
+            "e",
+            "."
+          ]
+        },
+        {
+          "say": "El corte empieza en la posición 12, que es la `b`.",
+          "boxes": [
+            "E",
+            "s",
+            "t",
+            "a",
+            "·",
+            "e",
+            "s",
+            "·",
+            "u",
+            "n",
+            "a",
+            "·",
+            "b",
+            "o",
+            "n",
+            "i",
+            "t",
+            "a",
+            "·",
+            "f",
+            "r",
+            "a",
+            "s",
+            "e",
+            "."
+          ],
+          "mark": [
+            12
+          ]
+        },
+        {
+          "say": "Avanza hasta la 17, la `a`. La 18 (el espacio) ya no entra.",
+          "boxes": [
+            "E",
+            "s",
+            "t",
+            "a",
+            "·",
+            "e",
+            "s",
+            "·",
+            "u",
+            "n",
+            "a",
+            "·",
+            "b",
+            "o",
+            "n",
+            "i",
+            "t",
+            "a",
+            "·",
+            "f",
+            "r",
+            "a",
+            "s",
+            "e",
+            "."
+          ],
+          "mark": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        {
+          "say": "Sale `bonita`."
+        }
+      ]
+    },
+    {
+      "term": "for i in range(len(nombres)):",
+      "what": "`len(nombres)` cuenta los elementos y `range()` produce los números desde 0 hasta uno menos que eso. En cada vuelta, `i` vale uno de ellos, y con `nombres[i]` sacas el elemento de esa posición.",
+      "example": "nombres = [\"Ana\", \"Kiko\", \"Paco\"]\nfor i in range(len(nombres)):\n    print(i, nombres[i])",
+      "steps": [
+        {
+          "say": "`nombres` tiene 3 elementos, así que `len(nombres)` es 3 y `range(3)` da 0, 1 y 2.",
+          "boxes": [
+            "Ana",
+            "Kiko",
+            "Paco"
+          ]
+        },
+        {
+          "say": "Vuelta 1: `i` vale 0, `nombres[0]` es Ana, imprime `0 Ana`.",
+          "boxes": [
+            "Ana",
+            "Kiko",
+            "Paco"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Vuelta 2: `i` vale 1, `nombres[1]` es Kiko, imprime `1 Kiko`.",
+          "boxes": [
+            "Ana",
+            "Kiko",
+            "Paco"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Vuelta 3: `i` vale 2, `nombres[2]` es Paco, imprime `2 Paco`. Ya no quedan números en el `range` y el bucle acaba.",
+          "boxes": [
+            "Ana",
+            "Kiko",
+            "Paco"
+          ],
+          "mark": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "apellidos[-3:]",
+      "what": "Los índices negativos cuentan desde el final: -1 es el último, -2 el penúltimo. `[-3:]` coge desde el tercero por el final hasta el último.",
+      "example": "apellidos = [\"Gil\", \"Ruiz\", \"Mora\", \"Vega\", \"Soto\"]\nprint(apellidos[1])\nprint(apellidos[-3:])",
+      "steps": [
+        {
+          "say": "Cinco apellidos, con posiciones 0 a 4. Contando desde el final, Soto es -1, Vega -2, Mora -3, Ruiz -4 y Gil -5.",
+          "boxes": [
+            "Gil",
+            "Ruiz",
+            "Mora",
+            "Vega",
+            "Soto"
+          ]
+        },
+        {
+          "say": "`apellidos[1]` es el de la posición 1: Ruiz.",
+          "boxes": [
+            "Gil",
+            "Ruiz",
+            "Mora",
+            "Vega",
+            "Soto"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "En `apellidos[-3:]`, el -3 es Mora, que está en la posición 2.",
+          "boxes": [
+            "Gil",
+            "Ruiz",
+            "Mora",
+            "Vega",
+            "Soto"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Los dos puntos sin nada detrás significan «hasta el final»: salen Mora, Vega y Soto.",
+          "boxes": [
+            "Gil",
+            "Ruiz",
+            "Mora",
+            "Vega",
+            "Soto"
+          ],
+          "mark": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "say": "`print` muestra `['Mora', 'Vega', 'Soto']`."
+        }
+      ]
+    },
+    {
+      "term": "append(x)",
+      "what": "Añade `x` al final de la lista. Cambia la lista original y no devuelve nada.",
+      "example": "nombres = [\"Ana\", \"Kiko\"]\nnombres.append(\"Paco\")\nprint(nombres)",
+      "steps": [
+        {
+          "say": "Antes: dos elementos.",
+          "boxes": [
+            "Ana",
+            "Kiko"
+          ]
+        },
+        {
+          "say": "`append(\"Paco\")` lo pone detrás del último.",
+          "boxes": [
+            "Ana",
+            "Kiko",
+            "Paco"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Sale `['Ana', 'Kiko', 'Paco']`."
+        }
+      ]
+    },
+    {
+      "term": "insert(pos, x)",
+      "what": "Mete `x` en la posición `pos` y corre una posición a la derecha todo lo que había desde ahí.",
+      "example": "nombres = [\"Ana\", \"Kiko\"]\nnombres.insert(1, \"Paco\")\nprint(nombres)",
+      "steps": [
+        {
+          "say": "Antes: dos elementos, en las posiciones 0 y 1.",
+          "boxes": [
+            "Ana",
+            "Kiko"
+          ]
+        },
+        {
+          "say": "`insert(1, \"Paco\")`: Paco entra en la posición 1 y Kiko pasa a la 2.",
+          "boxes": [
+            "Ana",
+            "Paco",
+            "Kiko"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Sale `['Ana', 'Paco', 'Kiko']`."
+        }
+      ]
+    },
+    {
+      "term": "remove(x)",
+      "what": "Borra el primer elemento cuyo valor sea `x`. Si el valor está repetido, solo quita el primero.",
+      "example": "nombres = [\"Ana\", \"Paco\", \"Kiko\", \"Paco\"]\nnombres.remove(\"Paco\")\nprint(nombres)",
+      "steps": [
+        {
+          "say": "Hay dos Paco, en las posiciones 1 y 3.",
+          "boxes": [
+            "Ana",
+            "Paco",
+            "Kiko",
+            "Paco"
+          ],
+          "mark": [
+            1,
+            3
+          ]
+        },
+        {
+          "say": "`remove(\"Paco\")` busca de izquierda a derecha y se para en el primero que encuentra, el de la posición 1.",
+          "boxes": [
+            "Ana",
+            "Paco",
+            "Kiko",
+            "Paco"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Lo borra y lo que había detrás sube una posición. El otro Paco, que estaba en la 3, pasa a la 2.",
+          "boxes": [
+            "Ana",
+            "Kiko",
+            "Paco"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "El otro Paco se queda. Sale `['Ana', 'Kiko', 'Paco']`."
+        }
+      ]
+    },
+    {
+      "term": "pop(pos)",
+      "what": "Quita el elemento de la posición `pos` y lo devuelve. Sin posición, quita el último.",
+      "example": "nombres = [\"Ana\", \"Paco\", \"Kiko\"]\nx = nombres.pop(1)\nprint(x, nombres)\ny = nombres.pop()\nprint(y, nombres)",
+      "steps": [
+        {
+          "say": "La lista de partida.",
+          "boxes": [
+            "Ana",
+            "Paco",
+            "Kiko"
+          ]
+        },
+        {
+          "say": "`pop(1)` saca el de la posición 1. `x` vale \"Paco\" y Kiko sube a la posición 1.",
+          "boxes": [
+            "Ana",
+            "Kiko"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "`pop()` sin posición saca el último: `y` vale \"Kiko\".",
+          "boxes": [
+            "Ana"
+          ]
+        },
+        {
+          "say": "Salen `Paco ['Ana', 'Kiko']` y `Kiko ['Ana']`."
+        }
+      ]
+    },
+    {
+      "term": "key=len",
+      "what": "`sort()` ordena por el valor de cada elemento. Con `key=len` ordena por la longitud de cada uno. Los que miden lo mismo mantienen el orden que tenían.",
+      "example": "palabras = [\"pera\", \"kiwi\", \"uva\", \"manzana\"]\npalabras.sort()\nprint(palabras)\npalabras = [\"pera\", \"kiwi\", \"uva\", \"manzana\"]\npalabras.sort(key=len)\nprint(palabras)\npalabras.sort(key=len, reverse=True)\nprint(palabras)",
+      "steps": [
+        {
+          "say": "Las palabras miden 4, 4, 3 y 7 letras.",
+          "boxes": [
+            "pera",
+            "kiwi",
+            "uva",
+            "manzana"
+          ]
+        },
+        {
+          "say": "`sort()` sin más las ordena alfabéticamente: `['kiwi', 'manzana', 'pera', 'uva']`.",
+          "boxes": [
+            "kiwi",
+            "manzana",
+            "pera",
+            "uva"
+          ]
+        },
+        {
+          "say": "Con `key=len` va de la más corta a la más larga: uva (3), después pera y kiwi (4, en su orden de antes) y manzana (7).",
+          "boxes": [
+            "uva",
+            "pera",
+            "kiwi",
+            "manzana"
+          ]
+        },
+        {
+          "say": "Si además pones `reverse=True`, de la más larga a la más corta: `['manzana', 'pera', 'kiwi', 'uva']`.",
+          "boxes": [
+            "manzana",
+            "pera",
+            "kiwi",
+            "uva"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "lista1 = apellidos",
+      "what": "No copia la lista: crea otro nombre para la misma lista. Lo que cambies por uno se ve por el otro. Para tener una copia independiente hace falta `copy()`.",
+      "example": "apellidos = [\"Gil\", \"Ruiz\", \"Mora\"]\nlista1 = apellidos\nlista2 = apellidos.copy()\nlista1.remove(\"Ruiz\")\nprint(apellidos)\nprint(lista2)",
+      "steps": [
+        {
+          "say": "`apellidos` es una lista con tres elementos.",
+          "boxes": [
+            "Gil",
+            "Ruiz",
+            "Mora"
+          ]
+        },
+        {
+          "say": "`lista1 = apellidos`: no hay una segunda lista, `lista1` y `apellidos` apuntan a la misma. `lista2 = apellidos.copy()` sí crea otra, aparte.",
+          "boxes": [
+            "Gil",
+            "Ruiz",
+            "Mora"
+          ]
+        },
+        {
+          "say": "`lista1.remove(\"Ruiz\")` borra de la lista que comparten `lista1` y `apellidos`.",
+          "boxes": [
+            "Gil",
+            "Mora"
+          ]
+        },
+        {
+          "say": "`print(apellidos)` ya no tiene a Ruiz: `['Gil', 'Mora']`. `lista2` no se ha enterado: `['Gil', 'Ruiz', 'Mora']`."
+        }
+      ]
+    },
+    {
+      "term": "for clave, valor in envio.items():",
+      "what": "`items()` da las parejas (clave, valor) del diccionario. En cada vuelta, el `for` reparte cada pareja en dos variables.",
+      "example": "envio = {\"estado\": \"En camino\", \"ciudad\": \"Sevilla\", \"peso\": 3}\nfor clave, valor in envio.items():\n    print(clave, valor)",
+      "steps": [
+        {
+          "say": "El diccionario tiene tres parejas: estado, ciudad y peso."
+        },
+        {
+          "say": "Vuelta 1: `clave` vale \"estado\" y `valor` \"En camino\". Imprime `estado En camino`."
+        },
+        {
+          "say": "Vuelta 2: `clave` vale \"ciudad\" y `valor` \"Sevilla\". Imprime `ciudad Sevilla`."
+        },
+        {
+          "say": "Vuelta 3: `clave` vale \"peso\" y `valor` 3. Imprime `peso 3` y se acaba."
+        }
+      ]
+    },
+    {
+      "term": "break",
+      "what": "Sale del bucle de golpe. El `else` de un `for` solo se ejecuta si el bucle terminó sin pasar por `break`.",
+      "example": "for n in [3, 8, 5]:\n    if n > 6:\n        print(\"Hay uno mayor que 6:\", n)\n        break\nelse:\n    print(\"Ninguno mayor que 6\")",
+      "steps": [
+        {
+          "say": "Con la lista `[3, 8, 5]`. Vuelta 1: `n` vale 3, no es mayor que 6 y sigue.",
+          "boxes": [
+            "3",
+            "8",
+            "5"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Vuelta 2: `n` vale 8, sí es mayor que 6. Imprime `Hay uno mayor que 6: 8` y `break` sale del bucle.",
+          "boxes": [
+            "3",
+            "8",
+            "5"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Como hubo `break`, el `else` no se ejecuta y el 5 ni se mira."
+        },
+        {
+          "say": "Si la lista fuera `[3, 4, 5]`, ninguna vuelta llegaría al `break`, el bucle acabaría con normalidad y saldría `Ninguno mayor que 6`.",
+          "boxes": [
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "factorial(5)",
+      "what": "Una función recursiva se llama a sí misma con un problema más pequeño, hasta llegar a un caso que sabe resolver sin llamarse (aquí, 1).",
+      "example": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))",
+      "steps": [
+        {
+          "say": "`factorial(5)` calcula 5 · `factorial(4)`, pero no puede terminar hasta saber cuánto vale `factorial(4)`.",
+          "boxes": [
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "`factorial(4)` espera a `factorial(3)`, y este a `factorial(2)`.",
+          "boxes": [
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "mark": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "`factorial(1)` es el caso base: `n <= 1`, así que devuelve 1 sin llamar a nadie.",
+          "boxes": [
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "mark": [
+            4
+          ]
+        },
+        {
+          "say": "Ahora se deshace hacia atrás: `factorial(2)` = 2 · 1 = 2, `factorial(3)` = 3 · 2 = 6, `factorial(4)` = 4 · 6 = 24.",
+          "boxes": [
+            "5",
+            "4",
+            "3",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "say": "Por último `factorial(5)` = 5 · 24 = 120."
+        }
+      ]
+    },
+    {
+      "term": "m[m > 50]",
+      "what": "Dentro de los corchetes, `m > 50` es una tabla de `True` y `False` con la forma de `m`. NumPy se queda solo con los valores donde hay `True`, en un array de una dimensión.",
+      "example": "import numpy as np\nm = np.array([[10, 60, 30], [80, 20, 55]])\nprint(m > 50)\nprint(m[m > 50])",
+      "steps": [
+        {
+          "say": "`m` tiene dos filas: `10 60 30` y `80 20 55`."
+        },
+        {
+          "say": "`m > 50` compara cada valor con 50 y da `[[False, True, False], [True, False, True]]`."
+        },
+        {
+          "say": "`m[...]` conserva solo los valores donde hay True, leyendo por filas: 60, 80 y 55."
+        },
+        {
+          "say": "Sale `[60 80 55]`, ya en una sola dimensión."
+        }
+      ]
+    },
+    {
+      "term": "axis",
+      "what": "Dice en qué dirección se resume la tabla. Con `axis=0` el resultado sale por columnas (se suman las filas, de arriba abajo); con `axis=1` sale por filas (se suman las columnas, de izquierda a derecha).",
+      "example": "import numpy as np\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m.sum(axis=0))\nprint(m.sum(axis=1))\nprint(m.sum())",
+      "steps": [
+        {
+          "say": "`m` tiene dos filas: `1 2 3` y `4 5 6`."
+        },
+        {
+          "say": "`axis=0` suma hacia abajo, columna por columna: 1 + 4, 2 + 5 y 3 + 6. Sale `[5 7 9]`."
+        },
+        {
+          "say": "`axis=1` suma hacia el lado, fila por fila: 1 + 2 + 3 y 4 + 5 + 6. Sale `[ 6 15]`."
+        },
+        {
+          "say": "Sin `axis` suma todo: 21."
+        }
+      ]
+    },
+    {
+      "term": "yield",
+      "what": "Una función con `yield` no devuelve todo de golpe: entrega un valor, se queda pausada donde estaba y, cuando le piden el siguiente, sigue desde ahí.",
+      "example": "def cuenta(n):\n    for i in range(1, n + 1):\n        yield i\n\nfor x in cuenta(3):\n    print(x)",
+      "steps": [
+        {
+          "say": "El `for x in cuenta(3)` pide el primer valor. La función arranca, `i` vale 1 y `yield i` entrega el 1 y se pausa."
+        },
+        {
+          "say": "Se ejecuta `print(x)` con x = 1. El `for` pide otro."
+        },
+        {
+          "say": "La función se despierta justo después del `yield`, `i` pasa a 2 y entrega el 2. Imprime 2. Luego, igual, el 3."
+        },
+        {
+          "say": "Pide otro y el `for` interno de `cuenta` ya no tiene más: la función termina y el bucle de fuera acaba. Salen 1, 2 y 3 y nunca hubo una lista con todos en memoria."
+        }
+      ]
+    },
+    {
+      "term": "*tupla",
+      "what": "El `*` delante del parámetro recoge todos los argumentos sueltos que le pases, por posición, y los junta en una tupla.",
+      "example": "def suma(*tupla):\n    print(tupla)\n    return sum(tupla)\n\nprint(suma(1, 2, 3))",
+      "steps": [
+        {
+          "say": "Llamas a `suma(1, 2, 3)`: tres argumentos."
+        },
+        {
+          "say": "Dentro, `tupla` vale `(1, 2, 3)`: el primer `print` muestra eso."
+        },
+        {
+          "say": "`sum(tupla)` suma los tres y devuelve 6. Con `suma(5)` sería `(5,)` y con `suma()`, una tupla vacía."
+        }
+      ]
+    },
+    {
+      "term": "copy()",
+      "what": "Crea una lista nueva con los mismos elementos. A partir de ahí son dos listas separadas: tocar una no toca la otra.",
+      "example": "apellidos = [\"Gil\", \"Ruiz\", \"Mora\"]\ncopia = apellidos.copy()\napellidos.append(\"Soto\")\nprint(apellidos)\nprint(copia)",
+      "steps": [
+        {
+          "say": "`apellidos` tiene tres elementos.",
+          "boxes": [
+            "Gil",
+            "Ruiz",
+            "Mora"
+          ]
+        },
+        {
+          "say": "`copia = apellidos.copy()` hace otra lista aparte con los mismos tres.",
+          "boxes": [
+            "Gil",
+            "Ruiz",
+            "Mora"
+          ]
+        },
+        {
+          "say": "`apellidos.append(\"Soto\")` solo cambia la original: `['Gil', 'Ruiz', 'Mora', 'Soto']`.",
+          "boxes": [
+            "Gil",
+            "Ruiz",
+            "Mora",
+            "Soto"
+          ],
+          "mark": [
+            3
+          ]
+        },
+        {
+          "say": "`copia` sigue con `['Gil', 'Ruiz', 'Mora']`.",
+          "boxes": [
+            "Gil",
+            "Ruiz",
+            "Mora"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "loc",
+      "what": "`loc` elige filas y columnas por su **etiqueta** (el nombre que tienen en el índice), no por su posición. También admite una condición.",
+      "example": "import pandas as pd\ndf = pd.DataFrame({'Nombre': ['Ana', 'Luis', 'Marta'], 'Edad': [23, 34, 28]}, index=['a', 'b', 'c'])\nprint(df.loc['b'])\nprint(df.loc[:, 'Nombre'])\nprint(df.loc[df['Edad'] > 25])",
+      "steps": [
+        {
+          "say": "La tabla tiene tres filas, con etiquetas a, b y c, y dos columnas, Nombre y Edad."
+        },
+        {
+          "say": "`df.loc['b']` es la fila de etiqueta b: Nombre Luis, Edad 34."
+        },
+        {
+          "say": "`df.loc[:, 'Nombre']` coge todas las filas (los dos puntos) y solo la columna Nombre: Ana, Luis, Marta."
+        },
+        {
+          "say": "`df.loc[df['Edad'] > 25]`: primero `df['Edad'] > 25` da False, True, True. Con eso `loc` se queda con las filas b y c: Luis y Marta."
+        }
+      ]
+    },
+    {
+      "term": "groupby('Departamento')['Salario'].mean()",
+      "what": "Agrupa las filas por los valores de una columna y calcula la media del salario de cada grupo por separado.",
+      "example": "import pandas as pd\ndf = pd.DataFrame({'Departamento': ['Ventas', 'IT', 'Ventas', 'IT', 'IT'], 'Salario': [1000, 2000, 1400, 2200, 2400]})\nprint(df.groupby('Departamento')['Salario'].mean())",
+      "steps": [
+        {
+          "say": "Cinco filas: Ventas 1000, IT 2000, Ventas 1400, IT 2200 e IT 2400."
+        },
+        {
+          "say": "`groupby('Departamento')` reparte las filas en dos grupos: Ventas con 1000 y 1400, e IT con 2000, 2200 y 2400."
+        },
+        {
+          "say": "`['Salario'].mean()` calcula la media de cada grupo: Ventas (1000 + 1400) / 2 = 1200 e IT (2000 + 2200 + 2400) / 3 = 2200."
+        },
+        {
+          "say": "Sale una Serie con una fila por departamento, ordenada por nombre: IT 2200.0 y Ventas 1200.0."
+        }
+      ]
+    },
+    {
+      "term": "merge",
+      "what": "Une dos tablas emparejando las filas que tienen el mismo valor en una columna común. `inner` se queda solo con las que aparecen en las dos; `outer` conserva todas y rellena con NaN lo que falta.",
+      "example": "import pandas as pd\nclientes = pd.DataFrame({'id': [1, 2, 3], 'nombre': ['Ana', 'Luis', 'Marta']})\npedidos = pd.DataFrame({'id': [1, 3, 4], 'total': [50, 70, 90]})\nprint(clientes.merge(pedidos, on='id'))\nprint(clientes.merge(pedidos, on='id', how='outer'))",
+      "steps": [
+        {
+          "say": "Dos tablas con la columna común `id`: clientes con los id 1, 2 y 3, y pedidos con los id 1, 3 y 4."
+        },
+        {
+          "say": "`merge(pedidos, on='id')` es un `inner`: solo quedan los id que están en las dos, el 1 y el 3. Salen Ana con 50 y Marta con 70."
+        },
+        {
+          "say": "Con `how='outer'` quedan todos los id, del 1 al 4. El 2 (Luis) no tiene pedido y el 4 no tiene cliente."
+        },
+        {
+          "say": "Esos huecos se rellenan con NaN: Luis con total NaN y el id 4 con nombre NaN."
+        }
+      ]
+    }
   ]
 }

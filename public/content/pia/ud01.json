@@ -2066,5 +2066,67 @@
       "difficulty": 2,
       "id": "pia-ud01-q102"
     }
+  ],
+  "explain": [
+    {
+      "term": "PERT",
+      "what": "Dibuja las tareas con sus dependencias y suma los días de cada camino. El camino más largo es el **camino crítico**: si una de sus tareas se retrasa, se retrasa todo el proyecto.",
+      "steps": [
+        {
+          "say": "Cuatro tareas: A (2 días) va primero; B (3 días) y C (1 día) dependen de A y pueden hacerse a la vez; D (2 días) necesita B y C.",
+          "boxes": [
+            "A 2d",
+            "B 3d",
+            "C 1d",
+            "D 2d"
+          ]
+        },
+        {
+          "say": "Camino A → B → D: 2 + 3 + 2 = 7 días.",
+          "boxes": [
+            "A 2d",
+            "B 3d",
+            "C 1d",
+            "D 2d"
+          ],
+          "mark": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "say": "Camino A → C → D: 2 + 1 + 2 = 5 días.",
+          "boxes": [
+            "A 2d",
+            "B 3d",
+            "C 1d",
+            "D 2d"
+          ],
+          "mark": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "El proyecto dura 7 días y las tareas críticas son A, B y D: son el cuello de botella.",
+          "boxes": [
+            "A 2d",
+            "B 3d",
+            "C 1d",
+            "D 2d"
+          ],
+          "mark": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "say": "C tiene 2 días de margen: puede tardar hasta 3 días sin retrasar nada."
+        }
+      ]
+    }
   ]
 }
