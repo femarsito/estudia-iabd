@@ -42,6 +42,8 @@ import { OrderQuestion } from '../quiz/questions/order-question';
 })
 export class CardCheck {
   readonly question = input.required<Question>();
+  /** Preguntas ya contestadas en esta lección: volver a la tarjeta y acertar a la segunda no cuenta para el repaso. */
+  readonly answered = input<Set<string>>(new Set());
   private readonly store = inject(StudyStore);
   protected readonly last = signal<Answer | null>(null);
 
@@ -51,7 +53,9 @@ export class CardCheck {
   protected asFill = () => this.question() as FillQ;
 
   protected onAnswer(a: Answer): void {
-    this.store.progress.recordAnswer(this.question().id, a.ok, a.ms);
+    const id = this.question().id;
+    if (!this.answered().has(id)) this.store.progress.recordAnswer(id, a.ok, a.ms);
+    this.answered().add(id);
     this.last.set(a);
   }
 }

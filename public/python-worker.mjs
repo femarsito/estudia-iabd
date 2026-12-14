@@ -17,7 +17,13 @@ function boot() {
   ready ??= loadPyodide({
     indexURL: new URL('./pyodide/', import.meta.url).href,
     packageBaseUrl: `https://cdn.jsdelivr.net/pyodide/v${VERSION}/full/`,
-  }).then((py) => ({ py, runCell: py.runPython(CELL) }));
+  })
+    .then((py) => ({ py, runCell: py.runPython(CELL) }))
+    // Si la primera carga falla (sin red), la siguiente ejecución lo vuelve a intentar.
+    .catch((e) => {
+      ready = undefined;
+      throw e;
+    });
   return ready;
 }
 
@@ -29,12 +35,23 @@ function shortError(text) {
   return where ? `${last}\n(en la línea ${where})` : last;
 }
 
+// Se recoge la salida byte a byte (modo write): el modo batched se guardaba la última línea si no acababa en salto,
+// y con print(x, end=" ") no salía nada.
+const decoder = new TextDecoder();
+
 self.onmessage = async ({ data: { id, code } }) => {
   let out = '';
+  let py;
   try {
-    const { py, runCell } = await boot();
-    py.setStdout({ batched: (s) => (out += s + '\n') });
-    py.setStderr({ batched: (s) => (out += s + '\n') });
+    const booted = await boot();
+    py = booted.py;
+    const { runCell } = booted;
+    const write = (buf) => {
+      out += decoder.decode(buf, { stream: true });
+      return buf.length;
+    };
+    py.setStdout({ write });
+    py.setStderr({ write });
     py.setStdin({ error: true });
     await py.loadPackagesFromImports(code, { messageCallback: () => {}, errorCallback: () => {} });
     // Importar pandas tarda más de 10 s la primera vez: se hace aquí, antes de contar. Si falla, ya lo dirá el código.
@@ -48,15 +65,20 @@ self.onmessage = async ({ data: { id, code } }) => {
     const globals = py.globals.get('dict')();
     try {
       const value = await runCell(code, globals);
-      if (value !== undefined && value !== null) out += value + '\n';
+      py.runPython('import sys; sys.stdout.flush(); sys.stderr.flush()');
+      // Como en Colab, el valor de la última línea va en una línea aparte.
+      if (value !== undefined && value !== null) out += (out && !out.endsWith('\n') ? '\n' : '') + value + '\n';
     } finally {
       globals.destroy();
     }
     self.postMessage({ id, ok: true, output: out });
   } catch (e) {
+    try {
+      py?.runPython('import sys; sys.stdout.flush(); sys.stderr.flush()');
+    } catch {}
     let msg = e?.type || String(e).includes('Traceback') ? shortError(e.message ?? e) : `No se ha podido ejecutar: ${e?.message ?? e}`;
     // Aquí no hay teclado para input(): se explica en vez del OSError que da Pyodide.
     if (/\binput\s*\(/.test(code) && msg.includes('I/O error')) msg = 'input() no funciona aquí: escribe el valor directamente, por ejemplo nombre = "Ana".';
-    self.postMessage({ id, ok: false, output: out + msg });
+    self.postMessage({ id, ok: false, output: out + (out && !out.endsWith('\n') ? '\n' : '') + msg });
   }
 };

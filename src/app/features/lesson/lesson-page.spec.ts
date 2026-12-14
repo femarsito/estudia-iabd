@@ -3,6 +3,7 @@ import { Router, provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { StudyStore } from '../../core/study.store';
+import { PythonRunner } from '../../core/python-runner';
 import { Unit } from '../../core/models';
 import { LessonPage } from './lesson-page';
 
@@ -32,7 +33,7 @@ function open(t?: string, u: Unit = unit) {
     card.dispatchEvent(new PointerEvent('pointerdown', { clientX: 200, clientY: 300, pointerType: 'touch' }));
     card.dispatchEvent(new PointerEvent('pointerup', { clientX: 200 + dx, clientY: 300 + dy, pointerType: 'touch' }));
   };
-  return { el, navigate, swipe };
+  return { el, navigate, swipe, fixture };
 }
 
 const lastT = (navigate: ReturnType<typeof open>['navigate']) => navigate.mock.calls.at(-1)?.[1]?.queryParams?.['t'];
@@ -137,5 +138,39 @@ describe('LessonPage, tarjetas que enseñan', () => {
     TestBed.tick();
     expect(record).toHaveBeenCalledWith(q1.id, true, expect.any(Number));
     expect(el.querySelector('app-card-check')?.textContent).toContain('Porque 1 + 2 es 3.');
+  });
+  it('al pasar a otra tarjeta con código no se queda lo que salió en la anterior', async () => {
+    const two: Unit = { ...unit, lessons: [{ id: 'saa-ud01-l01', kind: 'read', title: 'Lee', section: '1', cards: [
+      { body: 'uno', code: 'print(1)', output: '1', run: true },
+      { body: 'dos', code: 'print(2)', output: '2', run: true },
+    ] }] };
+    const { el, fixture } = open('0', two);
+    vi.spyOn(TestBed.inject(PythonRunner), 'run').mockResolvedValue({ ok: true, output: 'uno ejecutado' });
+    (el.querySelector('app-runnable-code [data-action="run"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('uno ejecutado');
+    fixture.componentRef.setInput('t', '1');
+    fixture.detectChanges();
+    expect(el.textContent).not.toContain('uno ejecutado');
+    expect(el.querySelector('app-runnable-code')?.textContent).toContain('Debería salir');
+  });
+
+  it('la pregunta intercalada solo cuenta la primera respuesta aunque vuelvas a la tarjeta', () => {
+    const { el, fixture } = open('0', teaching);
+    const record = vi.spyOn(TestBed.inject(StudyStore).progress, 'recordAnswer');
+    const answer = () => {
+      el.querySelectorAll<HTMLButtonElement>('app-card-check .opt')[1].click();
+      TestBed.tick();
+      (el.querySelector('app-card-check [data-action="check"]') as HTMLButtonElement).click();
+      TestBed.tick();
+    };
+    answer();
+    fixture.componentRef.setInput('t', '1');
+    fixture.detectChanges();
+    fixture.componentRef.setInput('t', '0');
+    fixture.detectChanges();
+    answer();
+    expect(record).toHaveBeenCalledTimes(1);
   });
 });

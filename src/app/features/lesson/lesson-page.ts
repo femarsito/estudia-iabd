@@ -70,7 +70,8 @@ const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
           }
           <div class="card-body rich" (click)="openExplain($event)" [innerHTML]="c.body | richTerms: terms()"></div>
           @if (c.code && c.run) {
-            <app-runnable-code [code]="c.code" [expected]="c.output" />
+            <!-- Uno nuevo por tarjeta: si no, lo que salió en la anterior se quedaría en esta. -->
+            @for (x of [c]; track x) { <app-runnable-code [code]="c.code" [expected]="c.output" /> }
           } @else if (c.code) {
             <div class="card-code">
               <pre><code>{{ c.code }}</code></pre>
@@ -78,7 +79,7 @@ const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
             </div>
           }
           @if (checkOf(c); as q) {
-            @for (x of [q]; track x.id) { <app-card-check [question]="x" /> }
+            @for (x of [q]; track x.id) { <app-card-check [question]="x" [answered]="answeredHere" /> }
           }
           <div class="actions">
             @if (page() > 0) { <button class="btn btn--ghost" type="button" (click)="goTo(page() - 1)"><app-icon name="back" /> Atrás</button> }
@@ -147,6 +148,8 @@ export class LessonPage {
   /** Términos del glosario de la unidad: en las tarjetas y pasos se pueden tocar. */
   protected readonly terms = computed(() => this.store.unitOfLesson(this.lessonId())?.explain?.map((e) => e.term) ?? []);
   protected readonly explaining = signal<Explain | null>(null);
+  /** Preguntas intercaladas ya contestadas en esta visita a la lección. */
+  protected readonly answeredHere = new Set<string>();
   protected readonly card = computed(() => this.lesson()?.cards?.[this.page()]);
   protected readonly conceptMap = computed(() => {
     const unit = this.store.unitOfLesson(this.lessonId());
