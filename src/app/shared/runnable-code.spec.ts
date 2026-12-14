@@ -21,7 +21,7 @@ describe('RunnableCode', () => {
     (el.querySelector('[data-action="run"]') as HTMLButtonElement).click();
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(run).toHaveBeenCalledWith('print(2 + 2)');
+    expect(run).toHaveBeenCalledWith('print(2 + 2)', expect.any(Function));
     expect(el.querySelector('.result')?.textContent).toContain('3');
   });
 
@@ -31,6 +31,30 @@ describe('RunnableCode', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(el.querySelector('.result.error')?.textContent).toContain('NameError');
+  });
+
+  it('dice «Preparando Python…» hasta que el código arranca y luego «Ejecutando…»', async () => {
+    let started!: () => void;
+    let end!: (r: { ok: boolean; output: string }) => void;
+    const run = vi.fn((_: string, onStart: () => void) => {
+      started = onStart;
+      return new Promise((r) => (end = r));
+    });
+    TestBed.configureTestingModule({ providers: [{ provide: PythonRunner, useValue: { run } }] });
+    const fixture = TestBed.createComponent(RunnableCode);
+    fixture.componentRef.setInput('code', 'import pandas');
+    fixture.detectChanges();
+    const button = fixture.nativeElement.querySelector('[data-action="run"]') as HTMLButtonElement;
+    button.click();
+    fixture.detectChanges();
+    expect(button.textContent).toContain('Preparando Python');
+    started();
+    fixture.detectChanges();
+    expect(button.textContent).toContain('Ejecutando');
+    end({ ok: true, output: '' });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(button.textContent).toContain('Ejecutar');
   });
 
   it('restaurar vuelve al código original', () => {

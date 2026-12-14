@@ -32,7 +32,7 @@ import { Icon } from './icon';
               [value]="draft()" (input)="draft.set($any($event.target).value)"></textarea>
     <div class="bar">
       <button class="btn" type="button" data-action="run" [disabled]="running()" (click)="run()">
-        <app-icon name="play" /> {{ running() ? (firstRun() ? 'Preparando Python…' : 'Ejecutando…') : 'Ejecutar' }}
+        <app-icon name="play" /> {{ running() ? (started() ? 'Ejecutando…' : 'Preparando Python…') : 'Ejecutar' }}
       </button>
       @if (draft() !== code()) {
         <button class="btn btn--ghost" type="button" data-action="reset" (click)="draft.set(code())"><app-icon name="repeat" /> Volver al original</button>
@@ -59,16 +59,17 @@ export class RunnableCode {
 
   protected readonly draft = linkedSignal(() => this.code());
   protected readonly running = signal(false);
-  protected readonly firstRun = signal(true);
+  /** El código ya corre; antes se está arrancando Python o bajando paquetes. */
+  protected readonly started = signal(false);
   protected readonly result = signal<RunResult | null>(null);
 
   protected async run(): Promise<void> {
     this.running.set(true);
+    this.started.set(false);
     try {
-      this.result.set(await this.runner.run(this.draft()));
+      this.result.set(await this.runner.run(this.draft(), () => this.started.set(true)));
     } finally {
       this.running.set(false);
-      this.firstRun.set(false);
     }
   }
 }

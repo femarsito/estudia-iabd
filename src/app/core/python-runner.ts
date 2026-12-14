@@ -22,7 +22,8 @@ export class PythonRunner {
   private worker: Worker | null = null;
   private seq = 0;
 
-  run(code: string): Promise<RunResult> {
+  /** `onStart` avisa cuando Python ya está listo y el código empieza a correr. */
+  run(code: string, onStart?: () => void): Promise<RunResult> {
     this.worker ??= new Worker(new URL('python-worker.mjs', document.baseURI), { type: 'module' });
     const worker = this.worker;
     const id = ++this.seq;
@@ -43,8 +44,10 @@ export class PythonRunner {
       };
       const onMessage = ({ data }: MessageEvent<WorkerMessage>) => {
         if (data.id !== id) return;
-        if ('phase' in data) stopAfter(TIMEOUT_MS, 'Se ha parado tras 10 segundos. ¿Hay un bucle que no termina nunca?');
-        else finish({ ok: data.ok, output: data.output });
+        if ('phase' in data) {
+          stopAfter(TIMEOUT_MS, 'Se ha parado tras 10 segundos. ¿Hay un bucle que no termina nunca?');
+          onStart?.();
+        } else finish({ ok: data.ok, output: data.output });
       };
       stopAfter(PREPARE_MS, 'No se ha podido preparar Python. Revisa la conexión y vuelve a probar.');
       worker.addEventListener('message', onMessage);
