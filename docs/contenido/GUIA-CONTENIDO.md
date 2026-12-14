@@ -35,6 +35,10 @@ Las prácticas de PC (Colab, mongosh, Proxmox, Hadoop…) van en lecciones `pc` 
 - Primero la idea y luego el detalle o el ejemplo. Nada de introducciones («En este apartado veremos…»).
 - Lo que suele caer en el examen va en **negrita**: definiciones, diferencias, números (tamaños, límites, porcentajes) y nombres de funciones o comandos.
 
+## Explicaciones visuales
+
+Lo que las tarjetas nombran pero cuesta imaginar (un bucle, un método de lista, un algoritmo por pasos) lleva una explicación en el campo `explain` de la unidad, que se abre al tocar el término. Formato y criterios en `explicaciones.md`.
+
 ## Preguntas
 
 Cantidad: entre 50 y 100 por unidad, según lo que dé el temario. No se rellena: mejor 55 buenas que 100 con repetidas.
