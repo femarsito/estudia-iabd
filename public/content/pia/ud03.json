@@ -26,7 +26,7 @@
         },
         {
           "title": "Jupyter Notebook y sus celdas",
-          "body": "La herramienta más conocida del proyecto es **Jupyter Notebook**, una aplicación web para crear documentos interactivos. Un mismo documento mezcla **celdas de código**, texto en **Markdown** (una forma sencilla de dar formato al texto), imágenes, gráficos y ecuaciones.\n\nPor eso sirve tanto para enseñar: texto, código y resultados en un mismo documento.\n\nLas celdas se ejecutan una a una, pero comparten entorno. En el ejemplo, la celda 2 usa la `x` que se creó en la celda 1. Tócalo y cambia el 10 por otro número: verás cómo cambia el resultado.",
+          "body": "La herramienta más conocida del proyecto es **Jupyter Notebook**, una aplicación web para crear documentos interactivos. Un mismo documento mezcla **celdas de código**, texto en **Markdown** (una forma sencilla de dar formato al texto), imágenes, gráficos y ecuaciones.\n\nPor eso sirve tanto para enseñar: texto, código y resultados en un mismo documento.\n\nLas celdas se ejecutan una a una, pero comparten entorno. En el ejemplo, la celda 2 usa la `x` que se creó en la celda 1. Cambia el 10 por otro número y ejecútalo: verás cómo cambia el resultado.",
           "code": "# Celda 1\nx = 10\n\n# Celda 2\nprint(x * 2)",
           "output": "20",
           "run": true,
@@ -52,7 +52,7 @@
         },
         {
           "title": "Colab y Google Drive",
-          "body": "Colab está **integrado con Google Drive**, y eso permite:\n\n- guardar y compartir los notebooks;\n- colaborar en tiempo real con otras personas;\n- acceder desde cualquier dispositivo con internet (la tablet, por ejemplo).\n\nTambién puedes **montar directorios de Google Drive** (que tus carpetas aparezcan dentro del cuaderno), conectarte a fuentes de datos externas como hojas de cálculo o bases de datos, e **importar datasets** desde Kaggle o GitHub.\n\nLos apuntes enseñan como ejemplo un cuaderno de Colab con celdas de texto en formato Markdown: cómo acceder, guardar una copia y crear celdas de texto enriquecido."
+          "body": "Colab está **integrado con Google Drive**, y eso permite:\n\n- guardar y compartir los notebooks;\n- colaborar en tiempo real con otras personas;\n- acceder desde cualquier dispositivo con internet (la tablet, por ejemplo).\n\nTambién puedes **montar directorios de Google Drive** (que tus carpetas aparezcan dentro del cuaderno), conectarte a fuentes de datos externas como hojas de cálculo o bases de datos, e **importar datasets** desde Kaggle o GitHub."
         },
         {
           "title": "Límites de Colab y Colab Pro",
@@ -74,7 +74,7 @@
       "cards": [
         {
           "title": "Qué es un IDE",
-          "body": "Un **IDE** (entorno de desarrollo integrado) es un programa que reúne en un solo sitio lo necesario para crear aplicaciones: editor de código, ejecución, depuración y más. **Depurar** es buscar y arreglar los fallos de un programa, mirando qué hace paso a paso.\n\nLos apuntes dicen que un IDE es *software orientado a la creación de aplicaciones o proyectos* con todas las herramientas que puedan hacer falta para llegar a un producto final.\n\nSe comentan dos, VS Code y PyCharm, aunque hay muchos otros. Un notebook sirve para estudiar y explicar un análisis; un IDE, para construir el programa completo."
+          "body": "Un **IDE** (entorno de desarrollo integrado) es un programa que reúne en un solo sitio lo necesario para crear aplicaciones: editor de código, ejecución, depuración y más. **Depurar** es buscar y arreglar los fallos de un programa, mirando qué hace paso a paso.\n\nLos apuntes dicen que un IDE es *software orientado a la creación de aplicaciones o proyectos* con todas las herramientas que puedan hacer falta para llegar a un producto final.\n\nSe comentan dos, VS Code y PyCharm, aunque hay muchos otros."
         },
         {
           "title": "VS Code: características",
@@ -105,7 +105,7 @@
         },
         {
           "title": "Comparativa: VS Code y PyCharm",
-          "body": "Segunda parte de la tabla:\n\n- **Visual Studio Code**: editor ligero y muy extensible (Python, Jupyter, Git, Docker…), con entornos virtuales, notebooks y depuración avanzada. Ventajas: multiplataforma, rápido, personalizable; ideal para prototipos y proyectos grandes. Limitaciones: configuración inicial más detallada y curva de aprendizaje lenta.\n- **PyCharm**: IDE profesional de JetBrains. Ventajas: integración profunda con versionado, testing y análisis de código; excelente para proyectos complejos y en equipo. Limitaciones: mayor consumo de recursos, funciones limitadas en la versión gratuita y curva de aprendizaje pronunciada.\n\nEn resumen: para explorar, notebook; para construir, IDE.",
+          "body": "Segunda parte de la tabla:\n\n- **Visual Studio Code**: editor ligero y muy extensible (Python, Jupyter, Git, Docker…), con entornos virtuales, notebooks y depuración avanzada. Ventajas: multiplataforma, rápido, personalizable; ideal para prototipos y proyectos grandes. Limitaciones: configuración inicial más detallada y curva de aprendizaje lenta.\n- **PyCharm**: IDE profesional de JetBrains. Ventajas: integración profunda con versionado, testing y análisis de código; excelente para proyectos complejos y en equipo. Limitaciones: mayor consumo de recursos, funciones limitadas en la versión gratuita y curva de aprendizaje pronunciada.\n\nCon todo esto, Ana decide empezar con **Colab**, que no exige instalar nada, y dejar VS Code y PyCharm para fases más avanzadas.",
           "check": "pia-ud03-q209"
         },
         {
@@ -147,7 +147,7 @@
         },
         {
           "title": "Las librerías que vas a usar",
-          "body": "Las librerías de IA más importantes que citan los apuntes, por tarea:\n\n- **Análisis de datos**: **Pandas** (tablas) y **NumPy** (cálculo con números y matrices).\n- **Visualización**: **Matplotlib** y **Seaborn** (gráficos).\n- **Aprendizaje automático**: **Scikit-learn** y **TensorFlow**.\n- **Procesamiento de imágenes**: **OpenCV**.\n\nTodas se instalan con pip. En esta unidad las irás viendo una a una: NumPy, Matplotlib, Pandas y OpenCV tienen su apartado.\n\nPara el examen conviene saber qué librería va con qué tarea, como en el ejercicio de relacionar.",
+          "body": "Las librerías de IA más importantes que citan los apuntes, por tarea:\n\n- **Análisis de datos**: **Pandas** (tablas) y **NumPy** (cálculo con números y matrices).\n- **Visualización**: **Matplotlib** y **Seaborn** (gráficos).\n- **Aprendizaje automático**: **Scikit-learn** y **TensorFlow**.\n- **Procesamiento de imágenes**: **OpenCV**.\n\nTodas se instalan con pip. En esta unidad las irás viendo una a una: NumPy, Matplotlib, Pandas y OpenCV tienen su apartado.\n\nPara el examen conviene saber qué librería va con qué tarea.",
           "check": "pia-ud03-q211"
         },
         {
@@ -190,24 +190,24 @@
       "cards": [
         {
           "title": "Qué es una variable",
-          "body": "Una **variable** es un nombre al que le asocias un valor para poder usarlo después. Imagina una caja con una etiqueta: la etiqueta es el nombre (`edad`) y dentro guardas algo (30).\n\nEn los apuntes, el apartado 2.1 trata de variables, tipos de datos y operadores. A diferencia de Java o C, en Python **no hay que declarar el tipo**: se asigna un valor con el signo `=` y el intérprete deduce de qué tipo es.\n\nLos operadores (aritméticos, lógicos, de comparación) te sonarán de otros lenguajes, o de la calculadora. Los contenidos vienen en un cuaderno de Colab, \"UD3c1 - Variables, Tipos de Datos y Operadores\"."
+          "body": "Una **variable** es un nombre al que le asocias un valor para poder usarlo después. Imagina una caja con una etiqueta: la etiqueta es el nombre (`edad`) y dentro guardas algo (30).\n\nEn los apuntes, el apartado 2.1 trata de variables, tipos de datos y operadores. En lenguajes como Java o C hay que escribir de qué tipo es cada variable; en Python **no hay que declarar el tipo**: se asigna un valor con el signo `=` y el intérprete deduce de qué tipo es.\n\nLos operadores (aritméticos, lógicos, de comparación) te sonarán de la calculadora. Los contenidos vienen en un cuaderno de Colab, \"UD3c1 - Variables, Tipos de Datos y Operadores\"."
         },
         {
           "title": "Tipado dinámico",
-          "body": "En Python no escribes de qué tipo es la variable; **se determina en tiempo de ejecución según el valor que le asignes**. A eso se le llama **tipado dinámico**.\n\nCompara: en Java escribirías `int edad = 30;` y en Python basta con `edad = 30`. El intérprete mira el valor, ve que es un número entero y lo trata como tal. Si luego asignas otro valor, el tipo puede cambiar.\n\nPrueba el ejemplo: cambia los valores y ejecuta. `print()` muestra en pantalla lo que le pongas entre paréntesis.",
+          "body": "En Python no escribes de qué tipo es la variable; **se decide en tiempo de ejecución (mientras el programa corre) según el valor que le asignes**. A eso se le llama **tipado dinámico**.\n\nCompara: en Java escribirías `int edad = 30;` y en Python basta con `edad = 30`. El intérprete mira el valor, ve que es un número entero y lo trata como tal. Si luego asignas otro valor, el tipo puede cambiar.\n\nPrueba el ejemplo: cambia los valores y ejecuta. `print()` muestra en pantalla lo que le pongas entre paréntesis.",
           "code": "edad = 30\nnombre = \"Ana\"\nprint(edad)\nprint(nombre)",
           "output": "30\nAna",
           "run": true
         },
         {
           "title": "Tipado fuerte",
-          "body": "Python también tiene **tipado fuerte**: no permite operaciones entre tipos incompatibles **sin una conversión explícita**. Aunque no declares el tipo, el tipo importa y se respeta estrictamente.\n\nDinámico y fuerte no se contradicen: dinámico es *cuándo* se decide el tipo; fuerte es *qué tan estricto* es después. Por eso sumar un texto y un número da error en lugar de mezclarlos en silencio.\n\nAquí intentamos sumar la cadena \"3\" y el número 2: Python protesta con un `TypeError`. Para evitarlo hay que convertir uno de los dos, como verás al hablar de cast.",
+          "body": "Python también tiene **tipado fuerte**: no permite operaciones entre tipos incompatibles **sin una conversión explícita**. Aunque no declares el tipo, el tipo importa y se respeta estrictamente.\n\nDinámico y fuerte no se contradicen: dinámico es *cuándo* se decide el tipo; fuerte es *lo estricto que es* después. Por eso sumar un texto y un número da error en lugar de mezclarlos en silencio.\n\nAquí intentamos sumar el texto \"3\" (va entre comillas) y el número 2: Python protesta con un `TypeError`. Para evitarlo hay que convertir uno de los dos, como verás al hablar de cast.",
           "code": "\"3\" + 2",
           "output": "TypeError: can only concatenate str (not \"int\") to str"
         },
         {
           "title": "Reglas para los nombres",
-          "body": "Reglas para nombrar variables:\n\n- Cualquier cadena alfanumérica: dígitos (0-9), letras (a-z, A-Z) y guion bajo `_`, **sin espacios ni caracteres especiales** como `&`, `$` o `*`.\n- Son **sensibles a mayúsculas y minúsculas**: `media` y `Media` son variables distintas.\n- **No pueden coincidir con palabras clave** del lenguaje.\n- **No pueden empezar por número**: `2jugadores` falla, `jugadores2` vale.\n\nAviso sobre los apuntes: ponen `var`, `let` o `int` como ejemplos de palabras clave, pero en Python no lo son (`var` y `let` son de otros lenguajes). Las palabras reservadas de verdad son `if`, `for`, `True`, `class`… Por si cae en un examen, responde con la regla: no pueden coincidir con palabras clave.",
+          "body": "Reglas para nombrar variables:\n\n- Cualquier combinación de dígitos (0-9), letras (a-z, A-Z) y guion bajo `_`, **sin espacios ni caracteres especiales** como `&`, `$` o `*`.\n- Son **sensibles a mayúsculas y minúsculas**: `media` y `Media` son variables distintas.\n- **No pueden coincidir con palabras clave** del lenguaje.\n- **No pueden empezar por número**: `2jugadores` falla, `jugadores2` vale.\n\nAviso sobre los apuntes: ponen `var`, `let` o `int` como ejemplos de palabras clave, pero en Python no lo son (`var` y `let` son de otros lenguajes). Las palabras reservadas de verdad son `if`, `for`, `True`, `class`… Por si cae en un examen, responde con la regla: no pueden coincidir con palabras clave.",
           "check": "pia-ud03-q216"
         },
         {
@@ -218,28 +218,28 @@
           "run": true
         },
         {
+          "title": "Consultar el tipo con type()",
+          "body": "Para saber de qué tipo es un valor se usa la función **`type()`**: le pasas la variable y te devuelve su tipo. La salida tiene la forma `<class 'str'>`, que se lee \"clase str\" (`str` es texto; los tipos los ves en la siguiente tarjeta).\n\nOjo con el ejemplo de los apuntes: la variable se llama `entero`, pero guarda un texto. El nombre es libre y no decide nada: el tipo lo pone el valor que guardas.\n\nPrueba a poner `42` en lugar de \"Hola Mundo\" y ejecuta de nuevo: la salida cambia a `<class 'int'>`, el de los números enteros.",
+          "code": "entero = \"Hola Mundo\"\nprint(type(entero))",
+          "output": "<class 'str'>",
+          "run": true
+        },
+        {
           "title": "Tipos de datos básicos",
           "body": "Cada valor tiene un **tipo de dato**, que dice qué clase de cosa es y qué se puede hacer con ella. Los cuatro tipos más simples:\n\n- `int`: números enteros, como `42`.\n- `float`: números decimales (de \"punto flotante\"), como `3.14`.\n- `str`: cadenas de caracteres, es decir, texto: `\"texto\"`.\n- `bool`: booleanos, solo dos valores posibles: `True` o `False` (verdadero o falso).\n\nOjo con que `True` y `False` llevan la primera letra en mayúscula. Un número con punto, aunque sea `3.0`, es `float`; sin punto, es `int`.",
           "check": "pia-ud03-q215"
         },
         {
           "title": "Tipos que guardan varios valores",
-          "body": "Otros cuatro tipos guardan varios datos a la vez:\n\n- `list`: **lista** ordenada y modificable, `[1, 2, 3]`.\n- `tuple`: **tupla**, como una lista pero **inmutable** (no se puede cambiar una vez creada), `(1, 2, 3)`.\n- `dict`: **diccionario**, que guarda pares clave-valor, `{\"a\": 1}`.\n- `set`: **conjunto** sin duplicados, `{1, 2, 3}`.\n\nPara recordarlo: los corchetes son de lista, los paréntesis de tupla, las llaves con dos puntos de diccionario y las llaves sin dos puntos de conjunto. Ya los verás a fondo en el apartado de colecciones; por ahora basta con reconocerlos.",
+          "body": "Otros cuatro tipos guardan varios datos a la vez:\n\n- `list`: **lista** ordenada y modificable, `[1, 2, 3]`.\n- `tuple`: **tupla**, como una lista pero **inmutable** (no se puede cambiar una vez creada), `(1, 2, 3)`.\n- `dict`: **diccionario**, que guarda pares clave-valor, `{\"a\": 1}`.\n- `set`: **conjunto** sin duplicados, `{1, 2, 3}`.\n\nPara recordarlo: los corchetes son de lista, los paréntesis de tupla, las llaves con dos puntos de diccionario y las llaves sin dos puntos de conjunto. Ya los verás a fondo en el apartado de colecciones; por ahora basta con reconocerlos. Prueba a borrar el `\"a\":` del tercero y ejecuta: sin los dos puntos, `{1}` es un conjunto.",
           "code": "print(type([1, 2, 3]))\nprint(type((1, 2, 3)))\nprint(type({\"a\": 1}))\nprint(type({1, 2, 3}))",
           "output": "<class 'list'>\n<class 'tuple'>\n<class 'dict'>\n<class 'set'>",
           "run": true,
           "check": "pia-ud03-q217"
         },
         {
-          "title": "Consultar el tipo con type()",
-          "body": "Para saber de qué tipo es una variable se usa la función **`type()`**: le pasas la variable y te devuelve su tipo. La salida tiene la forma `<class 'str'>`, que se lee \"clase str\".\n\nAhora se entiende por qué la variable del ejemplo, que se llama `entero`, es en realidad una cadena: el nombre es libre y el tipo lo decide el valor que le asignas. Un nombre engañoso no cambia el tipo.\n\nPrueba a poner un número en lugar de \"Hola Mundo\" y ejecuta de nuevo: la salida debería cambiar a `<class 'int'>`.",
-          "code": "entero = \"Hola Mundo\"\nprint(type(entero))",
-          "output": "<class 'str'>",
-          "run": true
-        },
-        {
           "title": "Las variables cambian de tipo",
-          "body": "Al ser Python de tipado dinámico, **una variable puede cambiar de tipo en tiempo de ejecución**: basta con asignarle el nuevo valor. La etiqueta se pasa a otra caja.\n\nNo confundas esto con el tipado fuerte. Cambiar el valor guardado en la variable está permitido; lo que no se permite es **mezclar** tipos incompatibles en una operación sin convertir.\n\nEn el ejemplo, `dato` empieza guardando un número entero y luego un texto. Mira cómo cambia el tipo entre los dos `print`.",
+          "body": "Al ser Python de tipado dinámico, **una variable puede cambiar de tipo en tiempo de ejecución**: basta con asignarle el nuevo valor. La etiqueta se pasa a otra caja.\n\nNo confundas esto con el tipado fuerte. Cambiar el valor guardado en la variable está permitido; lo que no se permite es **mezclar** tipos incompatibles en una operación sin convertir.\n\nEn el ejemplo, `dato` empieza guardando un número entero y luego un texto. Mira cómo cambia el tipo entre los dos `print`. Prueba con `dato = 3.5` en la tercera línea.",
           "code": "dato = 10\nprint(type(dato))\ndato = \"diez\"\nprint(type(dato))",
           "output": "<class 'int'>\n<class 'str'>",
           "run": true,
@@ -267,7 +267,7 @@
       "cards": [
         {
           "title": "Qué son los operadores",
-          "body": "Un **operador** es un símbolo que hace una operación con uno o más valores (los **operandos**). En `3 + 2`, el operador es `+` y los operandos son 3 y 2.\n\nLos apuntes los agrupan en tres familias, que probablemente reconozcas de otros lenguajes:\n\n- **Aritméticos**: hacen cálculos (suma, resta…).\n- **De comparación**: comparan dos valores y devuelven `True` o `False`.\n- **Lógicos**: combinan valores verdaderos o falsos.\n\nViene a continuación cada familia por separado, con los ejemplos de los apuntes."
+          "body": "Un **operador** es un símbolo que hace una operación con uno o más valores (los **operandos**). En `3 + 2`, el operador es `+` y los operandos son 3 y 2.\n\nLos apuntes los agrupan en tres familias:\n\n- **Aritméticos**: hacen cálculos (suma, resta…).\n- **De comparación**: comparan dos valores y devuelven `True` o `False`.\n- **Lógicos**: combinan valores verdaderos o falsos."
         },
         {
           "title": "Operadores aritméticos",
@@ -287,7 +287,7 @@
         },
         {
           "title": "Operadores de comparación",
-          "body": "Los operadores de comparación **comparan dos valores y devuelven `True` o `False`**:\n\n- `==` igual a: 5 == 5 es True; 5 == 3 es False.\n- `!=` distinto de: 5 != 3 es True; 5 != 5 es False.\n- `>` mayor que y `<` menor que: 7 > 3 es True; 5 < 2 es False.\n- `>=` mayor o igual: 5 >= 5 es True; 4 >= 6 es False.\n- `<=` menor o igual: 3 <= 4 es True; 7 <= 6 es False.\n\nOjo: `=` **asigna** y `==` **compara**. Confundirlos es un error clásico.",
+          "body": "Los operadores de comparación **comparan dos valores y devuelven `True` o `False`**:\n\n- `==` igual a: 5 == 5 es True; 5 == 3 es False.\n- `!=` distinto de: 5 != 3 es True; 5 != 5 es False.\n- `>` mayor que y `<` menor que: 7 > 3 es True; 5 < 2 es False.\n- `>=` mayor o igual: 5 >= 5 es True; 4 >= 6 es False.\n- `<=` menor o igual: 3 <= 4 es True; 7 <= 6 es False.\n\nOjo: `=` **asigna** y `==` **compara**. Confundirlos es un error clásico. Cambia algún número y adivina antes de ejecutar si saldrá True o False.",
           "code": "print(5 == 5, 5 == 3)\nprint(5 != 3, 5 != 5)\nprint(7 > 3, 5 < 2)\nprint(5 >= 5, 4 >= 6)\nprint(3 <= 4, 7 <= 6)",
           "output": "True False\nTrue False\nTrue False\nTrue False\nTrue False",
           "run": true,
@@ -295,7 +295,7 @@
         },
         {
           "title": "Operadores lógicos",
-          "body": "Los operadores lógicos combinan valores `True` o `False`:\n\n- `and`: es True solo si **ambos** lo son. `True and False` da False.\n- `or`: es True si **al menos uno** lo es. `True or False` da True.\n- `not`: **niega** el valor. `not True` da False.\n\nLo normal es combinarlos con comparaciones: `5 > 3 and 2 < 4` da True porque se cumplen las dos. `5 < 3 or 2 < 1` da False porque no se cumple ninguna. `not (5 > 3)` da False porque 5 > 3 es True y se niega.\n\nPara recordarlo: `and` es \"las dos\", `or` es \"alguna\".",
+          "body": "Los operadores lógicos combinan valores `True` o `False`:\n\n- `and`: es True solo si **ambos** lo son. `True and False` da False.\n- `or`: es True si **al menos uno** lo es. `True or False` da True.\n- `not`: **niega** el valor. `not True` da False.\n\nLo normal es combinarlos con comparaciones: `5 > 3 and 2 < 4` da True porque se cumplen las dos. `5 < 3 or 2 < 1` da False porque no se cumple ninguna. `not (5 > 3)` da False porque 5 > 3 es True y se niega.\n\nPara recordarlo: `and` es \"las dos\", `or` es \"alguna\". Cambia el `2 < 4` de la primera línea por `2 > 4` y mira qué pasa.",
           "code": "print(5 > 3 and 2 < 4)\nprint(5 < 3 or 2 < 1)\nprint(5 > 3 or 2 > 10)\nprint(not (5 > 3))\nprint(not False)",
           "output": "True\nFalse\nTrue\nFalse\nTrue",
           "run": true,
@@ -337,7 +337,7 @@
         },
         {
           "title": "Desempaquetado de colecciones",
-          "body": "Una lista o una tupla guarda varios valores en un solo objeto. El **desempaquetado** reparte esos elementos entre varias variables de una vez, en orden.\n\nEn el ejemplo, `lista` guarda tres animales. La línea `a, b, c = lista` hace lo mismo que la asignación múltiple de antes, pero tomando los valores de la lista. Toca la línea subrayada para verlo paso a paso.\n\nCuenta con que debe haber **tantas variables como elementos**; si no coinciden, Python da error.",
+          "body": "Una lista o una tupla guarda varios valores en un solo objeto. El **desempaquetado** reparte esos elementos entre varias variables de una vez, en orden.\n\nEn el ejemplo, `lista` guarda tres animales. La línea `a, b, c = lista` hace lo mismo que la asignación múltiple de antes, pero tomando los valores de la lista. Toca `a, b, c = lista` para verlo paso a paso.\n\nCuenta con que debe haber **tantas variables como elementos**; si no coinciden, Python da error.",
           "code": "lista = [\"perro\", \"gato\", \"conejo\"]\na, b, c = lista\nprint(a, b, c)",
           "output": "perro gato conejo",
           "run": true,
@@ -345,23 +345,23 @@
         },
         {
           "title": "El tipo booleano y bool()",
-          "body": "Una variable **booleana** vale `True` o `False`. Su valor puede venir de evaluar una expresión, como `5 < 4`, o asignarse directamente.\n\nCon **`bool()`** conviertes cualquier valor a booleano. La regla: **casi todo es `True`, excepto los valores vacíos, `None` y el número 0**.\n\nEn el ejemplo de los apuntes: `(5 < 4) or False` da False (ninguna de las dos es cierta); `bool(\"Hola\")` da True porque hay texto; `bool(\"\")` da False porque está vacía; `bool(None)` da False. Pulsa en `bool()` para verlo con más casos.",
+          "body": "Una variable **booleana** vale `True` o `False`. Su valor puede venir de evaluar una expresión, como `5 < 4`, o asignarse directamente.\n\nCon **`bool()`** conviertes cualquier valor a booleano. En la siguiente tarjeta tienes la regla completa.\n\nEn el ejemplo de los apuntes: `(5 < 4) or False` da False (ninguna de las dos es cierta); `bool(\"Hola\")` da True porque hay texto; `bool(\"\")` da False porque está vacía; `bool(None)` da False. Pulsa en `bool()` para verlo con más casos.",
           "code": "a = (5 < 4) or False\nb = bool(\"Hola\")\nc = bool(\"\")\nd = bool(None)\nprint(a, b, c, d)",
           "output": "False True False False",
-          "run": true,
-          "check": "pia-ud03-q230"
-        },
-        {
-          "title": "Qué cuenta como falso",
-          "body": "Para el examen, lo que hay que saber es **qué valores dan `False` con `bool()`**:\n\n- **los valores vacíos**: la cadena vacía `\"\"`, la lista vacía `[]`, etc.;\n- **`None`**;\n- **el número 0**.\n\nTodo lo demás da `True`, incluidos el 7, el -1 y el texto \"0\" (no está vacío). Un truco para recordarlo: es falso lo que está vacío, lo que no hay y el cero.",
-          "code": "print(bool(0), bool(7), bool(\"\"), bool(\"0\"), bool([]), bool(None))",
-          "output": "False True False True False False",
           "run": true,
           "check": "pia-ud03-q228"
         },
         {
+          "title": "Qué cuenta como falso",
+          "body": "Para el examen, lo que hay que saber es **qué valores dan `False` con `bool()`**:\n\n- **los valores vacíos**: la cadena vacía `\"\"`, la lista vacía `[]`, etc.;\n- **`None`**;\n- **el número 0**.\n\nTodo lo demás da `True`, incluidos el 7, el -1 y el texto \"0\" (no está vacío). Un truco para recordarlo: es falso lo que está vacío, lo que no hay y el cero. Añade `bool(-1)` al `print` y comprueba que da True.",
+          "code": "print(bool(0), bool(7), bool(\"\"), bool(\"0\"), bool([]), bool(None))",
+          "output": "False True False True False False",
+          "run": true,
+          "check": "pia-ud03-q230"
+        },
+        {
           "title": "None: la ausencia de valor",
-          "body": "**None** representa la **ausencia de valor** o un valor nulo. Es el **único valor del tipo NoneType**.\n\nSe usa para indicar que una variable todavía no contiene nada útil, que una función no devuelve ningún valor, o para inicializar algo que se definirá más tarde. Equivale a `null` en Java. Los apuntes dicen \"None en C#\"; es una errata, porque en C# también es `null`.\n\nEs un objeto válido que se puede comparar. En el ejemplo, la variable `resultado` aún no se ha calculado, así que guarda None y `type()` dice `NoneType`.",
+          "body": "**None** representa la **ausencia de valor** o un valor nulo. Es el **único valor del tipo NoneType**.\n\nSe usa para indicar que una variable todavía no contiene nada útil, que una función no devuelve ningún valor, o para inicializar algo que se definirá más tarde. Equivale a `null` en Java. Los apuntes dicen \"None en C#\"; es una errata, porque en C# también es `null`.\n\nEs un objeto válido que se puede comparar. En el ejemplo, la variable `resultado` aún no se ha calculado, así que guarda None y `type()` dice `NoneType`. Cambia `None` por `0` y mira cómo cambia el tipo.",
           "code": "resultado = None\nprint(type(resultado))",
           "output": "<class 'NoneType'>",
           "run": true,
@@ -369,7 +369,7 @@
         },
         {
           "title": "Comparar con None: is frente a ==",
-          "body": "Hay dos formas de comparar:\n\n- **`==`** mira si dos objetos tienen **el mismo contenido o valor**.\n- **`is`** mira si dos variables apuntan al **mismo objeto en memoria**.\n\nNone es un objeto único (un *singleton*): solo hay un None en todo el programa, siempre en la misma dirección de memoria. Por eso lo correcto y seguro es compararlo con **`is`**. Usar `== None` suele funcionar, pero no se recomienda: puede dar resultados inesperados si el objeto redefine cómo funciona `==`.\n\nNota: el código de los apuntes usa `==`, pero lo recomendado es `is`, como aquí.",
+          "body": "Hay dos formas de comparar:\n\n- **`==`** mira si dos objetos tienen **el mismo contenido o valor**.\n- **`is`** mira si dos variables apuntan al **mismo objeto en memoria**.\n\nNone es un objeto único (un *singleton*): solo hay un None en todo el programa, siempre en la misma dirección de memoria. Por eso lo correcto y seguro es compararlo con **`is`**. Usar `== None` casi siempre funciona, pero no es lo recomendado.\n\nNota: el código de los apuntes usa `==`, pero lo recomendado es `is`, como aquí. El `if` significa «si»: la línea sangrada de debajo solo se ejecuta si se cumple la condición (lo verás con calma en control de flujo). Pon `resultado = 42` y ejecuta: ya no sale nada.",
           "code": "resultado = None\n\nif resultado is None:\n    print(\"No se ha calculado el resultado todavía.\")",
           "output": "No se ha calculado el resultado todavía.",
           "run": true,
@@ -451,7 +451,7 @@
       "cards": [
         {
           "title": "Para qué sirven las cadenas",
-          "body": "Casi todo lo que hace una IA con lenguaje es trabajar con **texto**: reseñas de clientes, nombres, mensajes de un chatbot, informes. En programación, un texto se llama **cadena**. En Python una cadena es un objeto que ya trae herramientas incorporadas, los **métodos**, para buscar dentro, sustituir, cambiar mayúsculas o dividir el texto, sin que tengas que programarlas tú.\n\nAdemás, hay varias formas de **formatear** una cadena, es decir, de meter variables dentro de un mensaje: el operador `%` (el clásico), el método `.format()` y las **f-strings**, las modernas. El orden es: crear una cadena, sacar trozos, usar sus métodos y, al final, construir mensajes con datos dentro."
+          "body": "Casi todo lo que hace una IA con lenguaje es trabajar con **texto**: reseñas de clientes, nombres, mensajes de un chatbot, informes. En programación, un texto se llama **cadena**. En Python una cadena es un objeto que ya trae herramientas incorporadas, los **métodos**, para buscar dentro, sustituir, cambiar mayúsculas o dividir el texto, sin que tengas que programarlas tú.\n\nAdemás, hay varias formas de **formatear** una cadena, es decir, de meter variables dentro de un mensaje: el operador `%` (el clásico), el método `.format()` y las **f-strings**, las modernas. La lección va en este orden: crear una cadena, sacar trozos, usar sus métodos y, al final, construir mensajes con datos dentro."
         },
         {
           "title": "Crear una cadena",
@@ -605,7 +605,7 @@
         },
         {
           "title": "Crear una lista",
-          "body": "Una **lista** guarda varios valores en orden, como una lista de la compra. Se crea con los valores separados por comas **entre corchetes**, o con el constructor `list()`. Fíjate en que `list()` recibe una tupla (los paréntesis de dentro): convierte lo que le des en una lista.\n\n`type()` te dice de qué tipo es una variable. Aquí devuelve `<class 'list'>`, que es la forma que tiene Python de decir «esto es una lista».\n\nUna lista puede mezclar tipos y repetir valores. Prueba a añadir un `\"Paco\"` más al final de `nombres` y a ejecutarlo: lo admite sin quejarse.",
+          "body": "Una **lista** guarda varios valores en orden, como una lista de la compra. Se crea con los valores separados por comas **entre corchetes**, o con el constructor `list()`. Fíjate en que `list()` recibe una tupla (los paréntesis de dentro): convierte lo que le des en una lista.\n\n`type()`, que ya conoces, confirma que es una lista: `<class 'list'>`.\n\nUna lista puede mezclar tipos y repetir valores. Prueba a añadir un `\"Paco\"` más al final de `nombres` y a ejecutarlo: lo admite sin quejarse.",
           "code": "nombres = [\"Francisco\", \"Fran\", \"Paco\", \"Curro\", \"Frasco\", \"Pancho\", \"Paquito\", \"Kiko\", \"Cesc\"]\napellidos = list((\"López\", \"Rodríguez\", \"González\", \"Fernández\", \"Pérez\", \"Gutiérrez\", \"Giráldez\"))\nprint(type(nombres))\nprint(apellidos)",
           "output": "<class 'list'>\n['López', 'Rodríguez', 'González', 'Fernández', 'Pérez', 'Gutiérrez', 'Giráldez']",
           "run": true
@@ -620,7 +620,7 @@
         },
         {
           "title": "Recorrer una lista por posición",
-          "body": "Para hacer algo con **cada elemento** de la lista usas un bucle `for`. La forma de los apuntes recorre las posiciones: `for i in range(len(nombres)):`.\n\nSe lee de dentro hacia fuera. `len(nombres)` da cuántos elementos hay (9). `range(9)` produce los números del **0 al 8**: empieza en 0 y no llega al 9. En cada vuelta, la variable `i` vale uno de esos números, y `nombres[i]` es el elemento que está en esa posición.\n\nAsí, en la vuelta con `i` igual a 2, `nombres[2]` es `Paco`. Toca el código de arriba para ver el bucle vuelta a vuelta. `print(i, \" - \", ...)` escribe la posición, un guion y el nombre, separados por espacios (por eso salen espacios dobles).",
+          "body": "Para hacer algo con **cada elemento** de la lista usas un bucle `for`. La forma de los apuntes recorre las posiciones: `for i in range(len(nombres)):`.\n\nSe lee de dentro hacia fuera. `len(nombres)` da cuántos elementos hay (9). `range(9)` produce los números del **0 al 8**: empieza en 0 y no llega al 9. En cada vuelta, la variable `i` vale uno de esos números, y `nombres[i]` es el elemento que está en esa posición.\n\nAsí, en la vuelta con `i` igual a 2, `nombres[2]` es `Paco`. Toca `for i in range(len(nombres)):` en el texto para ver el bucle vuelta a vuelta. `print(i, \" - \", ...)` escribe la posición, un guion y el nombre, separados por espacios (por eso salen espacios dobles).",
           "code": "nombres = [\"Francisco\", \"Fran\", \"Paco\", \"Curro\", \"Frasco\", \"Pancho\", \"Paquito\", \"Kiko\", \"Cesc\"]\nfor i in range(len(nombres)):\n    print(i, \" - \", nombres[i])",
           "output": "0  -  Francisco\n1  -  Fran\n2  -  Paco\n3  -  Curro\n4  -  Frasco\n5  -  Pancho\n6  -  Paquito\n7  -  Kiko\n8  -  Cesc",
           "run": true,
@@ -628,7 +628,7 @@
         },
         {
           "title": "Todo en una línea: end",
-          "body": "Normalmente cada `print` termina con un **salto de línea**, y por eso cada elemento sale en una línea distinta. El parámetro **`end`** cambia lo que `print` escribe al final. Con `end=\", \"` escribe una coma y un espacio, y el siguiente `print` continúa en la misma línea.\n\nEl resultado es que todos los apellidos salen seguidos y separados por comas. Tiene un defecto: **sobra la última coma**, porque el último elemento también lleva su `end`. Los apuntes dejan este defecto sin resolver y avisan de que se arregla más adelante.\n\nPrueba a cambiar `\", \"` por `\" | \"` y ejecútalo.",
+          "body": "Normalmente cada `print` termina con un **salto de línea**, y por eso cada elemento sale en una línea distinta. El parámetro **`end`** cambia lo que `print` escribe al final. Con `end=\", \"` escribe una coma y un espacio, y el siguiente `print` continúa en la misma línea.\n\nEl resultado es que todos los apellidos salen seguidos y separados por comas. Tiene un defecto: **sobra la última coma**, porque el último elemento también lleva su `end`. Los apuntes lo dejan así y lo arreglan en control de flujo, con el ejercicio de las comas.\n\nPrueba a cambiar `\", \"` por `\" | \"` y ejecútalo.",
           "code": "apellidos = [\"López\", \"Rodríguez\", \"González\", \"Fernández\", \"Pérez\", \"Gutiérrez\", \"Giráldez\"]\nfor i in range(len(apellidos)):\n    print(apellidos[i], end=\", \")",
           "output": "López, Rodríguez, González, Fernández, Pérez, Gutiérrez, Giráldez, ",
           "run": true,
@@ -712,7 +712,7 @@
       "cards": [
         {
           "title": "Tupla: una lista que no se puede cambiar",
-          "body": "Una **tupla** es como una lista, ordenada y con duplicados permitidos, pero **inmutable**: una vez creada, no puedes añadir, quitar ni cambiar elementos. Sirve cuando quieres datos que no deben tocarse por error, como unas coordenadas o los días de la semana.\n\nSe escribe con los valores entre **paréntesis**, o con el constructor `tuple()`. Recuerda que las listas llevan corchetes, y las tuplas, paréntesis.\n\nPara leer los elementos se hace igual que con las listas: por posición, con rangos y con negativos. `print(type(...))` da `<class 'tuple'>`, y así comprobamos que realmente es una tupla.",
+          "body": "Una **tupla** es como una lista, ordenada y con duplicados permitidos, pero **inmutable**: una vez creada, no puedes añadir, quitar ni cambiar elementos. Sirve cuando quieres datos que no deben tocarse por error, como unas coordenadas o los días de la semana.\n\nSe escribe con los valores entre **paréntesis**, o con el constructor `tuple()`. Recuerda que las listas llevan corchetes, y las tuplas, paréntesis.\n\nPara leer los elementos se hace igual que con las listas: por posición, con rangos y con negativos. `print(type(...))` da `<class 'tuple'>`, y así comprobamos que realmente es una tupla. Prueba a cambiar `apellidos[-1]` por `apellidos[1]`.",
           "code": "nombres = (\"Francisco\", \"Fran\", \"Paco\", \"Curro\", \"Frasco\", \"Pancho\", \"Paquito\", \"Kiko\", \"Cesc\")\napellidos = tuple((\"López\", \"Rodríguez\", \"González\", \"Fernández\"))\nprint(type(nombres))\nprint(nombres[0], apellidos[-1])",
           "output": "<class 'tuple'>\nFrancisco Fernández",
           "run": true,
@@ -727,7 +727,7 @@
         },
         {
           "title": "El truco: pasar por lista",
-          "body": "¿Y si de verdad hay que cambiar un elemento? Se hace un rodeo en tres pasos: **conviertes la tupla en lista**, **modificas la lista**, y **vuelves a convertirla en tupla**.\n\nLa conversión se hace con los constructores: `list(nombres)` da una lista con los mismos elementos y `tuple(nombres)` la devuelve a tupla. No cambias la tupla original, sino que construyes una nueva con el cambio y la guardas con el mismo nombre.\n\nFíjate en que el nombre `nombres` cambia de significado tres veces: tupla, lista, tupla otra vez. Funciona porque en cada línea se sustituye lo que había.",
+          "body": "¿Y si de verdad hay que cambiar un elemento? Se hace un rodeo en tres pasos: **conviertes la tupla en lista**, **modificas la lista**, y **vuelves a convertirla en tupla**.\n\nLa conversión se hace con los constructores: `list(nombres)` da una lista con los mismos elementos y `tuple(nombres)` la devuelve a tupla. No cambias la tupla original, sino que construyes una nueva con el cambio y la guardas con el mismo nombre.\n\nFíjate en que el nombre `nombres` cambia de significado tres veces: tupla, lista, tupla otra vez. Funciona porque en cada línea se sustituye lo que había. Cambia \"Luis\" por otro nombre y ejecútalo.",
           "code": "nombres = (\"Francisco\", \"Fran\", \"Paco\")\nprint(nombres)\nnombres = list(nombres)\nnombres[0] = \"Luis\"\nnombres = tuple(nombres)\nprint(nombres)",
           "output": "('Francisco', 'Fran', 'Paco')\n('Luis', 'Fran', 'Paco')",
           "run": true,
@@ -743,7 +743,7 @@
         },
         {
           "title": "Métodos de las tuplas",
-          "body": "Como no se pueden modificar, las tuplas tienen solo **dos métodos**, los que consultan:\n\n- **`count(elemento)`**: cuántas veces aparece.\n- **`index(elemento)`**: la posición de la primera aparición.\n\nCon ellos puedes preguntar, por ejemplo, cuántas veces aparece `\"Francisco\"` o dónde sale por primera vez `\"Paco\"`, que en el ejemplo está repetido. Para el resto de operaciones (ordenar, añadir, quitar) hay que pasar por una lista, como en el truco anterior. Es una consecuencia directa de que sean inmutables: si no se puede cambiar nada, no hace falta ningún método que lo cambie. Usa `count()` e `index()` igual que en las listas.",
+          "body": "Como no se pueden modificar, las tuplas tienen solo **dos métodos**, los que consultan:\n\n- **`count(elemento)`**: cuántas veces aparece.\n- **`index(elemento)`**: la posición de la primera aparición.\n\nCon ellos puedes preguntar, por ejemplo, cuántas veces aparece `\"Francisco\"` o dónde sale por primera vez `\"Paco\"`, que en el ejemplo está repetido. Para el resto de operaciones (ordenar, añadir, quitar) hay que pasar por una lista, como en el truco anterior. Prueba a contar cuántas veces sale \"Paco\".",
           "code": "nombres = (\"Francisco\", \"Fran\", \"Paco\", \"Curro\", \"Frasco\", \"Pancho\", \"Paquito\", \"Paco\", \"Kiko\", \"Cesc\")\nprint(\"Apariciones de Francisco:\", nombres.count(\"Francisco\"))\nprint(\"Posición del primer Paco:\", nombres.index(\"Paco\"))",
           "output": "Apariciones de Francisco: 1\nPosición del primer Paco: 2",
           "run": true,
@@ -782,14 +782,14 @@
       "cards": [
         {
           "title": "Conjuntos: para qué sirven",
-          "body": "Un **conjunto** (`set`) guarda elementos **sin orden y sin repetidos**, como un saco de canicas: da igual en qué orden las metas, y si metes dos iguales solo cuenta una. Sirve para quitar duplicados y para comparar grupos: qué tienen en común dos listas, qué falta en una.\n\nSe crea con los valores entre **llaves** `{ }`, o con el constructor `set()`, que recibe una tupla, una lista u otra colección. Como no tiene orden, **no hay posiciones**: no puedes pedir «el segundo elemento».\n\nEn el ejemplo, `\"tomate\"` está en los dos conjuntos. Al imprimir uso `sorted(...)`, que devuelve los elementos como lista ordenada, para que salga siempre igual; sin él, el orden en que Python los muestra puede variar de una ejecución a otra.",
+          "body": "Un **conjunto** (`set`) guarda elementos **sin orden y sin repetidos**, como un saco de canicas: da igual en qué orden las metas, y si metes dos iguales solo cuenta una. Sirve para quitar duplicados y para comparar grupos: qué tienen en común dos listas, qué falta en una.\n\nSe crea con los valores entre **llaves** `{ }`, o con el constructor `set()`, que recibe una tupla, una lista u otra colección. Como no tiene orden, **no hay posiciones**: no puedes pedir «el segundo elemento».\n\nEn el ejemplo, `\"tomate\"` está en los dos conjuntos. Al imprimir uso `sorted(...)`, que devuelve los elementos como lista ordenada, para que salga siempre igual; sin él, el orden en que Python los muestra puede variar de una ejecución a otra. Prueba a escribir otra \"pera\" dentro de las llaves de `frutas`: sigue saliendo una sola.",
           "code": "frutas = {\"manzana\", \"pera\", \"tomate\"}\nverduras = set((\"pimiento\", \"zanahoria\", \"tomate\"))\nprint(sorted(frutas))\nprint(type(frutas))",
           "output": "['manzana', 'pera', 'tomate']\n<class 'set'>",
           "run": true
         },
         {
           "title": "Sin repetidos, sin índice",
-          "body": "Dos propiedades que se preguntan mucho:\n\n- **Sin duplicados**: si metes un valor repetido, solo se guarda una vez. Por eso `set(lista)` es la forma de **eliminar duplicados** de una lista (no la ordena ni cambia nada más).\n- **Sin índice**: `numeros[0]` da error, porque un conjunto no tiene posiciones.\n\nEn el ejemplo, la lista `[3, 1, 3, 2, 1]` tiene 5 elementos, pero el conjunto solo 3: el 3 y el 1 se repetían. Al final, el intento de leer por posición da un `TypeError`.\n\n**Aclaración sobre los apuntes:** dicen que el conjunto es «inmutable», pero es una errata. Con `add()` y `discard()` el conjunto sí cambia, como verás en seguida. Lo que sí es inmutable es cada elemento que metes: pueden ser números, textos o tuplas, pero no listas.",
+          "body": "Dos propiedades que se preguntan mucho:\n\n- **Sin duplicados**: si metes un valor repetido, solo se guarda una vez. Por eso `set(lista)` es la forma de **eliminar duplicados** de una lista (no la ordena ni cambia nada más).\n- **Sin índice**: `numeros[0]` da error, porque un conjunto no tiene posiciones.\n\nEn el ejemplo, la lista `[3, 1, 3, 2, 1]` tiene 5 elementos, pero el conjunto solo 3: el 3 y el 1 se repetían. Al final, el intento de leer por posición da un `TypeError`.\n\n**Aclaración sobre los apuntes:** dicen que el conjunto es «inmutable», pero es una errata. Con `add()` y `discard()` el conjunto sí cambia, como verás enseguida. Lo que sí es inmutable es cada elemento que metes: pueden ser números, textos o tuplas, pero no listas.",
           "code": "numeros = set([3, 1, 3, 2, 1])\nprint(numeros)\nprint(len(numeros))\nnumeros[0]",
           "output": "{1, 2, 3}\n3\nTypeError: 'set' object is not subscriptable",
           "run": true,
@@ -797,7 +797,7 @@
         },
         {
           "title": "Añadir y quitar en un conjunto",
-          "body": "- **`add(elemento)`**: añade un elemento. Si ya estaba, no hace nada.\n- **`update(colección)`**: añade **todos los de otra colección** (un conjunto, una lista, una tupla o un diccionario, del que entran las claves).\n- **`discard(elemento)`**: elimina ese elemento.\n- **`clear()`**: lo vacía todo.\n- **`len(conjunto)`**: cuántos elementos tiene.\n\n`add` y `update` son el equivalente de `append` y `extend` de las listas, pero sin posición. En el ejemplo, `verduras.update(frutas)` mete en `verduras` todo lo de `frutas`, y `\"tomate\"` (que ya estaba) no se duplica: quedan 6 elementos, no 7. Luego `discard` quita `\"pimiento\"` y `len` da 5.",
+          "body": "- **`add(elemento)`**: añade un elemento. Si ya estaba, no hace nada.\n- **`update(colección)`**: añade **todos los de otra colección** (un conjunto, una lista, una tupla o un diccionario, del que entran las claves).\n- **`discard(elemento)`**: elimina ese elemento.\n- **`clear()`**: lo vacía todo.\n- **`len(conjunto)`**: cuántos elementos tiene.\n\n`add` y `update` son el equivalente de `append` y `extend` de las listas, pero sin posición. En el ejemplo, `verduras.update(frutas)` mete en `verduras` todo lo de `frutas`, y `\"tomate\"` (que ya estaba) no se duplica: quedan 6 elementos, no 7. Luego `discard` quita `\"pimiento\"` y `len` da 5. Prueba a cambiar \"fresa\" por \"pera\": como ya estaba, no se añade.",
           "code": "frutas = {\"manzana\", \"pera\", \"tomate\"}\nverduras = {\"pimiento\", \"zanahoria\", \"tomate\"}\nfrutas.add(\"fresa\")\nprint(sorted(frutas))\nverduras.update(frutas)\nprint(sorted(verduras))\nverduras.discard(\"pimiento\")\nprint(len(verduras))",
           "output": "['fresa', 'manzana', 'pera', 'tomate']\n['fresa', 'manzana', 'pera', 'pimiento', 'tomate', 'zanahoria']\n5",
           "run": true,
@@ -812,7 +812,7 @@
         },
         {
           "title": "Unión e intersección",
-          "body": "Los conjuntos se pueden comparar como en los diagramas de Venn del colegio:\n\n- **`union(otro)`**: todos los elementos de los dos, sin repetir.\n- **`intersection(otro)`**: solo los que están **en ambos**.\n\nCon `frutas` (manzana, pera, tomate) y `verduras` (pimiento, zanahoria, tomate), el único elemento común es `\"tomate\"`, y la unión tiene 5 elementos en lugar de 6, porque el tomate cuenta una sola vez.\n\nEstos métodos **no cambian** ninguno de los dos conjuntos: devuelven un conjunto nuevo. Aquí uso `sorted` para que se vea siempre igual.",
+          "body": "Los conjuntos se pueden comparar como en los diagramas de Venn del colegio:\n\n- **`union(otro)`**: todos los elementos de los dos, sin repetir.\n- **`intersection(otro)`**: solo los que están **en ambos**.\n\nCon `frutas` (manzana, pera, tomate) y `verduras` (pimiento, zanahoria, tomate), el único elemento común es `\"tomate\"`, y la unión tiene 5 elementos en lugar de 6, porque el tomate cuenta una sola vez.\n\nEstos métodos **no cambian** ninguno de los dos conjuntos: devuelven un conjunto nuevo. Aquí uso `sorted` para que se vea siempre igual. Prueba a añadir \"pera\" a `verduras` y ejecuta.",
           "code": "frutas = {\"manzana\", \"pera\", \"tomate\"}\nverduras = {\"pimiento\", \"zanahoria\", \"tomate\"}\nprint(\"Unión:\", sorted(frutas.union(verduras)))\nprint(\"Intersección:\", sorted(frutas.intersection(verduras)))",
           "output": "Unión: ['manzana', 'pera', 'pimiento', 'tomate', 'zanahoria']\nIntersección: ['tomate']",
           "run": true,
@@ -828,7 +828,7 @@
         },
         {
           "title": "Diccionarios: parejas clave-valor",
-          "body": "Un **diccionario** (`dict`) guarda **parejas**: una **clave** (el nombre con el que buscas) y su **valor** (lo que guarda). Como una agenda: buscas por el nombre y obtienes el teléfono. Sirve para registros, como los datos de un coche o de un envío.\n\nSe crea con parejas `clave: valor` entre **llaves**, o con `dict()`, que usa `clave=valor`. Fíjate en que **las llaves también son las de un conjunto**: lo que distingue un diccionario son los dos puntos. (Los apuntes dicen «para construir un conjunto» al presentar esta sintaxis, pero es un diccionario.)\n\nLos diccionarios están **ordenados desde Python 3.7** (se muestran en el orden en que los creaste), son modificables y **no admiten claves duplicadas**.",
+          "body": "Un **diccionario** (`dict`) guarda **parejas**: una **clave** (el nombre con el que buscas) y su **valor** (lo que guarda). Como una agenda: buscas por el nombre y obtienes el teléfono. Sirve para registros, como los datos de un coche o de un envío.\n\nSe crea con parejas `clave: valor` entre **llaves**, o con `dict()`, que usa `clave=valor`. Fíjate en que **las llaves también son las de un conjunto**: lo que distingue un diccionario son los dos puntos. (Los apuntes dicen «para construir un conjunto» al presentar esta sintaxis, pero es un diccionario.)\n\nLos diccionarios están **ordenados desde Python 3.7** (se muestran en el orden en que los creaste), son modificables y **no admiten claves duplicadas**. Prueba a repetir la clave \"marca\" con otro valor en `coche1`: solo se queda la última.",
           "code": "coche1 = {\"marca\": \"Audi\", \"modelo\": \"A3 Ambition\", \"cilindrada\": 120, \"tipo\": \"deportivo\"}\ncoche2 = dict(marca=\"BMW\", modelo=\"A1\", cilindrada=140, tipo=\"familiar\")\nprint(coche1)\nprint(coche2)",
           "output": "{'marca': 'Audi', 'modelo': 'A3 Ambition', 'cilindrada': 120, 'tipo': 'deportivo'}\n{'marca': 'BMW', 'modelo': 'A1', 'cilindrada': 140, 'tipo': 'familiar'}",
           "run": true,
@@ -844,7 +844,7 @@
         },
         {
           "title": "keys, values e items",
-          "body": "Tres métodos para mirar el contenido, que devuelven **vistas** (algo parecido a una lista que se actualiza sola):\n\n- **`keys()`**: todas las claves.\n- **`values()`**: todos los valores.\n- **`items()`**: todas las parejas, cada una como una **tupla** `(clave, valor)`.\n\nEn la salida, cada método aparece rodeado de su nombre: `dict_keys([...])`, `dict_values([...])` y `dict_items([...])`. Los corchetes de dentro son la lista de lo que hay. `items()` es el más útil, porque te da la clave y el valor a la vez. Se usa sobre todo para recorrer el diccionario, como en la siguiente tarjeta.",
+          "body": "Tres métodos para mirar el contenido, que devuelven **vistas** (algo parecido a una lista que se actualiza sola):\n\n- **`keys()`**: todas las claves.\n- **`values()`**: todos los valores.\n- **`items()`**: todas las parejas, cada una como una **tupla** `(clave, valor)`.\n\nEn la salida, cada método aparece rodeado de su nombre: `dict_keys([...])`, `dict_values([...])` y `dict_items([...])`. Los corchetes de dentro son la lista de lo que hay. `items()` es el más útil, porque te da la clave y el valor a la vez. Se usa sobre todo para recorrer el diccionario, como en la siguiente tarjeta. Prueba a añadir la pareja `\"precio\": 10` al diccionario.",
           "code": "envio = {\"id\": 123, \"cliente\": \"Ana\", \"estado\": \"En proceso\"}\nprint(envio.keys())\nprint(envio.values())\nprint(envio.items())",
           "output": "dict_keys(['id', 'cliente', 'estado'])\ndict_values([123, 'Ana', 'En proceso'])\ndict_items([('id', 123), ('cliente', 'Ana'), ('estado', 'En proceso')])",
           "run": true,
@@ -852,7 +852,7 @@
         },
         {
           "title": "Recorrer un diccionario",
-          "body": "Para hacer algo con cada pareja usas `for clave, valor in envio.items():`. `items()` te da las parejas y el `for` reparte cada una en **dos variables**: la primera (`clave`) recibe la clave y la segunda (`valor`) su valor. Los nombres los eliges tú.\n\nEn cada vuelta el `print` escribe la clave, una flecha y el valor. Hay tres parejas, así que hay tres vueltas. Toca el `for` en el texto para verlas una a una.\n\nEsto es lo que más se usa para mostrar un diccionario con buen formato. Prueba a cambiar `\"->\"` por `\":\"`.",
+          "body": "Para hacer algo con cada pareja usas `for clave, valor in envio.items():`. `items()` te da las parejas y el `for` reparte cada una en **dos variables**: la primera (`clave`) recibe la clave y la segunda (`valor`) su valor. Los nombres los eliges tú.\n\nEn cada vuelta el `print` escribe la clave, una flecha y el valor. Hay tres parejas, así que hay tres vueltas. Toca `for clave, valor in envio.items():` en el texto para verlas una a una.\n\nEsto es lo que más se usa para mostrar un diccionario con buen formato. Prueba a cambiar `\"->\"` por `\":\"`.",
           "code": "envio = {\"id\": 123, \"cliente\": \"Ana\", \"estado\": \"En proceso\"}\nfor clave, valor in envio.items():\n    print(clave, \"->\", valor)",
           "output": "id -> 123\ncliente -> Ana\nestado -> En proceso",
           "run": true,
@@ -860,7 +860,7 @@
         },
         {
           "title": "Añadir, cambiar y borrar",
-          "body": "- **`diccionario[clave] = valor`**: si la clave **no existe**, la añade; si ya existía, **cambia** su valor.\n- **`update(otro_dict)`**: añade o actualiza varias parejas a la vez, con las de otro diccionario.\n- **`pop(clave)`**: elimina esa clave y **devuelve su valor**.\n- **`clear()`**: vacía el diccionario.\n\nEn el ejemplo, `envio[\"estado\"] = \"Entregado\"` cambia el estado, que ya existía. `update` añade la fecha, que es nueva. Y `pop(\"id\")` borra la clave `id` entera, con su valor. Al final queda un diccionario de tres parejas.",
+          "body": "- **`diccionario[clave] = valor`**: si la clave **no existe**, la añade; si ya existía, **cambia** su valor.\n- **`update(otro_dict)`**: añade o actualiza varias parejas a la vez, con las de otro diccionario.\n- **`pop(clave)`**: elimina esa clave y **devuelve su valor**.\n- **`clear()`**: vacía el diccionario.\n\nEn el ejemplo, `envio[\"estado\"] = \"Entregado\"` cambia el estado, que ya existía. `update` añade la fecha, que es nueva. Y `pop(\"id\")` borra la clave `id` entera, con su valor. Al final queda un diccionario de tres parejas. Prueba a cambiar `pop(\"id\")` por `pop(\"cliente\")`.",
           "code": "envio = {\"id\": 123, \"cliente\": \"Ana\", \"estado\": \"En proceso\"}\nenvio[\"estado\"] = \"Entregado\"\nenvio.update({\"fecha\": \"2025-05-12\"})\nenvio.pop(\"id\")\nprint(envio)",
           "output": "{'cliente': 'Ana', 'estado': 'Entregado', 'fecha': '2025-05-12'}",
           "run": true,
@@ -930,7 +930,7 @@
       "cards": [
         {
           "title": "Para qué sirve el control de flujo",
-          "body": "Un programa que siempre hace lo mismo sirve de poco. Lo útil es que **decida** (si falta un dato, lo descarta; si el error ya es bajo, deja de entrenar) y que **repita** (la misma operación sobre un millón de filas). A eso se le llama **control de flujo**: tomar decisiones, repetir tareas y dirigir la ejecución según se cumplan condiciones.\n\nEn Python se hace con tres sentencias: `if` para decidir y `while` y `for` para repetir. Esta lección cubre `if`; la siguiente, los bucles. Su sintaxis es minimalista: sin paréntesis, sin llaves y sin palabras de cierre. Eso hace el código más legible, uno de los principios con los que se diseñó Python. En IA se usa para lógicas de decisión complejas, para recorrer grandes volúmenes de datos y para condiciones dinámicas que controlen el entrenamiento de un modelo."
+          "body": "Un programa que siempre hace lo mismo sirve de poco. Lo útil es que **decida** (si falta un dato, lo descarta; si el error ya es bajo, deja de entrenar) y que **repita** (la misma operación sobre un millón de filas). A eso se le llama **control de flujo**: tomar decisiones, repetir tareas y dirigir la ejecución según se cumplan condiciones.\n\nEn Python se hace con tres sentencias: `if` para decidir y `while` y `for` para repetir. Ya has visto `if` y `for` de pasada con las listas; aquí van con calma: esta lección, `if`, y la siguiente, los bucles. En IA se usa para lógicas de decisión complejas, para recorrer grandes volúmenes de datos y para condiciones dinámicas que controlen el entrenamiento de un modelo."
         },
         {
           "title": "La indentación forma parte de la sintaxis",
@@ -963,7 +963,7 @@
         },
         {
           "title": "if anidado y el final del print",
-          "body": "Un **if anidado** es un `if` dentro de otro: el de dentro solo se mira si se cumplió el de fuera. La sangría te dice cuál es cuál; el segundo `if` está un nivel más a la derecha.\n\nAquí `x` vale 89. Es mayor que 0, así que imprime «Positivo,» y pasa al `if` de dentro: 89 < 100, luego imprime «menor que 100.».\n\n¿Por qué todo sale en la misma línea? Normalmente `print` termina con un salto de línea. Con `end=\" \"` cambias ese final por lo que escribas, aquí un espacio, y lo siguiente se escribe a continuación. Prueba con `x = 250` y con `x = -3`.",
+          "body": "Un **if anidado** es un `if` dentro de otro: el de dentro solo se mira si se cumplió el de fuera. La sangría te dice cuál es cuál; el segundo `if` está un nivel más a la derecha.\n\nAquí `x` vale 89. Es mayor que 0, así que imprime «Positivo,» y pasa al `if` de dentro: 89 < 100, luego imprime «menor que 100.».\n\nTodo sale en la misma línea por el `end=\" \"`, que ya viste con las listas: ese `print` acaba en un espacio en vez de en un salto de línea. Prueba con `x = 250` y con `x = -3`.",
           "code": "x = 89\n\nif x > 0:\n    print(\"Positivo,\", end=\" \")\n    if x < 100:\n        print(\"menor que 100.\")\n    else:\n        print(\"mayor que 100.\")",
           "output": "Positivo, menor que 100.",
           "run": true,
@@ -979,7 +979,7 @@
         },
         {
           "title": "Bloque vacío: pass",
-          "body": "Un bloque no puede quedar vacío: si escribes un `if` y no pones nada debajo, Python da error. A veces quieres dejar el hueco a propósito, porque en ese caso no hay nada que hacer o porque lo rellenarás luego. Para eso existe **`pass`**: una sentencia que **no hace nada** y solo ocupa el sitio.\n\nAquí `x` vale 90. Entra en el primer `if` e imprime «Positivo» (con `end=\" \"`, sin salto de línea). Luego mira el `if` de dentro: 90 < 100 es verdadero, y ahí no hay nada que hacer, solo `pass`. El `else` con «y mayor que 100.» no llega a ejecutarse.",
+          "body": "Un bloque no puede quedar vacío: si escribes un `if` y no pones nada debajo, Python da error. A veces quieres dejar el hueco a propósito, porque en ese caso no hay nada que hacer o porque lo rellenarás luego. Para eso existe **`pass`**: una sentencia que **no hace nada** y solo ocupa el sitio.\n\nAquí `x` vale 90. Entra en el primer `if` e imprime «Positivo» (con `end=\" \"`, sin salto de línea). Luego mira el `if` de dentro: 90 < 100 es verdadero, y ahí no hay nada que hacer, solo `pass`. El `else` con «y mayor que 100.» no llega a ejecutarse. Cambia `x = 90` por `x = 150` y ejecútalo.",
           "code": "x = 90\n\nif x > 0:\n    print(\"Positivo\", end=\" \")\n    if x < 100:\n        pass\n    else:\n        print(\"y mayor que 100.\")",
           "output": "Positivo ",
           "run": true,
@@ -987,7 +987,7 @@
         },
         {
           "title": "Ejercicio: par, impar o cero",
-          "body": "Un ejercicio que junta todo lo anterior: dado un número, decir si es cero, par o impar. La clave es el operador `%`, que da el **resto de la división**. `20 % 2` da 0 porque 20 se reparte exacto entre 2. Si el resto al dividir entre 2 es 0, el número es par; si no, impar.\n\nEl **orden** importa. Primero se pregunta por el cero (`x==0`) y después por la paridad, porque el 0 también tiene resto 0 y saldría «par». Como solo se ejecuta el primer bloque que se cumple, el cero se atrapa antes.\n\nFíjate en `==`: con dos signos **compara**; con uno solo, `=`, asigna. Cambia `x` por 7 y por 0.",
+          "body": "Un ejercicio que junta todo lo anterior: dado un número, decir si es cero, par o impar. La clave es `%`, el resto de la división, que viste en operadores: `20 % 2` da 0. Si el resto al dividir entre 2 es 0, el número es par; si no, impar.\n\nEl **orden** importa. Primero se pregunta por el cero (`x==0`) y después por la paridad, porque el 0 también tiene resto 0 y saldría «par». Como solo se ejecuta el primer bloque que se cumple, el cero se atrapa antes.\n\nCambia `x` por 7 y por 0.",
           "code": "x = 20\nif x==0:\n    print(\"cero\")\nelif x%2==0:\n    print(\"par\")\nelse:\n    print(\"impar\")",
           "output": "par",
           "run": true,
@@ -1007,7 +1007,7 @@
       "cards": [
         {
           "title": "Repetir sin copiar y pegar",
-          "body": "Imagina que tienes que avisar a 500 alumnos. No escribes 500 líneas: escribes una y le dices a Python que la repita. Eso hacen los **bucles**. Python tiene dos:\n\n- `while` repite **mientras se cumpla una condición**. No se sabe de antemano cuántas vueltas dará.\n- `for` repite una vez por cada elemento de un conjunto de datos. Se usa cuando el número de vueltas se conoce a priori, aunque se pueda cortar antes.\n\nCada pasada por el cuerpo del bucle se llama **iteración** o vuelta. En IA salen por todas partes: recorrer las filas de un conjunto de datos, seguir entrenando mientras el error baje. Como en el `if`, el cuerpo del bucle es el bloque sangrado."
+          "body": "Imagina que tienes que avisar a 500 alumnos. No escribes 500 líneas: escribes una y le dices a Python que la repita. Eso hacen los **bucles**. Python tiene dos:\n\n- `while` repite **mientras se cumpla una condición**. No se sabe de antemano cuántas vueltas dará.\n- `for` repite una vez por cada elemento de una lista u otra serie de datos. Se usa cuando el número de vueltas se conoce a priori, aunque se pueda cortar antes.\n\nCada pasada por el cuerpo del bucle se llama **iteración** o vuelta. En IA salen por todas partes: recorrer las filas de un conjunto de datos, seguir entrenando mientras el error baje. Como en el `if`, el cuerpo del bucle es el bloque sangrado."
         },
         {
           "title": "El bucle while",
@@ -1043,7 +1043,7 @@
         },
         {
           "title": "Ejercicio: primos en un intervalo",
-          "body": "Ahora, el ejercicio completo: imprimir los primos de un intervalo, con un máximo de 10. Son dos `while` uno dentro de otro. Las piezas:\n\n- El **swap**: si `x` es mayor que `y`, se intercambian usando `z` como vaso auxiliar. Así el intervalo vale aunque lo den al revés.\n- El `while` de fuera recorre cada número `h` del intervalo.\n- El de dentro hace la prueba de la tarjeta anterior.\n- Si `h` es primo, se imprime con `end=\" \"` y se suma 1 a `cont`. Al llegar a 10, un `break` corta el bucle de fuera.\n\nEl `break` de dentro solo corta el bucle de dentro. Los `;` al final de algunas líneas sobran: en Python no hacen falta. Las líneas con `#` son comentarios, y los `print` comentados eran pruebas.",
+          "body": "Ahora, el ejercicio completo: imprimir los primos de un intervalo, con un máximo de 10. Son dos `while` uno dentro de otro. Las piezas:\n\n- El **swap**: si `x` es mayor que `y`, se intercambian usando `z` como vaso auxiliar. Así el intervalo vale aunque lo den al revés.\n- El `while` de fuera recorre cada número `h` del intervalo.\n- El de dentro hace la prueba de la tarjeta anterior.\n- Si `h` es primo, se imprime con `end=\" \"` y se suma 1 a `cont`. Al llegar a 10, un `break` corta el bucle de fuera.\n\nEl `break` de dentro solo corta el bucle de dentro. Los `;` al final de algunas líneas sobran: en Python no hacen falta. Las líneas con `#` son comentarios, y los `print` comentados eran pruebas. Prueba con `x=100` e `y=50`: el swap les da la vuelta. Ojo: si el intervalo empieza en 1, el programa da el 1 como primo, y no lo es; los apuntes no cubren ese caso.",
           "code": "x=40\ny=70\n\n# Swap: si x es mayor que y, intercambio sus valores\nif x > y:\n    z=x\n    x=y\n    y=z\n\nprint(\"Buscando números primos en el intervalo [\",x,\",\",y,\"]\")\n\nh=x\ncont=0\nwhile h <= y:\n    j=2;\n    primo=1;\n    while j < h:\n        if h%j ==0:\n            #print(\"El \",h,\"no es primo, porque es divisible por\",j);\n            primo=0;\n            break;\n        j += 1\n    if primo==1:\n        #print(\"El \",h,\"es primo\");\n        print(h, end=\" \");\n        cont +=1\n        if cont==10:\n            break;\n    h += 1",
           "output": "Buscando números primos en el intervalo [ 40 , 70 ]\n41 43 47 53 59 61 67 ",
           "run": true,
@@ -1051,7 +1051,7 @@
         },
         {
           "title": "El bucle for",
-          "body": "`for` recorre un conjunto de datos y repite el cuerpo **una vez por cada elemento**. Se usa cuando el número de vueltas se conoce de antemano: aquí, tantas como escuderías hay en la lista.\n\n`for x in escuderia:` se lee «para cada `x` en `escuderia`». En cada vuelta, `x` toma el siguiente elemento: primero «Alpine», luego «Aston Martin», etc. No llevas ningún índice ni compruebas cuándo acaba: el bucle para cuando se termina la lista.\n\n`i` es un contador que sube a mano para numerarlas. Y en el `print`, `sep=\"\"` quita el espacio que Python pone por defecto entre lo que imprimes. Prueba a quitarlo y fíjate en la diferencia.",
+          "body": "`for` recorre una lista (u otra serie de datos) y repite el cuerpo **una vez por cada elemento**. Se usa cuando el número de vueltas se conoce de antemano: aquí, tantas como escuderías hay en la lista.\n\n`for x in escuderia:` se lee «para cada `x` en `escuderia`». En cada vuelta, `x` toma el siguiente elemento: primero «Alpine», luego «Aston Martin», etc. No llevas ningún índice ni compruebas cuándo acaba: el bucle para cuando se termina la lista.\n\n`i` es un contador que sube a mano para numerarlas. Y en el `print`, `sep=\"\"` quita el espacio que Python pone por defecto entre lo que imprimes. Prueba a quitarlo y fíjate en la diferencia.",
           "code": "escuderia = [\"Alpine\", \"Aston Martin\", \"Ferrari\", \"Hass\", \"McLaren\", \"Mercedes\", \"Red Bull\", \"Stake\", \"Visa CashApp\", \"Williams\"]\n\ni=0\nfor x in escuderia:\n    i+=1\n    print(\"Escudería \",i,\": \",x, sep=\"\")",
           "output": "Escudería 1: Alpine\nEscudería 2: Aston Martin\nEscudería 3: Ferrari\nEscudería 4: Hass\nEscudería 5: McLaren\nEscudería 6: Mercedes\nEscudería 7: Red Bull\nEscudería 8: Stake\nEscudería 9: Visa CashApp\nEscudería 10: Williams",
           "run": true,
@@ -1059,7 +1059,7 @@
         },
         {
           "title": "for con range",
-          "body": "`range` produce una secuencia de números enteros, así te ahorras gestionar el índice. `range(a, b)` da los números desde `a` hasta `b - 1`: el final **no entra**. `range(0, 10)` da 0, 1, 2… 9: diez números, justo las posiciones de una lista de diez elementos.\n\nEn `for i in range(0,10):`, `i` vale 0 en la primera vuelta, 1 en la segunda, y así hasta 9. Y `escuderia[i]` saca el elemento de esa posición. Como las listas empiezan en la posición 0, aquí se numera de 0 a 9; antes, de 1 a 10.\n\nCuándo usar cada una: si solo necesitas los elementos, `for x in lista`. Si necesitas también su posición, `range`.",
+          "body": "`range` produce una secuencia de números enteros, así te ahorras gestionar el índice. `range(a, b)` da los números desde `a` hasta `b - 1`: el final **no entra**. `range(0, 10)` da 0, 1, 2… 9: diez números, justo las posiciones de una lista de diez elementos.\n\nEn `for i in range(0,10):`, `i` vale 0 en la primera vuelta, 1 en la segunda, y así hasta 9. Y `escuderia[i]` saca el elemento de esa posición. Como las listas empiezan en la posición 0, aquí se numera de 0 a 9; antes, de 1 a 10.\n\nCuándo usar cada una: si solo necesitas los elementos, `for x in lista`. Si necesitas también su posición, `range`. Prueba con `range(0,5)`.",
           "code": "escuderia = [\"Alpine\", \"Aston Martin\", \"Ferrari\", \"Hass\", \"McLaren\", \"Mercedes\", \"Red Bull\", \"Stake\", \"Visa CashApp\", \"Williams\"]\n\n# Con la función range nos ahorramos gestionar el índice del bucle\nfor i in range(0,10):\n    print(\"Escudería \",i,\": \",escuderia[i], sep=\"\")",
           "output": "Escudería 0: Alpine\nEscudería 1: Aston Martin\nEscudería 2: Ferrari\nEscudería 3: Hass\nEscudería 4: McLaren\nEscudería 5: Mercedes\nEscudería 6: Red Bull\nEscudería 7: Stake\nEscudería 8: Visa CashApp\nEscudería 9: Williams",
           "run": true,
@@ -1067,7 +1067,7 @@
         },
         {
           "title": "continue: saltarse una vuelta",
-          "body": "Dentro de un bucle, **`continue`** salta a la vuelta siguiente sin terminar la actual: lo que haya debajo del `continue` se ignora esa vez, pero el bucle sigue.\n\nAquí no queremos mostrar las escuderías de la 3 a la 7. En cada vuelta, `i` sube primero y después el `if` pregunta si `i` está entre 3 y 7 (`i>=3 and i<=7`). Si es así, `continue` salta y el `print` no llega a ejecutarse. Por eso salen la 1, la 2, la 8, la 9 y la 10.\n\nDiferencia con `break`: `continue` se salta **una** vuelta; `break` se salta **todas las que quedan**.",
+          "body": "Dentro de un bucle, **`continue`** salta a la vuelta siguiente sin terminar la actual: lo que haya debajo del `continue` se ignora esa vez, pero el bucle sigue.\n\nAquí no queremos mostrar las escuderías de la 3 a la 7. En cada vuelta, `i` sube primero y después el `if` pregunta si `i` está entre 3 y 7 (`i>=3 and i<=7`). Si es así, `continue` salta y el `print` no llega a ejecutarse. Por eso salen la 1, la 2, la 8, la 9 y la 10.\n\nDiferencia con `break`: `continue` se salta **una** vuelta; `break` se salta **todas las que quedan**. Cambia el 7 por un 5 y mira qué escuderías desaparecen.",
           "code": "escuderia = [\"Alpine\", \"Aston Martin\", \"Ferrari\", \"Hass\", \"McLaren\", \"Mercedes\", \"Red Bull\", \"Stake\", \"Visa CashApp\", \"Williams\"]\n\n# continue: no mostrar los elementos que cumplen una condición\ni=0\nfor x in escuderia:\n    i+=1\n    if i>=3 and i<=7 : continue\n    print(\"Escudería \",i,\": \",x, sep=\"\")",
           "output": "Escudería 1: Alpine\nEscudería 2: Aston Martin\nEscudería 8: Stake\nEscudería 9: Visa CashApp\nEscudería 10: Williams",
           "run": true,
@@ -1091,7 +1091,7 @@
         },
         {
           "title": "Ejercicio: unir dos listas sin repetidos",
-          "body": "Se pide crear una lista nueva con los elementos de dos listas, **sin repetidos** y sin usar `set()`.\n\nSe recorren primero los apellidos y luego los nombres. Para cada elemento, `x in lista` pregunta si ya está dentro: da verdadero o falso. Si ya está en `nuevaLista`, se avisa de que está repetido; si no, `append` lo añade al final.\n\nEs el `if` acortado de antes: `print(...) if ... else nuevaLista.append(...)`. «Francisco» entra como apellido; las tres veces que aparece en los nombres se avisa como repetido. «Francisquez» también estaba ya. En total, 8 apellidos + 6 nombres nuevos = 14 elementos.",
+          "body": "Se pide crear una lista nueva con los elementos de dos listas, **sin repetidos** y sin usar `set()`.\n\nSe recorren primero los apellidos y luego los nombres. Para cada elemento, `x in lista` pregunta si ya está dentro: da verdadero o falso. Si ya está en `nuevaLista`, se avisa de que está repetido; si no, `append` lo añade al final.\n\nEs el `if` acortado de antes: `print(...) if ... else nuevaLista.append(...)`. «Francisco» entra como apellido; las tres veces que aparece en los nombres se avisa como repetido. «Francisquez» también estaba ya. En total, 8 apellidos + 6 nombres nuevos = 14 elementos. Añade \"López\" a la lista `Nombres` y ejecútalo.",
           "code": "Nombres = [\"Francisco\", \"Francisco\", \"Paco\", \"Curro\", \"Frasco\", \"Francisco\", \"Paquito\", \"Kiko\", \"Cesc\", \"Francisquez\" ]\nApellidos = list((\"López\", \"Rodríguez\", \"González\", \"Fernández\", \"Pérez\", \"Francisco\", \"Giráldez\", \"Francisquez\" ))\nnuevaLista = []\n\nfor apellido in Apellidos:\n    print(apellido + \" está repetido\") if apellido in nuevaLista else nuevaLista.append(apellido)\n\nfor nombre in Nombres:\n    print(nombre + \" está repetido\") if nombre in nuevaLista else nuevaLista.append(nombre)\n\nprint(nuevaLista)",
           "output": "Francisco está repetido\nFrancisco está repetido\nFrancisco está repetido\nFrancisquez está repetido\n['López', 'Rodríguez', 'González', 'Fernández', 'Pérez', 'Francisco', 'Giráldez', 'Francisquez', 'Paco', 'Curro', 'Frasco', 'Paquito', 'Kiko', 'Cesc']",
           "run": true,
@@ -1188,7 +1188,7 @@
         },
         {
           "title": "Ámbito: variables globales y locales",
-          "body": "El **ámbito** de una variable es la zona del programa donde existe. Las variables definidas **fuera** de una función son **globales**; las definidas **dentro** son **locales**: solo existen mientras la función se ejecuta.\n\nSi dentro de una función creas una variable con el mismo nombre que una global, Python usa siempre la local, y la global **no se toca**. En el ejemplo hay dos `x`: la de fuera, que vale 10, y la de dentro de `prueba`, que vale 5. Dentro se ve el 5; fuera, el 10 sigue intacto. Son dos variables distintas que se llaman igual.",
+          "body": "El **ámbito** de una variable es la zona del programa donde existe. Las variables definidas **fuera** de una función son **globales**; las definidas **dentro** son **locales**: solo existen mientras la función se ejecuta.\n\nSi dentro de una función creas una variable con el mismo nombre que una global, Python usa siempre la local, y la global **no se toca**. En el ejemplo hay dos `x`: la de fuera, que vale 10, y la de dentro de `prueba`, que vale 5. Dentro se ve el 5; fuera, el 10 sigue intacto. Son dos variables distintas que se llaman igual. Cambia `x = 5` por `x = 99`: fuera sigue saliendo 10.",
           "code": "x = 10\n\ndef prueba():\n    x = 5\n    print(\"dentro:\", x)\n\nprueba()\nprint(\"fuera:\", x)",
           "output": "dentro: 5\nfuera: 10",
           "run": true,
@@ -1196,7 +1196,7 @@
         },
         {
           "title": "La palabra reservada global",
-          "body": "¿Y si lo que quieres es cambiar la variable de fuera? Para eso está la palabra reservada **`global`**. Al escribir `global contador` dentro de la función dices: «este `contador` es el de fuera, no crees uno local».\n\nAquí `contador` empieza en 0. Cada llamada a `sumar_uno()` le suma 1 a la variable global, así que tras dos llamadas vale 2. Sin la línea `global`, la función intentaría crear una local y daría error al leerla antes de darle valor.\n\nTambién sirve para crear una variable global desde dentro de una función. Úsala con medida: una función que cambia variables de fuera es más difícil de seguir.",
+          "body": "¿Y si lo que quieres es cambiar la variable de fuera? Para eso está la palabra reservada **`global`**. Al escribir `global contador` dentro de la función dices: «este `contador` es el de fuera, no crees uno local».\n\nAquí `contador` empieza en 0. Cada llamada a `sumar_uno()` le suma 1 a la variable global, así que tras dos llamadas vale 2. Sin la línea `global`, la función intentaría crear una local y daría error al leerla antes de darle valor.\n\nTambién sirve para crear una variable global desde dentro de una función. Úsala con medida: una función que cambia variables de fuera es más difícil de seguir. Añade otra llamada a `sumar_uno()` y mira el resultado.",
           "code": "contador = 0\n\ndef sumar_uno():\n    global contador\n    contador = contador + 1\n\nsumar_uno()\nsumar_uno()\nprint(contador)",
           "output": "2",
           "run": true,
@@ -1204,7 +1204,7 @@
         },
         {
           "title": "Ejercicio: el buscador de primos como función",
-          "body": "Se pide convertir el buscador de primos en una función que acepte el intervalo y cuántos primos buscar. Es el mismo código de antes con tres cambios: va dentro de `def BuscaPrimos(x, y, nPrimos):`, el límite de 10 pasa a ser el parámetro `nPrimos`, y `x` e `y` ya no se escriben dentro: llegan al llamarla.\n\nEl primer `print` usa una **f-string**: una cadena con una `f` delante donde lo que va entre llaves `{}` se sustituye por el valor de la variable.\n\n`BuscaPrimos(40,100,3)` busca entre 40 y 100 y se detiene al encontrar 3 primos: 41, 43 y 47. La ventaja es que ahora puedes pedir otro intervalo sin copiar nada. Prueba con `BuscaPrimos(100,40,5)`: el swap lo arregla.",
+          "body": "Se pide convertir el buscador de primos en una función que acepte el intervalo y cuántos primos buscar. Es el mismo código de antes con tres cambios: va dentro de `def BuscaPrimos(x, y, nPrimos):`, el límite de 10 pasa a ser el parámetro `nPrimos`, y `x` e `y` ya no se escriben dentro: llegan al llamarla.\n\nEl primer `print` es una **f-string**, como las del apartado de cadenas: lo que va entre llaves se sustituye por su valor.\n\n`BuscaPrimos(40,100,3)` busca entre 40 y 100 y se detiene al encontrar 3 primos: 41, 43 y 47. La ventaja es que ahora puedes pedir otro intervalo sin copiar nada. Prueba con `BuscaPrimos(100,40,5)`: el swap lo arregla.",
           "code": "def BuscaPrimos(x, y, nPrimos):\n\n    # Swap: si x es mayor que y, intercambio sus valores\n    if x > y:\n        z=x\n        x=y\n        y=z\n\n    print(f\"Buscando los {nPrimos} primeros números primos en el intervalo [{x},{y}]\")\n\n    h=x\n    cont=0\n    while h <= y:\n        j=2;\n        primo=1;\n        while j < h:\n            if h%j ==0:\n                primo=0;\n                break;\n            j += 1\n        if primo==1:\n            print(h, end=\" \");\n            cont +=1\n            if cont==nPrimos:\n                break;\n        h += 1\n\nBuscaPrimos(40,100,3)",
           "output": "Buscando los 3 primeros números primos en el intervalo [40,100]\n41 43 47 ",
           "run": true,
@@ -1212,7 +1212,7 @@
         },
         {
           "title": "Argumentos: valores por defecto y con nombre",
-          "body": "Al llamar a una función hay que pasar los argumentos en el número y el orden correctos, pero Python da dos facilidades:\n\n- **Valor por defecto**: en el `def` escribes `nombre=\"Jon\"`; si al llamar no pasas ese argumento, se usa ese valor.\n- **Parámetros con nombre**: al llamar escribes `apellido=\"López\"` y entonces el **orden da igual**.\n\nEn el ejemplo, la primera llamada da nombre y apellido por nombre, en orden cambiado, y `tratamiento` queda en «Lord». La segunda solo cambia `apellido`. La tercera solo cambia `tratamiento`. Cada llamada toca solo lo que le interesa; lo demás sale por defecto.",
+          "body": "Al llamar a una función hay que pasar los argumentos en el número y el orden correctos, pero Python da dos facilidades:\n\n- **Valor por defecto**: en el `def` escribes `nombre=\"Jon\"`; si al llamar no pasas ese argumento, se usa ese valor.\n- **Parámetros con nombre**: al llamar escribes `apellido=\"López\"` y entonces el **orden da igual**.\n\nEn el ejemplo, la primera llamada da nombre y apellido por nombre, en orden cambiado, y `tratamiento` queda en «Lord». La segunda solo cambia `apellido`. La tercera solo cambia `tratamiento`. Cada llamada toca solo lo que le interesa; lo demás sale por defecto. Añade `saludame(\"Ana\")`: sin nombre, el valor va al primer parámetro.",
           "code": "def saludame(nombre=\"Jon\", apellido=\"Nieve\", tratamiento=\"Lord\"):\n    print(f\"Hola {tratamiento} {nombre} {apellido}\")\n\nsaludame(apellido=\"López\", nombre=\"Miguel\")\nsaludame(apellido=\"Son\")\nsaludame(tratamiento=\"Sr\")",
           "output": "Hola Lord Miguel López\nHola Lord Jon Son\nHola Sr Jon Nieve",
           "run": true,
@@ -1244,7 +1244,7 @@
         },
         {
           "title": "El asterisco al llamar: desempaquetar",
-          "body": "El `*` también se usa al **llamar** a la función. `suma(*lista)` abre la colección y pasa cada elemento como un argumento suelto, igual que si hubieras escrito `suma(2, 3, 5)`. Es lo contrario que en el `def`: allí **agrupa** los argumentos en una tupla; aquí **desempaqueta** una colección en argumentos.\n\nUn detalle de los apuntes: la variable se llama `lista`, pero con llaves `{2, 3, 5}` lo que se crea es un **conjunto**, no una lista (las listas llevan corchetes). No importa: `*` desempaqueta cualquier colección. El resultado es 10.",
+          "body": "El `*` también se usa al **llamar** a la función. `suma(*lista)` abre la colección y pasa cada elemento como un argumento suelto, igual que si hubieras escrito `suma(2, 3, 5)`. Es lo contrario que en el `def`: allí **agrupa** los argumentos en una tupla; aquí **desempaqueta** una colección en argumentos.\n\nUn detalle de los apuntes: la variable se llama `lista`, pero con llaves `{2, 3, 5}` lo que se crea es un **conjunto**, no una lista (las listas llevan corchetes). No importa: `*` desempaqueta cualquier colección. El resultado es 10. Añade un 10 dentro de las llaves y ejecútalo.",
           "code": "def suma(*tupla):\n\n    suma=0\n    for i in tupla:\n        suma=suma+i\n    return (suma)\n\nlista = {2,3,5}\nsuma(*lista)",
           "output": "10",
           "run": true,
@@ -1252,7 +1252,7 @@
         },
         {
           "title": "Dos asteriscos: argumentos por nombre",
-          "body": "Con dos asteriscos delante, `**datos`, la función recibe los argumentos por nombre y los guarda en un diccionario: cada nombre es una clave y lo que le des, su valor. Va bien cuando no sabes qué datos llegarán ni cuántos, por ejemplo los de un cliente.\n\n`mostrar(codCliente=\"2341\", nombre=\"Pedro\", telefono=\"555 34 53 63\")` mete esas tres parejas en `datos`. El bucle `for x, y in datos.items()` recorre el diccionario pareja a pareja: `x` es la clave e `y`, el valor, y se imprime «clave : valor». La segunda llamada manda otros cuatro datos y la misma función los muestra, porque no depende de cuáles sean.\n\nPor costumbre el parámetro se llama `**kwargs`, igual que `*args` para el de un asterisco. Para recordarlo: un asterisco, por posición y tupla; dos asteriscos, por nombre y diccionario.",
+          "body": "Con dos asteriscos delante, `**datos`, la función recibe los argumentos por nombre y los guarda en un diccionario: cada nombre es una clave y lo que le des, su valor. Va bien cuando no sabes qué datos llegarán ni cuántos, por ejemplo los de un cliente.\n\n`mostrar(codCliente=\"2341\", nombre=\"Pedro\", telefono=\"555 34 53 63\")` mete esas tres parejas en `datos`. El bucle `for x, y in datos.items()` recorre el diccionario pareja a pareja: `x` es la clave e `y`, el valor, y se imprime «clave : valor». La segunda llamada manda otros cuatro datos y la misma función los muestra, porque no depende de cuáles sean.\n\nPor costumbre el parámetro se llama `**kwargs`, igual que `*args` para el de un asterisco. Para recordarlo: un asterisco, por posición y tupla; dos asteriscos, por nombre y diccionario. Añade `ciudad=\"Bedrock\"` a la primera llamada.",
           "code": "def mostrar(**datos):\n    for x, y in datos.items():\n        print(x,\":\",y)\n\nmostrar(codCliente=\"2341\", nombre=\"Pedro\", telefono=\"555 34 53 63\")\nmostrar(codCliente=\"2341\", apellido=\"Picapiedra\", nombre=\"Pedro\", direccion=\"Su Casa\")",
           "output": "codCliente : 2341\nnombre : Pedro\ntelefono : 555 34 53 63\ncodCliente : 2341\napellido : Picapiedra\nnombre : Pedro\ndireccion : Su Casa",
           "run": true,
@@ -1260,7 +1260,7 @@
         },
         {
           "title": "Varias salidas a la vez",
-          "body": "Una función puede devolver más de un valor: los separas con comas en el `return`. En realidad devuelve **una tupla** con todos ellos. `opera(5,10)` calcula suma, resta, multiplicación y división de una vez y devuelve `(15, -5, 50, 0.5)`.\n\nEsa tupla se puede **desempaquetar** en variables sueltas con una asignación múltiple: `s, r, m, d = opera(5, 10)` guarda el primer valor en `s`, el segundo en `r`, y así. Tiene que haber tantas variables como valores. Después usas cada una por separado: aquí, la suma `s` y la división `d`.",
+          "body": "Una función puede devolver más de un valor: los separas con comas en el `return`. En realidad devuelve **una tupla** con todos ellos. `opera(5,10)` calcula suma, resta, multiplicación y división de una vez y devuelve `(15, -5, 50, 0.5)`.\n\nEsa tupla se puede **desempaquetar** en variables sueltas con una asignación múltiple: `s, r, m, d = opera(5, 10)` guarda el primer valor en `s`, el segundo en `r`, y así. Tiene que haber tantas variables como valores. Después usas cada una por separado: aquí, la suma `s` y la división `d`. Cambia el último `print` para que muestre también `m`.",
           "code": "def opera(a,b):\n    return(a+b,a-b,a*b,a/b)\n\n# Multiples valores de salida\nprint(opera(5,10))\n\ns, r, m, d = opera(5,10)\nprint(\"La suma es\",s,\"y la división\",d)",
           "output": "(15, -5, 50, 0.5)\nLa suma es 15 y la división 0.5",
           "run": true,
@@ -1317,7 +1317,7 @@
         },
         {
           "title": "Funciones lambda",
-          "body": "Una **función lambda** es una función **anónima**: no tiene nombre, se escribe en una sola línea y solo puede contener **una expresión**. Sirve para funciones simples y rápidas cuando no compensa escribir un `def` completo. Se escribe `lambda parámetro: expresión`, y lo que va tras los dos puntos es lo que devuelve.\n\nLo importante aquí es `map(lambda x: x**2, numeros)`: `map` aplica una función a cada elemento de `numeros`; la lambda eleva cada `x` al cuadrado; y `list(...)` convierte el resultado en una lista. Salen 1, 4, 9 y 16.\n\nUna errata de los apuntes: el comentario del código dice «multiplicar por dos», pero la lambda eleva al cuadrado. El error está en el comentario, no en el código.",
+          "body": "Una **función lambda** es una función **anónima**: no tiene nombre, se escribe en una sola línea y solo puede contener **una expresión**. Sirve para funciones simples y rápidas cuando no compensa escribir un `def` completo. Se escribe `lambda parámetro: expresión`, y lo que va tras los dos puntos es lo que devuelve.\n\nLo importante aquí es `map(lambda x: x**2, numeros)`: `map` aplica una función a cada elemento de `numeros`; la lambda eleva cada `x` al cuadrado; y `list(...)` convierte el resultado en una lista. Salen 1, 4, 9 y 16.\n\nUna errata de los apuntes: el comentario del código dice «multiplicar por dos», pero la lambda eleva al cuadrado. El error está en el comentario, no en el código. Cambia `x**2` por `x*2`: es lo que decía el comentario.",
           "code": "# Función Lambda para aplicar operaciones a los elementos de una lista\n# se le aplica la elevación al cuadrado a todos los elementos de la lista\nnumeros = [1, 2, 3, 4]\ncuadrados = list(map(lambda x: x**2, numeros))\nprint(cuadrados)",
           "output": "[1, 4, 9, 16]",
           "run": true,
@@ -1333,7 +1333,7 @@
         },
         {
           "title": "Documentar con un docstring",
-          "body": "Un **docstring** («documentation string») es una cadena de texto, justo debajo del `def`, que explica qué hace la función, qué parámetros recibe y qué devuelve. Es la forma oficial y estandarizada de documentar en Python, descrita en la guía **PEP 257** (una PEP es un documento que propone normas para el lenguaje).\n\nLas reglas: va justo debajo de la declaración de la función; entre tres comillas dobles `\"\"\"` o simples `'''`; y puede ocupar varias líneas.\n\nNo cambia lo que hace la función: `saludar(\"Sonia\")` devuelve «Hola, Sonia!» igual con docstring que sin él. Sirve para que tú, dentro de seis meses, y cualquier otra persona sepáis cómo usarla.",
+          "body": "Un **docstring** («documentation string») es una cadena de texto, justo debajo del `def`, que explica qué hace la función, qué parámetros recibe y qué devuelve. Es la forma oficial y estandarizada de documentar en Python, descrita en la guía **PEP 257** (una PEP es un documento que propone normas para el lenguaje).\n\nLas reglas: va justo debajo de la declaración de la función; entre tres comillas dobles `\"\"\"` o simples `'''`; y puede ocupar varias líneas.\n\nNo cambia lo que hace la función: `saludar(\"Sonia\")` devuelve «Hola, Sonia!» igual con docstring que sin él. Sirve para que tú, dentro de seis meses, y cualquier otra persona sepáis cómo usarla. Cambia \"Sonia\" por tu nombre.",
           "code": "def saludar(nombre):\n    \"\"\"\n    Función que recibe un nombre y devuelve un saludo personalizado.\n\n    Parámetros:\n    nombre (str): El nombre de la persona a saludar.\n\n    Retorna:\n    str: Un saludo con el nombre indicado.\n    \"\"\"\n    return f\"Hola, {nombre}!\"\n\nprint(saludar(\"Sonia\"))",
           "output": "Hola, Sonia!",
           "run": true,
@@ -1341,14 +1341,14 @@
         },
         {
           "title": "Consultar el docstring con help()",
-          "body": "El docstring se consulta con **`help()`**. `help(saludar)` muestra el nombre de la función y cómo se llama (`saludar(nombre)`), seguido del texto del docstring. Así lees cómo se usa una función sin abrir su código.\n\nEs la misma ayuda que sale al pedirla de funciones de otras librerías: esos textos son también docstrings que alguien escribió bajo el `def`.\n\nPrueba a cambiar el texto del docstring y ejecutarlo de nuevo: el `help` mostrará el nuevo. Si una función no tiene docstring, `help` solo enseña su nombre y sus parámetros, así que escribirlos merece la pena.",
+          "body": "El docstring se consulta con **`help()`**. `help(saludar)` muestra el nombre de la función y cómo se llama (`saludar(nombre)`), seguido del texto del docstring. Así lees cómo se usa una función sin abrir su código.\n\nEs la misma ayuda que sale al pedirla de funciones de otras librerías: esos textos son también docstrings que alguien escribió bajo el `def`.\n\nSi una función no tiene docstring, `help` solo enseña su nombre y sus parámetros, así que escribirlos merece la pena.",
           "code": "def saludar(nombre):\n    \"\"\"\n    Función que recibe un nombre y devuelve un saludo personalizado.\n\n    Parámetros:\n    nombre (str): El nombre de la persona a saludar.\n\n    Retorna:\n    str: Un saludo con el nombre indicado.\n    \"\"\"\n    return f\"Hola, {nombre}!\"\n\nhelp(saludar)",
           "output": "Help on function saludar in module __main__:\n\nsaludar(nombre)\n    Función que recibe un nombre y devuelve un saludo personalizado.\n\n    Parámetros:\n    nombre (str): El nombre de la persona a saludar.\n\n    Retorna:\n    str: Un saludo con el nombre indicado.",
           "check": "pia-ud03-q304"
         },
         {
           "title": "Lo clave",
-          "body": "- Una función generadora usa `yield` en lugar de `return` y produce los valores uno a uno, bajo demanda, sin guardarlos todos en memoria.\n- Una lambda es una función anónima de una sola expresión, sin nombre y en una línea. Se usa con funciones como `map` o `sorted`.\n- El docstring va entre triple comilla justo debajo del `def` (guía PEP 257) y se consulta con `help()`.\n- Para ver lo que hace una función sin leer su código, el docstring."
+          "body": "- Una función generadora usa `yield` en lugar de `return` y produce los valores uno a uno, bajo demanda, sin guardarlos todos en memoria.\n- Una lambda es una función anónima de una sola expresión, sin nombre y en una línea. Se usa con funciones como `map` o `sorted`.\n- El docstring va entre triple comilla justo debajo del `def` (guía PEP 257) y se consulta con `help()`."
         }
       ]
     },
@@ -1451,7 +1451,7 @@
       "cards": [
         {
           "title": "Qué es NumPy",
-          "body": "Si tienes que sumar mil números, una lista de Python lo hace, pero despacio. **NumPy** (de Numerical Python) está pensada para que esas cuentas sean rápidas. Es la librería fundamental de la computación científica en Python.\n\nSu pieza central es el **array**: una colección de números ordenados que puede tener varias dimensiones. Un **vector** es un array de una dimensión (una fila de números), una **matriz** es de dos (filas y columnas, como una tabla) y un **tensor** tiene más. Sobre ellos ofrece funciones de alto rendimiento para operar con matemáticas.\n\nNumPy es la base de otras librerías: Pandas, SciPy, TensorFlow y PyTorch están construidas encima de ella. En Colab ya viene preinstalada (en otro entorno, `pip install numpy`) y se importa con `import numpy as np`."
+          "body": "Si tienes que sumar mil números, una lista de Python lo hace, pero despacio. **NumPy** (de Numerical Python) está pensada para que esas cuentas sean rápidas. Es la librería fundamental de la computación científica en Python.\n\nSu pieza central es el **array**: una colección de números ordenados que puede tener varias dimensiones. Un **vector** es un array de una dimensión (una fila de números), una **matriz** es de dos (filas y columnas, como una tabla) y un **tensor** tiene más. Sobre ellos ofrece funciones de alto rendimiento para operar con matemáticas.\n\nNumPy es la base de otras librerías: Pandas, SciPy, TensorFlow y PyTorch están construidas encima de ella. Se importa como ya viste: `import numpy as np`."
         },
         {
           "title": "Lo que sabe hacer",
@@ -1470,7 +1470,7 @@
         },
         {
           "title": "Crear arrays con métodos",
-          "body": "Muchas veces no quieres escribir los números a mano. Para eso hay métodos que los generan:\n- **`arange(start, stop, step)`**: valores separados por el mismo paso dentro de un rango. Es como `range()`, pero devuelve un array. El `stop` no se incluye.\n- **`zeros(shape)`**: un array lleno de ceros. Sirve para preparar matrices o tensores que se rellenarán después. `shape` es la forma: `(2, 3)` son 2 filas y 3 columnas.\n- **`ones(shape)`**: igual, pero con unos.\n- **`linspace(start, stop, num)`**: tantos valores como pidas (`num`), equiespaciados entre dos extremos, **incluyendo los dos**.\n\nLa diferencia que cae: `arange` fija el paso y `linspace` fija cuántos valores. Los ceros y unos salen con punto porque son decimales.",
+          "body": "Muchas veces no quieres escribir los números a mano. Para eso hay métodos que los generan:\n- **`arange(start, stop, step)`**: valores separados por el mismo paso dentro de un rango. Es como `range()`, pero devuelve un array. El `stop` no se incluye.\n- **`zeros(shape)`**: un array lleno de ceros. Sirve para preparar matrices o tensores que se rellenarán después. `shape` es la forma: `(2, 3)` son 2 filas y 3 columnas.\n- **`ones(shape)`**: igual, pero con unos.\n- **`linspace(start, stop, num)`**: tantos valores como pidas (`num`), equiespaciados entre dos extremos, **incluyendo los dos**.\n\nLa diferencia que cae: `arange` fija el paso y `linspace` fija cuántos valores. Los ceros y unos salen con punto porque son decimales.\n\nCambia el 5 de `linspace` por un 3 y mira qué valores salen.",
           "code": "import numpy as np\nprint(\"Secuencia de 0 a 10 de dos en dos:\", np.arange(0, 10, 2))\nprint(\"Matriz de ceros de 2x3:\", np.zeros((2, 3)))\nprint(\"Vector de cuatro unos:\", np.ones(4))\nprint(\"Cinco elementos entre 0 y 1:\", np.linspace(0, 1, 5))",
           "output": "Secuencia de 0 a 10 de dos en dos: [0 2 4 6 8]\nMatriz de ceros de 2x3: [[0. 0. 0.]\n [0. 0. 0.]]\nVector de cuatro unos: [1. 1. 1. 1.]\nCinco elementos entre 0 y 1: [0.   0.25 0.5  0.75 1.  ]",
           "run": true,
@@ -1478,7 +1478,7 @@
         },
         {
           "title": "Indexar: elementos y trozos",
-          "body": "**Indexar** es pedirle al array una parte de sus datos. En una matriz das un índice por dimensión, primero la fila y luego la columna, y se cuenta desde 0.\n- `matriz[1, 2]`: la fila 1 y la columna 2, un solo valor (el 60).\n- `matriz[1, :]`: los dos puntos significan «todo». Es la fila 1 entera.\n- `matriz[:, 0]`: toda la columna 0.\n- `matriz[0:2, 1:3]`: un trozo (**slicing**, como en las listas). Filas de la 0 a la 1 y columnas de la 1 a la 2, porque el final no se incluye.\n\nLa submatriz es la más difícil: es el rectángulo de las filas 0 y 1 y las columnas 1 y 2. Toca `matriz[0:2, 1:3]` en el texto para verlo.",
+          "body": "**Indexar** es pedirle al array una parte de sus datos. En una matriz das un índice por dimensión, primero la fila y luego la columna, y se cuenta desde 0.\n- `matriz[1, 2]`: la fila 1 y la columna 2, un solo valor (el 60).\n- `matriz[1, :]`: los dos puntos significan «todo». Es la fila 1 entera.\n- `matriz[:, 0]`: toda la columna 0.\n- `matriz[0:2, 1:3]`: un trozo (**slicing**, como las rebanadas de las listas). Filas de la 0 a la 1 y columnas de la 1 a la 2, porque el final no se incluye.\n\nLa submatriz es la más difícil: es el rectángulo de las filas 0 y 1 y las columnas 1 y 2. Toca `matriz[0:2, 1:3]` en el texto para verlo.\n\nCambia `matriz[1, 2]` por `matriz[2, 0]` y ejecútalo: ¿qué número sale?",
           "code": "import numpy as np\nmatriz = np.array([[10, 20, 30],\n                   [40, 50, 60],\n                   [70, 80, 90]])\n\nprint(\"Elemento [1, 2]:\", matriz[1, 2])\nprint(\"Segunda fila:\", matriz[1, :])\nprint(\"Primera columna:\", matriz[:, 0])\nprint(\"Submatriz central:\\n\", matriz[0:2, 1:3])",
           "output": "Elemento [1, 2]: 60\nSegunda fila: [40 50 60]\nPrimera columna: [10 40 70]\nSubmatriz central:\n [[20 30]\n [50 60]]",
           "run": true,
@@ -1494,7 +1494,7 @@
         },
         {
           "title": "Atributos de un array",
-          "body": "Los **atributos** son datos que el array lleva consigo. Se escriben sin paréntesis, después de un punto:\n- **`shape`**: una **tupla** (una lista que no se puede modificar, entre paréntesis) con las dimensiones: filas y columnas, y más si las hay.\n- **`size`**: el número total de elementos, de todas las dimensiones.\n- **`dtype`**: el tipo de dato de los elementos (enteros, decimales…).\n- **`ndim`**: cuántas dimensiones tiene (1 un vector, 2 una matriz).\n\nEl array del ejemplo tiene 2 filas y 3 columnas, así que `shape` es `(2, 3)` y `size` es 6. Para recordarlo: `shape` es la forma, `size` el total y `dtype` el tipo.\n\nOjo con el `dtype`: la salida de abajo es la de Colab y de tu ordenador, `int64` (enteros de 64 bits). Si lo ejecutas aquí, en la app saldrá `int32` (32 bits): es el mismo tipo de dato, con otro tamaño.",
+          "body": "Los **atributos** son datos que el array lleva consigo. Se escriben sin paréntesis, después de un punto:\n- **`shape`**: una **tupla** con las dimensiones: filas y columnas, y más si las hay.\n- **`size`**: el número total de elementos, de todas las dimensiones.\n- **`dtype`**: el tipo de dato de los elementos (enteros, decimales…).\n- **`ndim`**: cuántas dimensiones tiene (1 un vector, 2 una matriz).\n\nEl array del ejemplo tiene 2 filas y 3 columnas, así que `shape` es `(2, 3)` y `size` es 6. Añádele una tercera fila, `[7, 8, 9]`, y mira cómo cambian. Para recordarlo: `shape` es la forma, `size` el total y `dtype` el tipo.\n\nOjo con el `dtype`: la salida de abajo es la de Colab y de tu ordenador, `int64` (enteros de 64 bits). Si lo ejecutas aquí, en la app saldrá `int32` (32 bits): es el mismo tipo de dato, con otro tamaño.",
           "code": "import numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(\"Shape:\", a.shape)\nprint(\"Size:\", a.size)\nprint(\"Tipo de datos:\", a.dtype)",
           "output": "Shape: (2, 3)\nSize: 6\nTipo de datos: int64",
           "run": true,
@@ -1514,14 +1514,14 @@
       "cards": [
         {
           "title": "Modificar arrays",
-          "body": "Cuando ya tienes un array, muchas veces toca unirlo con otro, ampliarlo o cambiarle la forma. NumPy tiene seis herramientas para eso:\n- **`np.concatenate(tupla_de_arrays, axis)`**: une varios arrays a lo largo de un eje.\n- **`np.append(array, valores, axis)`**: añade valores al final.\n- **`np.insert(array, índice, valores, axis)`**: mete valores en una posición.\n- **`reshape(nuevo_shape)`**: cambia la forma sin tocar los datos.\n- **`flatten()`**: aplana a una dimensión.\n- **`astype(nuevo_tipo)`**: convierte a otro tipo.\n\nLo importante: todas **devuelven un array nuevo** y el original queda como estaba. Si quieres usar el resultado, guárdalo en una variable. En el ejemplo, la primera vez `a.reshape(3, 2)` no se guarda en nada y `a` sigue con 2 filas; la segunda sí se guarda en `f`.",
+          "body": "Cuando ya tienes un array, muchas veces toca unirlo con otro, ampliarlo o cambiarle la forma. NumPy tiene seis herramientas para eso:\n- **`np.concatenate(tupla_de_arrays, axis)`**: une varios arrays a lo largo de un eje.\n- **`np.append(array, valores, axis)`**: añade valores al final.\n- **`np.insert(array, índice, valores, axis)`**: mete valores en una posición.\n- **`reshape(nuevo_shape)`**: cambia la forma sin tocar los datos.\n- **`flatten()`**: aplana a una dimensión.\n- **`astype(nuevo_tipo)`**: convierte a otro tipo.\n\nLo importante: todas **devuelven un array nuevo** y el original queda como estaba. Si quieres usar el resultado, guárdalo en una variable. En el ejemplo, la primera vez `a.reshape(3, 2)` no se guarda en nada y `a` sigue con 2 filas; la segunda sí se guarda en `f`.\n\nCambia los dos `reshape(3, 2)` por `reshape(6, 1)` y ejecútalo.",
           "code": "import numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\na.reshape(3, 2)      # no se guarda en ninguna variable\nprint(a)\nf = a.reshape(3, 2)   # ahora sí\nprint(f)",
           "output": "[[1 2 3]\n [4 5 6]]\n[[1 2]\n [3 4]\n [5 6]]",
           "run": true
         },
         {
           "title": "Unir y cambiar de tipo",
-          "body": "En los apuntes se une `a` (2 filas) con `b` (1 fila) usando `np.concatenate((a, b), axis=0)`. Date cuenta de que los arrays van dentro de una **tupla**, con doble paréntesis.\n\n`axis` indica en qué dirección se unen: **`axis=0` pone una fila debajo de otra**, es decir, en vertical. `axis=1` los pondría uno al lado de otro, por columnas, y exigiría el mismo número de filas.\n\n**Ojo con una errata**: el comentario del cuaderno dice «en horizontal (filas)», pero con `axis=0` el resultado crece hacia abajo, en vertical. Mira la salida: salen tres filas.\n\n`b.astype(float)` pasa los enteros a decimales: por eso `[[7. 8. 9.]]` lleva puntos.",
+          "body": "En los apuntes se une `a` (2 filas) con `b` (1 fila) usando `np.concatenate((a, b), axis=0)`. Date cuenta de que los arrays van dentro de una **tupla**, con doble paréntesis.\n\n`axis` indica en qué dirección se unen: **`axis=0` pone una fila debajo de otra**, es decir, en vertical. `axis=1` los pondría uno al lado de otro, por columnas, y exigiría el mismo número de filas.\n\n**Ojo con una errata**: el comentario del cuaderno dice «en horizontal (filas)», pero con `axis=0` el resultado crece hacia abajo, en vertical. Mira la salida: salen tres filas.\n\n`b.astype(float)` pasa los enteros a decimales: por eso `[[7. 8. 9.]]` lleva puntos.\n\nCambia `axis=0` por `axis=1` y verás un error: `a` tiene dos filas y `b` solo una.",
           "code": "import numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nb = np.array([[7, 8, 9]])\nc = b.astype(float)\nprint(\"Array convertido a float:\", c)\n\nconcatenado = np.concatenate((a, b), axis=0)\nprint(\"Concatenado:\\n\", concatenado)",
           "output": "Array convertido a float: [[7. 8. 9.]]\nConcatenado:\n [[1 2 3]\n [4 5 6]\n [7 8 9]]",
           "run": true,
@@ -1529,7 +1529,7 @@
         },
         {
           "title": "Añadir e insertar",
-          "body": "`np.append(a, [10, 11, 12])` añade los tres valores al final. Fíjate en que `a` era una matriz de 2 dimensiones y el resultado es un **vector plano**: sin `axis`, `append` aplana el array antes de añadir.\n\n`np.insert(a, 1, 99)` mete el 99 en la posición 1. Pasa lo mismo: sin `axis` el array se aplana, así que la posición 1 es la del segundo número (el 2) y el 99 se cuela delante de él.\n\n**La regla que cae**: sin `axis`, `append` e `insert` devuelven un resultado en 1D. Si quieres mantener filas y columnas, tienes que indicar el eje.",
+          "body": "`np.append(a, [10, 11, 12])` añade los tres valores al final. Fíjate en que `a` era una matriz de 2 dimensiones y el resultado es un **vector plano**: sin `axis`, `append` aplana el array antes de añadir.\n\n`np.insert(a, 1, 99)` mete el 99 en la posición 1. Pasa lo mismo: sin `axis` el array se aplana, así que la posición 1 es la del segundo número (el 2) y el 99 se cuela delante de él.\n\n**La regla que cae**: sin `axis`, `append` e `insert` devuelven un resultado en 1D. Si quieres mantener filas y columnas, tienes que indicar el eje.\n\nPrueba `np.insert(a, 0, 99)` y el 99 saldrá el primero.",
           "code": "import numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nb = np.array([[7, 8, 9]])\nd = np.append(a, [10, 11, 12])\nprint(\"Append (en 1D):\", d)\n\ne = np.insert(a, 1, 99)\nprint(\"Insertar 99 en posición 1 (en 1D):\", e)",
           "output": "Append (en 1D): [ 1  2  3  4  5  6 10 11 12]\nInsertar 99 en posición 1 (en 1D): [ 1 99  2  3  4  5  6]",
           "run": true,
@@ -1537,7 +1537,7 @@
         },
         {
           "title": "Cambiar la forma",
-          "body": "`a.reshape(3, 2)` cambia la forma sin cambiar los datos: los 6 números de `a` se reparten ahora en 3 filas de 2 columnas. Solo funciona si el producto de las nuevas dimensiones es el número total de elementos: 3 × 2 = 6. Los apuntes dicen que `reshape` recibe una tupla con las nuevas dimensiones; en el código se escriben los números sueltos, `(3, 2)` o `3, 2`, y vale de las dos formas.\n\n`f.flatten()` hace lo contrario: convierte lo que tenga en un vector de una dimensión, leyendo las filas de arriba abajo. Toca `reshape(3, 2)` en el texto para ver cómo se recolocan los números.\n\nNota: los apuntes escriben `np.reshape()` y `np.flatten()`, pero en el código se usan sobre el propio array, como `a.reshape(...)` y `f.flatten()`.",
+          "body": "`a.reshape(3, 2)` cambia la forma sin cambiar los datos: los 6 números de `a` se reparten ahora en 3 filas de 2 columnas. Solo funciona si el producto de las nuevas dimensiones es el número total de elementos: 3 × 2 = 6. Los apuntes dicen que `reshape` recibe una tupla con las nuevas dimensiones; en el código se escriben los números sueltos, `(3, 2)` o `3, 2`, y vale de las dos formas.\n\n`f.flatten()` hace lo contrario: convierte lo que tenga en un vector de una dimensión, leyendo las filas de arriba abajo. Toca `reshape(3, 2)` en el texto para ver cómo se recolocan los números.\n\nNota: los apuntes escriben `np.reshape()` y `np.flatten()`, pero en el código se usan sobre el propio array, como `a.reshape(...)` y `f.flatten()`.\n\nCambia `reshape(3, 2)` por `reshape(4, 2)` y verás el error: 4 × 2 son 8, no 6.",
           "code": "import numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nf = a.reshape(3, 2)\nprint(\"Reshape a 3x2:\\n\", f)\n\ng = f.flatten()\nprint(\"Array aplanado:\", g)",
           "output": "Reshape a 3x2:\n [[1 2]\n [3 4]\n [5 6]]\nArray aplanado: [1 2 3 4 5 6]",
           "run": true,
@@ -1545,7 +1545,7 @@
         },
         {
           "title": "Estadística de un vistazo",
-          "body": "Cuando tienes miles de datos, interesa un resumen. Cada array tiene métodos para ello:\n- **`min()`** y **`max()`**: el menor y el mayor.\n- **`sum()`** suma todo y **`prod()`** lo multiplica.\n- **`mean()`**: la media aritmética.\n- **`std()`**: la desviación estándar, cuánto se separan los datos de la media.\n- **`var()`**: la varianza, que es la desviación estándar al cuadrado.\n- **`cumsum()`**: la suma acumulada, que va sumando valor a valor.\n\nSin parámetros, miran **todos los números de la matriz** a la vez. Por eso `datos.sum()` da 201 aunque haya tres filas. `prod()` lo tienes en la tarjeta siguiente.",
+          "body": "Cuando tienes miles de datos, interesa un resumen. Cada array tiene métodos para ello:\n- **`min()`** y **`max()`**: el menor y el mayor.\n- **`sum()`** suma todo y **`prod()`** lo multiplica.\n- **`mean()`**: la media aritmética.\n- **`std()`**: la desviación estándar, cuánto se separan los datos de la media.\n- **`var()`**: la varianza, que es la desviación estándar al cuadrado.\n- **`cumsum()`**: la suma acumulada, que va sumando valor a valor.\n\nSin parámetros, miran **todos los números de la matriz** a la vez. Por eso `datos.sum()` da 201 aunque haya tres filas. `prod()` lo tienes en la tarjeta siguiente.\n\nCambia el 35 por un 100 y mira qué resultados se mueven.",
           "code": "import numpy as np\ndatos = np.array([[10, 20, 30],\n                  [15, 25, 35],\n                  [12, 22, 32]])\n\nprint(\"Mínimo global:\", datos.min())\nprint(\"Máximo global:\", datos.max())\nprint(\"Suma global:\", datos.sum())\nprint(\"Media global:\", datos.mean())\nprint(\"Desviación estándar global:\", datos.std())\nprint(\"Varianza global:\", datos.var())\nprint(\"Suma acumulativa:\", datos.cumsum())",
           "output": "Mínimo global: 10\nMáximo global: 35\nSuma global: 201\nMedia global: 22.333333333333332\nDesviación estándar global: 8.41955396021006\nVarianza global: 70.88888888888889\nSuma acumulativa: [ 10  30  60  75 100 135 147 169 201]",
           "run": true,
@@ -1559,7 +1559,7 @@
         },
         {
           "title": "Resumir por ejes: axis",
-          "body": "El parámetro **`axis`** le dice al método en qué dirección resumir. Con una matriz:\n- **`axis=None`** (o no poner nada): resumen **global**, un solo número.\n- **`axis=0`**: resumen **por columnas**. Colapsa las filas y deja un valor por columna.\n- **`axis=1`**: resumen **por filas**. Colapsa las columnas y deja un valor por fila.\n\nCon las notas de tres días: `datos.sum(axis=0)` suma cada columna y da `[37 67 97]`; `datos.mean(axis=1)` hace la media de cada fila y da `[20. 25. 22.]`.\n\nFrase para recordar: **axis=0 sale por columnas y axis=1 sale por filas**. Toca `axis` en el texto para verlo con una matriz pequeña.",
+          "body": "El parámetro **`axis`** le dice al método en qué dirección resumir. Con una matriz:\n- **`axis=None`** (o no poner nada): resumen **global**, un solo número.\n- **`axis=0`**: resumen **por columnas**. Colapsa las filas y deja un valor por columna.\n- **`axis=1`**: resumen **por filas**. Colapsa las columnas y deja un valor por fila.\n\nCon las notas de tres días: `datos.sum(axis=0)` suma cada columna y da `[37 67 97]`; `datos.mean(axis=1)` hace la media de cada fila y da `[20. 25. 22.]`.\n\nFrase para recordar: **axis=0 sale por columnas y axis=1 sale por filas**. Toca `axis` en el texto para verlo con una matriz pequeña.\n\nCambia `axis=0` por `axis=1` en la primera línea y tendrás la suma de cada fila.",
           "code": "import numpy as np\ndatos = np.array([[10, 20, 30],\n                  [15, 25, 35],\n                  [12, 22, 32]])\n\nprint(\"Suma por columnas:\", datos.sum(axis=0))\nprint(\"Media por filas:\", datos.mean(axis=1))",
           "output": "Suma por columnas: [37 67 97]\nMedia por filas: [20. 25. 22.]",
           "run": true,
@@ -1567,7 +1567,7 @@
         },
         {
           "title": "Cálculo matricial",
-          "body": "`np.asmatrix()` convierte un array de dos dimensiones en una **matriz** y desbloquea las operaciones del álgebra lineal: trasposición, determinantes, autovalores y más.\n- **`.T`**: la **traspuesta**, que intercambia filas y columnas.\n- **`.diagonal()`**: la diagonal principal (de arriba a la izquierda a abajo a la derecha).\n- **`np.linalg.det()`**: el **determinante**.\n\nFíjate en que `.diagonal()` sale con corchetes dobles, `[[1 4]]`: es lo que da un objeto matriz.\n\nEl determinante de [[1, 2], [3, 4]] es 1×4 − 2×3 = −2. Sin embargo, NumPy escribe `-2.0000000000000004`. No es un fallo: es el **redondeo de los números decimales** en el ordenador. El valor real es −2. Los apuntes lo comentan igual.",
+          "body": "`np.asmatrix()` convierte un array de dos dimensiones en una **matriz** y desbloquea las operaciones del álgebra lineal: trasposición, determinantes, autovalores y más.\n- **`.T`**: la **traspuesta**, que intercambia filas y columnas.\n- **`.diagonal()`**: la diagonal principal (de arriba a la izquierda a abajo a la derecha).\n- **`np.linalg.det()`**: el **determinante**.\n\nFíjate en que `.diagonal()` sale con corchetes dobles, `[[1 4]]`: es lo que da un objeto matriz.\n\nEl determinante de [[1, 2], [3, 4]] es 1×4 − 2×3 = −2. Sin embargo, NumPy escribe `-2.0000000000000004`. No es un fallo: es el **redondeo de los números decimales** en el ordenador. El valor real es −2. Los apuntes lo comentan igual.\n\nCambia el 4 por un 5: el determinante pasa a ser 1×5 − 2×3 = −1 (o casi).",
           "code": "import numpy as np\ndatos = np.array([[1, 2], [3, 4]])\ndatosM = np.asmatrix(datos)\nprint(\"Original:\\n\", datosM)\nprint(\"Traspuesta:\\n\", datosM.T)\nprint(\"Diagonal:\", datosM.diagonal())\nprint(\"Determinante:\", np.linalg.det(datosM))",
           "output": "Original:\n [[1 2]\n [3 4]]\nTraspuesta:\n [[1 3]\n [2 4]]\nDiagonal: [[1 4]]\nDeterminante: -2.0000000000000004",
           "run": true,
@@ -1575,7 +1575,7 @@
         },
         {
           "title": "Guardar y cargar ficheros",
-          "body": "NumPy también lee y escribe datos en ficheros:\n- **`np.savetxt()`**: guarda un array en un fichero de texto plano. `fmt='%d'` dice que se escriban como enteros.\n- **`np.loadtxt()`**: carga datos numéricos de un fichero de texto (CSV, TXT).\n- **`np.genfromtxt()`**: carga datos de texto **tratando los valores vacíos**, la que usas si al fichero le faltan huecos.\n\nEl ejemplo guarda una matriz y la vuelve a cargar. Los números vuelven como decimales (`1.`, `2.`) porque `loadtxt` lee por defecto como decimales. En Colab verás aparecer `datos.txt` en el panel de archivos. Ejecútalo y prueba a cambiar un número.",
+          "body": "NumPy también lee y escribe datos en ficheros:\n- **`np.savetxt()`**: guarda un array en un fichero de texto plano. `fmt='%d'` dice que se escriban como enteros.\n- **`np.loadtxt()`**: carga datos numéricos de un fichero de texto (CSV, TXT).\n- **`np.genfromtxt()`**: carga datos de texto **tratando los valores vacíos**, la que usas si al fichero le faltan huecos.\n\nEl ejemplo guarda una matriz y la vuelve a cargar. Los números vuelven como decimales (`1.`, `2.`) porque `loadtxt` lee por defecto como decimales. En Colab verás aparecer `datos.txt` en el panel de archivos. Cambia el 4 por un 40 y ejecútalo.",
           "code": "import numpy as np\ndatos = np.array([[1, 2], [3, 4]])\nnp.savetxt('datos.txt', datos, fmt='%d')\ncargado = np.loadtxt('datos.txt')\nprint(cargado)",
           "output": "[[1. 2.]\n [3. 4.]]",
           "run": true,
@@ -1653,7 +1653,7 @@
       "cards": [
         {
           "title": "Qué es Matplotlib",
-          "body": "Los números en una tabla dicen poco; un dibujo se entiende de un vistazo. **Matplotlib** es la biblioteca de Python para hacer gráficos en 2D: líneas, barras, histogramas, dispersión. Se integra con NumPy y Pandas y sirve igual para un gráfico sencillo que para uno complejo. Es **open source**, y hace visualizaciones estáticas, animadas e interactivas.\n\nEn Colab ya está instalada; si no, `pip install matplotlib`. Tiene varios módulos, y el más usado es **pyplot**, una interfaz sencilla al estilo de MATLAB. Se importa con el apodo `plt`. El módulo **pylab** mezcla pyplot con NumPy, pero no se usa en el curso.\n\n**Seaborn** está construida sobre Matplotlib: hace gráficos estadísticos con una interfaz más sencilla y estilos más atractivos, y se integra con DataFrames. Va bien para el análisis exploratorio.",
+          "body": "Los números en una tabla dicen poco; un dibujo se entiende de un vistazo. **Matplotlib** es la biblioteca de Python para hacer gráficos en 2D: líneas, barras, histogramas, dispersión. Se integra con NumPy y Pandas y sirve igual para un gráfico sencillo que para uno complejo. Es **open source**, y hace visualizaciones estáticas, animadas e interactivas.\n\nTiene varios módulos, y el más usado es **pyplot**, una interfaz sencilla al estilo de MATLAB. Se importa con el apodo `plt`. El módulo **pylab** mezcla pyplot con NumPy, pero no se usa en el curso.\n\n**Seaborn**, que está construida sobre Matplotlib, la verás al final de la lección siguiente.",
           "code": "import matplotlib.pyplot as plt"
         },
         {
@@ -1728,7 +1728,7 @@
         },
         {
           "title": "Las mismas barras con Seaborn",
-          "body": "**Seaborn** se importa con `import seaborn as sns` y está **construida sobre Matplotlib**: logra un resultado más elaborado con menos código, aplicando estilos y formatos de forma automática.\n\n- `sns.set_theme(style=\"whitegrid\")` aplica un tema de fondo claro con rejilla.\n- `sns.barplot(...)` dibuja las barras; `palette='pastel'` les da colores suaves y `hue=categorias` con `legend=False` reparte un color por barra sin leyenda.\n- El bucle `for` escribe encima de cada barra su valor, en azul y negrita (`ax.text`).\n- `sns.despine()` quita los bordes de arriba y de la derecha.\n\nSe usa `ax.set_title` y no `plt.title` porque ahora trabajas con un eje.",
+          "body": "**Seaborn** se importa con `import seaborn as sns` y está **construida sobre Matplotlib**: logra un resultado más elaborado con menos código, aplicando estilos y formatos de forma automática. Va bien para el análisis exploratorio y se entiende con las tablas de Pandas.\n\n- `sns.set_theme(style=\"whitegrid\")` aplica un tema de fondo claro con rejilla.\n- `sns.barplot(...)` dibuja las barras; `palette='pastel'` les da colores suaves y `hue=categorias` con `legend=False` reparte un color por barra sin leyenda.\n- El bucle `for` usa `enumerate`, que da a la vez la posición `i` y el valor `v` de cada barra, y escribe encima su valor, en azul y negrita (`ax.text`).\n- `sns.despine()` quita los bordes de arriba y de la derecha.\n\nSe usa `ax.set_title` y no `plt.title` porque ahora trabajas con un eje.",
           "code": "import matplotlib.pyplot as plt\nimport seaborn as sns\n\ncategorias = ['A', 'B', 'C', 'D']\nvalores = [58, 73, 25, 90]\n\nsns.set_theme(style=\"whitegrid\")\nplt.figure(figsize=(8, 4))\nax = sns.barplot(x=categorias, y=valores, hue=categorias, palette='pastel', edgecolor='black', legend=False)\nfor i, v in enumerate(valores):\n    ax.text(i, v + 2, str(v), color='blue', ha='center', fontweight='bold')\nax.set_title('Gráfico de Barras con Seaborn')\nax.set_xlabel('Categoría')\nax.set_ylabel('Valor')\nsns.despine()\n\nplt.show()",
           "check": "pia-ud03-q353"
         },
@@ -1740,7 +1740,7 @@
         },
         {
           "title": "Gráficos desde Pandas",
-          "body": "**Pandas** gestiona datos estructurados, y tiene funciones directas para dibujarlos. Por debajo usa Matplotlib. El ejemplo crea un `DataFrame` (una tabla) con dos columnas, Retenciones e Ingresos, para siete personas. `dataframe.plot.bar(rot=0)` dibuja barras agrupadas: para cada persona, dos barras juntas, una por columna. `rot=0` deja los nombres del eje X en horizontal.\n\nEl `print(axis)` muestra el texto `Axes(0.125,0.11;0.775x0.77)`, que es la descripción del eje que se ha dibujado. Después `plt.show()` abre el gráfico.",
+          "body": "**Pandas**, que verás a fondo en la lección siguiente, gestiona tablas y tiene funciones directas para dibujarlas. Por debajo usa Matplotlib. El ejemplo crea un `DataFrame` (una tabla) con dos columnas, Retenciones e Ingresos, para siete personas. `dataframe.plot.bar(rot=0)` dibuja barras agrupadas: para cada persona, dos barras juntas, una por columna. `rot=0` deja los nombres del eje X en horizontal.\n\nEl `print(axis)` muestra el texto `Axes(0.125,0.11;0.775x0.77)`, que es la descripción del eje que se ha dibujado. Después `plt.show()` abre el gráfico.",
           "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndataframe = pd.DataFrame(\n    {\n        \"Retenciones\": [23, 17, 25, 38, 24, 12, 45],\n        \"Ingresos\": [70, 65, 80, 55, 60, 63, 90],\n    },\n    index=[\"Olivia\", \"John\", \"Laura\", \"Ben\", \"Kevin\", \"Robin\", \"Elsa\"],\n)\n\naxis = dataframe.plot.bar(rot=0)\nprint(axis)\nplt.show()",
           "check": "pia-ud03-q355",
           "output": "Axes(0.125,0.11;0.775x0.77)"
@@ -1808,7 +1808,7 @@
       "cards": [
         {
           "title": "Para qué sirve pandas",
-          "body": "Imagina una hoja de Excel con miles de filas en la que tienes que filtrar, ordenar, sacar medias y juntarla con otra hoja. **Pandas** es la **biblioteca de Python** (un conjunto de herramientas ya hechas que se importan) que hace eso con datos.\n\nTrabaja con estructuras con etiquetas, carga datos de CSV, Excel o SQL y sabe filtrar, ordenar, agrupar, resumir con estadísticas y transformar. Opera sobre columnas enteras de una vez (operaciones **vectorizadas**), sin que tú escribas bucles, y por eso va rápido con muchos datos. Se integra con NumPy, Matplotlib y Scikit-learn, y es una herramienta fundamental en análisis de datos, ciencia de datos e IA.\n\nSus funciones se reparten en cuatro familias: manipulación y limpieza, filtrado y selección, operaciones aritméticas y estadísticas, y visualización. Las vemos todas en las próximas lecciones.\n\nSe instala con `pip install pandas`."
+          "body": "Imagina una hoja de Excel con miles de filas en la que tienes que filtrar, ordenar, sacar medias y juntarla con otra hoja. **Pandas** es la librería de Python que hace eso.\n\nTrabaja con estructuras con etiquetas, carga datos de CSV, Excel o SQL y sabe filtrar, ordenar, agrupar, resumir con estadísticas y transformar. Opera sobre columnas enteras de una vez (operaciones **vectorizadas**), sin que tú escribas bucles, y por eso va rápido con muchos datos. Se integra con NumPy, Matplotlib y Scikit-learn, y es una herramienta fundamental en análisis de datos, ciencia de datos e IA.\n\nSus funciones se reparten en cuatro familias: manipulación y limpieza, filtrado y selección, operaciones aritméticas y estadísticas, y visualización. Las vemos todas en las próximas lecciones.\n\nSe instala con `pip install pandas` y se importa con `import pandas as pd`."
         },
         {
           "title": "Serie y DataFrame",
@@ -1817,7 +1817,7 @@
         },
         {
           "title": "Crear una Serie y un DataFrame",
-          "body": "Primero `import pandas as pd`: trae pandas y le pone el apodo `pd` para escribir menos.\n\n`pd.Series([10, 20, 30], index=['a', 'b', 'c'])` crea la Serie. Le pasas la lista de valores y, con `index`, la etiqueta de cada uno. Al imprimirla sale cada etiqueta con su valor y al final `dtype: int64`, que es el tipo de dato (enteros).\n\n`pd.DataFrame({...})` recibe un **diccionario**, que son pares «nombre: valores». Cada clave se convierte en una columna. Como no hemos puesto etiquetas de fila, pandas numera 0, 1, 2.\n\nPrueba a cambiar `'Carlos'` por tu nombre y ejecútalo.",
+          "body": "`pd.Series([10, 20, 30], index=['a', 'b', 'c'])` crea la Serie. Le pasas la lista de valores y, con `index`, la etiqueta de cada uno. Al imprimirla sale cada etiqueta con su valor y al final `dtype: int64`, que es el tipo de dato (enteros).\n\n`pd.DataFrame({...})` recibe un **diccionario**, que son pares «nombre: valores». Cada clave se convierte en una columna. Como no hemos puesto etiquetas de fila, pandas numera 0, 1, 2.\n\nPrueba a cambiar `'Carlos'` por tu nombre y ejecútalo. La primera vez que ejecutas pandas en la app tarda unos 20 segundos en prepararse; luego va rápido.",
           "code": "import pandas as pd\n\n# Serie\nserie = pd.Series([10, 20, 30], index=['a', 'b', 'c'])\nprint(\"Serie:\")\nprint(serie)\n\n# DataFrame\ndf = pd.DataFrame({\n    'Nombre': ['Ana', 'Luis', 'Carlos'],\n    'Edad': [23, 35, 29]\n})\nprint(\"\\nDataFrame:\")\nprint(df)",
           "output": "Serie:\na    10\nb    20\nc    30\ndtype: int64\n\nDataFrame:\n   Nombre  Edad\n0     Ana    23\n1    Luis    35\n2  Carlos    29",
           "run": true,
@@ -1865,7 +1865,7 @@
         },
         {
           "title": "loc: columnas y celdas",
-          "body": "Dentro de `loc` van dos cosas separadas por una coma: primero qué filas y luego qué columnas, `df.loc[filas, columnas]`.\n\n- `df.loc[:, 'Nombre']`: los dos puntos significan «todas las filas». Devuelve la columna Nombre, con `Name: Nombre, dtype: object` debajo.\n- `df.loc[:, ['Nombre', 'Ciudad']]`: con una lista de columnas devuelve una tabla con esas dos.\n- `df.loc['a', 'Ciudad']`: una fila y una columna, o sea una sola celda. Sale directamente `Madrid`, sin tabla.\n\nSi lo piensas como una cuadrícula: la etiqueta de fila te dice la línea y la de columna te dice la casilla dentro de esa línea.",
+          "body": "Dentro de `loc` van dos cosas separadas por una coma: primero qué filas y luego qué columnas, `df.loc[filas, columnas]`.\n\n- `df.loc[:, 'Nombre']`: los dos puntos significan «todas las filas». Devuelve la columna Nombre, con `Name: Nombre` y el tipo debajo (`str` en pandas reciente; en Colab y en los apuntes, `object`).\n- `df.loc[:, ['Nombre', 'Ciudad']]`: con una lista de columnas devuelve una tabla con esas dos.\n- `df.loc['a', 'Ciudad']`: una fila y una columna, o sea una sola celda. Sale directamente `Madrid`, sin tabla.\n\nSi lo piensas como una cuadrícula: la etiqueta de fila te dice la línea y la de columna te dice la casilla dentro de esa línea.\n\nCambia `'Ciudad'` por `'Edad'` en la última línea y ejecútalo.",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Nombre': ['Ana', 'Luis', 'Carlos'],\n    'Edad': [23, 35, 29],\n    'Ciudad': ['Madrid', 'Sevilla', 'Valencia']\n}, index=['a', 'b', 'c'])\n\nprint(\"Acceso a una columna por etiqueta:\\n\", df.loc[:, 'Nombre'], sep=\"\")\nprint(\"\\nAcceso a varias columnas por etiqueta:\\n\", df.loc[:, ['Nombre', 'Ciudad']])\nprint(\"\\nElemento de la fila 'a' y columna 'Ciudad':\", df.loc['a', 'Ciudad'])",
           "output": "Acceso a una columna por etiqueta:\na       Ana\nb      Luis\nc    Carlos\nName: Nombre, dtype: str\n\nAcceso a varias columnas por etiqueta:\n    Nombre    Ciudad\na     Ana    Madrid\nb    Luis   Sevilla\nc  Carlos  Valencia\n\nElemento de la fila 'a' y columna 'Ciudad': Madrid",
           "run": true,
@@ -1881,14 +1881,14 @@
         },
         {
           "title": "Combinar filtro y columna: la edad de Carlos",
-          "body": "Pregunta práctica: ¿qué edad tiene Carlos? Se resuelve en dos pasos.\n\nPrimero, un filtro: `df['Nombre'] == \"Carlos\"` da `True` solo en la fila de Carlos. Después, `df.loc[filtro, 'Edad']` coge la columna Edad de esas filas. Eso devuelve una **Serie** (aunque tenga un solo valor), no un número suelto.\n\nPara sacar el número, `.values` saca los valores de la Serie en un array, que se indexa como una lista, y `[0]` coge el primero.\n\nOjo con los nombres: en los apuntes la variable del filtro se llama `mayores_25`, aunque no filtra por edad sino por nombre. Aquí la llamo `es_carlos` para no liarnos.\n\nLas dos últimas líneas hacen lo mismo, una con el filtro en una variable y otra todo seguido.",
+          "body": "Pregunta práctica: ¿qué edad tiene Carlos? Se resuelve en dos pasos.\n\nPrimero, un filtro: `df['Nombre'] == \"Carlos\"` da `True` solo en la fila de Carlos. Después, `df.loc[filtro, 'Edad']` coge la columna Edad de esas filas. Eso devuelve una **Serie** (aunque tenga un solo valor), no un número suelto.\n\nPara sacar el número, `.values` saca los valores de la Serie en un array, que se indexa como una lista, y `[0]` coge el primero.\n\nOjo con los nombres: en los apuntes la variable del filtro se llama `mayores_25`, aunque no filtra por edad sino por nombre. Aquí la llamo `es_carlos` para no liarnos.\n\nLas dos últimas líneas hacen lo mismo, una con el filtro en una variable y otra todo seguido.\n\nCambia `\"Carlos\"` por `\"Luis\"` en la última línea.",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Nombre': ['Ana', 'Luis', 'Carlos'],\n    'Edad': [23, 35, 29],\n    'Ciudad': ['Madrid', 'Sevilla', 'Valencia']\n}, index=['a', 'b', 'c'])\n\nes_carlos = df['Nombre'] == \"Carlos\"\nedad_carlos = df.loc[es_carlos, 'Edad']\n# devuelve una serie; con values[0] cogemos el primer resultado\nprint(\"Edad de Carlos:\", edad_carlos.values[0])\nprint(\"Edad de Carlos:\", df.loc[df['Nombre'] == \"Carlos\", 'Edad'].values[0])",
           "output": "Edad de Carlos: 29\nEdad de Carlos: 29",
           "run": true
         },
         {
           "title": "iloc: elegir por posición",
-          "body": "`iloc` funciona como las listas de Python: cuenta posiciones desde 0 y no mira las etiquetas. Recibe un número, una lista de posiciones o un rango.\n\n- `df.iloc[1]`: la segunda fila (posición 1), que es Luis. Aunque su etiqueta sea `b`, a `iloc` solo le importa que es la segunda.\n- `df.iloc[[0, 2]]`: filas en las posiciones 0 y 2, la primera y la tercera.\n- `df.iloc[2, 1]`: fila de posición 2 y columna de posición 1. Primero la fila y luego la columna, igual que en `loc`. Es la edad de Carlos, 29.\n\nRecuerda la regla: `loc` pregunta «¿cómo se llama?» e `iloc` pregunta «¿en qué lugar está?».",
+          "body": "`iloc` funciona como las listas de Python: cuenta posiciones desde 0 y no mira las etiquetas. Recibe un número, una lista de posiciones o un rango.\n\n- `df.iloc[1]`: la segunda fila (posición 1), que es Luis. Aunque su etiqueta sea `b`, a `iloc` solo le importa que es la segunda.\n- `df.iloc[[0, 2]]`: filas en las posiciones 0 y 2, la primera y la tercera.\n- `df.iloc[2, 1]`: fila de posición 2 y columna de posición 1. Primero la fila y luego la columna, igual que en `loc`. Es la edad de Carlos, 29.\n\nRecuerda la regla: `loc` pregunta «¿cómo se llama?» e `iloc` pregunta «¿en qué lugar está?».\n\nPrueba `df.iloc[0, 2]`: ¿qué ciudad sale?",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Nombre': ['Ana', 'Luis', 'Carlos'],\n    'Edad': [23, 35, 29],\n    'Ciudad': ['Madrid', 'Sevilla', 'Valencia']\n}, index=['a', 'b', 'c'])\n\nprint(\"Segunda fila:\\n\", df.iloc[1])\nprint(\"\\nFilas primera y tercera:\\n\", df.iloc[[0, 2]])\nprint(\"Edad de Carlos:\", df.iloc[2, 1])     # fila 2, columna 1",
           "output": "Segunda fila:\n Nombre       Luis\nEdad           35\nCiudad    Sevilla\nName: b, dtype: object\n\nFilas primera y tercera:\n    Nombre  Edad    Ciudad\na     Ana    23    Madrid\nc  Carlos    29  Valencia\nEdad de Carlos: 29",
           "run": true,
@@ -1896,7 +1896,7 @@
         },
         {
           "title": "iloc con una condición",
-          "body": "Con `iloc` también se puede filtrar, aunque se usa poco: tienes que saber el número de la columna en lugar de su nombre.\n\n`df.iloc[:, 0] == \"Carlos\"` mira la columna de posición 0 (Nombre) y da `True` en la fila de Carlos. Hasta aquí igual que con `loc`.\n\nLa diferencia es que `iloc` no acepta una Serie de `True` y `False`: hay que pasarle una lista simple. Por eso se usa `condicion.values`, que quita las etiquetas y deja solo los valores. Después, `, 1` elige la columna de posición 1, la Edad.\n\nEl resultado vuelve a ser una Serie, así que `.values[0]` saca el 29. Con nombres de columna, `loc` es más legible; `iloc` se reserva para cuando te interesa la posición.",
+          "body": "Con `iloc` también se puede filtrar, aunque se usa poco: tienes que saber el número de la columna en lugar de su nombre.\n\n`df.iloc[:, 0] == \"Carlos\"` mira la columna de posición 0 (Nombre) y da `True` en la fila de Carlos. Hasta aquí igual que con `loc`.\n\nLa diferencia es que `iloc` no acepta una Serie de `True` y `False`: hay que pasarle los valores sueltos. Por eso se usa `condicion.values`, que quita las etiquetas. Después, `, 1` elige la columna de posición 1, la Edad.\n\nEl resultado vuelve a ser una Serie, así que `.values[0]` saca el 29. Con nombres de columna, `loc` es más legible; `iloc` se reserva para cuando te interesa la posición.\n\nCambia `\"Carlos\"` por `\"Ana\"` y saldrá 23.",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Nombre': ['Ana', 'Luis', 'Carlos'],\n    'Edad': [23, 35, 29],\n    'Ciudad': ['Madrid', 'Sevilla', 'Valencia']\n}, index=['a', 'b', 'c'])\n\ncondicion = df.iloc[:, 0] == \"Carlos\"\nedad_Carlos = df.iloc[condicion.values, 1]\nprint(\"Edad de Carlos:\", edad_Carlos.values[0])",
           "output": "Edad de Carlos: 29",
           "run": true,
@@ -1923,7 +1923,7 @@
         },
         {
           "title": "describe(): el resumen de golpe",
-          "body": "`describe()` resume todas las columnas numéricas de una vez, sin que tengas que pedir cada cosa por separado. Las columnas de texto (como Empleado) las ignora.\n\nCada fila de la tabla que sale es una estadística:\n- `count`: cuántos valores hay (6 salarios).\n- `mean`: la media (3600).\n- `std`: la **desviación típica**, cuánto se alejan los valores de la media. Si es pequeña, todos cobran parecido.\n- `min` y `max`: el menor y el mayor.\n- `25%`, `50%` y `75%`: los **cuartiles**. El 50% es la mediana: la mitad de los empleados cobra menos de ese valor.\n\nPara el examen: recuento, media, desviación, mínimo, cuartiles y máximo.",
+          "body": "`describe()` resume todas las columnas numéricas de una vez, sin que tengas que pedir cada cosa por separado. Las columnas de texto (como Empleado) las ignora.\n\nCada fila de la tabla que sale es una estadística:\n- `count`: cuántos valores hay (6 salarios).\n- `mean`: la media (3600).\n- `std`: la **desviación típica** (la desviación estándar de NumPy), cuánto se alejan los valores de la media. Si es pequeña, todos cobran parecido.\n- `min` y `max`: el menor y el mayor.\n- `25%`, `50%` y `75%`: los **cuartiles**. El 50% es la mediana: la mitad de los empleados cobra menos de ese valor.\n\nPara el examen: recuento, media, desviación, mínimo, cuartiles y máximo.\n\nCambia el 3000 de Ana por 1000 y mira cómo bajan `min` y `mean`.",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Empleado': ['Ana', 'Luis', 'Carlos', 'Marta', 'Elena', 'Pedro'],\n    'Departamento': ['Ventas', 'Ventas', 'IT', 'IT', 'IT', 'Ventas'],\n    'Salario': [3000, 3200, 4000, 4200, 4100, 3100]\n})\nprint(df.describe())",
           "output": "           Salario\ncount     6.000000\nmean   3600.000000\nstd     554.977477\nmin    3000.000000\n25%    3125.000000\n50%    3600.000000\n75%    4075.000000\nmax    4200.000000",
           "run": true,
@@ -1931,7 +1931,7 @@
         },
         {
           "title": "groupby: una media por grupo",
-          "body": "Una sola media de toda la empresa sirve de poco. Lo normal es preguntar: ¿cuál es el salario medio de cada departamento? Eso es **agrupar**.\n\n`groupby('Departamento')` reparte las filas en grupos según el valor de la columna Departamento: un grupo para Ventas y otro para IT. Luego `['Salario']` se queda con esa columna dentro de cada grupo y `mean()` calcula la media de cada uno.\n\nLa forma completa es `groupby('Departamento')['Salario'].mean()`. Se lee de izquierda a derecha: agrupa por Departamento, coge el Salario, haz la media.\n\nSale una Serie con una línea por departamento, en orden alfabético: IT 4100.0 y Ventas 3100.0. Ya no son 6 filas sino 2 grupos.",
+          "body": "Una sola media de toda la empresa sirve de poco. Lo normal es preguntar: ¿cuál es el salario medio de cada departamento? Eso es **agrupar**.\n\n`groupby('Departamento')` reparte las filas en grupos según el valor de la columna Departamento: un grupo para Ventas y otro para IT. Luego `['Salario']` se queda con esa columna dentro de cada grupo y `mean()` calcula la media de cada uno.\n\nLa forma completa es `groupby('Departamento')['Salario'].mean()`. Se lee de izquierda a derecha: agrupa por Departamento, coge el Salario, haz la media.\n\nSale una Serie con una línea por departamento, en orden alfabético: IT 4100.0 y Ventas 3100.0. Ya no son 6 filas sino 2 grupos.\n\nCambia `mean()` por `max()` y tendrás el sueldo más alto de cada departamento.",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Empleado': ['Ana', 'Luis', 'Carlos', 'Marta', 'Elena', 'Pedro'],\n    'Departamento': ['Ventas', 'Ventas', 'IT', 'IT', 'IT', 'Ventas'],\n    'Salario': [3000, 3200, 4000, 4200, 4100, 3100]\n})\nsalario_medio = df.groupby('Departamento')['Salario'].mean()\nprint(\"Salario medio por departamento:\")\nprint(salario_medio)",
           "output": "Salario medio por departamento:\nDepartamento\nIT        4100.0\nVentas    3100.0\nName: Salario, dtype: float64",
           "run": true,
@@ -1939,7 +1939,7 @@
         },
         {
           "title": "Modificar y añadir columnas",
-          "body": "Tocar una columna es tan fácil como asignarle algo. Con corchetes y el nombre de la columna:\n\n- **Modificar**: `df['Salario'] = df['Salario'] * 1.5` multiplica todos los salarios por 1,5, es decir, sube un 50 %. Se aplica a la columna entera de una vez.\n- **Añadir**: `df['Ciudad'] = [...]` crea una columna nueva si el nombre no existía. Le das una lista con un valor por fila (seis ciudades para seis empleados).\n\nLos salarios quedan 4500.0, 4800.0, 6000.0, 6300.0, 6150.0 y 4650.0. Ahora son decimales porque multiplicar por 1,5 da decimales.\n\nRecuerda para el examen: para añadir una columna se asigna a `df['nueva_columna']`; `add_column` y `append_column` no existen.",
+          "body": "Tocar una columna es tan fácil como asignarle algo. Con corchetes y el nombre de la columna:\n\n- **Modificar**: `df['Salario'] = df['Salario'] * 1.5` multiplica todos los salarios por 1,5, es decir, sube un 50 %. Se aplica a la columna entera de una vez.\n- **Añadir**: `df['Ciudad'] = [...]` crea una columna nueva si el nombre no existía. Le das una lista con un valor por fila (seis ciudades para seis empleados).\n\nLos salarios quedan 4500.0, 4800.0, 6000.0, 6300.0, 6150.0 y 4650.0. Ahora son decimales porque multiplicar por 1,5 da decimales.\n\nRecuerda para el examen: para añadir una columna se asigna a `df['nueva_columna']`; `add_column` y `append_column` no existen.\n\nCambia el 1.5 por 2 y los salarios se duplican.",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Empleado': ['Ana', 'Luis', 'Carlos', 'Marta', 'Elena', 'Pedro'],\n    'Departamento': ['Ventas', 'Ventas', 'IT', 'IT', 'IT', 'Ventas'],\n    'Salario': [3000, 3200, 4000, 4200, 4100, 3100]\n})\ndf['Salario'] = df['Salario'] * 1.5   # modificar: +50 %\ndf['Ciudad'] = ['Madrid', 'Sevilla', 'Valencia', 'Madrid', 'Sevilla', 'Valencia']   # añadir\nprint(df)",
           "output": "  Empleado Departamento  Salario    Ciudad\n0      Ana       Ventas   4500.0    Madrid\n1     Luis       Ventas   4800.0   Sevilla\n2   Carlos           IT   6000.0  Valencia\n3    Marta           IT   6300.0    Madrid\n4    Elena           IT   6150.0   Sevilla\n5    Pedro       Ventas   4650.0  Valencia",
           "run": true,
@@ -1955,14 +1955,14 @@
         },
         {
           "title": "Filas: modificar y añadir con loc",
-          "body": "Con `loc` también se tocan filas. Partimos de la tabla que nos ha quedado, con índice 0 a 5.\n\n- `df.loc[0, 'Ciudad'] = \"Vallecas\"` cambia una celda: la fila de etiqueta 0, columna Ciudad.\n- `df.loc[10] = ['Inocencio', 10000, 'Granada']` **añade** una fila. Como no existe ninguna fila con la etiqueta 10, pandas la crea al final con esa lista de valores, uno por columna y en el mismo orden que las columnas.\n\nLa etiqueta 10 no tiene por qué ser el número siguiente; podría ser 6 o 100. Por eso el índice queda 0, 1, 2, 3, 4, 5, 10, con un salto.\n\nObserva que los salarios ahora muestran un decimal: en una columna de decimales, el 10000 se guarda como 10000.0.",
+          "body": "Con `loc` también se tocan filas. Partimos de la tabla que nos ha quedado, con índice 0 a 5.\n\n- `df.loc[0, 'Ciudad'] = \"Vallecas\"` cambia una celda: la fila de etiqueta 0, columna Ciudad.\n- `df.loc[10] = ['Inocencio', 10000, 'Granada']` **añade** una fila. Como no existe ninguna fila con la etiqueta 10, pandas la crea al final con esa lista de valores, uno por columna y en el mismo orden que las columnas.\n\nLa etiqueta 10 no tiene por qué ser el número siguiente; podría ser 6 o 100. Por eso el índice queda 0, 1, 2, 3, 4, 5, 10, con un salto.\n\nObserva que los salarios ahora muestran un decimal: en una columna de decimales, el 10000 se guarda como 10000.0.\n\nCambia `df.loc[10]` por `df.loc[6]` y el índice queda sin salto.",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Empleado': ['Ana', 'Luis', 'Carlos', 'Marta', 'Elena', 'Pedro'],\n    'Salario': [4500.0, 4800.0, 6000.0, 6300.0, 6150.0, 4650.0],\n    'Ciudad': ['Madrid', 'Sevilla', 'Valencia', 'Madrid', 'Sevilla', 'Valencia']\n})\ndf.loc[0, 'Ciudad'] = \"Vallecas\"\ndf.loc[10] = ['Inocencio', 10000, 'Granada']\nprint(df)",
           "output": "     Empleado  Salario    Ciudad\n0         Ana   4500.0  Vallecas\n1        Luis   4800.0   Sevilla\n2      Carlos   6000.0  Valencia\n3       Marta   6300.0    Madrid\n4       Elena   6150.0   Sevilla\n5       Pedro   4650.0  Valencia\n10  Inocencio  10000.0   Granada",
           "run": true
         },
         {
           "title": "Eliminar filas: drop(index=...)",
-          "body": "Para borrar filas también se usa `drop()`, esta vez con `index=` y la lista de filas: `df.drop(index=[2, 5], axis=0)`. El `axis=0` se puede omitir porque es el valor por defecto.\n\nCuidado con una errata de los apuntes: el comentario dice que borra las filas «según su posición». No es así. `drop(index=...)` usa las **etiquetas** del índice. Aquí coinciden con la posición, pero si el índice fuera 0, 1, 3, 4, 10, borrar `index=[3]` quitaría la fila con etiqueta 3 (la tercera por posición, que es otra).\n\nSe borran Carlos (etiqueta 2) y Pedro (5). Quedan Ana, Luis, Marta, Elena e Inocencio, con índice 0, 1, 3, 4 y 10: el índice no se renumera solo.",
+          "body": "Para borrar filas también se usa `drop()`, esta vez con `index=` y la lista de filas: `df.drop(index=[2, 5], axis=0)`. El `axis=0` se puede omitir porque es el valor por defecto.\n\nCuidado con una errata de los apuntes: el comentario dice que borra las filas «según su posición». No es así. `drop(index=...)` usa las **etiquetas** del índice. Aquí coinciden con la posición, pero si el índice fuera 0, 1, 3, 4, 10, borrar `index=[3]` quitaría la fila con etiqueta 3 (la tercera por posición, que es otra).\n\nSe borran Carlos (etiqueta 2) y Pedro (5). Quedan Ana, Luis, Marta, Elena e Inocencio, con índice 0, 1, 3, 4 y 10: el índice no se renumera solo.\n\nPrueba `index=[0, 10]` y desaparecerán Ana e Inocencio.",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Empleado': ['Ana', 'Luis', 'Carlos', 'Marta', 'Elena', 'Pedro'],\n    'Salario': [4500.0, 4800.0, 6000.0, 6300.0, 6150.0, 4650.0],\n    'Ciudad': ['Madrid', 'Sevilla', 'Valencia', 'Madrid', 'Sevilla', 'Valencia']\n})\ndf.loc[0, 'Ciudad'] = \"Vallecas\"\ndf.loc[10] = ['Inocencio', 10000, 'Granada']\ndf = df.drop(index=[2, 5], axis=0)\nprint(df)",
           "output": "     Empleado  Salario    Ciudad\n0         Ana   4500.0  Vallecas\n1        Luis   4800.0   Sevilla\n3       Marta   6300.0    Madrid\n4       Elena   6150.0   Sevilla\n10  Inocencio  10000.0   Granada",
           "run": true,
@@ -1970,7 +1970,7 @@
         },
         {
           "title": "reset_index: renumerar el índice",
-          "body": "Tras borrar filas el índice tiene huecos: 0, 1, 3, 4, 10. Para volver a numerar de 0 en adelante se usa `reset_index(drop=True)`.\n\nEl parámetro `drop=True` hace que se descarte el índice viejo. Sin él, pandas conservaría el índice antiguo como una columna nueva, y lo vemos dos tarjetas más adelante.\n\nPuedes imaginarlo como volver a numerar las filas de un cuaderno después de arrancar páginas: la primera es la 0, la siguiente la 1, etcétera, sin saltos. El contenido de las filas no cambia ni se reordena, solo cambian los números de la izquierda.\n\nQueda Ana 0, Luis 1, Marta 2, Elena 3 e Inocencio 4.",
+          "body": "Tras borrar filas el índice tiene huecos: 0, 1, 3, 4, 10. Para volver a numerar de 0 en adelante se usa `reset_index(drop=True)`.\n\nEl parámetro `drop=True` hace que se descarte el índice viejo. Sin él, pandas conservaría el índice antiguo como una columna nueva, y lo vemos dos tarjetas más adelante.\n\nPuedes imaginarlo como volver a numerar las filas de un cuaderno después de arrancar páginas: la primera es la 0, la siguiente la 1, etcétera, sin saltos. El contenido de las filas no cambia ni se reordena, solo cambian los números de la izquierda.\n\nQueda Ana 0, Luis 1, Marta 2, Elena 3 e Inocencio 4.\n\nSi quieres adelantarte, quita `drop=True` y ejecútalo.",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Empleado': ['Ana', 'Luis', 'Carlos', 'Marta', 'Elena', 'Pedro'],\n    'Salario': [4500.0, 4800.0, 6000.0, 6300.0, 6150.0, 4650.0],\n    'Ciudad': ['Madrid', 'Sevilla', 'Valencia', 'Madrid', 'Sevilla', 'Valencia']\n})\ndf.loc[0, 'Ciudad'] = \"Vallecas\"\ndf.loc[10] = ['Inocencio', 10000, 'Granada']\ndf = df.drop(index=[2, 5], axis=0)\ndf = df.reset_index(drop=True)\nprint(df)",
           "output": "    Empleado  Salario    Ciudad\n0        Ana   4500.0  Vallecas\n1       Luis   4800.0   Sevilla\n2      Marta   6300.0    Madrid\n3      Elena   6150.0   Sevilla\n4  Inocencio  10000.0   Granada",
           "run": true,
@@ -1986,7 +1986,7 @@
         },
         {
           "title": "Ordenar y renumerar: reset_index() sin drop",
-          "body": "Para ordenar y además tener un índice limpio se encadenan los dos métodos: `df.sort_values('Salario', ascending=False).reset_index()`.\n\nAquí `reset_index()` va **sin** `drop=True`, y eso cambia el resultado: el índice viejo no se tira, se guarda como una columna nueva llamada `index`. Así, la tabla queda numerada de 0 a 4 y la columna `index` te recuerda de qué fila venía cada uno (4, 2, 3, 1, 0).\n\nCon `drop=True` esa columna no aparecería. Regla: `drop=True` descarta el índice viejo; sin él, se conserva como columna.",
+          "body": "Para ordenar y además tener un índice limpio se encadenan los dos métodos: `df.sort_values('Salario', ascending=False).reset_index()`.\n\nAquí `reset_index()` va **sin** `drop=True`, y eso cambia el resultado: el índice viejo no se tira, se guarda como una columna nueva llamada `index`. Así, la tabla queda numerada de 0 a 4 y la columna `index` te recuerda de qué fila venía cada uno (4, 2, 3, 1, 0).\n\nEscribe `drop=True` dentro del último `reset_index()` y verás que esa columna desaparece. Regla: `drop=True` descarta el índice viejo; sin él, se conserva como columna.",
           "code": "import pandas as pd\ndf = pd.DataFrame({\n    'Empleado': ['Ana', 'Luis', 'Carlos', 'Marta', 'Elena', 'Pedro'],\n    'Salario': [4500.0, 4800.0, 6000.0, 6300.0, 6150.0, 4650.0],\n    'Ciudad': ['Madrid', 'Sevilla', 'Valencia', 'Madrid', 'Sevilla', 'Valencia']\n})\ndf.loc[0, 'Ciudad'] = \"Vallecas\"\ndf.loc[10] = ['Inocencio', 10000, 'Granada']\ndf = df.drop(index=[2, 5], axis=0)\ndf = df.reset_index(drop=True)\ndf2 = df.sort_values('Salario', ascending=False).reset_index()\nprint(df2)",
           "output": "   index   Empleado  Salario    Ciudad\n0      4  Inocencio  10000.0   Granada\n1      2      Marta   6300.0    Madrid\n2      3      Elena   6150.0   Sevilla\n3      1       Luis   4800.0   Sevilla\n4      0        Ana   4500.0  Vallecas",
           "run": true,
@@ -2018,7 +2018,7 @@
         },
         {
           "title": "Los tipos de unión",
-          "body": "El parámetro `how` decide qué hacer con las filas que no tienen pareja:\n\n- `inner`: solo las que están en las dos tablas.\n- `left`: todas las de la tabla de la izquierda (la primera) y, si no tienen pareja, los datos de la otra salen vacíos.\n- `right`: lo mismo pero con la de la derecha.\n- `outer`: todas las de las dos tablas.\n\nLos huecos se rellenan con **NaN**, el valor que usa pandas para «dato que falta». Aquí, `left` conserva a Carlos con ventas NaN y `outer` conserva además el ID 4 con nombre NaN. Fíjate en que Ventas pasa a decimales (100.0): una columna con NaN no puede ser de enteros.",
+          "body": "El parámetro `how` decide qué hacer con las filas que no tienen pareja:\n\n- `inner`: solo las que están en las dos tablas.\n- `left`: todas las de la tabla de la izquierda (la primera) y, si no tienen pareja, los datos de la otra salen vacíos.\n- `right`: lo mismo pero con la de la derecha.\n- `outer`: todas las de las dos tablas.\n\nLos huecos se rellenan con **NaN**, el valor que usa pandas para «dato que falta». Aquí, `left` conserva a Carlos con ventas NaN y `outer` conserva además el ID 4 con nombre NaN. Fíjate en que Ventas pasa a decimales (100.0): una columna con NaN no puede ser de enteros.\n\nCambia `'left'` por `'inner'` en la primera línea y compáralo con la tarjeta anterior.",
           "code": "import pandas as pd\ndf1 = pd.DataFrame({'ID': [1, 2, 3], 'Nombre': ['Ana', 'Luis', 'Carlos']})\ndf2 = pd.DataFrame({'ID': [1, 2, 4], 'Ventas': [100, 150, 200]})\nprint(pd.merge(df1, df2, on='ID', how='left'))\nprint(pd.merge(df1, df2, on='ID', how='right'))\nprint(pd.merge(df1, df2, on='ID', how='outer'))",
           "output": "   ID  Nombre  Ventas\n0   1     Ana   100.0\n1   2    Luis   150.0\n2   3  Carlos     NaN\n   ID Nombre  Ventas\n0   1    Ana     100\n1   2   Luis     150\n2   4    NaN     200\n   ID  Nombre  Ventas\n0   1     Ana   100.0\n1   2    Luis   150.0\n2   3  Carlos     NaN\n3   4     NaN   200.0",
           "run": true,
@@ -2041,7 +2041,7 @@
         },
         {
           "title": "concat en horizontal",
-          "body": "Con **`axis=1`** `concat` coloca las tablas **una al lado de otra** (por columnas), alineando por el índice: la fila 0 de una con la fila 0 de la otra.\n\nResultado: cuatro columnas, Nombre, Edad, Nombre, Edad. Las columnas se repiten porque `concat` no empareja ni fusiona nombres, solo pega. Ana se queda con Carlos y Luis con Marta porque comparten la fila 0 y la fila 1.\n\nEl eje funciona como en `drop`: `axis=0` va hacia abajo (apila filas) y `axis=1` hacia la derecha (junta columnas).\n\nPara recordarlo: `merge` empareja por contenido, `join` por índice y `concat` solo pega.",
+          "body": "Con **`axis=1`** `concat` coloca las tablas **una al lado de otra** (por columnas), alineando por el índice: la fila 0 de una con la fila 0 de la otra.\n\nResultado: cuatro columnas, Nombre, Edad, Nombre, Edad. Las columnas se repiten porque `concat` no empareja ni fusiona nombres, solo pega. Ana se queda con Carlos y Luis con Marta porque comparten la fila 0 y la fila 1.\n\nEl eje funciona como en `drop`: `axis=0` va hacia abajo (apila filas) y `axis=1` hacia la derecha (junta columnas).\n\nQuita `axis=1` y volverán a salir apiladas, con el índice repetido.",
           "code": "import pandas as pd\ndf1 = pd.DataFrame({'Nombre': ['Ana', 'Luis'], 'Edad': [23, 35]})\ndf2 = pd.DataFrame({'Nombre': ['Carlos', 'Marta'], 'Edad': [29, 27]})\nresultado = pd.concat([df1, df2], axis=1)   # horizontal\nprint(resultado)",
           "output": "  Nombre  Edad  Nombre  Edad\n0    Ana    23  Carlos    29\n1   Luis    35   Marta    27",
           "run": true,
@@ -2157,7 +2157,7 @@
         },
         {
           "title": "Instalar e importar",
-          "body": "OpenCV no viene instalada en Colab. Se instala con `!pip install opencv-python`. El `!` del principio hace que Colab ejecute eso como un **comando del sistema** en lugar de como código Python. En la sesión de los apuntes ya estaba instalada: opencv-python 4.11.0.86 y numpy 2.0.2.\n\nSe instala como `opencv-python`, pero se **importa como `cv2`**. Es un nombre histórico, y conviene tenerlo claro.\n\nAdemás del `cv2`, el cuaderno importa NumPy (`np`), `urllib.request` para descargar la imagen de internet y `pyplot` de Matplotlib (`plt`) para enseñarla.\n\nEste código no se ejecuta en la app: OpenCV no corre en el navegador.",
+          "body": "Los apuntes la instalan con `!pip install opencv-python` (aunque dicen que no viene en Colab, en su sesión pip responde que ya estaba). El `!` del principio hace que Colab ejecute eso como un **comando del sistema** en lugar de como código Python.\n\nSe instala como `opencv-python`, pero se **importa como `cv2`**. Es un nombre histórico, y conviene tenerlo claro.\n\nAdemás del `cv2`, el cuaderno importa NumPy (`np`), `urllib.request` para descargar la imagen de internet y `pyplot` de Matplotlib (`plt`) para enseñarla.\n\nEste código no se ejecuta en la app: OpenCV no corre en el navegador.",
           "code": "!pip install opencv-python\nimport cv2\nimport numpy as np\nimport urllib.request\nfrom matplotlib import pyplot as plt"
         },
         {
@@ -2214,7 +2214,7 @@
       "cards": [
         {
           "title": "Ejercicio 1: meter todo en una función",
-          "body": "Los cuatro pasos (cargar, escalar, grises, guardar) se pueden juntar en una **función** para repetirlos con cualquier imagen. Una función es un bloque de código con nombre al que le das datos y te devuelve un resultado.\n\nLa función recibe dos cosas: la dirección de la imagen y el nombre con el que se guardará. Dentro hace lo mismo que en las tarjetas anteriores, línea por línea, y al final **devuelve** el nombre del fichero guardado con `return`.\n\nLa llamada del cuaderno usa la foto de un perrito y guarda `imagen_grises2.png`; la función devuelve `'imagen_grises2.png'`.\n\nEn los apuntes la función se llama `captar_imaten` y por dentro usa `url` en vez del parámetro `ruta_imagen`. Funciona de casualidad, porque `url` tiene el mismo valor. Aquí está corregida: nombre `captar_imagen` y `ruta_imagen` dentro.",
+          "body": "Los cuatro pasos (cargar, escalar, grises, guardar) se pueden juntar en una **función** para repetirlos con cualquier imagen. Es lo mismo que viste en la 2.5: `def`, parámetros y `return`.\n\nLa función recibe dos cosas: la dirección de la imagen y el nombre con el que se guardará. Dentro hace lo mismo que en las tarjetas anteriores, línea por línea, y al final **devuelve** el nombre del fichero guardado con `return`.\n\nLa llamada del cuaderno usa la foto de un perrito y guarda `imagen_grises2.png`; la función devuelve `'imagen_grises2.png'`.\n\nEn los apuntes la función se llama `captar_imaten` y por dentro usa `url` en vez del parámetro `ruta_imagen`. Funciona de casualidad, porque `url` tiene el mismo valor. Aquí está corregida: nombre `captar_imagen` y `ruta_imagen` dentro.",
           "code": "def captar_imagen(ruta_imagen, nombre_imagen):\n    # Cargamos la imagen en memoria\n    resp = urllib.request.urlopen(ruta_imagen)\n    image_data = np.asarray(bytearray(resp.read()), dtype=np.uint8)\n    img = cv2.imdecode(image_data, cv2.IMREAD_COLOR)\n    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)\n    img_resized = cv2.resize(img, (100, 100))\n    img_gray = cv2.cvtColor(img_resized, cv2.COLOR_RGB2GRAY)\n    cv2.imwrite(nombre_imagen, cv2.cvtColor(img_gray, cv2.COLOR_GRAY2BGR))\n    return nombre_imagen\n\nurl = \"https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Dog_puppy.jpg/800px-Dog_puppy.jpg\"\ncaptar_imagen(url, 'imagen_grises2.png')",
           "check": "pia-ud03-q372"
         },
