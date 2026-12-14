@@ -6,6 +6,7 @@ import { Icon } from '../../shared/icon';
 import { RichTermsPipe } from '../../shared/rich-text';
 import { ExplainSheet } from './explain-sheet';
 import { CardCheck } from './card-check';
+import { RunnableCode } from '../../shared/runnable-code';
 import { lessonLink } from '../../shared/lesson-meta';
 import { Card, Explain, PcStep } from '../../core/models';
 
@@ -14,7 +15,7 @@ const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
 /** Lecciones «Lee» (tarjetas) y «En el PC» (pasos). Las prácticas van por el test. */
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, Icon, RichTermsPipe, ExplainSheet, CardCheck],
+  imports: [RouterLink, Icon, RichTermsPipe, ExplainSheet, CardCheck, RunnableCode],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown)': 'onKey($event)' },
   styles: `
@@ -68,7 +69,9 @@ const cardKey = (lessonId: string) => `estudia-iabd:tarjeta:${lessonId}`;
             <p class="credit">{{ map.credit }}</p>
           }
           <div class="card-body rich" (click)="openExplain($event)" [innerHTML]="c.body | richTerms: terms()"></div>
-          @if (c.code) {
+          @if (c.code && c.run) {
+            <app-runnable-code [code]="c.code" [expected]="c.output" />
+          } @else if (c.code) {
             <div class="card-code">
               <pre><code>{{ c.code }}</code></pre>
               @if (c.output) { <div class="out"><strong>Sale:</strong><pre><code>{{ c.output }}</code></pre></div> }
