@@ -5,11 +5,19 @@ import { loadPyodide } from './pyodide/pyodide.mjs';
 const VERSION = '314.0.8';
 let ready;
 
+// Como en un cuaderno: si la última línea es una expresión, devuelve su repr (True, 'hola'…) calculado en Python.
+const CELL = `
+from pyodide.code import eval_code_async
+async def _run_cell(src, g):
+    v = await eval_code_async(src, g)
+    return None if v is None else repr(v)
+_run_cell`;
+
 function boot() {
   ready ??= loadPyodide({
     indexURL: new URL('./pyodide/', import.meta.url).href,
     packageBaseUrl: `https://cdn.jsdelivr.net/pyodide/v${VERSION}/full/`,
-  });
+  }).then((py) => ({ py, runCell: py.runPython(CELL) }));
   return ready;
 }
 
@@ -24,17 +32,23 @@ function shortError(text) {
 self.onmessage = async ({ data: { id, code } }) => {
   let out = '';
   try {
-    const py = await boot();
+    const { py, runCell } = await boot();
     py.setStdout({ batched: (s) => (out += s + '\n') });
     py.setStderr({ batched: (s) => (out += s + '\n') });
     py.setStdin({ error: true });
     await py.loadPackagesFromImports(code, { messageCallback: () => {}, errorCallback: () => {} });
+    // Importar pandas tarda más de 10 s la primera vez: se hace aquí, antes de contar. Si falla, ya lo dirá el código.
+    for (const name of py.pyodide_py.code.find_imports(code).toJs()) {
+      try {
+        py.pyimport(name);
+      } catch {}
+    }
+    // Desde aquí cuenta el límite de tiempo: lo de antes es descargar y arrancar.
+    self.postMessage({ id, phase: 'started' });
     const globals = py.globals.get('dict')();
     try {
-      const value = await py.runPythonAsync(code, { globals });
-      // Como en un cuaderno: si la última línea es una expresión, se enseña su valor.
-      if (value !== undefined && value !== null) out += String(value?.toString?.() ?? value) + '\n';
-      value?.destroy?.();
+      const value = await runCell(code, globals);
+      if (value !== undefined && value !== null) out += value + '\n';
     } finally {
       globals.destroy();
     }

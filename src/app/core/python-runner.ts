@@ -5,44 +5,48 @@ export interface RunResult {
   output: string;
 }
 
-/** Más que esto es casi seguro un bucle que no acaba. */
+/** Más que esto ejecutando es casi seguro un bucle que no acaba. */
 const TIMEOUT_MS = 10_000;
-/** La primera ejecución de cada worker también descarga y arranca Python. */
-const FIRST_RUN_EXTRA_MS = 60_000;
+/** Arrancar Python y bajar NumPy o pandas no cuenta como ejecutar, pero tampoco puede esperar para siempre. */
+const PREPARE_MS = 120_000;
+
+type WorkerMessage = { id: number } & ({ phase: 'started' } | RunResult);
 
 /**
  * Ejecuta Python en un worker con Pyodide (public/python-worker.mjs), para que un bucle infinito no congele la app:
  * si tarda demasiado, se para el worker y la siguiente ejecución crea otro.
+ * El worker avisa con `phase: 'started'` cuando ya tiene Python y paquetes; desde ahí cuentan los 10 s.
  */
 @Injectable({ providedIn: 'root' })
 export class PythonRunner {
   private worker: Worker | null = null;
-  private warm = false;
   private seq = 0;
 
   run(code: string): Promise<RunResult> {
-    if (!this.worker) {
-      this.worker = new Worker(new URL('python-worker.mjs', document.baseURI), { type: 'module' });
-      this.warm = false;
-    }
+    this.worker ??= new Worker(new URL('python-worker.mjs', document.baseURI), { type: 'module' });
     const worker = this.worker;
     const id = ++this.seq;
     return new Promise<RunResult>((resolve) => {
+      let timer: ReturnType<typeof setTimeout>;
+      const stopAfter = (ms: number, output: string) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          worker.terminate();
+          if (this.worker === worker) this.worker = null;
+          finish({ ok: false, output });
+        }, ms);
+      };
       const finish = (r: RunResult) => {
         clearTimeout(timer);
         worker.removeEventListener('message', onMessage);
         resolve(r);
       };
-      const onMessage = (e: MessageEvent<{ id: number } & RunResult>) => {
-        if (e.data.id !== id) return;
-        this.warm = true;
-        finish({ ok: e.data.ok, output: e.data.output });
+      const onMessage = ({ data }: MessageEvent<WorkerMessage>) => {
+        if (data.id !== id) return;
+        if ('phase' in data) stopAfter(TIMEOUT_MS, 'Se ha parado tras 10 segundos. ¿Hay un bucle que no termina nunca?');
+        else finish({ ok: data.ok, output: data.output });
       };
-      const timer = setTimeout(() => {
-        worker.terminate();
-        if (this.worker === worker) this.worker = null;
-        finish({ ok: false, output: 'Se ha parado tras 10 segundos. ¿Hay un bucle que no termina nunca?' });
-      }, TIMEOUT_MS + (this.warm ? 0 : FIRST_RUN_EXTRA_MS));
+      stopAfter(PREPARE_MS, 'No se ha podido preparar Python. Revisa la conexión y vuelve a probar.');
       worker.addEventListener('message', onMessage);
       worker.postMessage({ id, code });
     });
