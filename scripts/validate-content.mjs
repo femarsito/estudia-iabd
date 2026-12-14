@@ -106,7 +106,7 @@ function longestShare(questions) {
 function explainErrors(unit) {
   const e = [];
   const texts = unit.lessons.flatMap((l) => [...(l.cards ?? []).map((c) => c.body), ...(l.steps ?? []).map((s) => s.text)]);
-  const marked = new Set(texts.flatMap((t) => [...(t ?? '').matchAll(/`([^`]+)`|\*\*(.+?)\*\*/g)].map((m) => m[1] ?? m[2])));
+  const marked = new Set(texts.flatMap((t) => [...(t ?? '').matchAll(/`([^`]+)`|\*\*(.+?)\*\*/g)].map((m) => m[1] ?? m[2].replace(/`/g, ''))));
   for (const t of duplicateIds((unit.explain ?? []).map((x) => x.term))) e.push(`${unit.id}: explicación repetida '${t}'`);
   for (const x of unit.explain ?? []) {
     const at = (msg) => e.push(`${unit.id}, explicación '${x.term}': ${msg}`);

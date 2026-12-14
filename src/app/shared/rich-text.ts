@@ -13,7 +13,10 @@ const explainable = (html: string, inner: string, terms: string[]) => {
 /** Escapa primero y después marca **negrita** y `código`, así nunca entra HTML del contenido. */
 const inline = (s: string, terms: string[]) =>
   escape(s)
-    .replace(/\*\*(.+?)\*\*/g, (_, t: string) => explainable(`<strong>${t}</strong>`, t, terms))
+    // Una negrita con código dentro (**`pop(i)`**) se explica como un solo término, sin las comillas invertidas.
+    .replace(/\*\*(.+?)\*\*/g, (_, t: string) =>
+      explainable(`<strong>${t.replace(/`([^`]+)`/g, '<code>$1</code>')}</strong>`, t.replace(/`/g, ''), terms),
+    )
     .replace(/`([^`]+)`/g, (_, t: string) => explainable(`<code>${t}</code>`, t, terms));
 
 /** Agrupa las líneas seguidas con «- » en una lista y el resto en párrafos. */

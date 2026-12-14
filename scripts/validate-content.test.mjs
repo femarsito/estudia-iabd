@@ -165,3 +165,9 @@ test('detecta un mark fuera de las cajitas', () => {
 test('detecta un término de explicación repetido', () => {
   assert.equal(validateUnit(explainUnit([ex(), ex()]), ref, opts).errors.length, 1);
 });
+
+test('un término en negrita con código dentro se escribe sin comillas invertidas', () => {
+  const u = explainUnit([ex({ term: 'pop(i)' })]);
+  u.lessons[0].cards = [{ body: 'Usa **`pop(i)`**.' }];
+  assert.deepEqual(validateUnit(u, ref, opts).errors, []);
+});

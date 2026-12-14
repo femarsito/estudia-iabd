@@ -53,3 +53,11 @@ describe('richText con términos', () => {
     expect(html).toContain('data-term="0"><code>a &lt; b &amp; c</code>');
   });
 });
+
+describe('richText, negrita con código dentro', () => {
+  it('el término va sin comillas invertidas y se marca una sola vez', () => {
+    const html = richText('usa **`pop(i)`** ya', ['pop(i)']);
+    expect(html.match(/<button/g)?.length).toBe(1);
+    expect(html).toContain('<strong><code>pop(i)</code></strong></button>');
+  });
+});

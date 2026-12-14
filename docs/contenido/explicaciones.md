@@ -29,7 +29,7 @@ No la merecen: definiciones que la tarjeta ya da completas, nombres propios, fec
 ]
 ```
 
-- `term`: copia exacta del texto entre comillas invertidas o entre `**` de una tarjeta (`lessons[].cards[].body`) o de un paso de PC (`lessons[].steps[].text`) de la misma unidad, sin las marcas. Si una tarjeta pone `` `insert(pos, x)` ``, el término es `insert(pos, x)`. No se tocan las tarjetas para que coincida: se elige un término que ya esté.
+- `term`: copia exacta del texto entre comillas invertidas o entre `**` de una tarjeta (`lessons[].cards[].body`) o de un paso de PC (`lessons[].steps[].text`) de la misma unidad, sin las marcas. Si una tarjeta pone `` `insert(pos, x)` ``, el término es `insert(pos, x)`. Una negrita con código dentro (`**`pop(i)`**`) también vale y su término va sin comillas: `pop(i)`. No se tocan las tarjetas para que coincida: se elige un término que ya esté.
 - `what`: una o dos frases normales, como se lo explicarías a un compañero. Admite `**negrita**` y `` `código` ``.
 - `example`: opcional. Código (o datos) cortos, de 1 a 8 líneas, que se pueda ejecutar tal cual.
 - `steps`: opcional, de 2 a 7 pasos. Cada paso lleva `say` (qué pasa en ese momento, en una frase) y, si ayuda, `boxes` (una fila de cajitas: la lista, la cola, los nodos, los bloques…; debajo de cada una sale su posición 0, 1, 2…) y `mark` (posiciones de las cajitas que hay que mirar en ese paso).
