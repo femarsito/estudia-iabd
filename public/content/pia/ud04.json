@@ -7,28 +7,105 @@
     {
       "id": "pia-ud04-l01",
       "kind": "read",
-      "title": "Qué es el aprendizaje automático y sus tareas",
-      "section": "1 y 1.1",
+      "title": "Qué es el aprendizaje automático y sus tipos",
+      "section": "1",
       "cards": [
         {
-          "title": "Aprendizaje automático",
-          "body": "Rama de la IA que permite a las máquinas **aprender a partir de datos**, sin programar cada tarea. En vez de dar reglas paso a paso, das ejemplos y el modelo descubre los **patrones**."
+          "title": "Para qué sirve el aprendizaje automático",
+          "body": "Imagina una empresa de reparto, **Envíos Rápidos**. Hay días en que muchos pedidos llegan tarde y nadie sabe por qué. Algunas rutas parecen malas. El equipo no da abasto para revisar tantos datos a mano y las tiendas clientes piden tiempos de entrega cada vez más precisos.\n\nAna, la jefa, ya ha formado a su equipo técnico. Ahora decide que la IA aprenda de los datos que la empresa ya tiene para **predecir si un pedido llegará tarde**. Eso es aplicar aprendizaje automático.\n\nEste caso te acompaña en toda la unidad. Aquí ves qué es el aprendizaje automático y qué tipos hay. En la lección siguiente, qué problemas concretos resuelve. Luego llegarán el flujo de trabajo y scikit-learn, la librería de Python con la que se hace."
         },
         {
-          "title": "Los tres tipos",
-          "body": "- **Supervisado**: datos con respuesta conocida; predice una etiqueta o valor.\n- **No supervisado**: sin respuestas; busca grupos o estructuras ocultas.\n- **Por refuerzo**: ensayo y error con recompensas y castigos (solo como referencia)."
+          "title": "Qué es el aprendizaje automático",
+          "body": "El **aprendizaje automático** (en inglés, *Machine Learning*) es una rama de la Inteligencia Artificial que permite a las máquinas **aprender a partir de datos**, sin que alguien las programe explícitamente para cada tarea.\n\nPiensa en el spam. Nadie escribe un programa con todas las reglas posibles para decidir si un correo es basura. En su lugar se enseñan al ordenador miles de correos ya clasificados como spam o no spam. Con ellos se entrena un **modelo**, que es el programa que sale de ese aprendizaje, y el modelo aprende solo a distinguirlos.\n\nLo que descubre son **patrones**: relaciones, estructuras o comportamientos que se repiten en los datos y que no eran evidentes a simple vista.",
+          "check": "pia-ud04-q201"
         },
         {
-          "title": "Clasificación y regresión",
-          "body": "Las dos son tareas **supervisadas**. **Clasificación**: asigna una categoría (salida discreta, como sí/no). **Regresión**: estima un **valor numérico continuo**, como el precio de una vivienda o el tiempo de entrega."
+          "title": "Reglas escritas a mano frente a aprender de ejemplos",
+          "body": "Mira la diferencia con un juguete. Tenemos seis pedidos pasados: tres llegaron a tiempo y tres tarde, y sabemos cuántos kilómetros tenía cada uno.\n\nEn programación tradicional, una persona decidiría a mano «a partir de tantos km, tarde». Aquí es el programa quien saca ese límite de los ejemplos:\n\n- Las dos primeras líneas son los datos: las distancias de los pedidos a tiempo y de los tardíos.\n- `max(a_tiempo)` es la mayor distancia entre los que llegaron bien (12) y `min(tarde)` la menor entre los tardíos (40).\n- `umbral` es el punto medio entre las dos: (12 + 40) / 2 = 26.\n- Con ese umbral, un pedido de 30 km se predice como tardío.\n\nEs un modelo de juguete, no scikit-learn, pero la idea es la misma: **los datos fijan la regla**. Prueba a cambiar el 40 por un 20 y ejecútalo.",
+          "code": "a_tiempo = [5, 8, 12]\ntarde = [40, 55, 70]\numbral = (max(a_tiempo) + min(tarde)) / 2\nprint(\"Umbral aprendido:\", umbral)\nprint(\"¿Un pedido de 30 km llegará tarde?\", 30 > umbral)",
+          "output": "Umbral aprendido: 26.0\n¿Un pedido de 30 km llegará tarde? True",
+          "run": true,
+          "check": "pia-ud04-q203"
         },
         {
-          "title": "Tareas no supervisadas",
-          "body": "**Agrupamiento (clustering)**: descubre grupos sin etiquetas, p. ej. segmentar clientes. **Reducción de dimensionalidad**: simplifica los datos reduciendo variables sin perder información importante."
+          "title": "Aprendizaje supervisado",
+          "body": "Hay tres tipos de aprendizaje automático. Lo que los distingue es qué le damos al modelo.\n\nEn el **aprendizaje supervisado** el modelo aprende de un conjunto de datos que **ya tienen la respuesta conocida**. Esa respuesta se llama **etiqueta**: es lo que queremos predecir. Es como estudiar con un libro de ejercicios que trae las soluciones al final.\n\nEl objetivo es predecir una etiqueta o un valor. Dos ejemplos de los apuntes:\n\n- Predecir si un pedido llegará tarde. Los pedidos antiguos ya traen anotado si llegaron tarde o no.\n- Estimar el precio de una vivienda, con casas pasadas de las que se conoce el precio.\n\nSi tus datos incluyen la columna con la respuesta, estás en aprendizaje supervisado.",
+          "check": "pia-ud04-q002"
         },
         {
-          "title": "Anomalías y recomendación",
-          "body": "La **detección de anomalías** (supervisada o no) busca valores atípicos: fraudes, averías. Los **sistemas de recomendación** combinan varios enfoques para sugerir contenido personalizado, como Netflix o Spotify."
+          "title": "Aprendizaje no supervisado",
+          "body": "En el **aprendizaje no supervisado** el modelo **no tiene respuestas conocidas**. Nadie le dice qué es correcto. Su trabajo es mirar los datos y descubrir por sí mismo cómo se agrupan o qué estructura esconden.\n\nImagina que te dan una caja con mil fotos sin etiquetar y te piden ordenarlas. Las irías juntando por parecido: playas por un lado, montañas por otro. Eso hace el modelo.\n\nSus objetivos son encontrar patrones, agrupar registros o reducir dimensiones (simplificar los datos quitando variables). Ejemplos de los apuntes:\n\n- Agrupar clientes por sus hábitos de compra.\n- Identificar zonas con riesgo de retrasos en las entregas.\n\nEn los dos casos no existe una columna «correcta» que predecir.",
+          "check": "pia-ud04-q003"
+        },
+        {
+          "title": "Aprendizaje por refuerzo",
+          "body": "En el **aprendizaje por refuerzo** el modelo aprende por **ensayo y error**. Hace algo, recibe una **recompensa** si sale bien o un **castigo** si sale mal, y poco a poco aprende qué decisiones le convienen.\n\nEs como enseñar un truco a un perro con premios: no le das la solución, le premias cuando se acerca.\n\nLos apuntes ponen dos ejemplos:\n\n- Un robot que aprende a caminar.\n- Un coche autónomo que aprende a conducir evitando accidentes.\n\nEste tipo es más avanzado y los apuntes lo mencionan **solo como referencia**.",
+          "check": "pia-ud04-q004"
+        },
+        {
+          "title": "Cómo reconocer cada tipo",
+          "body": "Cuando tengas un problema, hazte una pregunta: ¿tengo datos con la respuesta ya puesta?\n\n- **Sí**, y quiero predecirla: supervisado.\n- **No**, y quiero descubrir grupos o estructuras: no supervisado.\n- **No hay datos fijos**: un agente actúa, recibe premios o castigos y aprende: refuerzo.\n\nSon los tres tipos principales y no hay más. Ojo con el **aprendizaje simbólico**: forma parte de la IA clásica, pero **no es un tipo de aprendizaje automático** (aclaración mía, no está en los apuntes: en el simbólico las reglas y la lógica las escriben personas, no salen de los datos). Es la opción trampa típica de los tests.\n\nOtra trampa: un software con reglas fijas, un robot que obedece órdenes de voz o una app con interfaz intuitiva que registra lo que haces no aprenden de los datos. Eso no es aprendizaje automático.",
+          "check": "pia-ud04-q205"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El **aprendizaje automático** permite que una máquina aprenda de datos sin programarla paso a paso para cada tarea: se le dan ejemplos y descubre patrones.\n- Un **modelo** es lo que sale de entrenar con esos datos.\n- **Supervisado**: datos con respuesta conocida (etiqueta). Predice etiquetas o valores.\n- **No supervisado**: sin respuestas. Agrupa o descubre estructuras ocultas.\n- **Por refuerzo**: ensayo y error con recompensas y castigos. Solo de referencia.\n- El aprendizaje simbólico no es un tipo principal de aprendizaje automático.",
+          "check": "pia-ud04-q200"
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l30",
+      "kind": "read",
+      "title": "Tareas del aprendizaje automático",
+      "section": "1.1",
+      "cards": [
+        {
+          "title": "Cada problema, su tarea",
+          "body": "Dentro del aprendizaje automático hay distintas **tareas**, que se eligen según el problema y los datos que tienes. Para no perderte, mira siempre qué salida quieres obtener: una categoría, un número, grupos, rarezas…\n\nEl mapa es este:\n\n- **Supervisado**: clasificación y regresión.\n- **No supervisado**: agrupamiento (*clustering*) y reducción de dimensionalidad.\n- **Anomalías**: pueden ser supervisadas o no.\n- **Recomendación**: mezcla varios enfoques.\n- **Refuerzo**: un agente que aprende de recompensas.\n\nEn las tarjetas siguientes se ve una por una, con el caso de Envíos Rápidos cuando encaja."
+        },
+        {
+          "title": "Clasificación",
+          "body": "La **clasificación** es una tarea supervisada en la que se asigna **una categoría a cada muestra**. Una muestra es un caso concreto, por ejemplo un pedido o un correo.\n\nLa salida es **discreta**: pertenece a un conjunto cerrado de opciones, como «sí/no» o «A/B/C».\n\nEjemplos de los apuntes:\n\n- Decidir si un correo electrónico es spam o no.\n- Clasificar una imagen en una de varias categorías posibles.\n\nEn Envíos Rápidos, predecir si un pedido llegará tarde (sí o no) es clasificación. Truco para recordarlo: si la respuesta cabe en una lista de opciones, es clasificación."
+        },
+        {
+          "title": "Regresión",
+          "body": "La **regresión** es la otra gran tarea supervisada. En vez de una categoría, estima un **valor numérico continuo**: un número que puede tomar cualquier valor dentro de un rango, como 23,5 o 1000.\n\nEjemplos de los apuntes:\n\n- Predecir el precio de una vivienda.\n- Calcular la demanda de energía.\n- Estimar el tiempo de entrega de un paquete.\n\nLa diferencia con la clasificación se ve con el reparto. «¿Llegará tarde, sí o no?» es clasificación. «¿Cuántos minutos tardará?» es regresión. Mismos datos, distinta pregunta, distinta tarea.\n\nRecuerda: **clasificación da categorías, regresión da números**.",
+          "check": "pia-ud04-q206"
+        },
+        {
+          "title": "Agrupamiento (clustering)",
+          "body": "El **agrupamiento (clustering)** es la tarea más conocida del aprendizaje no supervisado. No hay etiquetas previas: el modelo descubre **por sí mismo grupos** de datos que se parecen entre sí.\n\nUsos que citan los apuntes:\n\n- Segmentación de clientes.\n- Detección de patrones en imágenes.\n- Agrupamiento automático de noticias relacionadas.\n\nImagina una tienda online con seis clientes y lo que gasta cada uno al mes. Sin que nadie diga «este es cliente económico», el modelo vería que unos gastan alrededor de 10-15 € y otros alrededor de 80-90 €, y formaría dos perfiles.\n\nSi te preguntan cómo clasificar clientes en perfiles **sin etiquetas previas**, la respuesta es agrupamiento.",
+          "check": "pia-ud04-q207"
+        },
+        {
+          "title": "Reducción de dimensionalidad",
+          "body": "Los datos suelen venir en tablas con muchas columnas. Cada columna (distancia, peso, clima, hora…) es una **variable**, y cada variable es una «dimensión» de los datos.\n\nLa **reducción de dimensionalidad** busca simplificar un conjunto de datos muy complejo **reduciendo el número de variables sin perder información importante**. Es otra técnica no supervisada.\n\nLos apuntes dan dos utilidades:\n\n- Poder **visualizar** los datos en dos dimensiones. Un dibujo en papel solo admite dos ejes, así que 40 columnas no se pueden pintar.\n- **Mejorar el rendimiento** de otros algoritmos, que trabajan mejor con menos variables."
+        },
+        {
+          "title": "Detección de anomalías",
+          "body": "Una **anomalía** (o valor atípico) es un dato que no se ajusta al comportamiento normal. La **detección de anomalías** consiste en encontrarlos.\n\nOjo, que aquí los apuntes avisan de algo: **puede ser supervisada o no supervisada**.\n\nSe usa mucho en:\n\n- Detección de fraudes: un pago muy distinto a los habituales de esa persona.\n- Supervisión de maquinaria: un sensor que se sale de lo normal antes de que la máquina falle.\n- Análisis de errores clínicos o financieros.\n\nEjemplo en Envíos Rápidos: una ruta cuyos tiempos de entrega no se parecen en nada a los de las demás sería una anomalía.",
+          "check": "pia-ud04-q213"
+        },
+        {
+          "title": "Sistemas de recomendación",
+          "body": "Los **sistemas de recomendación** sugieren contenido personalizado a cada usuario. No son una técnica única: **combinan varios enfoques**.\n\nLos apuntes nombran tres, sin explicarlos. Mi aclaración de cada uno, que no viene en los apuntes:\n\n- **Filtrado colaborativo**: recomienda lo que han disfrutado personas con gustos parecidos a los tuyos.\n- **Modelos basados en contenido**: recomienda cosas parecidas a las que ya has elegido.\n- **Redes neuronales**: modelos más complejos que aprenden esos gustos.\n\nSon la base de plataformas como Netflix, Amazon o Spotify. Analizan el comportamiento de cada persona (qué ve, qué compra, qué escucha) para ofrecerle lo más relevante.",
+          "check": "pia-ud04-q210"
+        },
+        {
+          "title": "Aprendizaje por refuerzo en la práctica",
+          "body": "El **aprendizaje por refuerzo** entrena de otra manera. Un **agente** (el que toma las decisiones) actúa dentro de un **entorno** (el mundo donde actúa) y recibe recompensas o penalizaciones según lo que hace.\n\nEs esencial en:\n\n- **Robótica**: un robot aprende a moverse.\n- **Juegos complejos**, como el ajedrez o el Go.\n- Sistemas que deben **optimizar procesos industriales** de forma autónoma.\n\nFíjate en la diferencia con las demás tareas. En clasificación o regresión hay un conjunto de datos fijo del que aprender. Aquí el agente genera su experiencia probando y viendo qué pasa.",
+          "check": "pia-ud04-q225"
+        },
+        {
+          "title": "Dónde se usa: cinco sectores",
+          "body": "Las aplicaciones típicas del aprendizaje automático por sector:\n\n- **Logística**: predecir tiempos de entrega, optimizar rutas, clasificar pedidos urgentes. Es el sector de Envíos Rápidos.\n- **Retail y e-commerce**: recomendaciones de productos, análisis de clientes.\n- **Salud**: diagnóstico automático a partir de imágenes o historiales médicos, identificación de anomalías en pruebas de diagnóstico.\n- **Finanzas**: detección de fraudes, predicción de riesgos crediticios, proyecciones de mercado.\n- **Industria**: mantenimiento predictivo (arreglar la máquina antes de que se estropee), control de calidad en fábricas.\n\nSi te cuesta recordarlo, enlaza cada sector con su ejemplo estrella: logística con entregas, finanzas con fraudes, industria con mantenimiento.",
+          "check": "pia-ud04-q211"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Clasificación**: supervisada, salida discreta (categoría). **Regresión**: supervisada, salida numérica continua.\n- **Agrupamiento**: no supervisado, descubre grupos sin etiquetas. **Reducción de dimensionalidad**: no supervisada, menos variables sin perder lo importante.\n- **Detección de anomalías**: valores atípicos; puede ser supervisada o no.\n- **Recomendación**: combina varios enfoques (filtrado colaborativo, contenido, redes neuronales).\n- **Refuerzo**: un agente aprende en un entorno con recompensas y penalizaciones.",
+          "check": "pia-ud04-q208"
         }
       ]
     },
@@ -58,24 +135,64 @@
       "section": "2",
       "cards": [
         {
-          "title": "Las siete fases",
-          "body": "1. Definición del problema.\n2. Recolección y exploración de datos.\n3. Elección del modelo y preparación de los datos.\n4. Entrenamiento.\n5. Evaluación.\n6. Ajuste y optimización.\n7. Despliegue y uso real."
+          "title": "Un proyecto de ML tiene fases",
+          "body": "Ana ha dado luz verde: el equipo de Envíos Rápidos va a usar aprendizaje automático para anticipar retrasos. El equipo sabe que **entrenar un modelo no es solo ejecutar una línea de código**. Hace falta seguir un proceso ordenado, como en cualquier proyecto técnico serio.\n\nEse proceso es el **flujo de trabajo** de aprendizaje automático, y tiene siete fases:\n\n1. Definición del problema.\n2. Recolección y exploración de datos.\n3. Elección del modelo y preparación de los datos.\n4. Entrenamiento del modelo.\n5. Evaluación del modelo.\n6. Ajuste y optimización.\n7. Despliegue y uso real.\n\nPiensa en preparar una receta: decides qué plato, compras y revisas ingredientes, los preparas, cocinas, pruebas, afinas la sal y sirves. En orden, y sin saltarte pasos."
         },
         {
-          "title": "Definir y explorar",
-          "body": "**Definición**: qué quieres predecir y cómo medirás el éxito. **Exploración**: extraer datos de distintas fuentes y evaluar su calidad con estudio estadístico, **valores perdidos**, **sesgos** y **correlaciones**."
+          "title": "Fase 1: definir el problema",
+          "body": "Antes de tocar un dato hay que dejar claro **qué queremos predecir** y **cómo se medirá el éxito**.\n\nSi no lo defines, luego no sabrás si el modelo sirve. «Mejorar la logística» no vale, porque no se puede medir. «Predecir si un pedido llegará tarde» sí.\n\nPara Envíos Rápidos, la definición podría ser: predecir, antes de que salga el pedido, si llegará tarde, y considerar que el modelo funciona si acierta bastante más que tirando una moneda. (Esa medida de éxito es solo un ejemplo; cada proyecto fija la suya.)\n\nLo que queremos predecir te dice además qué tarea es: aquí «¿tarde sí o no?» es una clasificación, y el modelo es supervisado porque hay pedidos pasados con su resultado."
         },
         {
-          "title": "Preparar los datos",
-          "body": "Se elige el modelo y se ajustan los datos: limpiar datos erróneos, **normalizar** valores, transformar variables **categóricas** y construir los subconjuntos de **entrenamiento y test**."
+          "title": "Fase 2: recolectar y explorar los datos",
+          "body": "Después se **extraen los datos de distintas fuentes** y se **evalúa su calidad**. En Envíos Rápidos vienen de archivos CSV, de Excel, del sistema de seguimiento de entregas o los apuntan operadores a mano. No siempre tienen el mismo formato.\n\nExplorar es mirar con lupa qué tenemos. Los apuntes enumeran cuatro cosas:\n\n- **Estudio estadístico**: medias, mínimos, máximos, cómo se reparten los valores.\n- **Valores perdidos**: huecos, casillas vacías donde faltaba el dato.\n- **Sesgos**.\n- **Correlaciones**.\n\nLas dos últimas se explican en las dos tarjetas siguientes. Todo esto es *explorar y evaluar*: aquí todavía no se cambia nada. Limpiar y transformar viene en la fase 3.",
+          "check": "pia-ud04-q013"
         },
         {
-          "title": "Entrenar, evaluar y ajustar",
-          "body": "Se prueban algoritmos con datos representativos. Después, la **precisión** y la **sensibilidad** dicen si el modelo es fiable. El **ajuste** cambia parámetros, selecciona características y valida con nuevas muestras."
+          "title": "Sesgo",
+          "body": "Un **sesgo** es una tendencia sistemática que hace que un modelo produzca predicciones erróneas o desequilibradas, debido a supuestos incorrectos sobre los datos o a una representación inadecuada de la realidad.\n\nDicho de forma sencilla: si los datos no reflejan bien el mundo real, el modelo aprende un mundo torcido.\n\nUn ejemplo con Envíos Rápidos. Imagina que el histórico viene casi todo de entregas en la ciudad y apenas hay pedidos a pueblos. El modelo apenas ha visto pueblos, así que fallará con ellos una y otra vez, no de vez en cuando. Esa regularidad en el fallo es lo que lo hace un sesgo.\n\nPor eso se busca en la exploración, antes de entrenar: es mucho más fácil arreglar los datos que descubrir después por qué el modelo se equivoca.",
+          "check": "pia-ud04-q216"
         },
         {
-          "title": "Despliegue, sesgo y correlación",
-          "body": "**Despliegue**: guardar, recuperar y mantener el modelo, integrarlo en un proyecto real e interpretar los resultados. **Sesgo**: tendencia sistemática a predecir mal. **Correlación**: grado de relación entre dos variables."
+          "title": "Correlación",
+          "body": "La **correlación** es una medida estadística que indica el **grado de relación entre dos variables**. Dice si, cuando una cambia, la otra tiende a cambiar también, y en qué dirección.\n\nLos apuntes dan su utilidad: detectar **variables redundantes** (dos columnas que cuentan lo mismo) o **elegir las características más relevantes**.\n\nEl código calcula la correlación con `np.corrcoef`, de NumPy. Le pasas dos listas y devuelve una tabla; `[0, 1]` elige el número que relaciona las dos. Los valores van de -1 a 1: cerca de 1, las dos suben juntas; cerca de -1, una sube cuando la otra baja; cerca de 0, no hay relación.\n\nAquí, los km y los minutos de entrega casi siempre suben a la vez (cerca de 1). El día del mes no tiene que ver con la distancia (cerca de 0). Cambia algún número de `minutos` y vuelve a ejecutar.",
+          "code": "import numpy as np\n\nkm = [5, 8, 12, 40, 55, 70]\nminutos = [10, 14, 22, 60, 80, 105]\ndia_del_mes = [3, 27, 9, 14, 21, 6]\n\nprint(round(np.corrcoef(km, minutos)[0, 1], 2))\nprint(round(np.corrcoef(km, dia_del_mes)[0, 1], 2))",
+          "output": "1.0\n-0.05",
+          "run": true,
+          "check": "pia-ud04-q218"
+        },
+        {
+          "title": "Fase 3: elegir el modelo y preparar los datos",
+          "body": "Con los datos explorados se **elige el modelo** que resolverá el problema y se **ajustan los datos** para que ese modelo los pueda usar. Los apuntes citan tres tareas:\n\n- **Limpiar datos erróneos**: arreglar o quitar lo que está mal, como un peso negativo.\n- **Normalizar** valores: ponerlos en escalas parecidas. Si una columna va de 0 a 1000 (metros) y otra de 0 a 5 (bultos), la grande pesaría más sin motivo.\n- **Transformar variables categóricas**: convertir en números las columnas que son palabras o categorías, como el clima («soleado», «lluvioso»), porque los modelos trabajan con números.\n\nLo último de la fase es separar los datos en dos subconjuntos, el de entrenamiento y el de test (siguiente tarjeta).",
+          "check": "pia-ud04-q224"
+        },
+        {
+          "title": "Subconjuntos de entrenamiento y test",
+          "body": "Al final de la fase 3 se hace la separación en **entrenamiento y test**: los datos se reparten en dos subconjuntos.\n\nLa idea es la de un examen. El modelo estudia con una parte de los datos, el **entrenamiento**. Para saber cuánto ha aprendido de verdad se le examina con otra parte que **nunca ha visto**, el **test**. Si se examinara con los mismos datos con los que ha estudiado, sería como darle el examen con las respuestas puestas: sacaría buena nota sin demostrar nada.\n\nEl reparto típico guarda la mayor parte para entrenar y una menos para test, por ejemplo 80 % y 20 %.\n\nPuedes ver un ejemplo con 10 pedidos tocando el término subrayado de esta tarjeta. En la lección de scikit-learn verás la función que lo hace.",
+          "check": "pia-ud04-q220"
+        },
+        {
+          "title": "Fase 4: entrenar el modelo",
+          "body": "Aquí es donde por fin se **entrena**: el algoritmo recibe los datos de entrenamiento y busca los patrones que relacionan las características de cada pedido (distancia, peso, clima…) con su resultado.\n\nLos apuntes piden dos cosas:\n\n- **Probar diferentes algoritmos**. No se sabe de antemano cuál funcionará mejor con tus datos, así que se prueban varios.\n- **Entrenar con un conjunto de datos representativo**: que incluya la variedad real de casos. Si solo hay pedidos de ciudad y vas a predecir también los de pueblo, no es representativo (otra vez el sesgo)."
+        },
+        {
+          "title": "Fase 5: evaluar el modelo",
+          "body": "Ya hay un modelo entrenado, pero ¿se puede uno fiar de él? La **evaluación** lo comprueba con datos que no ha visto (el test) midiendo **indicadores**.\n\nLos apuntes nombran la **precisión** y la **sensibilidad**, «entre otros indicadores», sin definirlas. Aclaración mía, no es de los apuntes:\n\n- **Precisión**: de las veces que el modelo dice «llegará tarde», cuántas acierta.\n- **Sensibilidad**: de todos los pedidos que de verdad llegaron tarde, cuántos detecta.\n\nEn la lección 3.2 se explican con detalle. Ahora basta saber que se mide en esta fase, **después de entrenar y antes de usarlo**, y que escoger las métricas es cosa de la evaluación, no de la preparación de los datos.",
+          "check": "pia-ud04-q019"
+        },
+        {
+          "title": "Fase 6: ajuste y optimización",
+          "body": "Si la evaluación no convence, o si se quiere sacar algo más, llega el **ajuste y optimización**. Los apuntes citan tres cosas:\n\n- **Cambiar parámetros**: los modelos tienen «mandos» que se pueden girar, como la potencia de una batidora. Cada combinación da un resultado distinto.\n- **Seleccionar las mejores características**: quedarse con las columnas que más ayudan y descartar las que sobran o confunden.\n- **Validar los resultados con nuevas muestras**: comprobar que la mejora sigue ahí con datos distintos y no era casualidad.\n\nEs la fase de afinar un modelo que ya existe y está evaluado. Si tocas un mando y vuelves a evaluar, estás en el ajuste.",
+          "check": "pia-ud04-q015"
+        },
+        {
+          "title": "Fase 7: despliegue y uso real",
+          "body": "Un modelo que se queda en el ordenador del equipo no ayuda a nadie. El **despliegue** es hacerlo funcionar en un entorno real, para que lo usen personas o sistemas.\n\nSegún los apuntes incluye:\n\n- **Guardar, recuperar y mantener** los modelos entrenados: se guarda en un archivo, se carga cuando hace falta y se vigila que siga funcionando bien.\n- **Integrarlo en un proyecto real** y **adaptar las muestras** para su uso: los datos nuevos tienen que llegar con el mismo formato que los de entrenamiento.\n- **Interpretar los resultados adecuadamente**: saber qué significa lo que devuelve el modelo.\n\nEs integrarlo en el sistema, no convertirlo a HTML ni volver a limpiar datos: eso son fases anteriores.",
+          "check": "pia-ud04-q215"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Siete fases, en este orden: definición del problema, recolección y exploración de datos, elección del modelo y preparación de los datos, entrenamiento, evaluación, ajuste y optimización, despliegue y uso real.\n- Explorar es evaluar la calidad (estadística, valores perdidos, sesgos, correlaciones). Limpiar, normalizar y transformar viene después, en la fase 3, que acaba separando entrenamiento y test.\n- **Sesgo**: tendencia sistemática a predecir mal por datos o supuestos incorrectos. **Correlación**: grado de relación entre dos variables; sirve para detectar redundantes y elegir características.\n- La evaluación mide precisión y sensibilidad entre otros indicadores. El ajuste cambia parámetros y características. El despliegue integra el modelo en un entorno real.",
+          "check": "pia-ud04-q221"
         }
       ]
     },
@@ -102,20 +219,49 @@
       "section": "3",
       "cards": [
         {
-          "title": "Qué es Scikit-learn",
-          "body": "Biblioteca de **Machine Learning en Python** para clasificación, regresión, agrupamiento, reducción de dimensiones y evaluación. Nació como extensión (**scikit**) de **SciPy**; hoy es independiente."
+          "title": "Para qué sirve Scikit-learn",
+          "body": "Imagina que Envíos Rápidos ya tiene los datos de miles de pedidos, pero vienen de sitios distintos y mezclados: unos en CSV, otros en Excel, unos generados por el sistema y otros escritos a mano por operarios. Antes de predecir nada hay que prepararlos, y después entrenar un modelo y medir si funciona.\n\n**Scikit-learn** es la biblioteca de Python que hace todo eso. Junto con Pandas sirve para preparar los datos, entrenar modelos, evaluarlos con métricas y ajustar sus parámetros. Es decir, acompaña todo el proyecto, de principio a fin."
         },
         {
-          "title": "Por qué se usa",
-          "body": "- **Fácil de usar**: todos los modelos siguen el mismo esquema.\n- **Todo en uno**: algoritmos, preprocesado, selección de características, validación cruzada y pipelines.\n- Compatible con **NumPy, Pandas y Matplotlib**.\n- Sirve para aprender y para producción."
+          "title": "Qué ofrece y de dónde viene el nombre",
+          "body": "Scikit-learn es una de las bibliotecas más usadas para hacer **Machine Learning** en Python. Trae herramientas para clasificación, regresión, agrupamiento, reducción de dimensiones y evaluación de modelos.\n\nEl nombre tiene su historia: nació como una extensión (un **scikit**) para trabajar junto a **SciPy**, una biblioteca de cálculo científico. Hoy es independiente y la usan empresas, universidades y centros de FP en todo el mundo.\n\nSi te preguntan de dónde viene el nombre: de «extensión de SciPy».",
+          "check": "pia-ud04-q021"
         },
         {
-          "title": "Los tres métodos",
-          "body": "Todo modelo se ajusta con **`.fit()`**, predice con **`.predict()`** y se evalúa con **`.score()`**. Aprender un modelo te prepara para usar cualquier otro."
+          "title": "Cuatro razones para usarla",
+          "body": "Los apuntes destacan cuatro características:\n- **Facilidad de uso**: el código es claro y todos los modelos se manejan igual.\n- **Todo en uno**: incluye algoritmos ya hechos, preprocesado de datos, selección de características, validación cruzada y pipelines (más adelante verás qué es cada cosa).\n- **Compatible** con NumPy, Pandas y Matplotlib, que ya conoces de la unidad anterior.\n- **Sirve para aprender y para producción**: es sencilla para estudiar y lo bastante potente para usarla en una empresa."
         },
         {
-          "title": "Los cinco pasos",
-          "body": "1. Importar el modelo desde `sklearn`.\n2. Instanciarlo con sus parámetros.\n3. Entrenarlo con `fit(X_train, y_train)`.\n4. Evaluarlo con `score(X_test, y_test)`.\n5. Predecir con `predict()`."
+          "title": "Un solo esquema para todos los modelos",
+          "body": "Lo mejor de Scikit-learn es que **todos los modelos se usan igual**. Es como los electrodomésticos con el mismo enchufe: da igual que sea una tostadora o un secador, se conectan de la misma forma.\n\nTres métodos que tienes que saberte de memoria:\n- **`.fit()`**: el modelo se ajusta (se entrena) con los datos.\n- **`.predict()`**: el modelo ya entrenado predice.\n- **`.score()`**: evalúa qué tal acierta.\n\nLo importante: si aprendes a usar un modelo, ya sabes usar cualquier otro. Solo cambia el nombre de la clase que importas.",
+          "check": "pia-ud04-q020"
+        },
+        {
+          "title": "Pasos 1 y 2: importar e instanciar",
+          "body": "El trabajo con un modelo tiene cinco pasos. Los dos primeros:\n\n1. **Importar** el modelo desde `sklearn`. Aquí `LogisticRegression` es un modelo de clasificación (decide entre categorías, por ejemplo «llega a tiempo» o «llega tarde»).\n2. **Instanciar** el modelo: crear un objeto con los parámetros que quieras. Es como sacar de la caja una calculadora nueva, todavía sin usar.\n\nEn `random_state=16` el número solo fija la «semilla» del azar interno del modelo: con el mismo número, los resultados salen igual cada vez que lo ejecutas.",
+          "code": "from sklearn.linear_model import LogisticRegression\n\nmodelo = LogisticRegression(random_state=16)"
+        },
+        {
+          "title": "Paso 3: entrenar con fit",
+          "body": "3. **Entrenar** el modelo con `fit`. Le das dos cosas:\n- **`X_train`**: los datos de entrada, una tabla con una fila por pedido (distancia, peso, clima…).\n- **`y_train`**: la variable objetivo, o sea la respuesta correcta de cada fila (si llegó a tiempo o no).\n\nEl modelo mira muchos ejemplos con su respuesta y ajusta sus números internos hasta acertar lo mejor que puede. Después de `fit`, el modelo ya está entrenado.\n\n`X_train` e `y_train` son la parte de los datos que se reserva para entrenar. Cómo se separan lo verás en la siguiente lección.",
+          "code": "modelo.fit(X_train, y_train)"
+        },
+        {
+          "title": "Pasos 4 y 5: evaluar y predecir",
+          "body": "4. **Evaluar** con `score`, usando los datos de test. Devuelve la **precisión**: la proporción de aciertos (1.0 es acertar todo, 0.5 es acertar la mitad). Ojo, aquí «precisión» es el porcentaje de aciertos (en inglés, *accuracy*); la *precision* a secas es otra métrica que verás más adelante.\n5. **Predecir** con `predict`: el modelo da una respuesta para cada fila nueva que le pases.\n\nSe evalúa con datos de test, que el modelo no ha visto al entrenar. Así se comprueba si de verdad ha aprendido o solo ha memorizado.\n\nEn `resultado[:10]` se muestran solo las 10 primeras predicciones (`:10` significa «hasta la décima»).",
+          "code": "precision = modelo.score(X_test, y_test)\nprint(\"Precisión del modelo:\", precision)\n\nresultado = modelo.predict(X_test)\nprint(\"Predicciones de ejemplo:\", resultado[:10])",
+          "check": "pia-ud04-q023"
+        },
+        {
+          "title": "Los cinco pasos juntos",
+          "body": "Aquí tienes los cinco pasos en un ejemplo que funciona de verdad. Este código no está en los apuntes: lo he montado yo con el dataset de flores `iris` que trae Scikit-learn (150 flores de 3 especies). Las líneas que cargan y reparten los datos las verás explicadas en la siguiente lección: de momento, quédate con que `X_train` e `y_train` sirven para entrenar, y `X_test` e `y_test` para probar.\n\nLa precisión `1.0` significa que acertó todas las flores de test. Las predicciones son números (0, 1 y 2) porque cada número es una especie.\n\nCambiar de modelo sería mínimo: cambiarías `LogisticRegression` por otra clase y el resto sería idéntico.",
+          "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nmodelo = LogisticRegression(random_state=16)\nmodelo.fit(X_train, y_train)\n\nprint(\"Precisión del modelo:\", modelo.score(X_test, y_test))\nprint(\"Predicciones de ejemplo:\", modelo.predict(X_test)[:10])",
+          "output": "Precisión del modelo: 1.0\nPredicciones de ejemplo: [1 0 2 1 1 0 1 2 1 1]",
+          "check": "pia-ud04-q022"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Scikit-learn es la biblioteca de Machine Learning de Python; nació como extensión (scikit) de **SciPy**.\n- Se integra con NumPy, Pandas y Matplotlib, y sirve para aprender y para producción.\n- Todos los modelos usan el mismo esquema: **`fit()`** entrena, **`predict()`** predice y **`score()`** evalúa.\n- Los cinco pasos: importar, instanciar, entrenar con `fit(X_train, y_train)`, evaluar con `score(X_test, y_test)` y predecir con `predict()`.\n- `X` son los datos de entrada e `y` la respuesta que queremos predecir."
         }
       ]
     },
@@ -126,28 +272,88 @@
       "section": "3.1",
       "cards": [
         {
-          "title": "X e y",
-          "body": "Un dataset se organiza en una **matriz de características X** (distancia, peso, clima…) y un **vector de etiquetas y** con la variable objetivo. Con Pandas: `X = df.drop(\"col\", axis=1)` e `y = df[\"col\"]`."
+          "title": "Para qué sirve este apartado",
+          "body": "Antes de entrenar hay que tener los datos cargados y en buen estado. En Envíos Rápidos los datos vienen de fuentes distintas, con huecos y formatos mezclados, y un modelo no sabe trabajar con eso.\n\nEste apartado tiene dos partes:\n- **Carga de datos**: separar la tabla en entradas (`X`) y respuesta (`y`), conseguir datos de práctica y repartirlos entre entrenamiento y prueba.\n- **Preprocesamiento**: dejar los datos en un formato que el modelo entienda. Es decir, poner las variables en la misma escala, rellenar los huecos y convertir el texto en números.\n\nEs una etapa crítica: un buen modelo con datos mal preparados da malos resultados."
+        },
+        {
+          "title": "Un dataset: X e y",
+          "body": "Un **dataset** (conjunto de datos) es el punto de partida de cualquier proyecto. En Scikit-learn se organiza en dos partes:\n- **`X`**: la **matriz de características**, o sea los datos de entrada. Una fila por pedido y una columna por dato (distancia, peso, clima…).\n- **`y`**: el **vector de etiquetas**, la variable objetivo que queremos predecir (si el envío llegó a tiempo).\n\nCon Pandas se separan así: `drop(\"columna\", axis=1)` quita una columna (`axis=1` significa «columna», no «fila») y deja el resto en `X`; y `df[\"columna\"]` coge solo esa columna para `y`. Prueba a cambiar un peso y ejecútalo.",
+          "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"distancia_km\": [12, 85, 40, 5],\n    \"peso_kg\": [1.5, 4.0, 2.5, 0.5],\n    \"entrega_a_tiempo\": [1, 0, 1, 1],\n})\n\nX = df.drop(\"entrega_a_tiempo\", axis=1)\ny = df[\"entrega_a_tiempo\"]\n\nprint(X)\nprint(y)",
+          "output": "   distancia_km  peso_kg\n0            12      1.5\n1            85      4.0\n2            40      2.5\n3             5      0.5\n0    1\n1    0\n2    1\n3    1\nName: entrega_a_tiempo, dtype: int64",
+          "run": true,
+          "check": "pia-ud04-q025"
         },
         {
           "title": "Datasets integrados",
-          "body": "Limpios y listos para practicar:\n- `load_iris()`: clasificación de flores;\n- `load_diabetes()`: regresión médica;\n- `load_wine()`: clasificación de vinos;\n- `load_digits()`: dígitos escritos a mano."
+          "body": "Para practicar sin buscar datos, Scikit-learn trae datasets de ejemplo. Tienen la ventaja de estar **limpios, estructurados y listos para usar**:\n- **`load_iris()`**: clasificación de flores.\n- **`load_diabetes()`**: regresión médica.\n- **`load_wine()`**: clasificación de vinos.\n- **`load_digits()`**: reconocimiento de dígitos escritos a mano.\n\nCon `return_X_y=True` la función te devuelve directamente `X` e `y`. En el código, `.shape` dice cuántas filas y columnas tiene una tabla: el de iris tiene 150 flores con 4 medidas cada una.",
+          "code": "from sklearn.datasets import load_iris\n\nX, y = load_iris(return_X_y=True)\nprint(X.shape)\nprint(y.shape)",
+          "output": "(150, 4)\n(150,)",
+          "check": "pia-ud04-q028"
         },
         {
-          "title": "Entrenamiento y prueba",
-          "body": "**`train_test_split`** separa los datos. Con **`test_size=0.2`** se reserva el **20 %** para comprobar si el modelo generaliza bien. `random_state` fija la semilla para repetir el resultado."
+          "title": "Archivos externos",
+          "body": "En tus proyectos reales los datos no vendrán de un dataset de ejemplo, sino de archivos: **CSV, JSON, hojas de cálculo, tablas HTML o incluso consultas SQL**. Pandas los lee y luego se usan en Scikit-learn sin más.\n\nEn el ejemplo, `pd.read_csv(\"envios.csv\")` abre el archivo CSV y lo convierte en un DataFrame (una tabla) llamado `df`. Después se separa en `X` e `y` igual que antes: `X` es todo menos la columna `entrega_a_tiempo`, e `y` es esa columna.\n\nEste código solo funciona si tienes el archivo `envios.csv`, así que aquí no se ejecuta.",
+          "code": "import pandas as pd\n\ndf = pd.read_csv(\"envios.csv\")\n\nX = df.drop(\"entrega_a_tiempo\", axis=1)\ny = df[\"entrega_a_tiempo\"]",
+          "check": "pia-ud04-q026"
         },
         {
-          "title": "Escalar variables",
-          "body": "Las diferencias de escala distorsionan el modelo.\n- **`StandardScaler`** (estandarización): media **0** y desviación **1**; bueno para KNN o SVM.\n- **`MinMaxScaler`** (normalización): rango fijo, normalmente **0 a 1**."
+          "title": "Por qué separar entrenamiento y prueba",
+          "body": "Ya viste en el flujo de trabajo la idea del examen: no vale evaluar al modelo con los mismos datos con los que estudió, porque sacaría buena nota sin demostrar nada.\n\nPor eso se separan los datos en dos grupos: uno para **entrenar** (el modelo aprende de él) y otro para **probar** (el modelo no lo ha visto y sirve para examinarlo). Así comprobamos si el modelo **generaliza bien**, es decir, si acierta también con datos nuevos.\n\nScikit-learn lo hace con la función **`train_test_split`**, que reparte las filas al azar entre los dos grupos."
         },
         {
-          "title": "Valores nulos",
-          "body": "**`SimpleImputer`** reemplaza los valores ausentes por la **media**, la **mediana** o la **moda** (`most_frequent`), sin borrar filas. Se usa con `strategy='mean'`."
+          "title": "train_test_split en código",
+          "body": "`train_test_split` devuelve **cuatro cosas, en este orden**: `X_train`, `X_test`, `y_train` e `y_test`.\n\n- **`test_size=0.2`** reserva el **20 %** de las filas para probar. Con 150 flores, 30 van a test y 120 a entrenamiento.\n- **`random_state=42`** fija la semilla del azar: con el mismo número, el reparto sale igual cada vez. Sin él, cada ejecución repartiría distinto y no podrías repetir tus resultados.\n\nEl 42 no tiene nada de especial; podrías poner cualquier otro número.\n\nEste ejemplo con iris tampoco sale en los apuntes; en ellos solo aparece la línea de `train_test_split`.",
+          "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42\n)\nprint(X_train.shape, X_test.shape)",
+          "output": "(120, 4) (30, 4)",
+          "check": "pia-ud04-q027"
         },
         {
-          "title": "Variables categóricas",
-          "body": "Los algoritmos no entienden texto.\n- **`LabelEncoder`**: categorías a enteros; solo para la variable **objetivo**.\n- **`OneHotEncoder`**: una columna binaria por categoría; mejor para variables de **entrada**."
+          "title": "Por qué hay que escalar",
+          "body": "Imagina un modelo que mira la distancia en kilómetros (entre 1 y 100) y el peso en kilos (entre 0 y 5). Los números de la distancia son mucho más grandes, así que el modelo les hace más caso solo por ser grandes, aunque el peso importe igual. Eso distorsiona el modelo.\n\nLa solución es **poner las variables en una escala parecida**. Esto afecta sobre todo a los modelos que miden distancias entre filas, como KNN, que verás más adelante. Scikit-learn ofrece dos herramientas:\n- **`StandardScaler`**: estandarización.\n- **`MinMaxScaler`**: normalización.\n\nLas dos siguientes tarjetas muestran cada una con los mismos datos.",
+          "check": "pia-ud04-q029"
+        },
+        {
+          "title": "StandardScaler: estandarizar",
+          "body": "**`StandardScaler`** (estandarización) transforma cada variable para que tenga **media 0 y desviación estándar 1**. La desviación estándar mide cuánto se separan los valores de la media. Es muy útil para algoritmos basados en distancias, como **KNN** o **SVM** (dos tipos de modelo; de momento no hace falta saber más).\n\n`fit_transform` hace dos cosas seguidas: `fit` calcula la media y la desviación de cada columna y `transform` aplica la fórmula a cada valor. Salen números negativos y positivos: los negativos están por debajo de la media y los positivos por encima.\n\nEn la salida, cada columna es una variable (distancia y peso) y cada fila un pedido.",
+          "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\n\nX = np.array([[12, 1.5], [85, 4.0], [40, 2.5], [5, 0.5]])\n\nestandarizador = StandardScaler()\nX_estandarizado = estandarizador.fit_transform(X)\nprint(X_estandarizado.round(2))",
+          "output": "[[-0.75 -0.48]\n [ 1.57  1.45]\n [ 0.14  0.29]\n [-0.97 -1.26]]",
+          "check": "pia-ud04-q030"
+        },
+        {
+          "title": "MinMaxScaler: normalizar",
+          "body": "**`MinMaxScaler`** (normalización) reescala cada variable a un **rango fijo, normalmente de 0 a 1**: el valor más pequeño pasa a ser 0, el más grande pasa a ser 1 y los demás quedan entre medias.\n\nCon los mismos datos de antes, la distancia mínima (5 km) pasa a 0 y la máxima (85 km) a 1. Lo mismo con el peso.\n\nPara no liarte: **estandarizar** (`StandardScaler`) centra los datos en 0; **normalizar** (`MinMaxScaler`) los mete entre 0 y 1. Ambas se usan con `fit_transform`.",
+          "code": "import numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\n\nX = np.array([[12, 1.5], [85, 4.0], [40, 2.5], [5, 0.5]])\n\nescalador = MinMaxScaler()\nX_normalizado = escalador.fit_transform(X)\nprint(X_normalizado.round(2))",
+          "output": "[[0.09 0.29]\n [1.   1.  ]\n [0.44 0.57]\n [0.   0.  ]]",
+          "check": "pia-ud04-q031"
+        },
+        {
+          "title": "Valores nulos: SimpleImputer",
+          "body": "Es normal que algunos datos lleguen incompletos: un operario no rellenó el peso, un sensor falló… En el dataset eso aparece como **NaN** (valor ausente).\n\n**`SimpleImputer`** rellena los huecos automáticamente (se dice «imputar») con la **media**, la **mediana** o la **moda** de cada columna. Se elige con `strategy`: `'mean'`, `'median'` o `'most_frequent'`. Con `strategy='mean'` usa la media.\n\nLa gran ventaja es que no hace falta borrar filas enteras solo porque les falte un dato. En el ejemplo, la media de la primera columna (1 y 7) es 4, y la de la segunda (2 y 3) es 2.5.",
+          "code": "import numpy as np\nfrom sklearn.impute import SimpleImputer\n\nX = np.array([[1, 2], [np.nan, 3], [7, np.nan]])\n\nimputador = SimpleImputer(strategy='mean')\nX_completo = imputador.fit_transform(X)\nprint(X_completo)",
+          "output": "[[1.  2. ]\n [4.  3. ]\n [7.  2.5]]",
+          "check": "pia-ud04-q032"
+        },
+        {
+          "title": "LabelEncoder: categorías a números",
+          "body": "Los algoritmos no entienden texto. Si una columna dice «soleado», «lluvioso» o «tormenta», hay que convertirla a números. Hay dos estrategias.\n\n**`LabelEncoder`** convierte cada categoría en un número entero (0, 1, 2…). Los apuntes lo reservan **solo para la variable objetivo** (`y`). Las categorías se numeran por orden alfabético.\n\nEn el ejemplo, «a tiempo» recibe el 0 y «tarde» el 1. Los números son solo etiquetas: no significan que «tarde» valga más que «a tiempo».",
+          "code": "from sklearn.preprocessing import LabelEncoder\n\ny = [\"tarde\", \"a tiempo\", \"a tiempo\", \"tarde\"]\n\nencoder = LabelEncoder()\ny_codificado = encoder.fit_transform(y)\nprint(y_codificado)\nprint(encoder.classes_)",
+          "output": "[1 0 0 1]\n['a tiempo' 'tarde']",
+          "check": "pia-ud04-q034"
+        },
+        {
+          "title": "OneHotEncoder: una columna por categoría",
+          "body": "Para las variables de **entrada** se usa **`OneHotEncoder`**: crea **una columna por cada categoría** y marca con un 1 la que corresponde y con 0 las demás.\n\nSi usara números 0, 1, 2 para soleado, lluvioso y tormenta, el modelo podría creer que tormenta «vale más» que soleado. Con columnas separadas no hay orden que inventar.\n\nEn el ejemplo hay tres climas, así que salen tres columnas, en orden alfabético: lluvioso, soleado y tormenta. La primera fila (soleado) tiene un 1 en la columna del medio. El `.toarray()` no sale en los apuntes: lo he añadido solo para ver el resultado como una tabla normal.",
+          "code": "from sklearn.preprocessing import OneHotEncoder\n\nX = [[\"soleado\"], [\"lluvioso\"], [\"tormenta\"], [\"soleado\"]]\n\nonehot = OneHotEncoder()\nX_codificado = onehot.fit_transform(X)\nprint(onehot.get_feature_names_out())\nprint(X_codificado.toarray())",
+          "output": "['x0_lluvioso' 'x0_soleado' 'x0_tormenta']\n[[0. 1. 0.]\n [1. 0. 0.]\n [0. 0. 1.]\n [0. 1. 0.]]",
+          "check": "pia-ud04-q033"
+        },
+        {
+          "title": "Cuándo transformar: aviso sobre los apuntes",
+          "body": "Los apuntes terminan diciendo: «lo ideal es aplicar todas estas transformaciones antes de dividir entre grupos de entrenamiento y de test».\n\nOjo, que en la práctica se hace al revés: se divide primero, se ajusta el transformador (`fit`) **solo con los datos de entrenamiento** y después se aplica (`transform`) a entrenamiento y a test. Si calculas la media con todos los datos, el modelo ya ha «visto» información del test, y eso hace que la nota salga mejor de lo que es (se llama fuga de datos).\n\nSi un test te pregunta qué dicen los apuntes, ya sabes cuál es su versión; para trabajar de verdad, usa el `Pipeline` del siguiente apartado, que lo hace bien por ti."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **`X`** son las características (entradas) e **`y`** la variable objetivo; con Pandas: `X = df.drop(\"col\", axis=1)`, `y = df[\"col\"]`.\n- Datasets integrados: `load_iris()`, `load_diabetes()`, `load_wine()` y `load_digits()`.\n- **`train_test_split`** con `test_size=0.2` reserva el 20 % para probar; `random_state` fija el reparto.\n- **`StandardScaler`**: media 0 y desviación 1. **`MinMaxScaler`**: rango 0 a 1.\n- **`SimpleImputer`** rellena nulos con media, mediana o moda.\n- **`LabelEncoder`** solo para `y`; **`OneHotEncoder`** para las variables de entrada."
         }
       ]
     },
@@ -191,20 +397,51 @@
       "section": "3.1.1",
       "cards": [
         {
-          "title": "ColumnTransformer",
-          "body": "Aplica una transformación distinta a cada **tipo de columna** en un solo objeto: escalar las numéricas y codificar las categóricas. Cada paso es una tupla `(nombre, transformador, columnas)`."
+          "title": "Para qué sirve optimizar",
+          "body": "Hasta ahora has visto herramientas sueltas: escalar, codificar, imputar. En un proyecto real las necesitas todas a la vez, cada una sobre columnas distintas, y luego entrenar el modelo. Hacerlo a mano es largo y es fácil equivocarse, por ejemplo aplicando un paso a la columna que no toca.\n\nEste apartado trae tres herramientas para ordenar y automatizar el proceso:\n- **`ColumnTransformer`**: transformaciones distintas según el tipo de columna.\n- **`Pipeline`**: encadenar todo en un solo objeto.\n- **`SelectKBest`**: quedarte solo con las variables más útiles."
         },
         {
-          "title": "Pipeline",
-          "body": "**Encadena** todos los pasos (escalar, codificar, seleccionar, entrenar) en **un solo objeto** que se comporta como un modelo. Encapsula el flujo y evita errores al combinar etapas."
+          "title": "ColumnTransformer: la idea",
+          "body": "Un dataset suele mezclar columnas numéricas (`distancia_km`, `peso_kg`) y categóricas (`tipo_paquete`). Cada tipo necesita un tratamiento distinto: las numéricas se **escalan** y las categóricas se **codifican**. Si aplicas `StandardScaler` a una columna de texto, falla.\n\n**`ColumnTransformer`** resuelve esto en un solo objeto: le dices qué transformación aplicar a qué columnas. Es como un jefe de cocina que reparte: las verduras al que corta, la carne al que asa.\n\nCada paso es una **tupla de tres cosas**: un nombre que tú eliges, el transformador y la lista de columnas a las que se aplica."
         },
         {
-          "title": "SelectKBest",
-          "body": "Selecciona las **k mejores variables** según un criterio estadístico, como `f_classif` o `chi2`. Reduce el ruido, simplifica el modelo y mejora el rendimiento cuando hay muchas columnas."
+          "title": "ColumnTransformer en código",
+          "body": "En el código hay dos pasos: `'numericos'` aplica `StandardScaler()` a `distancia_km` y `peso_kg`, y `'categoricos'` aplica `OneHotEncoder()` a `tipo_paquete`. Los nombres (`'numericos'`, `'categoricos'`) son etiquetas tuyas.\n\n`fit_transform(X)` ajusta y transforma de una vez. La salida tiene 4 columnas: las dos primeras son distancia y peso ya estandarizados, y las dos últimas son las del `OneHotEncoder` (columna «caja» y columna «sobre», en orden alfabético).\n\nLas columnas que no nombres se descartan. Esta tabla de 6 filas es inventada por mí para el ejemplo; no está en los apuntes.",
+          "code": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler, OneHotEncoder\n\nX = pd.DataFrame({\n    \"distancia_km\": [12, 85, 40, 5, 60, 25],\n    \"peso_kg\": [1.5, 4.0, 2.5, 0.5, 3.0, 2.0],\n    \"tipo_paquete\": [\"sobre\", \"caja\", \"caja\", \"sobre\", \"caja\", \"sobre\"],\n})\n\npreprocesador = ColumnTransformer([\n    ('numericos', StandardScaler(), ['distancia_km', 'peso_kg']),\n    ('categoricos', OneHotEncoder(), ['tipo_paquete'])\n])\nprint(preprocesador.fit_transform(X).round(2))",
+          "output": "[[-0.93 -0.68  0.    1.  ]\n [ 1.7   1.58  1.    0.  ]\n [ 0.08  0.23  1.    0.  ]\n [-1.18 -1.58  0.    1.  ]\n [ 0.8   0.68  1.    0.  ]\n [-0.46 -0.23  0.    1.  ]]",
+          "check": "pia-ud04-q037"
         },
         {
-          "title": "f_classif",
-          "body": "Calcula el **valor F de ANOVA** de cada característica numérica respecto a la variable objetivo. Cuanto **mayor** es, más probable es que la variable sirva para separar las clases."
+          "title": "Pipeline: encadenar todo",
+          "body": "Para entrenar un modelo suele haber muchos pasos seguidos: escalar, codificar, seleccionar variables, entrenar. Un **`Pipeline`** (tubería) los **encadena en un solo objeto**, que se comporta como si fuera un único modelo.\n\nEs como una cadena de montaje: la pieza entra por un lado, pasa por todas las máquinas en orden y sale terminada. Tú solo llamas a `fit` y a `predict` una vez y el Pipeline reparte el trabajo.\n\nAsí el flujo de transformación y el modelo quedan **encapsulados**: menos código y menos errores al combinar etapas. Puedes definir varios Pipeline para los flujos que quieras.",
+          "check": "pia-ud04-q038"
+        },
+        {
+          "title": "Pipeline en código",
+          "body": "Cada paso del Pipeline es una tupla `(nombre, objeto)`. Aquí hay dos: `'preproceso'` es el `ColumnTransformer` de antes y `'clasificador'` es la `LogisticRegression`. Los datos pasan por el primero y lo que sale se entrena en el segundo.\n\nEl modelo completo se usa como cualquier otro: `fit` para entrenar con la tabla sin procesar, `predict` para predecir un pedido nuevo, `score` para evaluar. Aquí predice `[0]`: no llegará a tiempo.\n\nOtra ventaja: el Pipeline ajusta el preprocesado solo con los datos que le pasas a `fit`, así que, si le das los de entrenamiento, evitas la fuga de datos de la que hablábamos antes.",
+          "code": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler, OneHotEncoder\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\n\nX = pd.DataFrame({\n    \"distancia_km\": [12, 85, 40, 5, 60, 25],\n    \"peso_kg\": [1.5, 4.0, 2.5, 0.5, 3.0, 2.0],\n    \"tipo_paquete\": [\"sobre\", \"caja\", \"caja\", \"sobre\", \"caja\", \"sobre\"],\n})\ny = [1, 0, 1, 1, 0, 1]\n\npreprocesador = ColumnTransformer([\n    ('numericos', StandardScaler(), ['distancia_km', 'peso_kg']),\n    ('categoricos', OneHotEncoder(), ['tipo_paquete'])\n])\nmodelo_completo = Pipeline([\n    ('preproceso', preprocesador),\n    ('clasificador', LogisticRegression())\n])\n\nmodelo_completo.fit(X, y)\nnuevo = pd.DataFrame({\"distancia_km\": [70], \"peso_kg\": [3.5], \"tipo_paquete\": [\"caja\"]})\nprint(modelo_completo.predict(nuevo))\nprint(modelo_completo.score(X, y))",
+          "output": "[0]\n1.0",
+          "check": "pia-ud04-q039"
+        },
+        {
+          "title": "SelectKBest: la idea",
+          "body": "No todas las columnas de un dataset ayudan. Algunas son **redundantes** (repiten lo mismo que otra), **irrelevantes** (no tienen que ver con lo que predices) o incluso **perjudiciales** (meten ruido).\n\n**`SelectKBest`** filtra automáticamente y se queda con las **k mejores variables**, según un criterio estadístico. Con `k=3` te quedas con las 3 mejores. Cómo de «buena» es una variable se mide con una función de puntuación (`score_func`), por ejemplo `f_classif` o `chi2`, dos pruebas estadísticas que miden cuánto separa cada variable las respuestas.\n\nResultado: menos ruido, modelos más simples y mejor rendimiento, sobre todo con muchas columnas."
+        },
+        {
+          "title": "SelectKBest en código",
+          "body": "En el código, `score_func=f_classif` indica cómo puntuar cada variable y `k=3` cuántas quedarse. `fit_transform(X, y)` necesita las dos, `X` e `y`, porque puntúa cada columna según lo bien que separa las respuestas.\n\nIris tiene 4 columnas y se queda con 3: `X_seleccionado` tiene 150 filas y 3 columnas. `scores_` da la puntuación de cada columna y `get_support()` dice con `True` cuáles se quedan. La segunda columna, con la puntuación más baja, es la descartada.\n\nEl ejemplo con iris tampoco es de los apuntes: los apuntes solo traen las tres líneas con `SelectKBest`.",
+          "code": "from sklearn.datasets import load_iris\nfrom sklearn.feature_selection import SelectKBest, f_classif\n\nX, y = load_iris(return_X_y=True)\n\nselector = SelectKBest(score_func=f_classif, k=3)\nX_seleccionado = selector.fit_transform(X, y)\n\nprint(selector.scores_.round(1))\nprint(selector.get_support())\nprint(X_seleccionado.shape)",
+          "output": "[ 119.3   49.2 1180.2  960. ]\n[ True False  True  True]\n(150, 3)",
+          "check": "pia-ud04-q040"
+        },
+        {
+          "title": "Para saber más: f_classif",
+          "body": "**`f_classif`** calcula el **valor F de ANOVA** (Análisis de Varianza) de cada característica numérica respecto a la variable objetivo. Dicho sin tecnicismos: mide cuánto cambia el valor de la variable de una clase a otra.\n\nCuanto **mayor** es el valor F, más probable es que esa variable sirva para separar las clases. En el ejemplo de iris, la variable con 1180 es muchísimo más útil que la de 49.\n\nLos apuntes también recomiendan investigar cualquier función de Scikit-learn que te encuentres, porque la biblioteca tiene muchísimos módulos. Y de todas las herramientas, `Pipeline` es de las más versátiles: merece la pena profundizar.",
+          "check": "pia-ud04-q041"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **`ColumnTransformer`** aplica una transformación distinta a cada tipo de columna (escalar numéricas, codificar categóricas). Cada paso es `(nombre, transformador, columnas)`.\n- **`Pipeline`** encadena todos los pasos en un solo objeto que se comporta como un modelo.\n- **`SelectKBest`** se queda con las k mejores variables según un criterio estadístico (`f_classif`, `chi2`).\n- **`f_classif`** calcula el valor F de ANOVA: cuanto mayor, más útil es la variable.\n- Estas herramientas reducen el ruido, ordenan el proceso y evitan errores."
         }
       ]
     },
@@ -228,32 +465,120 @@
     {
       "id": "pia-ud04-l11",
       "kind": "read",
-      "title": "Elección, entrenamiento y evaluación",
+      "title": "Elección, entrenamiento y evaluación del modelo",
       "section": "3.2",
       "cards": [
         {
-          "title": "Algoritmos de clasificación",
-          "body": "- **`KNeighborsClassifier`**: clase según los vecinos más cercanos.\n- **`RandomForestClassifier`**: combina muchos árboles; robusto y controla el sobreajuste.\n- **`LogisticRegression`**: clasifica pese al nombre; predice la probabilidad de una clase."
+          "title": "Elegir modelo en scikit-learn",
+          "body": "Scikit-learn trae muchos modelos ya hechos, como una ferretería con herramientas para cada trabajo. Hay para **clasificación** (elegir una categoría), **regresión** (calcular un número), **agrupamiento** (formar grupos sin etiquetas) y **reducción de dimensionalidad** (quedarse con menos variables).\n\nLo cómodo es que todos se manejan igual, con el esquema que ya conoces: se crean, se entrenan con `.fit()`, predicen con `.predict()` y se evalúan con `.score()` u otras métricas.\n\nCómo funciona cada algoritmo por dentro se estudia en otros módulos del curso. Aquí te basta con saber para qué sirve cada uno y cómo se usa dentro de un programa de inteligencia artificial.",
+          "check": "pia-ud04-q260"
         },
         {
-          "title": "Regresión, agrupamiento y PCA",
-          "body": "- **`LinearRegression`**: ajusta una recta.\n- **`DecisionTreeRegressor`**: captura relaciones **no lineales**.\n- **`KMeans`**: clústeres compactos.\n- **`DBSCAN`**: clústeres por densidad y valores atípicos.\n- **`PCA`**: reduce variables conservando la variabilidad."
+          "title": "Modelos de clasificación",
+          "body": "Cuando hay que predecir una categoría (\"sí\" o \"no\", o varias clases), estos son los tres que aparecen en los apuntes:\n\n- **`KNeighborsClassifier`**: mira a los vecinos más cercanos de la muestra y le da su clase, como quien decide por las personas con las que se rodea. Es fácil de entender y va bien si los datos no son enormes.\n- **`RandomForestClassifier`**: combina muchos **árboles de decisión** (series de preguntas de sí o no) para acertar más y controlar el **sobreajuste**, que es aprenderse los datos de entrenamiento de memoria y fallar con los nuevos. Es de los más usados por su robustez.\n- **`LogisticRegression`**: aunque lleve \"regresión\" en el nombre, clasifica. Va muy bien en problemas binarios, calcula la probabilidad de pertenecer a una clase y es fácil de interpretar.\n\nEn los apuntes aparece escrito \"KneighborsClassifier\"; en el código lleva la N en mayúscula, como arriba.",
+          "check": "pia-ud04-q261"
         },
         {
-          "title": "Entrenar y predecir",
-          "body": "**`modelo.fit(X_train, y_train)`** ajusta los parámetros internos. Después, **`modelo.predict(X_test)`** da predicciones sobre datos que el modelo no ha visto."
+          "title": "Modelos de regresión",
+          "body": "En regresión se predice un valor numérico continuo: un precio, un tiempo de entrega, una temperatura. Los apuntes presentan dos modelos:\n\n- **`LinearRegression`**: ajusta una recta a los datos. Sirve cuando la relación es lineal, es decir, cuando por cada kilómetro más el tiempo sube más o menos lo mismo.\n- **`DecisionTreeRegressor`**: usa un árbol de decisión para predecir un número. Es más flexible y captura relaciones **no lineales**, con curvas o cambios bruscos, sin esfuerzo.\n\nAmbos valen en contextos distintos y son buena base para empezar con problemas reales. Frase para recordar: recta para lo lineal, árbol para lo que no lo es.",
+          "check": "pia-ud04-q046"
         },
         {
-          "title": "score()",
-          "body": "Devuelve la métrica estándar: en **clasificación**, la **accuracy** (porcentaje de aciertos); en **regresión**, el **coeficiente de determinación** (1.0 es ajuste perfecto)."
+          "title": "Agrupamiento y reducción de dimensiones",
+          "body": "Si no hay etiquetas y quieres encontrar grupos, tienes el **agrupamiento** (clustering):\n\n- `KMeans`: reparte los datos en un número de clústeres que tú fijas, intentando que cada grupo quede lo más compacto posible.\n- `DBSCAN`: forma los clústeres según la **densidad** de puntos. Reconoce formas irregulares y detecta con más facilidad los valores atípicos.\n\nY si tienes demasiadas variables, la **reducción de dimensionalidad** las simplifica sin perder lo importante:\n\n- `PCA` (Análisis de Componentes Principales): transforma las variables originales en un conjunto más pequeño que explica la mayor parte de la variabilidad. Permite dibujar los datos en 2D o 3D y acelera otros algoritmos que vengan después.",
+          "check": "pia-ud04-q044"
         },
         {
-          "title": "Métricas de clasificación",
-          "body": "**Accuracy**: aciertos sobre el total; engaña con clases desbalanceadas. **Precision**: aciertos cuando predice una clase. **Recall**: casos reales detectados. **F1**: equilibrio entre ambas. **Support**: muestras reales por clase."
+          "title": "Entrenar con fit()",
+          "body": "**Entrenar** un modelo es dejar que el algoritmo mire los datos de entrada (las variables, llamadas `X`) junto con los resultados correctos (las etiquetas, llamadas `y`) y ajuste por dentro sus propios parámetros. Es decir, que aprenda.\n\nLa instrucción es `modelo.fit(X_train, y_train)`: se entrena con la parte de entrenamiento.\n\nEn el código de abajo, línea a línea: cargamos el dataset de vinos (178 vinos de 3 tipos), lo partimos con `train_test_split` reservando el 20 % para test, creamos un `KNeighborsClassifier` que mirará a 5 vecinos (`n_neighbors=5`), y lo entrenamos. `len(X_train)` cuenta cuántas muestras ha usado para aprender.\n\nAclaración mía, no está en los apuntes: el dataset de vinos (`load_wine`), el `random_state=42` (fija el reparto para que salga siempre igual) y los 5 vecinos son elecciones mías para tener un ejemplo que se pueda ejecutar. Los apuntes solo traen la instrucción `modelo.fit(X_train, y_train)`.",
+          "code": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_wine(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodelo = KNeighborsClassifier(n_neighbors=5)\nmodelo.fit(X_train, y_train)\nprint(\"Modelo entrenado con\", len(X_train), \"muestras\")",
+          "output": "Modelo entrenado con 142 muestras"
         },
         {
-          "title": "Informe y matriz",
-          "body": "**`classification_report(y_test, y_pred)`** da todas las métricas. **macro avg** es el promedio simple; **weighted avg** pondera por support. **`confusion_matrix()`** muestra aciertos y errores por clase, y se dibuja como mapa de calor."
+          "title": "Predecir con datos nuevos",
+          "body": "Con el modelo entrenado, el siguiente paso es probarlo con datos que **no ha visto durante el entrenamiento**. Así se comprueba si generaliza, que es lo que de verdad importa.\n\n`y_predicho = modelo.predict(X_test)` devuelve la clase que el modelo cree que tiene cada muestra de test. Más adelante, ya en producción, se usa igual con datos nuevos que ni siquiera estaban en el dataset.\n\nAbajo comparamos las 10 primeras predicciones con las respuestas reales (`y_test[:10]` son los 10 primeros elementos). Si coinciden, acertó; si no, falló. Aquí fallan cuatro de las diez (posiciones 1, 7, 8 y 10).",
+          "code": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_wine(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodelo = KNeighborsClassifier(n_neighbors=5)\nmodelo.fit(X_train, y_train)\ny_predicho = modelo.predict(X_test)\nprint(\"Predicho:\", y_predicho[:10])\nprint(\"Real:   \", y_test[:10])",
+          "output": "Predicho: [2 0 2 0 1 0 2 0 1 0]\nReal:    [0 0 2 0 1 0 1 2 1 2]",
+          "check": "pia-ud04-q262"
+        },
+        {
+          "title": "Evaluar con score()",
+          "body": "Evaluar es comprobar cómo se porta el modelo con datos que no ha visto. Para eso se usa el conjunto de prueba que sacó `train_test_split`.\n\nLa forma rápida es el método `score()`, que recibe `X_test` y las etiquetas reales `y_test` y devuelve la métrica estándar de ese tipo de modelo:\n\n- En **clasificación** devuelve la **accuracy**: el porcentaje de aciertos.\n- En **regresión** devuelve el **coeficiente de determinación**, que mide cuánto se ajusta el modelo a los datos. Un 1.0 es ajuste perfecto.\n\nAquí el modelo acierta 26 de las 36 muestras de test, y 26 entre 36 son 0.7222. Sirve para comparar modelos por encima antes de mirar con más detalle.",
+          "code": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_wine(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodelo = KNeighborsClassifier(n_neighbors=5)\nmodelo.fit(X_train, y_train)\nprint(\"Precisión del modelo:\", modelo.score(X_test, y_test))",
+          "output": "Precisión del modelo: 0.7222222222222222",
+          "check": "pia-ud04-q048"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Todos los modelos de scikit-learn se usan igual: crear, `fit()`, `predict()`, `score()`.\n- Clasificación: `KNeighborsClassifier`, `RandomForestClassifier`, `LogisticRegression` (esta clasifica, aunque su nombre diga regresión).\n- Regresión: `LinearRegression` para relaciones lineales y `DecisionTreeRegressor` para las no lineales.\n- Agrupamiento: `KMeans` y `DBSCAN`. Reducción de dimensionalidad: `PCA`.\n- `fit(X_train, y_train)` entrena; `predict(X_test)` predice con datos que no ha visto.\n- `score()` devuelve la accuracy en clasificación y el coeficiente de determinación en regresión."
+        }
+      ]
+    },
+    {
+      "id": "pia-ud04-l40",
+      "kind": "read",
+      "title": "Métricas de clasificación",
+      "section": "3.2",
+      "cards": [
+        {
+          "title": "Una nota no basta",
+          "body": "`score()` te da un solo número. Está bien para una primera idea, pero no cuenta qué tipo de fallos comete el modelo ni en qué clase. Para eso hay métricas más detalladas.\n\nImagina que predices si un pedido llegará tarde. No es lo mismo avisar de un retraso que no existe (el cliente se asusta sin motivo) que no avisar de uno que sí ocurre (el cliente se queda esperando). Un solo porcentaje mezcla las dos cosas.\n\nLas métricas de esta lección valen para cuando el modelo predice categorías: **accuracy**, **precision**, **recall**, **F1**, **support** y la matriz de confusión. Todas se calculan siempre con el conjunto de test, nunca con los datos con los que se entrenó.",
+          "check": "pia-ud04-q263"
+        },
+        {
+          "title": "Accuracy y su trampa",
+          "body": "**Accuracy** es el porcentaje de predicciones correctas sobre el total. Es la métrica más básica y la que devuelve `score()` en clasificación.\n\nPero puede engañar cuando las clases están desbalanceadas. Si el 90 % de los pedidos llegan a tiempo y el modelo responde siempre \"a tiempo\", acierta el 90 % sin haber aprendido nada, y no detecta ni un solo retraso.\n\nEn el código lo ves: 90 pedidos a tiempo, 10 con retraso y un modelo perezoso que dice siempre \"a tiempo\". Cambia las cantidades (por ejemplo 50 y 50) y ejecútalo. Verás que ahí sí se nota que el modelo no sirve.",
+          "code": "real = [\"a tiempo\"] * 90 + [\"retraso\"] * 10\npred = [\"a tiempo\"] * 100\n\naciertos = sum(r == p for r, p in zip(real, pred))\nprint(\"Accuracy:\", aciertos / len(real))\nprint(\"Retrasos detectados:\", sum(r == \"retraso\" and p == \"retraso\" for r, p in zip(real, pred)))",
+          "output": "Accuracy: 0.9\nRetrasos detectados: 0",
+          "run": true,
+          "check": "pia-ud04-q051"
+        },
+        {
+          "title": "Las cuatro casillas, a mano",
+          "body": "Para ir más allá de la accuracy hay que contar los aciertos y los fallos de cada tipo. Sale una tabla llamada **matriz de confusión**. En scikit-learn la da `confusion_matrix()`, que verás con varias clases en una tarjeta posterior; aquí la contamos a mano para entenderla. Tomamos \"retraso\" como la clase que buscamos.\n\nAclaración mía, no está en los apuntes: estos son los nombres de las cuatro casillas.\n\n- **Verdadero positivo (VP)**: dijo retraso y lo era.\n- **Falso positivo (FP)**: dijo retraso y no lo era. Es la falsa alarma.\n- **Falso negativo (FN)**: dijo que no había retraso y sí lo había. Se le escapó.\n- **Verdadero negativo (VN)**: dijo que no y acertó.\n\nAbajo, 10 envíos. `R` es retraso y `N` a tiempo. `zip` recorre a la vez lo real y lo predicho y el `if` mete cada envío en su casilla. Prueba a cambiar alguna letra de `pred` y mira cómo se mueven las casillas.",
+          "code": "real = \"RRRRNNNNNN\"\npred = \"RRNNRNNNNN\"\nvp = fp = fn = vn = 0\nfor r, p in zip(real, pred):\n    if r == \"R\" and p == \"R\":\n        vp += 1\n    elif r == \"N\" and p == \"R\":\n        fp += 1\n    elif r == \"R\" and p == \"N\":\n        fn += 1\n    else:\n        vn += 1\nprint(\"VP:\", vp, \"FP:\", fp, \"FN:\", fn, \"VN:\", vn)",
+          "output": "VP: 2 FP: 1 FN: 2 VN: 5",
+          "run": true,
+          "check": "pia-ud04-q264"
+        },
+        {
+          "title": "Precision y recall",
+          "body": "Con esas casillas salen las dos métricas más importantes:\n\n- **Precision** (precisión): de todas las veces que el modelo dijo \"retraso\", cuántas acertó. Es VP / (VP + FP). Una precision alta significa pocas falsas alarmas.\n- **Recall** (sensibilidad): de todos los retrasos que había de verdad, cuántos detectó. Es VP / (VP + FN). Un recall alto significa que casi no se le escapa ninguno, aunque pueda dar más falsas alarmas.\n\nLas fórmulas con VP, FP y FN son aclaración mía; los apuntes solo las definen con palabras.\n\nFrase para recordarlas: precision mira lo que el modelo **dijo**; recall mira lo que **había**.\n\nCuál priorizar depende del coste del error. Si acusar de fraude a un cliente inocente sale caro, importa la precision. Si no detectar una enfermedad o una avería crítica es grave, importa el recall.",
+          "code": "vp, fp, fn = 2, 1, 2\nprecision = vp / (vp + fp)\nrecall = vp / (vp + fn)\nprint(\"Precision:\", round(precision, 2))\nprint(\"Recall:\", round(recall, 2))",
+          "output": "Precision: 0.67\nRecall: 0.5",
+          "run": true,
+          "check": "pia-ud04-q265"
+        },
+        {
+          "title": "F1-score y support",
+          "body": "A veces hay que mirar precision y recall a la vez. Para eso está el **F1-score**, que es el equilibrio entre las dos: si una es baja, F1 baja aunque la otra sea alta. Con la precision y el recall de antes sale 0.57 (la fórmula del código es aclaración mía, no viene en los apuntes).\n\nLa otra columna del informe es **support**: el número real de muestras de cada clase en el conjunto de test. No mide el rendimiento, es solo una referencia para interpretar el resto. Si una clase tiene muy pocos ejemplos, su support es bajo, las clases están desbalanceadas y sus métricas pueden ser inestables.\n\nCambia `recall = 0.5` por 0.1 y comprueba cómo se hunde el F1.",
+          "code": "precision = 0.67\nrecall = 0.5\nf1 = 2 * precision * recall / (precision + recall)\nprint(\"F1:\", round(f1, 2))",
+          "output": "F1: 0.57",
+          "run": true,
+          "check": "pia-ud04-q266"
+        },
+        {
+          "title": "El informe con classification_report",
+          "body": "No hace falta calcular todo eso a mano. `classification_report(y_test, y_predicho)` saca precision, recall, F1 y support de cada clase de una vez. Solo hay que pasarle los valores reales y las predicciones.\n\nEn el informe de abajo (el mismo modelo de los vinos de antes), cada fila numerada es una clase y cada columna una métrica. La clase 2 es la peor: precision 0.38 y recall 0.38, y solo hay 8 muestras de ella en test. La fila `accuracy` es el porcentaje global de aciertos (0.72) y su support, 36, es el total de muestras de test.\n\nPara escribirlo hace falta `from sklearn.metrics import classification_report` y luego un `print` del resultado.",
+          "code": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_wine(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodelo = KNeighborsClassifier(n_neighbors=5)\nmodelo.fit(X_train, y_train)\nfrom sklearn.metrics import classification_report\n\ny_predicho = modelo.predict(X_test)\nprint(classification_report(y_test, y_predicho))",
+          "output": "              precision    recall  f1-score   support\n\n           0       0.86      0.86      0.86        14\n           1       0.79      0.79      0.79        14\n           2       0.38      0.38      0.38         8\n\n    accuracy                           0.72        36\n   macro avg       0.67      0.67      0.67        36\nweighted avg       0.72      0.72      0.72        36",
+          "check": "pia-ud04-q049"
+        },
+        {
+          "title": "macro avg y weighted avg",
+          "body": "Las dos últimas filas del informe resumen las clases en un solo número:\n\n- **macro avg**: el promedio simple de las clases. Todas pesan igual, tengan 8 muestras o 800.\n- **weighted avg**: el promedio ponderado por el support. Las clases con más muestras pesan más. Es más representativo cuando las clases están desbalanceadas.\n\nEn el informe de los vinos, la clase 2 (la peor, con pocas muestras) arrastra más al macro avg (0.67) que al weighted avg (0.72), porque este le da menos peso.\n\nFrase para el examen: macro es la media de las clases, weighted es la media de las muestras.",
+          "check": "pia-ud04-q055"
+        },
+        {
+          "title": "confusion_matrix() con varias clases",
+          "body": "`confusion_matrix(y_test, y_predicho)` devuelve la tabla de aciertos y errores por clase. Las **filas** son la clase real y las **columnas** la clase que predijo el modelo. La diagonal, de arriba a la izquierda a abajo a la derecha, son los aciertos.\n\nEn la matriz de abajo: de las 14 muestras de la clase 0, acertó 12 y 2 las tomó por clase 2. De la clase 2 solo acertó 3 de 8: confundió 2 con la clase 0 y 3 con la 1. La diagonal suma 12 + 11 + 3 = 26 aciertos, los mismos 26 de 36 que daba `score()`.\n\nSe suele dibujar como **mapa de calor**: la misma tabla con colores, más intensos donde hay más casos. Se hace con Matplotlib o Seaborn y lo verás en la Actividad 1.",
+          "code": "from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_wine(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodelo = KNeighborsClassifier(n_neighbors=5)\nmodelo.fit(X_train, y_train)\nfrom sklearn.metrics import confusion_matrix\n\ny_predicho = modelo.predict(X_test)\nprint(confusion_matrix(y_test, y_predicho))",
+          "output": "[[12  0  2]\n [ 0 11  3]\n [ 2  3  3]]",
+          "check": "pia-ud04-q267"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Accuracy**: porcentaje de aciertos. Engaña si una clase domina.\n- **Precision**: de lo que dijo que era de una clase, cuánto lo era. Importa cuando la falsa alarma es cara.\n- **Recall**: de lo que había de una clase, cuánto detectó. Importa cuando fallar un caso es grave.\n- **F1-score**: equilibrio entre precision y recall. **Support**: nº real de muestras por clase; no es una métrica de rendimiento.\n- `classification_report()` da todo junto; `macro avg` es la media simple y `weighted avg` pondera por support.\n- `confusion_matrix()` cuenta aciertos y errores por clase; la diagonal son los aciertos."
         }
       ]
     },
@@ -284,20 +609,61 @@
       "section": "3.2.1",
       "cards": [
         {
+          "title": "Por qué validar más de una vez",
+          "body": "Si evalúas el modelo con una sola partición de los datos, el resultado depende de la suerte: puede que el test te haya tocado fácil o difícil. Es como juzgar a un alumno por una sola pregunta de examen.\n\nLa solución es repetir la prueba con varias divisiones distintas y quedarse con el promedio. Eso es la **validación cruzada**, y es la base de esta lección.\n\nHay además un segundo asunto: cada modelo trae ajustes que eliges tú antes de entrenar, y probarlos a mano es lento. Scikit-learn tiene buscadores que lo hacen por ti; los verás en la segunda mitad de la lección."
+        },
+        {
+          "title": "Validación cruzada, paso a paso",
+          "body": "Idea: se parten los datos en bloques y se entrena varias veces. En cada ronda un bloque distinto hace de test y los demás de entrenamiento. Al final se promedian las puntuaciones. Así todos los datos se usan para entrenar y también para probar.\n\nAbajo hay 10 números repartidos en 5 bloques de 2 (código mío, para ver la idea; scikit-learn lo hace por dentro). `range(5)` repite el bucle cinco veces, una por ronda, y `a` es dónde empieza el bloque. `datos[a:b]` coge los elementos desde la posición `a` hasta la anterior a `b`. En cada ronda, `test` es el bloque que toca y `entreno` es todo lo demás (lo anterior más lo posterior). Cada dato es test una vez y entrenamiento cuatro.\n\nLuego se promedian las 5 puntuaciones: aquí 0.90, 0.85, 0.95, 0.80 y 0.90 dan una media de 0.88. Cambia las puntuaciones y mira cómo se mueve la media.",
+          "code": "datos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nfor ronda in range(5):\n    a = ronda * 2\n    test = datos[a:a + 2]\n    entreno = datos[:a] + datos[a + 2:]\n    print(\"Ronda\", ronda + 1, \"test:\", test, \"entreno:\", entreno)\n\npuntuaciones = [0.90, 0.85, 0.95, 0.80, 0.90]\nprint(\"Media:\", round(sum(puntuaciones) / len(puntuaciones), 2))",
+          "output": "Ronda 1 test: [1, 2] entreno: [3, 4, 5, 6, 7, 8, 9, 10]\nRonda 2 test: [3, 4] entreno: [1, 2, 5, 6, 7, 8, 9, 10]\nRonda 3 test: [5, 6] entreno: [1, 2, 3, 4, 7, 8, 9, 10]\nRonda 4 test: [7, 8] entreno: [1, 2, 3, 4, 5, 6, 9, 10]\nRonda 5 test: [9, 10] entreno: [1, 2, 3, 4, 5, 6, 7, 8]\nMedia: 0.88",
+          "run": true,
+          "check": "pia-ud04-q270"
+        },
+        {
           "title": "cross_val_score",
-          "body": "Entrena y prueba el modelo varias veces con **distintas divisiones** de los datos. Da una evaluación más estable que una sola partición. `cv=5` usa 5 subconjuntos."
+          "body": "`cross_val_score` hace todo eso con una sola línea: `cross_val_score(modelo, X, y, cv=5)`. Le pasas el modelo, los datos y, en `cv`, cuántos bloques quieres. Con `cv=5` entrena y prueba 5 veces y devuelve **5 puntuaciones**, una por ronda.\n\nLo normal es sacar la media con `.mean()`. Da una evaluación más estable y realista que una sola partición, y es muy útil para comparar modelos sin depender de una división afortunada.\n\nAbajo, regresión logística sobre el dataset iris (150 flores de 3 tipos). Salen cinco notas parecidas y una media de 0.97. El ejemplo (iris, regresión logística, `max_iter=200`) es mío, no de los apuntes: `max_iter=200` solo le deja más vueltas al algoritmo para que no proteste.",
+          "code": "from sklearn.datasets import load_iris\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\n\nX, y = load_iris(return_X_y=True)\nmodelo = LogisticRegression(max_iter=200)\npuntuaciones = cross_val_score(modelo, X, y, cv=5)\nprint(puntuaciones)\nprint(\"Precisión media:\", puntuaciones.mean())",
+          "output": "[0.96666667 1.         0.93333333 0.96666667 1.        ]\nPrecisión media: 0.9733333333333334",
+          "check": "pia-ud04-q057"
         },
         {
           "title": "RepeatedStratifiedKFold",
-          "body": "Repite varias veces la validación cruzada **estratificada**, manteniendo la proporción de clases. Útil con **clases desbalanceadas**. Se configura con `n_splits` y `n_repeats`."
+          "body": "Dos detalles más para que la validación sea más fiable:\n\n- Una validación **estratificada**: cada bloque conserva la proporción de clases del conjunto completo. Si el 10 % de los pedidos son retrasos, cada bloque tendrá más o menos un 10 %, y ninguno se queda sin ejemplos de esa clase.\n- **Repetida**: se repite toda la validación varias veces con repartos distintos.\n\n`RepeatedStratifiedKFold` hace las dos cosas. Se configura con `n_splits` (bloques por vuelta), `n_repeats` (repeticiones) y `random_state` (para que el reparto sea el mismo cada vez). Es especialmente útil con **clases desbalanceadas**.\n\nSe pasa a `cross_val_score` en el argumento `cv`. Con 5 bloques y 3 repeticiones salen 5 x 3 = 15 puntuaciones, que es lo que cuenta `len(puntuaciones)`.",
+          "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import RepeatedStratifiedKFold, cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_iris(return_X_y=True)\ncv = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=42)\npuntuaciones = cross_val_score(KNeighborsClassifier(), X, y, cv=cv)\nprint(len(puntuaciones))\nprint(\"Precisión media:\", puntuaciones.mean())",
+          "output": "15\nPrecisión media: 0.9688888888888889",
+          "check": "pia-ud04-q058"
+        },
+        {
+          "title": "Hiperparámetros",
+          "body": "Un modelo tiene dos tipos de ajustes. Los **parámetros** los aprende él solo al hacer `fit()`. Los **hiperparámetros** los eliges tú antes de entrenar y condicionan cómo aprende y cuánto rinde.\n\nTres ejemplos de los apuntes:\n\n- La profundidad de un árbol (`max_depth`).\n- La cantidad de vecinos en KNN (`n_neighbors`).\n- La regularización en una regresión logística.\n\nLa pregunta es qué valores poner. Probar a mano es lento y dependería de la intuición. Por eso scikit-learn ofrece dos buscadores que prueban combinaciones y las puntúan con validación cruzada: `GridSearchCV` (prueba todas) y `RandomizedSearchCV` (prueba algunas al azar).",
+          "check": "pia-ud04-q271"
         },
         {
           "title": "GridSearchCV",
-          "body": "Prueba **todas las combinaciones** de hiperparámetros que indiques y elige la mejor con validación cruzada. Con 3 x 3 valores son **9** combinaciones. Muy costoso si crecen los hiperparámetros."
+          "body": "`GridSearchCV` prueba **todas las combinaciones** de hiperparámetros que le indiques y se queda con la mejor, puntuando cada una con validación cruzada. No eliges por intuición, sino por evidencia.\n\nLo que le das es un diccionario `param_grid` con los valores a probar de cada hiperparámetro. Abajo: 3 valores de `n_estimators` (número de árboles del bosque) por 3 de `max_depth` (profundidad) hacen 3 x 3 = 9 combinaciones, y con `cv=5` cada una se entrena 5 veces: 45 entrenamientos.\n\nEn el código uso iris y `random_state=42` para que salga siempre lo mismo (aclaración mía). `fit` lanza la búsqueda y `best_params_` guarda la mejor combinación. Es una operación muy costosa si aumentas hiperparámetros o valores, porque el número de combinaciones se multiplica.",
+          "code": "from sklearn.datasets import load_iris\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import GridSearchCV, train_test_split\n\nX, y = load_iris(return_X_y=True)\nX_entrenamiento, X_test, y_entrenamiento, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\n\nparam_grid = {\n    \"n_estimators\": [50, 100, 200],\n    \"max_depth\": [None, 5, 10]\n}\nmodelo = RandomForestClassifier(random_state=42)\nbusqueda = GridSearchCV(modelo, param_grid, cv=5)\nbusqueda.fit(X_entrenamiento, y_entrenamiento)\nprint(\"Mejores parámetros encontrados:\", busqueda.best_params_)",
+          "output": "Mejores parámetros encontrados: {'max_depth': None, 'n_estimators': 100}",
+          "check": "pia-ud04-q059"
         },
         {
           "title": "RandomizedSearchCV",
-          "body": "Explora una **muestra aleatoria** de combinaciones (`n_iter`) cuando el espacio es muy amplio. Ahorra tiempo de cálculo, aunque puede ser menos óptimo. Se consulta el resultado con `best_params_`."
+          "body": "Cuando hay muchos hiperparámetros o muchos valores, probar todo es demasiado caro. `RandomizedSearchCV` explora solo una **muestra aleatoria** de las combinaciones. Ahorra tiempo de cálculo y suele encontrar buenas configuraciones, aunque puede quedarse algo lejos de la óptima.\n\nEl número de combinaciones a probar se fija con `n_iter`. El ejemplo de la tarjeta siguiente tiene 19 valores de `n_estimators`, 4 de `max_depth` y 2 de `max_features`: 19 x 4 x 2 = 152 posibles, pero con `n_iter=10` solo se prueban 10.\n\nCuidado con confundirlas: `RandomizedSearchCV` **no** recorre todas las combinaciones en otro orden, solo coge algunas. Cambia `n_iter = 10` por 20 en el código y mira cómo sube lo que se prueba.",
+          "code": "grid = 3 * 3\nprint(\"GridSearchCV:\", grid, \"combinaciones,\", grid * 5, \"entrenamientos con cv=5\")\nespacio = len(range(10, 200, 10)) * 4 * 2\nprint(\"Espacio del ejemplo:\", espacio, \"combinaciones\")\nn_iter = 10\nprint(\"RandomizedSearchCV con n_iter=\" + str(n_iter), \"prueba solo\", min(n_iter, espacio))",
+          "output": "GridSearchCV: 9 combinaciones, 45 entrenamientos con cv=5\nEspacio del ejemplo: 152 combinaciones\nRandomizedSearchCV con n_iter=10 prueba solo 10",
+          "run": true,
+          "check": "pia-ud04-q062"
+        },
+        {
+          "title": "Ejemplo completo de búsqueda aleatoria",
+          "body": "Línea a línea: se carga iris y se separa un 30 % para test. Se crea el modelo (`RandomForestClassifier`). Se define `param_dist` con los valores de interés de cada hiperparámetro (`np.arange(10, 200, 10)` genera 10, 20... 190). Se elige la validación: `RepeatedStratifiedKFold` con 5 bloques y 3 repeticiones.\n\nDespués `RandomizedSearchCV` recibe el modelo, el espacio de búsqueda, `n_iter=10` y `cv`. Con `fit` busca usando solo los datos de entrenamiento. Al final se muestra la mejor combinación y la puntuación con el test, que el modelo nunca ha visto.\n\nEl resultado puede tardar unos segundos en salir. `np.int64(20)` es solo el número 20 con el tipo de NumPy.",
+          "code": "from sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import RandomizedSearchCV\nfrom sklearn.model_selection import RepeatedStratifiedKFold\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nimport numpy as np\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\n\nmodelo = RandomForestClassifier(random_state=42)\nparam_dist = {\n    \"n_estimators\": np.arange(10, 200, 10),\n    \"max_depth\": [None, 5, 10, 15],\n    \"max_features\": [\"sqrt\", \"log2\"]\n}\ncv = RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=42)\nbusqueda = RandomizedSearchCV(modelo, param_distributions=param_dist, n_iter=10, cv=cv, random_state=42)\nbusqueda.fit(X_train, y_train)\nprint(\"Mejores parámetros:\", busqueda.best_params_)\nprint(\"Precisión en test:\", busqueda.score(X_test, y_test))",
+          "output": "Mejores parámetros: {'n_estimators': np.int64(20), 'max_features': 'log2', 'max_depth': 10}\nPrecisión en test: 1.0",
+          "check": "pia-ud04-q272"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- `cross_val_score(modelo, X, y, cv=5)` entrena y prueba 5 veces con divisiones distintas; la media es más fiable que una sola partición.\n- `RepeatedStratifiedKFold` repite la validación cruzada estratificada (misma proporción de clases en cada bloque); útil con clases desbalanceadas.\n- Los hiperparámetros los fijas tú antes de entrenar: `max_depth`, `n_neighbors`...\n- `GridSearchCV` prueba todas las combinaciones (3 x 3 = 9) con validación cruzada. Muy costoso si crecen.\n- `RandomizedSearchCV` prueba una muestra aleatoria (`n_iter`) y ahorra tiempo.\n- `best_params_` da la mejor combinación encontrada."
         }
       ]
     },
@@ -308,16 +674,36 @@
       "section": "3.3",
       "cards": [
         {
-          "title": "Guardar y cargar",
-          "body": "No hace falta reentrenar cada vez: **`joblib.dump(modelo, 'archivo.pkl')`** guarda el modelo y **`joblib.load('archivo.pkl')`** lo recupera."
+          "title": "Del cuaderno al uso real",
+          "body": "Una vez que el modelo está entrenado, evaluado y ajustado, llega el paso más importante desde el punto de vista profesional: ponerlo a trabajar de verdad. A eso se le llama **puesta en producción**.\n\nEn Envíos Rápidos sería que el sistema de pedidos consulte al modelo cada vez que entra un pedido nuevo y le diga cuánto riesgo hay de que llegue tarde.\n\nPara eso hay dos cosas que resolver. Primero, cómo guardar el modelo para no tener que entrenarlo cada vez, igual que guardas un documento en vez de reescribirlo. Segundo, cómo encajarlo en un sistema mayor y mantenerlo bien con el tiempo. Esta lección cubre las dos."
         },
         {
-          "title": "Integración",
-          "body": "En un sistema real el modelo **recibe datos** de una base de datos, una API o una interfaz, **predice** sobre las muestras nuevas y **almacena o devuelve** los resultados a otro sistema."
+          "title": "Guardar y cargar con joblib",
+          "body": "Después de entrenar no hace falta volver a entrenar cada vez que se quiere usar el modelo. Se guarda en disco y se carga cuando haga falta, lo que ahorra tiempo y permite desplegarlo.\n\nScikit-learn lo hace con la librería `joblib`:\n\n- `joblib.dump(modelo, 'archivo.pkl')` guarda el modelo en un archivo.\n- `joblib.load('archivo.pkl')` lo recupera tal como estaba entrenado.\n\nEn el código se entrena un modelo con iris, se guarda en `modelo_entregas.pkl`, se carga en otra variable y se usa para predecir las tres primeras flores. El modelo cargado predice igual que el original, sin entrenarse otra vez.",
+          "code": "import joblib\nfrom sklearn.datasets import load_iris\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_iris(return_X_y=True)\nmodelo_entrenado = KNeighborsClassifier().fit(X, y)\n\njoblib.dump(modelo_entrenado, \"modelo_entregas.pkl\")\n\nmodelo_cargado = joblib.load(\"modelo_entregas.pkl\")\nprint(modelo_cargado.predict(X[:3]))",
+          "output": "[0 0 0]",
+          "check": "pia-ud04-q063"
         },
         {
-          "title": "Buenas prácticas",
-          "body": "- Documentar cada paso (cuadernos **Jupyter**).\n- Usar **Pipeline**.\n- Entrenar offline y en producción usar solo **`.predict()`**.\n- Validar bien antes de desplegar.\n- **Versionar** modelo y datos.\n- Pensar en el **mantenimiento**."
+          "title": "Integración en un sistema real",
+          "body": "En una empresa, el modelo no vive solo. Se mete dentro de un sistema más grande que hace tres cosas:\n\n- **Recibe datos** que llegan de una base de datos, una API (el servicio con el que se comunican otros programas) o una interfaz de usuario.\n- **Predice** automáticamente sobre las muestras nuevas que le llegan.\n- **Guarda los resultados o los devuelve** a otro sistema.\n\nScikit-learn encaja bien aquí porque es ligero, estable y compatible con otros entornos de desarrollo.\n\nPiensa en una tienda cliente de Envíos Rápidos: su web envía los datos del pedido, el modelo responde \"riesgo de retraso\" y el resultado se guarda en la base de datos o se devuelve a la web.",
+          "check": "pia-ud04-q066"
+        },
+        {
+          "title": "Buenas prácticas: orden y separación",
+          "body": "Los apuntes dan seis consejos para trabajar de forma profesional con modelos de scikit-learn. Los dos primeros:\n\n- **Documenta cada paso**: qué datos usas, cómo los limpias y qué transformaciones aplicas. Los cuadernos **Jupyter** ayudan mucho, porque mezclan código y explicaciones.\n- **Usa `Pipeline`** para mantener juntos todos los pasos, el preprocesado y el modelo. Así los datos nuevos pasan por las mismas transformaciones que los de entrenamiento y se evitan errores.\n\nAbajo, un pipeline completo se guarda y se carga como un solo objeto. Se le pasan datos sin escalar y los trata él. El ejemplo (iris, escalado y regresión logística) es mío, no de los apuntes.",
+          "code": "import joblib\nfrom sklearn.datasets import load_iris\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nX, y = load_iris(return_X_y=True)\nmodelo = Pipeline([(\"escalado\", StandardScaler()), (\"clasificador\", LogisticRegression())])\nmodelo.fit(X, y)\n\njoblib.dump(modelo, \"pipeline_entregas.pkl\")\nproduccion = joblib.load(\"pipeline_entregas.pkl\")\nprint(produccion.predict([[5.1, 3.5, 1.4, 0.2]]))",
+          "output": "[0]",
+          "check": "pia-ud04-q273"
+        },
+        {
+          "title": "Buenas prácticas: validar, versionar, mantener",
+          "body": "Los otros cuatro:\n\n- **Separa el entrenamiento del uso**: entrena offline (fuera del sistema en producción), guarda el modelo y en producción usa solo `.predict()`.\n- **Valida bien antes de desplegar**: usa validación cruzada, compara modelos y evita el sobreajuste.\n- **Versiona el modelo y los datos**: guarda las versiones de los archivos, los nombres de las columnas y los parámetros usados. Explica cómo ha evolucionado el proyecto. Así, si el modelo empieza a fallar, puedes saber con qué datos y parámetros se entrenó y reproducir los resultados.\n\nEl último: piensa en el **mantenimiento**: cómo vas a actualizar el modelo cuando cambien los datos o aparezcan situaciones nuevas. Un modelo no se actualiza solo una vez guardado.",
+          "check": "pia-ud04-q067"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Un modelo entrenado se guarda con `joblib.dump()` y se recupera con `joblib.load()`, sin reentrenar.\n- En producción el modelo recibe datos (base de datos, API o interfaz), predice y almacena o devuelve el resultado.\n- Entrenar es offline; en producción solo se usa `.predict()`.\n- `Pipeline` mantiene juntos el preprocesado y el modelo.\n- Antes de desplegar: validar con validación cruzada y comparar modelos.\n- Versiona modelo y datos para poder reproducir resultados, y piensa cómo lo mantendrás."
         }
       ]
     },
@@ -1845,6 +2231,741 @@
       "explanation": "f_classif calcula el valor F de ANOVA de cada característica respecto a la variable objetivo; cuanto mayor, más útil para separar las clases.",
       "source": "PIA UD4, apartado 3.1.1",
       "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q200",
+      "type": "choice",
+      "prompt": "¿Cuál de los siguientes NO es un tipo principal de aprendizaje automático?",
+      "options": [
+        "Aprendizaje supervisado",
+        "Aprendizaje simbólico",
+        "Aprendizaje no supervisado",
+        "Aprendizaje por refuerzo"
+      ],
+      "answer": 1,
+      "explanation": "Los tres tipos principales son supervisado, no supervisado y por refuerzo. El simbólico es de la IA clásica, basada en reglas y lógica escritas por personas.",
+      "source": "PIA UD4, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q201",
+      "type": "choice",
+      "prompt": "¿Qué representa mejor el concepto de aprendizaje automático?",
+      "options": [
+        "Un robot que obedece órdenes de voz y sigue su programación",
+        "Una aplicación con interfaz intuitiva que registra la actividad del usuario",
+        "Un sistema que aprende de datos sin programarlo para cada tarea",
+        "Un software con reglas fijas escritas por programadores"
+      ],
+      "answer": 2,
+      "explanation": "Es la esencia del aprendizaje automático: el sistema descubre patrones en los datos sin que nadie escriba todas las reglas. Un software de reglas fijas es programación tradicional, y un robot que sigue órdenes prediseñadas no aprende por sí mismo.",
+      "source": "PIA UD4, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q203",
+      "type": "fill",
+      "prompt": "Completa para que el umbral sea el punto medio entre el mayor kilometraje de los pedidos a tiempo y el menor de los tardíos.",
+      "code": "a_tiempo = [5, 8, 12]\ntarde = [40, 55, 70]\numbral = (max(a_tiempo) + ___(tarde)) / 2\nprint(umbral)",
+      "answer": [
+        "min"
+      ],
+      "explanation": "max devuelve el mayor valor de una lista y min el menor. Con 12 y 40, el umbral es (12 + 40) / 2 = 26.0. Es el programa quien lo saca de los ejemplos, no una persona.",
+      "source": "PIA UD4, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q205",
+      "type": "match",
+      "prompt": "Relaciona cada situación con su tipo de aprendizaje.",
+      "pairs": [
+        [
+          "Predecir el precio de una vivienda con casas pasadas de precio conocido",
+          "Supervisado"
+        ],
+        [
+          "Agrupar clientes por hábitos de compra sin etiquetas",
+          "No supervisado"
+        ],
+        [
+          "Un coche que aprende a conducir evitando accidentes",
+          "Por refuerzo"
+        ],
+        [
+          "Un software con reglas fijas escritas a mano",
+          "No es aprendizaje automático"
+        ]
+      ],
+      "explanation": "Si hay respuesta conocida es supervisado; si no la hay y se buscan grupos, no supervisado; si hay recompensas y castigos por decisiones, refuerzo.",
+      "source": "PIA UD4, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q206",
+      "type": "choice",
+      "prompt": "¿Cuál de las siguientes tareas predice un valor numérico continuo?",
+      "options": [
+        "Clasificación",
+        "Agrupamiento",
+        "Refuerzo",
+        "Regresión"
+      ],
+      "answer": 3,
+      "explanation": "La regresión estima valores numéricos continuos, como precios, temperaturas o tiempos. La clasificación devuelve categorías, el agrupamiento forma grupos sin etiquetas y el refuerzo aprende por recompensas.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q207",
+      "type": "choice",
+      "prompt": "Una tienda online quiere clasificar a sus clientes en perfiles según su comportamiento de compra, sin etiquetas previas. ¿Qué técnica aplica?",
+      "options": [
+        "Agrupamiento (clustering)",
+        "Regresión, para predecir lo que gastará cada cliente",
+        "Clasificación, entrenada con perfiles ya asignados",
+        "Refuerzo, con una recompensa por cada compra"
+      ],
+      "answer": 0,
+      "explanation": "Sin etiquetas previas hay que descubrir los grupos, y eso es agrupamiento, una técnica no supervisada. La clasificación necesitaría perfiles ya asignados.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q208",
+      "type": "match",
+      "prompt": "Relaciona cada tarea con lo que devuelve.",
+      "pairs": [
+        [
+          "Clasificación",
+          "Una categoría, como spam o no spam"
+        ],
+        [
+          "Regresión",
+          "Un número continuo, como 23,5"
+        ],
+        [
+          "Agrupamiento",
+          "Grupos de datos parecidos sin etiquetas"
+        ],
+        [
+          "Detección de anomalías",
+          "Valores atípicos que no siguen lo normal"
+        ],
+        [
+          "Reducción de dimensionalidad",
+          "Los mismos datos con menos variables"
+        ]
+      ],
+      "explanation": "Cada tarea se reconoce por su salida: categoría, número, grupos, rarezas o menos columnas.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q209",
+      "type": "truefalse",
+      "prompt": "La regresión asigna a cada muestra una categoría discreta, como sí o no.",
+      "answer": false,
+      "explanation": "Eso es la clasificación. La regresión devuelve un número continuo, como el precio de una vivienda o los minutos de una entrega.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q210",
+      "type": "choice",
+      "prompt": "¿Qué enfoques combinan los sistemas de recomendación como los de Netflix o Spotify?",
+      "options": [
+        "Solo reglas fijas escritas a mano por el equipo de la plataforma",
+        "Únicamente reducción de dimensionalidad aplicada sobre todo el catálogo",
+        "Filtrado colaborativo, modelos basados en contenido y redes neuronales",
+        "Aprendizaje por refuerzo aplicado a cada película"
+      ],
+      "answer": 2,
+      "explanation": "Los sistemas de recomendación mezclan varios enfoques, entre ellos el filtrado colaborativo, los modelos basados en contenido y las redes neuronales.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q211",
+      "type": "match",
+      "prompt": "Relaciona cada sector con un uso típico del aprendizaje automático.",
+      "pairs": [
+        [
+          "Logística",
+          "Predecir tiempos de entrega y optimizar rutas"
+        ],
+        [
+          "Finanzas",
+          "Detectar fraudes y predecir riesgos de crédito"
+        ],
+        [
+          "Industria",
+          "Mantenimiento predictivo y control de calidad"
+        ],
+        [
+          "Salud",
+          "Diagnóstico automático a partir de imágenes"
+        ],
+        [
+          "Retail y e-commerce",
+          "Recomendar productos y analizar clientes"
+        ]
+      ],
+      "explanation": "Cada sector se asocia con sus usos típicos: logística con entregas y rutas, finanzas con fraudes y riesgos, industria con mantenimiento y calidad, salud con diagnóstico y retail con recomendaciones.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q212",
+      "type": "choice",
+      "prompt": "Envíos Rápidos quiere estimar cuántos minutos tardará cada paquete en llegar. ¿Qué tarea es?",
+      "options": [
+        "Clasificación, porque hay que decidir una categoría",
+        "Reducción de dimensionalidad, porque hay que simplificar las variables",
+        "Agrupamiento, porque se juntan paquetes parecidos",
+        "Regresión, porque la salida es un número continuo"
+      ],
+      "answer": 3,
+      "explanation": "Si la salida es un número (minutos), es regresión. Si la pregunta fuera «¿llegará tarde, sí o no?», sería clasificación.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q213",
+      "type": "choice",
+      "prompt": "Un banco quiere que el modelo señale los pagos que se salen de lo normal para sospechar un fraude. ¿Qué tarea es?",
+      "options": [
+        "Regresión del importe del pago",
+        "Detección de anomalías",
+        "Reducción de dimensionalidad de los pagos",
+        "Agrupamiento de los clientes por edad"
+      ],
+      "answer": 1,
+      "explanation": "Identificar valores que no se ajustan al comportamiento normal es detección de anomalías, y puede hacerse de forma supervisada o no supervisada.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q214",
+      "type": "choice",
+      "prompt": "¿Qué incluye la fase de recolección y exploración de datos?",
+      "options": [
+        "Normalizar valores y transformar las variables categóricas en números",
+        "Seleccionar las mejores métricas con las que evaluar después el modelo",
+        "Analizar la calidad: valores perdidos, sesgos y correlaciones",
+        "Guardar el modelo entrenado y mantenerlo funcionando en producción"
+      ],
+      "answer": 2,
+      "explanation": "En la exploración se evalúa la calidad de los datos recopilados. Normalizar y transformar es preparación; elegir métricas, evaluación; guardar el modelo, despliegue.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q215",
+      "type": "choice",
+      "prompt": "¿Qué implica la fase de despliegue del modelo?",
+      "options": [
+        "Eliminar las variables irrelevantes del conjunto de datos",
+        "Aplicar una limpieza profunda de datos antes de usarlo",
+        "Convertir el modelo a HTML para implantarlo en la web",
+        "Integrarlo en el sistema real y definir cómo se usará"
+      ],
+      "answer": 3,
+      "explanation": "El despliegue hace que el modelo funcione en un entorno real. Eliminar variables y limpiar son fases anteriores, y el modelo no se convierte a HTML.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q216",
+      "type": "choice",
+      "prompt": "El histórico de Envíos Rápidos tiene casi solo entregas en ciudad. El modelo falla siempre con los pedidos a pueblos. ¿Qué problema se está dando?",
+      "options": [
+        "Un sesgo: los datos no representan bien la realidad",
+        "Una correlación entre variables redundantes",
+        "Un valor perdido en la columna del destino",
+        "Un fallo del despliegue en el sistema real"
+      ],
+      "answer": 0,
+      "explanation": "Un sesgo es una tendencia sistemática a predecir mal por una representación inadecuada de la realidad. Se busca en la exploración de los datos.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q217",
+      "type": "truefalse",
+      "prompt": "Si dos columnas tienen una correlación muy alta, puede que sean variables redundantes.",
+      "answer": true,
+      "explanation": "La correlación mide el grado de relación entre dos variables. Si una sube cuando sube la otra casi siempre, probablemente cuentan lo mismo.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q218",
+      "type": "choice",
+      "prompt": "En una tabla, los km de cada entrega y los minutos que tardó casi siempre suben a la vez. ¿Qué indica?",
+      "options": [
+        "Que hay un sesgo y hay que descartar el modelo",
+        "Que hay muchos valores perdidos en las dos columnas",
+        "Que las dos variables están correlacionadas",
+        "Que ya se puede pasar al despliegue"
+      ],
+      "answer": 2,
+      "explanation": "Que cuando una variable cambia la otra tiende a cambiar también es justo lo que mide la correlación. Sirve para detectar variables redundantes o relevantes.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q219",
+      "type": "fill",
+      "prompt": "Completa para calcular la correlación entre km y minutos con NumPy.",
+      "code": "import numpy as np\nnp.___(km, minutos)[0, 1]",
+      "answer": [
+        "corrcoef"
+      ],
+      "explanation": "np.corrcoef devuelve una tabla con las correlaciones entre las listas que le pasas. [0, 1] elige el valor que relaciona la primera con la segunda.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q220",
+      "type": "choice",
+      "prompt": "¿Para qué se deja un subconjunto de test sin usar al entrenar?",
+      "options": [
+        "Para comprobar el modelo con datos que nunca ha visto",
+        "Para que el modelo tenga menos datos y entrene más rápido",
+        "Para tener una copia de seguridad de todos los datos",
+        "Para corregir los valores perdidos del entrenamiento"
+      ],
+      "answer": 0,
+      "explanation": "Es como el examen tras estudiar: si se evaluara con los mismos datos del entrenamiento, no sabríamos si el modelo funciona con casos nuevos.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q221",
+      "type": "match",
+      "prompt": "Relaciona cada fase del flujo con su tarea.",
+      "pairs": [
+        [
+          "Definición del problema",
+          "Fijar qué se predice y cómo se mide el éxito"
+        ],
+        [
+          "Recolección y exploración",
+          "Evaluar valores perdidos, sesgos y correlaciones"
+        ],
+        [
+          "Ajuste y optimización",
+          "Cambiar parámetros y elegir mejores características"
+        ],
+        [
+          "Despliegue y uso real",
+          "Integrar el modelo e interpretar sus resultados"
+        ]
+      ],
+      "explanation": "Cada fase tiene su tarea. Confundir exploración con preparación es un error típico.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q222",
+      "type": "truefalse",
+      "prompt": "Elegir las métricas con las que se evalúa el modelo forma parte de la fase de preparación de los datos.",
+      "answer": false,
+      "explanation": "Las métricas se miden en la evaluación, una vez entrenado el modelo. La preparación se ocupa de limpiar, normalizar, transformar y dividir los datos.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q223",
+      "type": "choice",
+      "prompt": "¿Qué NO es una tarea de la fase de despliegue y uso real?",
+      "options": [
+        "Guardar y recuperar el modelo entrenado",
+        "Mantener el modelo ya desplegado",
+        "Interpretar adecuadamente los resultados",
+        "Definir el problema y la medida de éxito"
+      ],
+      "answer": 3,
+      "explanation": "Definir el problema es la primera fase. Guardar, recuperar, mantener, integrar e interpretar son tareas del despliegue.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q224",
+      "type": "choice",
+      "prompt": "La columna clima tiene valores como «soleado» y «lluvioso», y el modelo solo admite números. ¿Qué hay que hacer y en qué fase?",
+      "options": [
+        "Transformarla a números, en la elección del modelo y preparación de los datos",
+        "Normalizarla con la media de la columna, en la fase de despliegue y uso real",
+        "Descartarla del conjunto de test, en la fase de evaluación del modelo",
+        "Calcular su correlación con el resto, en la definición del problema"
+      ],
+      "answer": 0,
+      "explanation": "Transformar variables categóricas en números es parte de la preparación de los datos, junto a limpiar y normalizar.",
+      "source": "PIA UD4, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q225",
+      "type": "truefalse",
+      "prompt": "En el aprendizaje por refuerzo, un agente aprende en un entorno recibiendo recompensas o penalizaciones según sus decisiones.",
+      "answer": true,
+      "explanation": "Es justo la definición: el agente prueba, recibe premio o castigo y va aprendiendo qué decisiones le convienen. No parte de un conjunto de datos fijo.",
+      "source": "PIA UD4, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q230",
+      "type": "choice",
+      "prompt": "¿Qué hace la línea modelo.fit(X_train, y_train)?",
+      "options": [
+        "Calcula la precisión del modelo con los datos de prueba",
+        "Entrena el modelo con las entradas y sus respuestas",
+        "Predice la etiqueta de cada fila de X_train",
+        "Divide los datos en entrenamiento y prueba"
+      ],
+      "answer": 1,
+      "explanation": "fit significa ajustar: el modelo aprende de X_train y de las respuestas correctas y_train. La precisión sale de score, las predicciones de predict y el reparto de train_test_split.",
+      "source": "PIA UD4, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q231",
+      "type": "truefalse",
+      "prompt": "Si ya sabes usar LogisticRegression en Scikit-learn, para usar otro modelo tienes que aprender un esquema de trabajo completamente distinto.",
+      "answer": false,
+      "explanation": "Falso. Todos los modelos siguen el mismo esquema: se importan, se instancian y se usan con fit, predict y score. Solo cambia la clase.",
+      "source": "PIA UD4, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q232",
+      "type": "choice",
+      "prompt": "Un dataset tiene 500 filas. Si usas train_test_split con test_size=0.2, ¿cuántas filas se reservan para probar?",
+      "options": [
+        "400",
+        "50",
+        "20",
+        "100"
+      ],
+      "answer": 3,
+      "explanation": "El 20 % de 500 es 100 filas para probar. Las otras 400 se usan para entrenar.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q233",
+      "type": "truefalse",
+      "prompt": "Con random_state fijo, train_test_split reparte los datos igual cada vez que se ejecuta.",
+      "answer": true,
+      "explanation": "Verdadero. random_state fija la semilla del azar, así que el reparto se puede repetir y tus resultados son reproducibles.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q234",
+      "type": "truefalse",
+      "prompt": "MinMaxScaler deja cada variable con media 0 y desviación estándar 1.",
+      "answer": false,
+      "explanation": "Falso. Eso lo hace StandardScaler. MinMaxScaler reescala a un rango fijo, normalmente de 0 a 1.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q235",
+      "type": "fill",
+      "prompt": "Completa para rellenar los huecos con la mediana de cada columna.",
+      "code": "imputador = SimpleImputer(strategy='___')",
+      "answer": [
+        "median"
+      ],
+      "explanation": "strategy acepta 'mean' (media), 'median' (mediana) y 'most_frequent' (moda).",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q236",
+      "type": "choice",
+      "prompt": "Una columna de entrada tiene tres categorías: soleado, lluvioso y tormenta. ¿Cuántas columnas crea OneHotEncoder?",
+      "options": [
+        "Tres, una por cada categoría",
+        "Una, con los números 0, 1 y 2",
+        "Seis, dos por categoría",
+        "Dos, una menos que las categorías"
+      ],
+      "answer": 0,
+      "explanation": "OneHotEncoder crea una columna por categoría: marca con 1 la que corresponde y con 0 las demás.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q237",
+      "type": "choice",
+      "prompt": "Al ajustar un LabelEncoder con [\"tarde\", \"a tiempo\", \"a tiempo\"], ¿qué número recibe \"a tiempo\"?",
+      "options": [
+        "1, porque es la que más se repite",
+        "0, porque va antes en el alfabeto",
+        "2, porque aparece en segundo lugar",
+        "No recibe ninguno, porque es texto"
+      ],
+      "answer": 1,
+      "explanation": "LabelEncoder numera las categorías por orden alfabético: «a tiempo» es el 0 y «tarde» el 1.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q238",
+      "type": "truefalse",
+      "prompt": "En la práctica, el escalador se ajusta (fit) solo con los datos de entrenamiento, aunque los apuntes digan que se transforma antes de dividir.",
+      "answer": true,
+      "explanation": "Verdadero. Si se ajustara con todos los datos, el modelo recibiría información del test (fuga de datos) y la nota saldría inflada. Pipeline ayuda a hacerlo bien.",
+      "source": "PIA UD4, apartado 3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q239",
+      "type": "choice",
+      "prompt": "En ('numericos', StandardScaler(), ['distancia_km', 'peso_kg']), ¿qué es 'numericos'?",
+      "options": [
+        "El tipo de datos que se va a transformar",
+        "La función que calcula la media de la columna",
+        "Un nombre que pones tú para identificar el paso",
+        "El nombre obligatorio de la clase de sklearn"
+      ],
+      "answer": 2,
+      "explanation": "Cada paso de ColumnTransformer es (nombre, transformador, columnas). El nombre es una etiqueta libre; lo que importa es el transformador y las columnas.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q240",
+      "type": "choice",
+      "prompt": "Tienes un Pipeline con un ColumnTransformer y una LogisticRegression. ¿Qué llamas para entrenarlo con la tabla sin procesar?",
+      "options": [
+        "Solo fit, una vez, sobre el Pipeline",
+        "fit_transform y después fit del modelo por separado",
+        "predict sobre los datos de entrenamiento",
+        "score antes de fit para ajustar los pasos"
+      ],
+      "answer": 0,
+      "explanation": "El Pipeline se comporta como un único modelo: un solo fit ajusta primero el preprocesado y luego entrena el clasificador con la salida.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q241",
+      "type": "truefalse",
+      "prompt": "SelectKBest elimina filas del dataset para quedarse con las k más importantes.",
+      "answer": false,
+      "explanation": "Falso. SelectKBest trabaja con columnas (variables): se queda con las k mejores variables y no toca las filas.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q242",
+      "type": "choice",
+      "prompt": "X tiene 150 filas y 4 columnas. ¿Qué forma tiene la salida de SelectKBest(score_func=f_classif, k=3).fit_transform(X, y)?",
+      "options": [
+        "(3, 4)",
+        "(150, 4)",
+        "(150, 3)",
+        "(3, 150)"
+      ],
+      "answer": 2,
+      "explanation": "Se mantienen todas las filas y solo se conservan las 3 mejores columnas: (150, 3).",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q243",
+      "type": "choice",
+      "prompt": "¿Qué necesita fit_transform en SelectKBest, a diferencia de StandardScaler?",
+      "options": [
+        "Las columnas y el número de filas",
+        "La variable objetivo y la función de puntuación",
+        "Los datos de entrenamiento y los de prueba",
+        "Los datos de entrada X y la variable objetivo y"
+      ],
+      "answer": 3,
+      "explanation": "SelectKBest puntúa cada columna según lo bien que separa las respuestas, así que necesita X e y. StandardScaler solo necesita X.",
+      "source": "PIA UD4, apartado 3.1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q260",
+      "type": "choice",
+      "prompt": "¿Qué tienen en común todos los modelos de scikit-learn?",
+      "options": [
+        "Todos sirven a la vez para clasificar, para agrupar y para regresión",
+        "Todos necesitan que los datos estén escalados antes de entrenar",
+        "Se usan igual: fit() para entrenar y predict() para predecir",
+        "Todos devuelven siempre una probabilidad en lugar de una clase"
+      ],
+      "answer": 2,
+      "explanation": "Todos se crean, se entrenan con fit(), predicen con predict() y se evalúan con score(). Esa estructura común es una virtud de la librería: aprender un modelo te prepara para usar los demás.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q261",
+      "type": "truefalse",
+      "prompt": "LogisticRegression es un modelo de regresión porque predice valores numéricos continuos.",
+      "answer": false,
+      "explanation": "A pesar del nombre, LogisticRegression clasifica: calcula la probabilidad de pertenecer a una clase. Para predecir números se usan modelos como LinearRegression.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q262",
+      "type": "fill",
+      "prompt": "Completa para obtener las predicciones sobre los datos de test.",
+      "code": "y_predicho = modelo.___(X_test)",
+      "answer": [
+        "predict"
+      ],
+      "explanation": "predict() devuelve la clase que el modelo asigna a cada muestra. fit() sirve para entrenar y score() para evaluar.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q263",
+      "type": "choice",
+      "prompt": "Quieres saber si el modelo generaliza bien. ¿Con qué datos debes evaluarlo?",
+      "options": [
+        "Con los mismos datos con los que se entrenó",
+        "Con cualquier dato, aunque el modelo ya lo haya visto",
+        "Solo con las etiquetas, sin las variables de entrada",
+        "Con el conjunto de test, que no ha visto al entrenar"
+      ],
+      "answer": 3,
+      "explanation": "Evaluar es comprobar cómo se porta con datos nuevos. Con los de entrenamiento el resultado sería demasiado optimista.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q264",
+      "type": "choice",
+      "prompt": "El modelo avisa de que un pedido llegará tarde, pero llega a tiempo. ¿Qué tipo de resultado es?",
+      "options": [
+        "Verdadero positivo (acierta y hay retraso)",
+        "Falso positivo (falsa alarma)",
+        "Falso negativo (se le escapa un retraso)",
+        "Verdadero negativo (acierta y no hay retraso)"
+      ],
+      "answer": 1,
+      "explanation": "Dijo \"retraso\" (positivo) y no lo era (falso). Si dice \"a tiempo\" y hay retraso, sería un falso negativo.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q265",
+      "type": "choice",
+      "prompt": "Un modelo detecta 8 retrasos reales, da 2 falsas alarmas y se le escapan 4 retrasos. ¿Cuánto valen precision y recall?",
+      "options": [
+        "Precision 0.67 y recall 0.8",
+        "Precision 0.8 y recall 0.8",
+        "Precision 0.8 y recall 0.67",
+        "Precision 0.67 y recall 0.67"
+      ],
+      "answer": 2,
+      "explanation": "Precision = 8 / (8 + 2) = 0.8. Recall = 8 / (8 + 4) = 0.67. Precision mira lo que dijo el modelo; recall, lo que había.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q266",
+      "type": "match",
+      "prompt": "Relaciona cada métrica con lo que mide.",
+      "pairs": [
+        [
+          "Accuracy",
+          "Porcentaje de predicciones correctas sobre el total"
+        ],
+        [
+          "Precision",
+          "De lo que el modelo dijo que era de una clase, cuánto lo era"
+        ],
+        [
+          "Recall",
+          "De lo que había de una clase, cuánto detectó"
+        ],
+        [
+          "F1-score",
+          "Equilibrio entre precision y recall"
+        ]
+      ],
+      "explanation": "Support no está aquí a propósito: es el número real de muestras de cada clase y no mide el rendimiento.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q267",
+      "type": "choice",
+      "prompt": "En una matriz de confusión, ¿dónde están los aciertos del modelo?",
+      "options": [
+        "En la diagonal principal, donde coinciden real y predicha",
+        "En la última columna, la que recoge la clase predicha",
+        "En la primera fila, donde están las muestras de la clase 0",
+        "En la suma de todas las casillas, que da el número de muestras"
+      ],
+      "answer": 0,
+      "explanation": "Las filas son la clase real y las columnas la predicha, así que la diagonal recoge los casos en que coinciden. El resto son errores.",
+      "source": "PIA UD4, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q270",
+      "type": "choice",
+      "prompt": "Con validación cruzada de 5 bloques, ¿cuántas veces se usa cada dato para probar y cuántas para entrenar?",
+      "options": [
+        "5 veces para probar y ninguna para entrenar",
+        "Cuatro veces para probar y una para entrenar",
+        "Solo se usa para entrenar, nunca para probar",
+        "Una vez para probar y cuatro para entrenar"
+      ],
+      "answer": 3,
+      "explanation": "En cada ronda un bloque hace de test y los otros cuatro de entrenamiento. Cada dato es test una vez y entrenamiento las otras cuatro.",
+      "source": "PIA UD4, apartado 3.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud04-q271",
+      "type": "truefalse",
+      "prompt": "Los hiperparámetros los fija el programador antes de entrenar; los parámetros los aprende el modelo durante fit().",
+      "answer": true,
+      "explanation": "Es verdad: los parámetros los aprende el modelo con fit() y los hiperparámetros (max_depth, n_neighbors...) los eliges tú antes de entrenar.",
+      "source": "PIA UD4, apartado 3.2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud04-q272",
+      "type": "choice",
+      "prompt": "En el ejemplo completo, ¿qué hace busqueda.score(X_test, y_test)?",
+      "options": [
+        "Vuelve a buscar hiperparámetros usando los datos de test",
+        "Mide la accuracy del mejor modelo con el conjunto de test",
+        "Devuelve el número de combinaciones que se han probado",
+        "Entrena de nuevo el modelo usando los datos de test"
+      ],
+      "answer": 1,
+      "explanation": "Tras la búsqueda, score() evalúa con los datos de test, que el modelo no ha visto, el mejor modelo encontrado. Por eso es una nota honesta.",
+      "source": "PIA UD4, apartado 3.2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud04-q273",
+      "type": "choice",
+      "prompt": "Un Pipeline que incluye el escalado se guarda con joblib.dump(). ¿Qué ventaja tiene usarlo en producción?",
+      "options": [
+        "Los datos nuevos pasan por el mismo escalado que al entrenar",
+        "Ya no hace falta validar el modelo antes de desplegarlo",
+        "Se reentrena él solo cada vez que cambian los datos de entrada",
+        "Evita tener que llamar a predict() para obtener resultados"
+      ],
+      "answer": 0,
+      "explanation": "El Pipeline mantiene juntos preprocesado y modelo, así el escalado de los datos nuevos es el mismo que al entrenar y se evitan errores.",
+      "source": "PIA UD4, apartado 3.3",
+      "difficulty": 2
     }
   ],
   "explain": [
@@ -2449,6 +3570,525 @@
         },
         {
           "say": "`fit_predict` da un grupo por punto: `[0 0 1 1]` o `[1 1 0 0]`. Qué número recibe cada grupo es arbitrario."
+        }
+      ]
+    },
+    {
+      "term": "etiqueta",
+      "what": "La **etiqueta** es la respuesta correcta que ya conocemos de cada ejemplo y que queremos que el modelo aprenda a predecir. Los datos con etiqueta son los del aprendizaje supervisado.",
+      "example": "pedidos = [\n    {\"km\": 5, \"llego_tarde\": False},\n    {\"km\": 70, \"llego_tarde\": True},\n]\nprint(pedidos[1][\"llego_tarde\"])",
+      "steps": [
+        {
+          "say": "Cada pedido tiene datos de entrada: aquí, los km."
+        },
+        {
+          "say": "Además, `llego_tarde` es la **etiqueta**: la respuesta ya conocida de ese pedido."
+        },
+        {
+          "say": "El modelo mira muchos pedidos con su etiqueta y aprende qué datos suelen ir con cada respuesta. En un pedido nuevo no tendrá etiqueta y la predecirá."
+        }
+      ]
+    },
+    {
+      "term": "agrupamiento (clustering)",
+      "what": "Juntar datos que se parecen en grupos, sin que nadie haya dicho antes qué grupos hay. Aquí lo hacemos a mano con seis clientes; el modelo lo haría solo.",
+      "example": "gastos = [90, 10, 85, 12, 80, 15]\ngastos.sort()\nprint(gastos[:3])\nprint(gastos[3:])",
+      "steps": [
+        {
+          "say": "Seis clientes con su gasto mensual en euros, sin etiquetas.",
+          "boxes": [
+            "90",
+            "10",
+            "85",
+            "12",
+            "80",
+            "15"
+          ]
+        },
+        {
+          "say": "Al ordenarlos, los parecidos quedan juntos.",
+          "boxes": [
+            "10",
+            "12",
+            "15",
+            "80",
+            "85",
+            "90"
+          ]
+        },
+        {
+          "say": "Se ve un grupo de gasto bajo (10-15 €).",
+          "boxes": [
+            "10",
+            "12",
+            "15",
+            "80",
+            "85",
+            "90"
+          ],
+          "mark": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Y otro de gasto alto (80-90 €).",
+          "boxes": [
+            "10",
+            "12",
+            "15",
+            "80",
+            "85",
+            "90"
+          ],
+          "mark": [
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "term": "reducción de dimensionalidad",
+      "what": "Quedarse con menos columnas (variables) sin perder lo importante. Sirve, por ejemplo, para poder dibujar los datos en 2 dimensiones.",
+      "example": "pedido = {\"km\": 40, \"minutos\": 60, \"peso\": 3}\nprint(len(pedido))",
+      "steps": [
+        {
+          "say": "Un pedido tiene tres variables: km, minutos y peso. Son tres dimensiones.",
+          "boxes": [
+            "km",
+            "minutos",
+            "peso"
+          ]
+        },
+        {
+          "say": "Si km y minutos casi cuentan lo mismo, se pueden resumir en una sola variable.",
+          "boxes": [
+            "km",
+            "minutos",
+            "peso"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Quedan dos dimensiones, que ya se pueden dibujar en un papel, con casi la misma información.",
+          "boxes": [
+            "distancia (km + minutos)",
+            "peso"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "sesgo",
+      "what": "Que el modelo falle de forma sistemática porque los datos no reflejan bien la realidad. No es un fallo al azar: se repite siempre en el mismo tipo de caso.",
+      "steps": [
+        {
+          "say": "Histórico: 95 pedidos de ciudad y solo 5 de pueblos."
+        },
+        {
+          "say": "El modelo apenas ha visto pueblos y aprende sobre todo cómo es la ciudad."
+        },
+        {
+          "say": "Con un pedido a un pueblo, falla casi siempre. Eso es el sesgo."
+        },
+        {
+          "say": "Se detecta en la exploración, mirando cómo se reparten los datos antes de entrenar."
+        }
+      ]
+    },
+    {
+      "term": "correlación",
+      "what": "Número entre -1 y 1 que dice si dos variables cambian juntas: cerca de 1, suben a la vez; cerca de -1, una sube y la otra baja; cerca de 0, no hay relación.",
+      "example": "import numpy as np\nx = [1, 2, 3, 4]\nprint(round(np.corrcoef(x, [2, 4, 6, 8])[0, 1], 2))\nprint(round(np.corrcoef(x, [8, 6, 4, 2])[0, 1], 2))",
+      "steps": [
+        {
+          "say": "Primera pareja: cuando x sube, la otra sube (2, 4, 6, 8). Correlación 1.0."
+        },
+        {
+          "say": "Segunda pareja: cuando x sube, la otra baja (8, 6, 4, 2). Correlación -1.0."
+        },
+        {
+          "say": "Si una columna tiene correlación cercana a 1 con otra, probablemente sobra una de las dos: son variables redundantes."
+        }
+      ]
+    },
+    {
+      "term": "entrenamiento y test",
+      "what": "Los datos se separan en dos partes: una para que el modelo aprenda (entrenamiento) y otra, que no ha visto, para examinarlo (test).",
+      "steps": [
+        {
+          "say": "10 pedidos con su resultado conocido.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "say": "Se reservan 8 para entrenar (80 %).",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "say": "Los otros 2 son el test (20 %): el modelo no los ve mientras aprende.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            8,
+            9
+          ]
+        },
+        {
+          "say": "Después, con esos 2 se comprueba si acierta. Es como un examen con preguntas nuevas."
+        }
+      ]
+    },
+    {
+      "term": "ColumnTransformer",
+      "what": "Reparte las columnas de la tabla entre varios transformadores, cada uno con las suyas: por ejemplo escala las numéricas y codifica las categóricas. Luego junta los resultados en una sola tabla.",
+      "example": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import StandardScaler, OneHotEncoder\n\nX = pd.DataFrame({\"distancia_km\": [10, 30], \"peso_kg\": [1.0, 3.0], \"tipo_paquete\": [\"sobre\", \"caja\"]})\nct = ColumnTransformer([\n    ('numericos', StandardScaler(), ['distancia_km', 'peso_kg']),\n    ('categoricos', OneHotEncoder(), ['tipo_paquete'])\n])\nprint(ct.fit_transform(X))",
+      "steps": [
+        {
+          "say": "Una tabla con tres columnas: dos numéricas y una de texto.",
+          "boxes": [
+            "distancia_km",
+            "peso_kg",
+            "tipo_paquete"
+          ]
+        },
+        {
+          "say": "El paso `numericos` coge `distancia_km` y `peso_kg` y las pasa por `StandardScaler`.",
+          "boxes": [
+            "distancia_km",
+            "peso_kg",
+            "tipo_paquete"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "El paso `categoricos` coge `tipo_paquete` y la pasa por `OneHotEncoder`.",
+          "boxes": [
+            "distancia_km",
+            "peso_kg",
+            "tipo_paquete"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "El resultado junta todo en una sola tabla: 2 columnas numéricas escaladas y una columna por cada tipo de paquete.",
+          "boxes": [
+            "distancia",
+            "peso",
+            "caja",
+            "sobre"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "OneHotEncoder",
+      "what": "Convierte una columna de categorías en varias columnas de 0 y 1, una por categoría. Cada fila tiene un solo 1: el de su categoría.",
+      "example": "from sklearn.preprocessing import OneHotEncoder\n\nX = [[\"soleado\"], [\"lluvioso\"], [\"tormenta\"]]\nprint(OneHotEncoder().fit_transform(X).toarray())",
+      "steps": [
+        {
+          "say": "Una columna con tres categorías posibles, en orden alfabético: lluvioso, soleado, tormenta.",
+          "boxes": [
+            "lluvioso",
+            "soleado",
+            "tormenta"
+          ]
+        },
+        {
+          "say": "La fila «soleado» pone un 1 en la columna soleado y 0 en las otras: `[0, 1, 0]`.",
+          "boxes": [
+            "0",
+            "1",
+            "0"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "La fila «lluvioso» queda `[1, 0, 0]` y la fila «tormenta», `[0, 0, 1]`.",
+          "boxes": [
+            "1",
+            "0",
+            "0"
+          ],
+          "mark": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "term": "Pipeline",
+      "what": "Una cadena de pasos: lo que sale de uno entra en el siguiente. Al final de la cadena va el modelo. Todo el conjunto se entrena y se usa con un solo `fit` y un solo `predict`.",
+      "example": "from sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nX = [[1], [2], [8], [9]]\ny = [0, 0, 1, 1]\ncadena = Pipeline([('escalar', StandardScaler()), ('modelo', LogisticRegression())])\ncadena.fit(X, y)\nprint(cadena.predict([[7]]))",
+      "steps": [
+        {
+          "say": "Dos pasos encadenados: primero escalar, luego el modelo.",
+          "boxes": [
+            "escalar",
+            "modelo"
+          ]
+        },
+        {
+          "say": "`fit(X, y)`: los datos pasan por el primer paso, que los escala.",
+          "boxes": [
+            "escalar",
+            "modelo"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Lo que sale ya escalado entra en el modelo, que se entrena con eso.",
+          "boxes": [
+            "escalar",
+            "modelo"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "`predict([[7]])`: el dato nuevo se escala con lo aprendido en `fit` y el modelo responde. Sale `[1]`."
+        }
+      ]
+    },
+    {
+      "term": "SelectKBest",
+      "what": "Puntúa cada columna según lo bien que separa las respuestas y se queda con las k de mayor puntuación. Las demás se descartan.",
+      "example": "from sklearn.datasets import load_iris\nfrom sklearn.feature_selection import SelectKBest, f_classif\n\nX, y = load_iris(return_X_y=True)\nselector = SelectKBest(score_func=f_classif, k=3).fit(X, y)\nprint(selector.scores_.round(1))\nprint(selector.get_support())",
+      "steps": [
+        {
+          "say": "Iris tiene 4 columnas. `f_classif` les da una puntuación: 119.3, 49.2, 1180.2 y 960.0.",
+          "boxes": [
+            "119.3",
+            "49.2",
+            "1180.2",
+            "960.0"
+          ]
+        },
+        {
+          "say": "Con `k=3` se eligen las tres mayores: 1180.2, 960.0 y 119.3.",
+          "boxes": [
+            "119.3",
+            "49.2",
+            "1180.2",
+            "960.0"
+          ],
+          "mark": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "La de 49.2 es la que menos ayuda y se descarta. `get_support()` lo dice con `True` y `False`."
+        }
+      ]
+    },
+    {
+      "term": "F1-score",
+      "what": "Una sola nota que junta precision y recall. Si una de las dos es mala, arrastra el F1 hacia abajo aunque la otra sea muy buena.",
+      "example": "precision = 0.9\nrecall = 0.1\nprint(\"media simple:\", (precision + recall) / 2)\nprint(\"F1:\", round(2 * precision * recall / (precision + recall), 2))",
+      "steps": [
+        {
+          "say": "Un modelo muy prudente: cuando avisa, casi siempre acierta (precision 0.9), pero se le escapan casi todos los casos (recall 0.1)."
+        },
+        {
+          "say": "La media simple daría 0.5, que parece aceptable."
+        },
+        {
+          "say": "El F1 sale 0.18: castiga que una de las dos sea muy baja. Para que el F1 sea alto, hacen falta las dos altas."
+        }
+      ]
+    },
+    {
+      "term": "weighted avg",
+      "what": "Promedio de las clases pero contando más a las que tienen más muestras (más support). El macro avg las cuenta a todas igual.",
+      "example": "precisiones = [0.9, 0.5]\nsupport = [90, 10]\nprint(\"macro:\", sum(precisiones) / 2)\nprint(\"weighted:\", sum(p * s for p, s in zip(precisiones, support)) / sum(support))",
+      "steps": [
+        {
+          "say": "Dos clases: la grande (90 muestras) con precision 0.9 y la pequeña (10 muestras) con precision 0.5.",
+          "boxes": [
+            "0.9 (90)",
+            "0.5 (10)"
+          ]
+        },
+        {
+          "say": "Macro avg: media simple, (0.9 + 0.5) / 2 = 0.7. La clase pequeña pesa igual que la grande.",
+          "boxes": [
+            "0.9 (90)",
+            "0.5 (10)"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Weighted avg: (0.9 x 90 + 0.5 x 10) / 100 = 0.86. Se acerca más a la clase grande, que es la mayoría de los casos.",
+          "boxes": [
+            "0.9 (90)",
+            "0.5 (10)"
+          ],
+          "mark": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "term": "estratificada",
+      "what": "Una división de los datos en bloques donde cada bloque conserva la proporción de clases del conjunto completo.",
+      "example": "a = [\"a\"] * 8\nb = [\"b\"] * 2\nfor bloque in range(2):\n    print(a[bloque::2] + b[bloque::2])",
+      "steps": [
+        {
+          "say": "10 datos: 8 de la clase a y 2 de la clase b (un 20 % de b).",
+          "boxes": [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "b",
+            "b"
+          ],
+          "mark": [
+            8,
+            9
+          ]
+        },
+        {
+          "say": "Se reparten en 2 bloques repartiendo cada clase por separado: cada bloque recibe la mitad de las a y la mitad de las b."
+        },
+        {
+          "say": "Cada bloque queda con 4 a y 1 b, igual que el conjunto entero: un 20 % de b. Sin estratificar podría salir un bloque sin ninguna b.",
+          "boxes": [
+            "a",
+            "a",
+            "a",
+            "a",
+            "b"
+          ],
+          "mark": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "term": "RandomizedSearchCV",
+      "what": "Como GridSearchCV pero sin probarlo todo: elige al azar unas cuantas combinaciones de la cuadrícula (tantas como indique n_iter) y evalúa solo esas.",
+      "example": "import random\ncombinaciones = [(a, p) for a in [50, 100, 200] for p in [None, 5, 10]]\nrandom.seed(0)\nprint(random.sample(combinaciones, 3))",
+      "steps": [
+        {
+          "say": "Hay 3 valores de n_estimators y 3 de max_depth: 9 combinaciones posibles.",
+          "boxes": [
+            "50/None",
+            "50/5",
+            "50/10",
+            "100/None",
+            "100/5",
+            "100/10",
+            "200/None",
+            "200/5",
+            "200/10"
+          ]
+        },
+        {
+          "say": "Con n_iter=3 se sortean solo 3 de las 9 (aquí, por ejemplo, las marcadas) y las demás ni se miran.",
+          "boxes": [
+            "50/None",
+            "50/5",
+            "50/10",
+            "100/None",
+            "100/5",
+            "100/10",
+            "200/None",
+            "200/5",
+            "200/10"
+          ],
+          "mark": [
+            0,
+            6,
+            8
+          ]
+        },
+        {
+          "say": "Cada elegida se evalúa con validación cruzada y gana la mejor de esas. Se ahorra tiempo, pero la mejor de todas podría haberse quedado fuera."
+        }
+      ]
+    },
+    {
+      "term": "hiperparámetros",
+      "what": "Los ajustes del modelo que eliges tú antes de entrenar. No se aprenden con fit(): se fijan al crear el modelo.",
+      "example": "from sklearn.neighbors import KNeighborsClassifier\nmodelo = KNeighborsClassifier(n_neighbors=3)\nprint(modelo.n_neighbors)",
+      "steps": [
+        {
+          "say": "Al crear el modelo decides n_neighbors=3: que mire a 3 vecinos. Eso es un hiperparámetro."
+        },
+        {
+          "say": "fit() no lo cambia; lo que aprende con fit() son otros datos internos, los parámetros."
+        },
+        {
+          "say": "Para saber si 3 es buen valor se prueban varios (1, 3, 5, 7...) con validación cruzada. De eso se encargan GridSearchCV y RandomizedSearchCV."
         }
       ]
     }
