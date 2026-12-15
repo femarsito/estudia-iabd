@@ -11,24 +11,65 @@
       "section": "1 y 1.1. HDFS: introducción",
       "cards": [
         {
-          "title": "El core de Hadoop",
-          "body": "Es la base sobre la que se construyen todas las herramientas:\n- **HDFS**, la capa de **almacenamiento**.\n- **YARN**, el **gestor de los procesos** que se ejecutan en el clúster.\n- **MapReduce**, un **modelo de programación** para tareas de procesamiento de datos."
+          "title": "El caso de Roberto",
+          "body": "Roberto es el Responsable de Tecnología de una empresa de transportes grande. Va a montar una plataforma Big Data con Hadoop y lo primero que necesita saber es **dónde se van a guardar los datos**. Eso es **HDFS**, el sistema de almacenamiento de Hadoop.\n\nAntes de estudiarlo, Roberto ha hecho una cuenta: cuántos datos tiene ya y cuántos va a generar. Con ese número podrá decidir cuántos servidores y discos comprar. Tú vas a repetir su cuenta, y luego verás qué es HDFS y por qué encaja con este problema. Los datos de partida son inventados por la empresa del ejemplo, pero las operaciones son reales."
         },
         {
-          "title": "Sistema de ficheros distribuido",
-          "body": "**HDFS** (Hadoop Distributed File System) se ejecuta sobre **varios nodos** que trabajan juntos, pero ofrece una interfaz como si hubiera **un único servidor**. Para el usuario, el modelo distribuido es **transparente**. Se inspiró en el paper de Google **Google File System**."
+          "title": "Lo que ya tiene en casa",
+          "body": "Dos sistemas de la empresa ya guardan datos:\n- El **ERP** (el programa de gestión: facturas, albaranes, pedidos) tiene **5 TB** acumulados en 10 años. Como la empresa ha ido creciendo, Roberto estima que ahora genera **700 GB al año**.\n- El **sistema de planificación de rutas** tiene **3 TB** entre rutas e histórico y genera **50 GB al año**.\n\nUn terabyte (TB) son mil gigabytes (GB). De partida hay 5 + 3 = **8 TB**. El mayor volumen, sin embargo, está por llegar: los vehículos."
+        },
+        {
+          "title": "Los vehículos: el GPS",
+          "body": "La empresa tiene **400 vehículos** y todos llevan dos sistemas. El primero es un **GPS** que toma una medida (posición, velocidad y dirección) **cada segundo**. Cada medida pesa unos **128 bytes**. Se usa unas **10 horas al día**, **250 días** productivos al año.\n\nLa cuenta, línea a línea:\n- Una hora tiene 3.600 segundos, así que en 10 horas hay 3.600 x 10 medidas por vehículo y día.\n- Cada medida son 128 bytes.\n- Se multiplica por 250 días y por 400 vehículos.\n\nCambia el 400 por 800 y ejecútalo: si duplicas los vehículos, se duplica el volumen. El resultado exacto es 460,8 GB; los apuntes lo redondean a unos **450 GB** al año.",
+          "code": "medidas_por_dia = 1 * 3600 * 10   # una medida por segundo, 10 horas\nbytes_vehiculo_dia = medidas_por_dia * 128\nbytes_anio = bytes_vehiculo_dia * 250 * 400\nprint(medidas_por_dia)\nprint(bytes_vehiculo_dia)\nprint(bytes_anio / 1e9, \"GB al año\")",
+          "run": true,
+          "check": "bda-ud02-q209",
+          "output": "36000\n4608000\n460.8 GB al año"
+        },
+        {
+          "title": "Los vehículos: los sensores",
+          "body": "El segundo sistema es el propio del coche y recoge datos de sensores (acelerador, freno, inyección, presión de los neumáticos...) **cada 200 milisegundos**. Como un segundo tiene mil milisegundos, son **5 medidas por segundo**. Cada medida pesa **512 bytes**.\n\nEs la misma cuenta que antes con otros números. Con el mismo número de vehículos y el mismo uso, sale una cifra enorme: los apuntes dicen **casi 9 TB al año** (la cuenta exacta da 9,2 TB; en el examen vale la cifra de los apuntes). Fíjate en que el sensor de cada coche genera unas 20 veces más datos que su GPS.\n\nPrueba a cambiar el 5 por un 1 y verás cuánto bajaría si midieran una vez por segundo.",
+          "code": "medidas_por_dia = 5 * 3600 * 10   # cada 200 ms son 5 medidas por segundo\nbytes_anio = medidas_por_dia * 512 * 250 * 400\nprint(bytes_anio / 1e12, \"TB al año\")",
+          "run": true,
+          "output": "9.216 TB al año"
+        },
+        {
+          "title": "Cuántos TB hay que guardar",
+          "body": "Sumando todo: **8 TB de partida** (5 del ERP y 3 de rutas) y unos **10 TB nuevos cada año**, que salen de sumar 0,7 (ERP) + 0,05 (rutas) + 0,45 (GPS) + 9 (sensores). Sin contar otras fuentes posibles, como datos externos de meteorología, tráfico o logs de los servidores.\n\nRoberto quiere cubrir **al menos 3 años**, y de ahí sale que necesita **40 TB netos**. Netos quiere decir datos útiles, sin contar las copias que HDFS hará por seguridad (eso lo verás en la lección de replicación). Cambia el 3 por un 5 y ejecútalo para ver cuántos TB harían falta a cinco años.\n\nPara saber cuántos discos comprar, primero hay que entender cómo funciona HDFS.",
+          "code": "hoy = 5 + 3                      # TB: ERP + rutas\nal_anio = 0.7 + 0.05 + 0.45 + 9  # TB: ERP, rutas, GPS y sensores\nprint(hoy, \"TB hoy\")\nprint(round(al_anio, 2), \"TB al año\")\nprint(round(hoy + 3 * al_anio, 1), \"TB dentro de 3 años\")",
+          "run": true,
+          "check": "bda-ud02-q208",
+          "output": "8 TB hoy\n10.2 TB al año\n38.6 TB dentro de 3 años"
+        },
+        {
+          "title": "Qué es HDFS",
+          "body": "**HDFS** (Hadoop Distributed File System) es el sistema de almacenamiento de Hadoop. Es un **sistema de ficheros distribuido**: se ejecuta sobre **varios nodos** (servidores) que trabajan coordinados, pero a quien lo usa le ofrece una interfaz como si hubiera **un único servidor**. Por eso se dice que el modelo distribuido es **transparente**: no tienes que saber cómo funciona por dentro.\n\nImagina una biblioteca con muchas salas. Tú pides un libro en un único mostrador y no te importa en qué sala está. HDFS se inspiró en el paper de Google llamado **Google File System**, donde Google explicaba cómo resolvió el problema de guardar «todo internet».",
+          "check": "bda-ud02-q002"
         },
         {
           "title": "Hardware commodity y ficheros grandes",
-          "body": "No necesita servidores específicos ni caros (**hardware commodity**), así que tiene que sobreponerse a los fallos. Está optimizado para **ficheros de gran tamaño** y lecturas o escrituras **masivas**: cubre la **analítica masiva**, no las operaciones del día a día de la empresa."
+          "body": "HDFS está diseñado para **hardware commodity**: servidores normales, sin nada específico ni caro. La consecuencia es que los fallos van a ocurrir, así que HDFS tiene que **sobreponerse** a los fallos de los servidores o de partes de ellos.\n\nTambién está **optimizado para ficheros de gran tamaño** y para operaciones de lectura o escritura **masivas**. Su objetivo es la **analítica masiva**, no los casos de uso que dan soporte a las operaciones del día a día de la empresa. Es como un almacén para mover palés enteros: muy bien para mudanzas, muy mal para entregar un bolígrafo suelto.",
+          "check": "bda-ud02-q003"
         },
         {
-          "title": "Escala y varios clientes",
-          "body": "**Escala horizontalmente** hasta petabytes y miles de nodos: basta con **añadir servidores**. Admite **múltiples clientes** con acceso concurrente, algo que otros sistemas masivos, como los de **cinta**, no permiten o hacen con mucho peor rendimiento."
+          "title": "Escala y varios clientes a la vez",
+          "body": "HDFS **escala horizontalmente**: para crecer se **añaden más servidores**, una operación relativamente sencilla. Puede llegar a **petabytes** (mil terabytes) y **miles de nodos**.\n\nAdemás da soporte a **múltiples clientes con acceso concurrente**, es decir, muchos usuarios o programas trabajando a la vez. Parece obvio, pero no todos los sistemas de almacenamiento masivo lo permiten: algunos no admiten más de un cliente a la vez, o su rendimiento cae mucho. El ejemplo que ponen los apuntes son los sistemas basados en **cinta**, donde hay que ir dando vueltas a la cinta para encontrar lo que se busca.",
+          "check": "bda-ud02-q007"
         },
         {
-          "title": "Tipos de datos y write-once",
-          "body": "No pone **ninguna restricción** al tipo de datos: estructurados, semiestructurados o sin estructura, como imágenes o vídeos. Sigue la orientación **write-once, read many**: un fichero escrito **no se modifica**, pero se puede leer muchas veces."
+          "title": "Cualquier tipo de dato y write-once",
+          "body": "HDFS **no impone restricciones** sobre el tipo de datos: pueden ser **estructurados** (tablas), **semiestructurados** o sin estructura, como imágenes o vídeos.\n\nSu orientación es **write-once, read many**, que significa «se escribe una vez, se lee muchas veces». HDFS asume que, cuando un fichero ya está escrito, **no se va a modificar**, aunque se pueda leer tantas veces como se quiera. Es como un libro impreso: se imprime una vez y lo leen miles de personas. Para corregirlo, no se tacha una frase, se imprime una edición nueva.",
+          "check": "bda-ud02-q005"
+        },
+        {
+          "title": "Dónde encaja HDFS en Hadoop",
+          "body": "En la introducción de la unidad se presenta el **core de Hadoop**, la base sobre la que se construyen el resto de herramientas. Tiene tres piezas:\n- **HDFS**: la capa de **almacenamiento**, donde viven los datos.\n- **YARN**: el **gestor de los procesos** que se ejecutan en el clúster.\n- **MapReduce**: un **modelo de programación** para tareas de procesamiento de datos.\n\nSe dibuja en capas: abajo HDFS; encima YARN, la capa de procesamiento; y encima las aplicaciones, escritas con MapReduce o con otro modelo. En esta lección y las siguientes solo hablamos de la capa de abajo, HDFS. YARN y MapReduce vienen después.",
+          "check": "bda-ud02-q001"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- HDFS es el sistema de almacenamiento de Hadoop: ficheros **distribuidos** en varios nodos que parecen un único servidor.\n- Funciona con **hardware commodity** y está pensado para **ficheros grandes** y analítica masiva, no para operaciones pequeñas del día a día.\n- **Escala horizontalmente** (añadiendo servidores) hasta petabytes y admite muchos clientes a la vez.\n- Guarda cualquier tipo de dato y sigue el modelo **write-once, read many**.\n- El caso de Roberto: 8 TB de partida, unos 10 TB nuevos al año y, para 3 años, **40 TB netos**.",
+          "check": "bda-ud02-q008"
         }
       ]
     },
@@ -55,28 +96,73 @@
       "section": "1.1. Introducción",
       "cards": [
         {
-          "title": "Directorios y nombres",
-          "body": "Como en un PC, los ficheros se guardan en **directorios** que se pueden anidar. Los nombres **distinguen mayúsculas y minúsculas**, como en Unix y Linux y a diferencia de Windows: `video.mov` y `viDEO.mov` son ficheros distintos."
+          "title": "Qué guarda HDFS: ficheros en carpetas",
+          "body": "HDFS es un **sistema de ficheros**: permite guardar y recuperar ficheros, exactamente igual que el disco de tu ordenador con Windows, Linux o macOS. Los ficheros se guardan en **carpetas o directorios**, y puedes meter carpetas dentro de otras carpetas a tantos niveles como quieras. Cada fichero tiene un **nombre y una extensión** (.mov, .csv...), que indica qué tipo de fichero es.\n\nEn la autoevaluación de los apuntes lo resumen así: HDFS tiene directorios, subdirectorios y ficheros, porque su sistema de almacenamiento se basa en **espacios de nombres**, como el de Windows o Linux. Para quien lo usa, es una estructura de carpetas de toda la vida.",
+          "check": "bda-ud02-q202"
         },
         {
-          "title": "Metadatos",
-          "body": "Para cada fichero, HDFS guarda **metadatos**: la **fecha**, el **tamaño**, el **propietario** y su **grupo**, y los **permisos** de los usuarios. Se ven, por ejemplo, al listar un directorio con `hadoop fs -ls`."
+          "title": "Mayúsculas y minúsculas",
+          "body": "Los nombres de ficheros **distinguen mayúsculas de minúsculas**. Para HDFS, `video.mov` y `viDEO.mov` son dos ficheros distintos y pueden estar en la misma carpeta. Es lo normal en Unix y Linux. Windows, en cambio, los trataría como el mismo nombre.\n\nEn el listado por consola de los apuntes (más adelante verás cómo se saca) aparecen los dos, `video.mov` y `viDEO.mov`, como ficheros distintos de la misma carpeta.",
+          "check": "bda-ud02-q011"
         },
         {
-          "title": "Permisos",
-          "body": "Usa el mismo sistema que **Unix**:\n- **r**: leer sin modificar.\n- **w**: modificar; en un directorio, añadir o borrar ficheros.\n- **x**: ejecutar.\n\nSe dan al **propietario**, a su **grupo** y al **resto**. `rw-r--r--` es lectura y escritura para el propietario y solo lectura para los demás."
+          "title": "Los metadatos de cada fichero",
+          "body": "Además del contenido, HDFS guarda para cada fichero unos **metadatos**, es decir, datos sobre el fichero. Son cuatro cosas:\n- La **fecha** de modificación.\n- El **tamaño** del fichero.\n- El **propietario** y el **grupo** al que pertenece.\n- Los **permisos** que tienen los usuarios sobre él.\n\nTodo esto sale en una línea al listar un directorio, con el comando `ls` que verás en la lección de comandos. Al ver una línea del listado, el número que va antes de la fecha es el tamaño en bytes y la cadena de letras y guiones del principio son los permisos, que vienen ahora.",
+          "check": "bda-ud02-q009"
+        },
+        {
+          "title": "Permisos: r, w y x",
+          "body": "HDFS usa el mismo sistema de permisos que **Unix**. Hay tres permisos:\n- **Lectura (r)**: el fichero o directorio se puede leer, pero no modificar.\n- **Escritura (w)**: el fichero se puede modificar. En un directorio, permite **añadir o borrar ficheros**.\n- **Ejecución (x)**: el fichero se puede ejecutar.\n\nY se dan a **tres grupos de usuarios**: el **propietario**, el **grupo** al que pertenece el propietario y el **resto** de usuarios. Cuando no hay permiso, en su lugar sale un guion. Por ejemplo, `rw-r--r--` significa lectura y escritura para el propietario y solo lectura para el grupo y el resto. Y `rwxrwxrwx`, todos los permisos para todos.",
+          "check": "bda-ud02-q213"
+        },
+        {
+          "title": "Cómo leer una cadena de permisos",
+          "body": "Una cadena de permisos son **nueve caracteres**, tres trozos de tres: propietario, grupo y resto, en ese orden. Dentro de cada trozo van siempre en el orden r, w, x, y un guion si falta.\n\nEn el código, `permisos[0:3]` coge los caracteres desde la posición 0 hasta justo antes de la 3, es decir, los tres primeros. Las posiciones empiezan a contarse en 0. `permisos[3:6]` son los tres siguientes y `permisos[6:9]` los últimos. Cambia `rw-r--r--` por `rwxrwxrwx` y ejecútalo.\n\nUn detalle: en un listado real, delante de estos nueve caracteres va uno más, que es `d` si es un directorio y `-` si es un fichero. Los apuntes se fijan solo en los nueve.",
+          "code": "permisos = \"rw-r--r--\"\nprint(\"propietario:\", permisos[0:3])\nprint(\"grupo:\", permisos[3:6])\nprint(\"resto:\", permisos[6:9])",
+          "run": true,
+          "check": "bda-ud02-q010",
+          "output": "propietario: rw-\ngrupo: r--\nresto: r--"
         },
         {
           "title": "Bloques de 128 MB",
-          "body": "HDFS divide los ficheros en **bloques** de **128 MB por defecto**. En el sistema operativo de un PC suelen ser de **512 bytes o 4 KB**, unas **50.000 veces** más pequeños. Un fichero de 512 MB ocupa **4 bloques**."
+          "body": "Para guardar un fichero grande, HDFS lo **divide en bloques**, como casi todos los sistemas de ficheros. Pero aquí los bloques son enormes: **128 MB por defecto**. En el sistema operativo de un PC suelen ser de 512 bytes o 4 KB.\n\nLos apuntes dicen que el bloque de HDFS es «unas 50.000 veces» más grande. Hecha la cuenta, sale entre unas 33.000 y unas 262.000 veces, según el bloque del PC. Quédate con la idea: **miles de veces más grande**.\n\nCambia el 4 por un 8 y mira cómo cambia el primer resultado.",
+          "code": "bloque_hdfs = 128 * 1024 * 1024   # 128 MB en bytes\nbloque_pc_4kb = 4 * 1024\nbloque_pc_512b = 512\nprint(bloque_hdfs // bloque_pc_4kb)\nprint(bloque_hdfs // bloque_pc_512b)",
+          "run": true,
+          "check": "bda-ud02-q012",
+          "output": "32768\n262144"
         },
         {
-          "title": "Unidad mínima de lectura",
-          "body": "El bloque es la **unidad mínima de lectura**: aunque el fichero ocupe 1 KB, se leen o escriben 128 MB. Con ficheros enormes hay que buscar **muchos menos bloques**. Por eso Hadoop va bien con **ficheros grandes** y lecturas masivas, y mal con **operaciones pequeñas**."
+          "title": "Cuántos bloques ocupa un fichero",
+          "body": "El número de bloques sale de dividir el tamaño del fichero entre 128 MB y **redondear hacia arriba**. Un fichero de 1.024 MB son 1.024 / 128 = **8 bloques**. Uno de 300 MB son **3 bloques**: dos llenos de 128 MB y un tercero con los 44 MB que sobran.\n\nEn el código, `math.ceil` es la función que redondea hacia arriba. `1024` es el tamaño del fichero en MB. Un fichero de 500 GB son 500 x 1.024 MB: HDFS lo parte en **4.000 bloques**. Cambia los tamaños para probar otros ficheros.",
+          "code": "import math\nprint(math.ceil(1024 / 128))\nprint(math.ceil(300 / 128))\nprint(math.ceil(500 * 1024 / 128))",
+          "run": true,
+          "check": "bda-ud02-q211",
+          "output": "8\n3\n4000"
         },
         {
-          "title": "Replicación",
-          "body": "Los bloques se guardan en **nodos distintos** y cada uno se **copia en varios nodos**. El número de copias es el **factor de replicación**, **3 por defecto**. Si cae un nodo o se corrompe un disco quedan otras copias: así se logra la **tolerancia a fallos**. Se configura por **fichero o directorio**."
+          "title": "El bloque, unidad mínima de lectura",
+          "body": "El bloque es la **unidad mínima de lectura**: aunque un fichero ocupe 1 KB, para operar con él hay que leer o escribir **128 MB**. Es como tener que comprar siempre la caja entera de 128 unidades aunque solo quieras una.\n\nCon ficheros grandes, en cambio, el bloque grande es una ventaja. Un fichero de 500 GB necesita buscar, leer o escribir muchos menos bloques que con bloques pequeños. Esto explica por qué Hadoop está diseñado para **ficheros grandes y lecturas masivas**, y por qué rinde mal con operaciones pequeñas.\n\nUna aclaración: en la práctica, un fichero de 1 KB no gasta 128 MB de disco, pero para el examen vale lo que dicen los apuntes: el bloque es la unidad mínima.",
+          "check": "bda-ud02-q014"
+        },
+        {
+          "title": "Los bloques se reparten y se replican",
+          "body": "Al escribir un fichero, lo primero es dividirlo en bloques. Después, los bloques se guardan en **nodos distintos**, y los bloques de un mismo fichero no tienen por qué estar en el mismo nodo.\n\nAdemás, **cada bloque se replica**, es decir, se copia en más de un nodo. El número de copias se llama **factor de replicación** y por defecto es **3**: cada bloque tiene 3 copias en 3 nodos diferentes. La replicación es el mecanismo con el que se consigue, entre otras cosas, la **tolerancia a fallos**: si un nodo se cae o se corrompe un disco, HDFS tiene otras copias y no se pierden los datos.\n\nCon factor 3, si se cae un nodo, de cada bloque que tenía siguen existiendo otras dos copias.",
+          "check": "bda-ud02-q015"
+        },
+        {
+          "title": "Elegir el factor de replicación",
+          "body": "El factor de replicación se puede configurar **a nivel de fichero o de directorio**: puedes dar un factor distinto a lo que quieras.\n\nCuanto más alto, **más difícil es perder datos** y además **mejora la lectura**, porque para leer un bloque HDFS puede usar cualquiera de los nodos que lo tienen. A cambio, las **escrituras rinden peor**, porque hay que hacer muchas copias, y se consume **más espacio real en disco**.\n\nPor eso no vale poner siempre un factor alto: hay que elegir uno que sea **seguro pero no demasiado grande**. En la lección de replicación verás cuándo conviene cada valor.",
+          "check": "bda-ud02-q201"
+        },
+        {
+          "title": "¿Se puede cambiar el tamaño del bloque?",
+          "body": "Esta pregunta sale en la autoevaluación de los apuntes: «el tamaño de un bloque en HDFS no puede modificarse, es 128 MB para todos los clústers». La respuesta es **falso**. Los 128 MB son el valor **por defecto**, pero se puede cambiar. Según los apuntes, el valor elegido será **el mismo para todos los ficheros** que se almacenen.\n\nPara el examen: se puede modificar, pero el valor vale igual para todos los ficheros.",
+          "check": "bda-ud02-q200"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- HDFS organiza los ficheros en directorios y subdirectorios y **distingue mayúsculas de minúsculas**.\n- Guarda **metadatos**: fecha, tamaño, propietario y grupo, y permisos.\n- Los permisos son **r, w, x** para **propietario, grupo y resto**, como en Unix: `rw-r--r--`.\n- Los ficheros se dividen en **bloques de 128 MB por defecto**, la unidad mínima de lectura. Por eso HDFS va bien con ficheros grandes y mal con operaciones pequeñas.\n- Cada bloque se replica en nodos distintos: factor **3 por defecto**, configurable por fichero o directorio. Más réplicas, más seguridad, pero más espacio y escrituras más lentas.",
+          "check": "bda-ud02-q016"
         }
       ]
     },
@@ -107,28 +193,69 @@
       "section": "1.2. Arquitectura",
       "cards": [
         {
-          "title": "Namenode",
-          "body": "Es el **maestro**. Guarda la **metainformación**: árbol de directorios, datos de cada fichero (tamaño, fecha, propietario, permisos), **factor de replicación**, **bloques** de cada fichero y **en qué nodo** está cada bloque. La guarda en **disco**, por durabilidad, y en **memoria**, por rendimiento."
+          "title": "Tres tipos de nodo",
+          "body": "HDFS no es un único programa, sino varios **servicios** repartidos por el clúster. Fundamentalmente son tres tipos de nodo: el **Namenode**, el **Secondary Namenode** y los **Datanode**.\n\nPara imaginártelo, piensa en una biblioteca grande. Los **Datanode** son las estanterías: ahí están los libros (los bloques). El **Namenode** es el fichero de fichas del bibliotecario: sabe qué libros hay, de qué obra forman parte y en qué estantería está cada uno, pero no guarda ningún libro. El **Secondary Namenode** es el ayudante que va copiando las fichas para que, si hay que reabrir la biblioteca, se haga rápido. Ahora los vemos uno a uno."
         },
         {
-          "title": "Namenode, punto único de fallo",
-          "body": "**Coordina** todas las lecturas y escrituras y vigila los Datanodes. Es el **punto único de fallo**: si cae, se pierde todo el sistema de archivos. Por eso usa hardware más **resiliente** (fuentes dobles, discos en **RAID 1, 10 o 5**) y se hacen copias de seguridad frecuentes."
+          "title": "Namenode: qué sabe",
+          "body": "El **Namenode** es el **maestro**. Mantiene la **metainformación** de todo el sistema de ficheros:\n- La estructura de directorios, subdirectorios y ficheros.\n- La información de cada fichero: tamaño, fecha de modificación, propietario, permisos...\n- El **factor de replicación** de cada fichero.\n- Los **bloques** que componen cada fichero.\n- La **ubicación** de cada bloque, es decir, en qué nodo se encuentra.\n\nEsta información se guarda en **disco**, para que no se pierda si el servidor se cae (durabilidad), y también en **memoria**, para acceder a ella lo más rápido posible. Lo que no guarda es el contenido de los bloques.",
+          "check": "bda-ud02-q223"
+        },
+        {
+          "title": "Namenode: coordina y es crítico",
+          "body": "Además de la metainformación, el Namenode **coordina todas las lecturas y escrituras** y **controla a los Datanodes**: detecta si alguno falla y toma las acciones necesarias si hay uno caído.\n\nEs el **único punto de fallo** de HDFS: si el Namenode falla, se pierde todo el sistema de archivos. Por eso tiene que ser robusto. Se usa hardware **más resiliente** que en los Datanodes, por ejemplo fuentes de alimentación dobles o discos en **RAID 1, RAID 10 o RAID 5**, que son formas de repartir o duplicar los datos en varios discos para que, si se rompe uno, no se pierda nada. También se planifican **copias de seguridad** con bastante frecuencia.",
+          "check": "bda-ud02-q024"
         },
         {
           "title": "Secondary Namenode",
-          "body": "Toma **puntos de control** de los metadatos del Namenode. **No es un nodo de respaldo**: si cae el Namenode, no toma el control. Su único objetivo es **reducir el tiempo de arranque** del Namenode. Suele ir en **otra máquina**, con hardware como el del Namenode."
+          "body": "Para mejorar la tolerancia a fallos suele existir un nodo secundario del maestro: el **Secondary Namenode**. No estaba en las primeras versiones de HDFS, y se implementó para reducir el riesgo de que el Namenode sea el único punto de fallo.\n\nSu función principal es tomar **puntos de control** de los metadatos del Namenode. Y aquí viene lo que más cae en examen: **no es un nodo de respaldo**. Si el Namenode se cae, el Secondary Namenode **no puede tomar el control** ni seguir dando servicio sin parada. Su único objetivo es **reducir el tiempo de arranque** del Namenode.\n\nLa frase para recordarlo: el Secondary Namenode no es un suplente, es un ayudante que hace que el arranque sea más rápido.",
+          "check": "bda-ud02-q017"
         },
         {
           "title": "FsImage y EditLog",
-          "body": "- **FsImage**: instantánea de los metadatos que se hace cada cierto tiempo.\n- **EditLog**: registro de los cambios en los metadatos; se borra con cada nueva FsImage.\n\nAl arrancar, el Namenode **añade los cambios de EditLog a FsImage** y recupera el estado del sistema de archivos."
+          "body": "Para hacer su trabajo, el Secondary Namenode guarda una copia de dos ficheros del Namenode:\n- **FsImage**: una **instantánea** de los metadatos del sistema de archivos, que se hace cada cierto tiempo.\n- **EditLog**: un **registro de los cambios** que se producen en los metadatos. Se **borra** cada vez que hay una nueva instantánea en FsImage.\n\nEs como una foto y un diario. Si tienes la foto de ayer y el diario de lo que ha pasado desde entonces, puedes reconstruir cómo está todo hoy. Cada vez que arranca el Namenode, **añade los cambios de EditLog a FsImage** y así recupera el estado del sistema de archivos. Cuanto más al día estén ambos, más rápido arranca.",
+          "check": "bda-ud02-q019"
+        },
+        {
+          "title": "Juntar FsImage y EditLog",
+          "body": "Una versión de juguete de lo que hace el Namenode al arrancar. `fsimage` es la foto: un diccionario con cada fichero y su factor de replicación. `editlog` es el diario: una lista de cambios, cada uno con la acción, la ruta y el factor.\n\nEl bucle `for` recorre los cambios de uno en uno y los aplica sobre la foto: `borrar` quita el fichero y cualquier otra acción pone el fichero con su factor. Al terminar, `fsimage` es el estado actual. Prueba a añadir un cambio más al `editlog`, por ejemplo `(\"borrar\", \"/datos/b.csv\", None)`, y ejecútalo.",
+          "code": "fsimage = {\"/datos/a.csv\": 3, \"/datos/b.csv\": 3}   # la foto\neditlog = [\n    (\"crear\", \"/datos/c.csv\", 3),\n    (\"borrar\", \"/datos/a.csv\", None),\n    (\"setrep\", \"/datos/b.csv\", 2),\n]                                             # el diario\n\nfor accion, ruta, factor in editlog:\n    if accion == \"borrar\":\n        del fsimage[ruta]\n    else:\n        fsimage[ruta] = factor\n\nprint(fsimage)",
+          "run": true,
+          "check": "bda-ud02-q103",
+          "output": "{'/datos/b.csv': 2, '/datos/c.csv': 3}"
+        },
+        {
+          "title": "Dónde vive el Secondary Namenode",
+          "body": "El Secondary Namenode se ejecuta normalmente en una **máquina diferente** a la del Namenode principal, para poder **sobrevivir a una caída** del Namenode. Si estuvieran juntos y se rompiera la máquina, se perderían los dos.\n\nEn cuanto al hardware, suele usar servidores con **las mismas características que el Namenode**, es decir, hardware resiliente.",
+          "check": "bda-ud02-q228"
         },
         {
           "title": "Datanode",
-          "body": "Va en los **nodos worker** y **almacena y lee los bloques**. **Solo conoce sus bloques**: no sabe de qué fichero son ni dónde está el resto. Envía al Namenode la **lista de sus bloques** (al principio, cada hora) y guarda un **checksum** por bloque para detectar si está corrupto."
+          "body": "Los **Datanode** son los servicios que van en los **nodos worker** (los nodos de trabajo). Su labor principal es **almacenar o leer los bloques** que componen los ficheros de HDFS.\n\nLo importante es lo que **no** saben: un Datanode solo conoce **los bloques que contiene**. No sabe a qué fichero pertenece cada bloque ni dónde están los demás bloques del fichero. Eso solo lo sabe el Namenode, y por eso el Namenode es crítico para HDFS.\n\nPara que el Namenode tenga una lista al día de dónde está cada bloque, con cierta periodicidad (**inicialmente cada hora**) cada Datanode le envía la **lista de los bloques que almacena**.",
+          "check": "bda-ud02-q022"
         },
         {
-          "title": "Latido y hardware",
-          "body": "El Datanode manda un **latido** (heartbeat) al Namenode cada **3 segundos**. Si en **10 minutos** no llega ninguno, el Namenode lo da por caído y programa **nuevas réplicas** de sus bloques en otros Datanodes. Los Datanodes usan hardware sencillo con **muchos discos**."
+          "title": "Checksum: detectar bloques corruptos",
+          "body": "Por cada bloque, el Datanode guarda un **checksum** (suma de verificación). Es una operación matemática que se hace con el contenido del bloque y da un número. Si el contenido cambia, aunque sea por un fallo del disco, al volver a calcular el checksum sale un número distinto y se descubre que el bloque está **corrupto**.\n\nLa idea es la misma que la letra del DNI: si te equivocas en un dígito, la letra ya no cuadra. En el código, `zlib.crc32` es un tipo de checksum. Se calcula al guardar y se compara al leer. Cambia el 36 por un 35 en el bloque dañado y la comparación dará `True`.",
+          "code": "import zlib\nbloque = b\"Ana,Madrid,35\"\nguardado = zlib.crc32(bloque)\nprint(guardado)\nbloque_danado = b\"Ana,Madrid,36\"\nprint(zlib.crc32(bloque_danado) == guardado)",
+          "run": true,
+          "check": "bda-ud02-q021",
+          "output": "3545362602\nFalse"
+        },
+        {
+          "title": "El latido y el hardware del Datanode",
+          "body": "Los Datanodes también mandan al Namenode un **latido** (heartbeat), un mensaje corto que significa «sigo levantado». Por defecto, **cada 3 segundos**.\n\nSi el Namenode pasa **10 minutos sin recibir ningún latido** de un Datanode, lo considera fuera de servicio y da por no disponibles las réplicas que guardaba. Entonces **programa nuevas réplicas** de esos bloques en otros Datanodes, para recuperar el número de copias por bloque.\n\nEn cuanto al hardware, los Datanodes van en nodos worker y no necesitan gran resiliencia. Lo que sí suelen tener es **muchos discos**: habitualmente el número de cores totales menos uno o dos.",
+          "check": "bda-ud02-q020"
+        },
+        {
+          "title": "Autoevaluación: qué se repite en el clúster",
+          "body": "Resumen de la arquitectura: un **Namenode** (maestro, con metadatos), un **Secondary Namenode** (puntos de control, en otra máquina) y **muchos Datanodes** (almacenan los bloques).\n\nLos apuntes preguntan: ¿cuál de estos servicios se ejecuta en más de un nodo? La respuesta es el **Datanode**: es el único servicio que se ejecuta en varios nodos. Tiene sentido, porque los datos están repartidos por todo el clúster. En cambio, hay un solo Namenode y un solo Secondary Namenode.\n\nOtra forma de recordarlo: los nodos worker son muchos y todos tienen un Datanode. Los nodos maestros son pocos, y en ellos van el Namenode y el Secondary Namenode.",
+          "check": "bda-ud02-q203"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Namenode**: el maestro. Guarda los metadatos (estructura, tamaño, permisos, factor de replicación, bloques y ubicación), en disco y en memoria. Coordina lecturas y escrituras. Es el **único punto de fallo**, así que usa hardware resiliente y copias de seguridad.\n- **Secondary Namenode**: toma puntos de control con **FsImage** y **EditLog**. **No es respaldo**: solo reduce el tiempo de arranque del Namenode.\n- **Datanode**: guarda y lee los bloques en los workers. Solo conoce sus bloques. Guarda un checksum por bloque y manda un latido cada **3 segundos**; tras **10 minutos** sin latido, se da por caído.\n- Solo el Datanode se ejecuta en más de un nodo.",
+          "check": "bda-ud02-q023"
         }
       ]
     },
@@ -157,23 +284,41 @@
       "cards": [
         {
           "title": "Datos inmutables",
-          "body": "Los datos escritos en HDFS **no se pueden modificar**: solo se **añade** contenido. Si en un fichero de 256 MB cambias un carácter, HDFS **crea un bloque nuevo** con el cambio, lo escribe entero y **borra el anterior**. Por eso rinde mal con operaciones sencillas sobre registros aleatorios."
+          "body": "Los datos escritos en HDFS son **inmutables**: no se pueden modificar. HDFS solo permite **añadir** contenido a los ficheros.\n\nSupón que tienes un fichero de 256 MB, que son dos bloques de 128 MB, y quieres cambiar un solo carácter. HDFS no lo corrige en su sitio: **crea un bloque nuevo** con el cambio, lo escribe por completo y borra el bloque anterior. Es como corregir una errata en una hoja impresa: no se puede tachar, hay que reimprimir la hoja entera.\n\nEsto, sumado a que el bloque de 128 MB es la unidad mínima de lectura, hace que el rendimiento para operaciones sencillas sobre registros aleatorios sea **muy pobre**. Recuerda: HDFS está pensado para ficheros grandes y lecturas masivas.",
+          "check": "bda-ud02-q028"
         },
         {
-          "title": "Lectura",
-          "body": "- El cliente pregunta al **Namenode** qué bloques forman el fichero y qué Datanodes los tienen.\n- El Namenode devuelve la lista con los Datanodes de cada bloque **ordenados por distancia** al cliente.\n- El cliente pide **cada bloque directamente** a un Datanode que lo tiene."
+          "title": "Las dos operaciones básicas",
+          "body": "HDFS ofrece dos operaciones básicas con los ficheros: **leer** y **escribir** un fichero. En las dos participan tres actores:\n- El **cliente**, que es quien quiere leer o escribir (un usuario o un programa, con una librería de HDFS instalada en su equipo).\n- El **Namenode**, que sabe dónde está cada cosa.\n- Los **Datanodes**, que guardan los bloques.\n\nLa clave de las dos operaciones es la misma: el Namenode **solo dice dónde**, y los datos van **directos** entre el cliente y los Datanodes."
+        },
+        {
+          "title": "Lectura: los pasos",
+          "body": "Cuando un cliente quiere **leer un fichero completo** (lo llamamos X y, en el ejemplo, tiene tres bloques), pasa esto:\n1. El cliente llama al **Namenode** para saber qué bloques forman X y qué Datanodes tiene cada bloque.\n2. El Namenode devuelve esa información y **ordena, para cada bloque, los Datanodes por distancia** al cliente (un algoritmo calcula esa distancia). El objetivo es reducir el tiempo de acceso.\n3. El cliente se comunica **directamente con el Datanode 1** y le pide el primer bloque.\n4. Se comunica con el **Datanode 2** para el bloque 2.\n5. Se comunica con el **Datanode 1** para el bloque 3.\n\nPara recordarlo: primero se pregunta, luego se recibe la lista y por último se lee **cada bloque directamente** del Datanode.",
+          "check": "bda-ud02-q025"
         },
         {
           "title": "El Namenode no toca los datos",
-          "body": "Al leer y al escribir, el Namenode solo resuelve **dónde está cada bloque**. Los datos van **directamente entre el cliente y los Datanodes**. Así el Namenode **no es cuello de botella** y puede atender muchas peticiones en paralelo."
+          "body": "Durante una lectura, la **única responsabilidad del Namenode** es devolver la lista de bloques y su ubicación. **No interviene en las lecturas**: los datos de cada bloque van directamente del Datanode al cliente, sin pasar por el Namenode.\n\nPor eso el Namenode **no es cuello de botella** del proceso. Atender las peticiones de los clientes apenas le cuesta computación, así que puede atender muchas **en paralelo**. Si cada fichero entero tuviera que pasar por él, todos los clientes se quedarían esperando en la misma puerta.\n\nLa frase para recordarlo: el Namenode da las indicaciones, pero no carga las maletas.",
+          "check": "bda-ud02-q027"
         },
         {
-          "title": "Escritura: preparación",
-          "body": "- El cliente pide al Namenode **crear el fichero**, con su nombre y su ruta.\n- El Namenode **verifica** los permisos, si el fichero ya existe, etc., y responde **OK o KO**.\n- El cliente **genera los bloques** con una librería de HDFS."
+          "title": "Escritura: preparar el fichero",
+          "body": "En la escritura, los primeros pasos son de preparación:\n1. El cliente llama a un servicio del Namenode para **solicitar la creación del fichero**, diciéndole el nombre y la ruta donde quiere guardarlo.\n2. El Namenode hace unas **verificaciones**: los permisos del usuario en el directorio, si el fichero ya existe, etc. Si todo está bien, devuelve un **OK**; si no, un **KO**.\n3. El cliente empieza a **generar los bloques** en los que se dividirá el fichero, usando una librería de HDFS.\n\nEs como pedir mesa en un restaurante: antes de sentarte, el encargado comprueba que hay sitio y que no tienes ya una reserva a tu nombre."
         },
         {
-          "title": "Escritura: cada bloque",
-          "body": "- El cliente pregunta al Namenode **en qué Datanodes** escribir el bloque.\n- Lo escribe en el **primer Datanode** de la lista.\n- Ese Datanode pasa la copia al **siguiente** de la cadena. Cuando todos tienen su réplica, el cliente recibe un **OK** y sigue con el siguiente bloque."
+          "title": "Escritura: bloque a bloque",
+          "body": "Después, para **cada bloque** que quiere escribir:\n4. El cliente pregunta al Namenode **en qué Datanode escribirlo**.\n5. El Namenode devuelve la **lista de Datanodes** (tantos como el factor de replicación) y el cliente escribe el bloque en el **primer Datanode** de la lista, comunicándose directamente con él.\n6. Ese primer Datanode es el responsable de pasar la copia al **siguiente** Datanode de la cadena, para que escriba una réplica. Cuando todos los Datanodes han escrito su réplica, se devuelve un **OK** al cliente, que ya puede escribir el siguiente bloque.\n\nEl cliente solo habla con un Datanode por bloque; las réplicas las pasan los Datanodes entre ellos, en cadena.",
+          "check": "bda-ud02-q029"
+        },
+        {
+          "title": "Otra vez: el Namenode no recibe datos",
+          "body": "Igual que en la lectura, en la escritura **el Namenode nunca recibe los datos del fichero**: solo resuelve dónde va cada bloque. Así no se convierte en el **cuello de botella de HDFS**.\n\nHay una consecuencia práctica, que los apuntes ponen en la autoevaluación: el cliente llama **directamente a los Datanodes** para leer o escribir los bloques, así que **tiene que tener conectividad con todos los Datanodes**. No basta con que llegue al Namenode. Si un cliente solo viera al Namenode, podría preguntar dónde están los bloques, pero no podría leerlos ni escribirlos.",
+          "check": "bda-ud02-q204"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Los datos de HDFS son **inmutables**: solo se añade. Cambiar un carácter obliga a crear un bloque nuevo, escribirlo entero y borrar el anterior.\n- **Lectura**: el cliente pregunta al Namenode, que le da los bloques y los Datanodes ordenados por distancia, y lee cada bloque directamente de un Datanode.\n- **Escritura**: el Namenode verifica permisos y si el fichero existe; el cliente genera los bloques; para cada uno pide Datanodes, escribe en el **primero** y este pasa la copia al siguiente en cadena.\n- El Namenode **nunca ve los datos**, solo la ubicación, y por eso no es cuello de botella.\n- El cliente necesita **conectividad con todos los Datanodes**.",
+          "check": "bda-ud02-q026"
         }
       ]
     },
@@ -184,24 +329,51 @@
       "section": "1.3. Funcionamiento (Para saber más: replicación)",
       "cards": [
         {
+          "title": "La replicación tiene un precio",
+          "body": "La replicación es un concepto muy importante en HDFS porque da **tolerancia a fallos**, pero también tiene implicaciones en el **rendimiento** (las has visto antes) y en la **capacidad de almacenamiento**. Esta última es la que se calcula ahora.\n\nLa idea es sencilla: si guardas cada dato tres veces, necesitas el triple de disco. Y como Roberto tiene que comprar discos, esta cuenta le importa mucho. Los siguientes pasos son un ejemplo de los apuntes con números que se pueden comprobar."
+        },
+        {
           "title": "Capacidad bruta",
-          "body": "Es la **suma de todos los discos** de los Datanodes. Ejemplo: **20 nodos** con 12 discos de 3 TB cada uno dan **36 TB por nodo** y **720 TB** en total."
+          "body": "La **capacidad total** de un clúster es la suma de la capacidad de todos los discos de los Datanodes. En el ejemplo de los apuntes: un clúster de **20 nodos**, con **12 discos de 3 TB** por nodo.\n\nPor nodo: 12 x 3 = **36 TB**. En total: 20 x 36 = **720 TB**. Esa es la **capacidad bruta**: todo el disco que hay, sin descontar nada.\n\nCambia `nodos` por 30 y ejecútalo para ver cómo crece al añadir servidores (la escalabilidad horizontal de la que hablamos al principio).",
+          "code": "nodos = 20\ndiscos_por_nodo = 12\ntb_por_disco = 3\npor_nodo = discos_por_nodo * tb_por_disco\nbruta = nodos * por_nodo\nprint(por_nodo, \"TB por nodo\")\nprint(bruta, \"TB en total\")",
+          "run": true,
+          "output": "36 TB por nodo\n720 TB en total"
         },
         {
           "title": "Capacidad real",
-          "body": "Con **factor 3**, cada fichero ocupa **el triple**: los 720 TB se quedan en **240 TB**. Además se reserva un **30 o 40 %** para datos parciales de las aplicaciones, logs, etc. Ese clúster se queda en unos **150 TB** reales."
+          "body": "Si todos los ficheros tienen **factor de replicación 3**, cada fichero ocupa **el triple**, porque hay tres copias de cada dato. La capacidad útil baja de 720 a 720 / 3 = **240 TB**.\n\nPero todavía no es la real. Hay que dejar espacio para que las aplicaciones y los usuarios guarden **datos parciales** de sus operaciones, logs, etc. Normalmente se reserva un **30 o 40 %**. Con el 40 % reservado quedan 144 TB y con el 30 %, 168 TB. Los apuntes lo resumen en unos **150 TB** reales.\n\nSigue siendo mucho, pero está lejos de los **720 TB** iniciales. Prueba a poner `factor = 2` y ejecútalo.",
+          "code": "bruta = 720\nfactor = 3\ncon_replicas = bruta / factor\nprint(round(con_replicas), \"TB tras replicar\")\nprint(round(con_replicas * 0.6), \"TB con el 40 % reservado\")\nprint(round(con_replicas * 0.7), \"TB con el 30 % reservado\")",
+          "run": true,
+          "check": "bda-ud02-q212",
+          "output": "240 TB tras replicar\n144 TB con el 40 % reservado\n168 TB con el 30 % reservado"
         },
         {
-          "title": "Factor alto",
-          "body": "- **Mejora** la tolerancia a fallos.\n- **Lecturas más rápidas**: hay más Datanodes de donde leer cada bloque.\n- **Escrituras más lentas**: cada bloque se guarda en más Datanodes.\n- **Menos capacidad** total del clúster."
+          "title": "Dimensionar el clúster de Roberto",
+          "body": "Este ejemplo es nuestro, no viene en los apuntes, pero usa su misma lógica al revés. Roberto necesita **40 TB netos**. Con factor 3, los datos ocupan 40 x 3 = **120 TB** de disco. Y si además hay que reservar un 30 o un 40 %, el clúster necesita más: los 120 TB tienen que ser el 70 % o el 60 % de la capacidad bruta, así que la bruta sale de dividir entre 0,7 o entre 0,6.\n\nCambia `netos` por 100 y ejecútalo para ver cómo crece.\n\nSalen unos **171 TB** (con el 30 %) y **200 TB** (con el 40 %). Con nodos como los del ejemplo anterior, de 36 TB cada uno, serían **5 o 6 nodos** de datos. Es una estimación para entender el orden de magnitud, no una recomendación de compra.",
+          "code": "import math\nnetos = 40\nfactor = 3\nbruto_min = netos * factor\nprint(bruto_min, \"TB ocupan las copias\")\nfor reserva in (0.3, 0.4):\n    bruta = bruto_min / (1 - reserva)\n    print(round(bruta, 1), \"TB brutos con reserva del\", int(reserva * 100), \"%;\",\n          math.ceil(bruta / 36), \"nodos de 36 TB\")",
+          "run": true,
+          "check": "bda-ud02-q215",
+          "output": "120 TB ocupan las copias\n171.4 TB brutos con reserva del 30 %; 5 nodos de 36 TB\n200.0 TB brutos con reserva del 40 %; 6 nodos de 36 TB"
         },
         {
-          "title": "Factor bajo",
-          "body": "- **Más riesgo** de perder datos si se corrompen los Datanodes de un bloque.\n- **Lecturas más lentas**: pocos Datanodes tienen el bloque y pueden estar ocupados.\n- **Escrituras más rápidas**.\n- **Más capacidad** o, mejor dicho, se reduce menos."
+          "title": "Un factor de replicación alto",
+          "body": "Un factor alto significa muchas copias de cada bloque. Esto tiene cuatro efectos:\n- **Mejora la tolerancia a fallos**: es más difícil perder todos los datos.\n- **Mejora la velocidad de lectura**: se pueden usar más Datanodes para recuperar un bloque.\n- **Reduce la velocidad de las escrituras**: cada bloque hay que almacenarlo en más Datanodes.\n- **Reduce la capacidad total** de almacenamiento del clúster.\n\nPiensa en tener muchas copias de las llaves de casa: es difícil quedarte fuera, pero hacerlas cuesta tiempo y dinero, y ocupan sitio.",
+          "check": "bda-ud02-q031"
+        },
+        {
+          "title": "Un factor de replicación bajo",
+          "body": "Con pocas copias de cada bloque, pasa lo contrario:\n- **Aumenta el riesgo** de perder algún dato si se corrompen los Datanodes que guardan un bloque.\n- **Reduce la velocidad de lectura**: cada bloque se lee de uno o pocos Datanodes, y a lo mejor están ocupados con otras operaciones.\n- **Aumenta la velocidad de escritura**: hay que escribir cada bloque en pocos Datanodes.\n- **Se pierde menos capacidad**: cada dato ocupa menos disco.\n\nLo que se gana en escritura y en espacio se paga en seguridad. Y lo que se gana en seguridad y en lectura se paga en escritura y en espacio. No hay un valor perfecto, solo el que conviene a cada tipo de dato.",
+          "check": "bda-ud02-q222"
         },
         {
           "title": "Qué factor elegir",
-          "body": "- **Datos temporales** no críticos, que quizá no se lean nunca: factor **bajo, 1 o 2**.\n- **Datos críticos** y muy leídos, como una tabla maestra: factor **alto**, incluso una copia por Datanode si ocupa poco.\n- **Resto** de ficheros: el factor **por defecto**."
+          "body": "Con lo anterior, se suelen aplicar tres reglas para elegir el factor de replicación óptimo:\n- **Datos temporales**, que se escriben y quizá no se leen nunca, y no son críticos: factor **bajo, 1 o 2**.\n- **Datos críticos**, que no se pueden perder y se acceden muchas veces, como una **tabla maestra**: factor **alto**, incluso una copia por Datanode si se accede mucho y no ocupa mucho.\n- **El resto de ficheros**: el factor **por defecto**, que es 3.\n\nRecuerda que el factor se fija por fichero o directorio. No hace falta que todo el clúster tenga el mismo.",
+          "check": "bda-ud02-q033"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Capacidad bruta** = suma de los discos de los Datanodes. En el ejemplo: 20 nodos x 12 discos x 3 TB = **720 TB**.\n- Con factor 3, la capacidad útil se divide entre 3: **240 TB**. Después se reserva un **30 o 40 %** para datos parciales y logs: quedan unos **150 TB** reales.\n- **Factor alto**: más tolerancia a fallos y lecturas más rápidas, pero escrituras más lentas y menos capacidad.\n- **Factor bajo**: lo contrario.\n- Temporales no críticos, factor 1 o 2; críticos y muy leídos, alto; el resto, el de por defecto.",
+          "check": "bda-ud02-q030"
         }
       ]
     },
@@ -229,28 +401,112 @@
       "section": "1.4. Uso",
       "cards": [
         {
-          "title": "Operaciones e interfaces",
-          "body": "HDFS admite operaciones como las de **Unix**: leer, escribir y borrar ficheros; crear, listar y borrar directorios; y gestionar **usuarios, grupos y permisos**. Se usan desde la **línea de comandos**, que cubre casi todas las operaciones, o desde otras interfaces."
+          "title": "Qué se puede hacer con HDFS",
+          "body": "HDFS admite operaciones parecidas a las de los sistemas **Unix** (el mundo de Linux):\n- **Leer, escribir o borrar** ficheros.\n- **Crear, listar o borrar** directorios.\n- Gestionar **usuarios, grupos y permisos**.\n\nLo importante ahora es cómo se pide todo eso. HDFS ofrece varias **interfaces**, que son las puertas por las que un usuario o un programa le habla: el cliente de línea de comandos, el API de Java, el API REST (WebHDFS), el NFS Gateway y una librería en C. En las tres tarjetas siguientes verás las que no son la consola. La consola, que es la que más vas a usar, va después, en su propia lección de comandos."
         },
         {
-          "title": "Otras interfaces",
-          "body": "- **API de Java**: HDFS está escrito en Java de forma nativa.\n- **WebHDFS**: API REST por **HTTP** para otros lenguajes; rinde menos, no sirve para operaciones masivas.\n- **NFS Gateway**: monta HDFS en un cliente local con NFSv3.\n- **libhdfs**: librería en **C**, con buen rendimiento pero sin toda la funcionalidad del API Java."
+          "title": "API de Java y librería C",
+          "body": "**API de Java**: HDFS está escrito en Java de forma nativa y ofrece un API (un conjunto de funciones) que pueden usar las aplicaciones escritas en el mismo lenguaje.\n\n**Librería C**: HDFS ofrece una librería escrita en C, llamada **libhdfs**. Tiene buen rendimiento, pero no suele ofrecer toda la funcionalidad del API de Java.\n\nLa frase para recordarlo: Java es la interfaz «de casa», con todo; C llega rápido pero a medias. Si en un examen te preguntan cuál es la interfaz nativa de HDFS, es la de Java, precisamente porque HDFS está escrito en Java."
+        },
+        {
+          "title": "WebHDFS",
+          "body": "Para poder usar HDFS desde **otros lenguajes**, HDFS ofrece su funcionalidad como un servicio **HTTP**, el mismo protocolo de las páginas web. Es el **API RESTful (WebHDFS)**.\n\nTiene un inconveniente: al usar HTTP como capa de transporte, su **rendimiento es inferior al del API de Java**. Por eso **no debería utilizarse para operaciones masivas** ni con alto volumen de datos.\n\nImagina enviar un camión de mercancías por el servicio de paquetería postal: llega, pero no es lo que está pensado para eso.",
+          "check": "bda-ud02-q039"
         },
         {
           "title": "NFS Gateway",
-          "body": "Con HDFS montado puedes usar utilidades de Unix como `ls` y `cat` y librerías **POSIX** desde cualquier lenguaje. **Añadir** datos a un archivo funciona, pero **modificarlo no**, porque HDFS solo puede añadir."
+          "body": "Con la **puerta de enlace NFSv3** de Hadoop (el **HDFS NFS Gateway**) puedes **montar HDFS en el sistema de archivos de un cliente local**, como si fuera una carpeta más.\n\nA partir de ahí puedes usar las utilidades de Unix, como `ls` y `cat`, subir ficheros y usar bibliotecas **POSIX** (el estándar de Unix para acceder a ficheros) desde cualquier lenguaje.\n\nHay una limitación, que viene del write-once: **añadir** datos a un archivo funciona, pero **modificarlo no**, porque HDFS solo puede añadir datos a un archivo.",
+          "check": "bda-ud02-q041"
         },
         {
-          "title": "hadoop fs",
-          "body": "Se abre una consola en un nodo con los demonios de Hadoop, normalmente el **Namenode**. `hadoop fs` da todas las funciones de HDFS; solo, muestra la **lista de opciones**. Lo que hace va contra **HDFS**, no contra el disco de la máquina del terminal, que suele ser la **máquina frontera**."
+          "title": "La consola: hadoop fs",
+          "body": "El **cliente de línea de comandos** tiene muchos comandos y representa la práctica totalidad de las operaciones de HDFS. Las operaciones que verás son prácticamente idénticas a las que HDFS ofrece en el resto de interfaces.\n\nPara usarlo, abres una **consola** en un nodo que tenga los demonios (los servicios) de Hadoop ejecutándose, normalmente el **Namenode**. Allí, el comando `hadoop fs` da acceso a todas las funcionalidades de HDFS. Si lo escribes **solo**, sin nada más, muestra la **lista de opciones o comandos** disponibles.",
+          "check": "bda-ud02-q040"
         },
         {
-          "title": "Comandos básicos",
-          "body": "- `-mkdir`: crea directorios.\n- `-ls`: lista un directorio; con `-R`, también los subdirectorios.\n- `-put`: copia del disco local a HDFS, como `-copyFromLocal`.\n- `-get`: copia de HDFS al disco local, como `-copyToLocal`.\n- `-cat`: muestra el contenido de un fichero."
+          "title": "HDFS no es el disco de tu máquina",
+          "body": "Es fácil confundirse: cuando abres un terminal en una máquina, que suele ser la **máquina frontera** (el nodo por el que se entra al clúster), y navegas por sus ficheros, lo haces sobre **su disco local**.\n\nEn cambio, cuando ejecutas `hadoop fs`, el comando actúa sobre el sistema de ficheros de **HDFS**, que es distinto del de la máquina donde estás. Son dos espacios separados.\n\nPor eso, para subir un fichero a HDFS lo habitual es **copiarlo primero a la máquina frontera** y luego subirlo a Hadoop con el comando `put`. Para bajarlo, al revés. Si te preguntas por qué un terminal en vez de un programa con ratón: la mayoría de técnicos de sistemas lo usan porque acaba siendo más rápido y fácil.",
+          "check": "bda-ud02-q038"
         },
         {
-          "title": "Más comandos",
-          "body": "- `-cp`: copia dentro de HDFS; el original se queda.\n- `-mv`: mueve; el fichero **desaparece** del origen.\n- `-rm`: borra; con `-R`, de forma recursiva.\n- `-setrep`: cambia el **factor de replicación** de un fichero o directorio.\n\nPara subir un fichero, se copia primero a la **máquina frontera** y luego se usa `-put`."
+          "title": "Lo clave",
+          "body": "- HDFS admite operaciones tipo Unix: ficheros, directorios, usuarios, grupos y permisos.\n- Interfaces: **línea de comandos** (`hadoop fs`), **API de Java** (nativa), **WebHDFS** (HTTP, rinde menos, no para operaciones masivas), **NFS Gateway** (se monta; añadir sí, modificar no) y **libhdfs** (C, buen rendimiento pero incompleta).\n- La consola se abre en un nodo con los demonios de Hadoop, normalmente el Namenode. `hadoop fs` solo muestra las opciones.\n- `hadoop fs` actúa sobre **HDFS**, no sobre el disco local de la máquina frontera.",
+          "check": "bda-ud02-q221"
+        }
+      ]
+    },
+    {
+      "id": "bda-ud02-l30",
+      "kind": "read",
+      "title": "Comandos de hadoop fs",
+      "section": "1.4. Uso (comandos de hadoop fs)",
+      "cards": [
+        {
+          "title": "Cómo se escribe un comando",
+          "body": "Todos los comandos siguen el mismo patrón: `hadoop fs`, luego un **guion y el nombre del comando** y después las **opciones** y las **rutas**. Una ruta es la dirección de un fichero o carpeta, por ejemplo `/tmp/BDA01`.\n\nEn la sintaxis, lo que va entre **corchetes** `[ ]` es opcional y lo que va entre **ángulos** `< >` es un dato que tú sustituyes. Así, `hadoop fs -mkdir [-p] <path>` se lee: mkdir, quizá con la opción `-p`, y la ruta que quieras crear.\n\nLos comandos más usados son `-mkdir`, `-ls`, `-put`, `-get`, `-cat`, `-cp`, `-rm`, `-mv` y `-setrep`. Muchos se llaman igual que en Unix. Los apuntes siguen un mismo ejemplo con la carpeta `/tmp/BDA01` y un fichero llamado `hadoop-state-pusher.config`."
+        },
+        {
+          "title": "mkdir: crear directorios",
+          "body": "Parecido al `mkdir` de Unix, sirve para **crear directorios** en HDFS.\n\nSintaxis: `hadoop fs -mkdir [-p] <path>`. Fuera de los apuntes: la opción `-p` crea también los directorios intermedios que falten.\n\nEjemplos de los apuntes: primero se crea `/tmp/BDA01` y, una vez creado, dentro de él `/tmp/BDA01/hadoop-core`. Se hace en dos pasos porque, sin `-p`, el directorio de arriba tiene que existir ya. Ojo: con `hadoop fs` delante, el directorio se crea en HDFS y no en el disco local de la máquina donde tienes el terminal.",
+          "code": "hadoop fs -mkdir /tmp/BDA01\nhadoop fs -mkdir /tmp/BDA01/hadoop-core"
+        },
+        {
+          "title": "ls: listar directorios",
+          "body": "Parecido al `ls` de Unix, sirve para **listar** un directorio, es decir, para mostrar su contenido.\n\nSintaxis: `hadoop fs -ls [-d] [-h] [-R] <path>`. La opción que hay que conocer es **`-R`**, que hace un listado **recursivo**: muestra también el contenido de los subdirectorios que hay dentro del directorio que listas. (Fuera de los apuntes: `-h` muestra los tamaños en un formato legible, como 5 MB, y `-d` lista el directorio mismo en vez de su contenido.)\n\nCada línea del listado es un fichero o directorio con sus metadatos: permisos, propietario, grupo, tamaño, fecha y ruta.",
+          "code": "hadoop fs -ls /tmp/\nhadoop fs -ls -R /tmp",
+          "check": "bda-ud02-q205"
+        },
+        {
+          "title": "put: subir al clúster",
+          "body": "Copia archivos del **sistema de archivos local a HDFS**. Es similar al comando `-copyFromLocal`.\n\nSintaxis: `hadoop fs -put [-f] [-p] <localsrc> ... <dst>`. Primero va el origen, en el disco local (puede ser más de uno, por eso los puntos suspensivos), y al final el destino, en HDFS. Fuera de los apuntes: `-f` sobrescribe el destino si ya existe.\n\nEjemplo: el fichero `/tmp/hadoop-state-pusher.config`, que está en el disco local de la máquina frontera, se sube a `/tmp/BDA01` de HDFS. Fíjate en que las dos rutas empiezan por `/tmp`, pero son sitios distintos: la primera es el disco local y la segunda es HDFS.",
+          "code": "hadoop fs -put /tmp/hadoop-state-pusher.config /tmp/BDA01",
+          "check": "bda-ud02-q034"
+        },
+        {
+          "title": "get: bajar a tu máquina",
+          "body": "Es el camino contrario: copia archivos **de HDFS al sistema de archivos local**. Es similar al comando `-copyToLocal`. Primero va el origen en HDFS y después el destino local.\n\nUna errata de los apuntes: el ejemplo que ponen para `get` es en realidad un `hadoop fs -cp`, que no es lo mismo. Ese comando copia de una carpeta de HDFS a otra, sin salir de HDFS. El comando correcto para bajar el fichero al disco local, con las mismas rutas, es el de abajo.\n\nPara no liarte: **put** sube y **get** baja, mirándolo siempre desde el punto de vista de HDFS.",
+          "code": "hadoop fs -get /tmp/BDA01/hadoop-state-pusher.config /tmp/",
+          "check": "bda-ud02-q220"
+        },
+        {
+          "title": "cat: ver el contenido de un fichero",
+          "body": "Parecido al `cat` de Unix, se usa para **mostrar el contenido de un archivo** en la pantalla.\n\nEjemplo: `hadoop fs -cat /tmp/BDA01/hadoop-state-pusher.config` imprime el texto del fichero.\n\nEsta es la diferencia que más se pregunta en la autoevaluación. Para ver el **contenido de un fichero** se usa `cat`. El comando `ls` sirve para ver el contenido de un **directorio**, o para ver los **metadatos** de un fichero (nombre, creador, permisos, fecha de modificación, etc.), pero no lo que hay escrito dentro.",
+          "code": "hadoop fs -cat /tmp/BDA01/hadoop-state-pusher.config",
+          "check": "bda-ud02-q207"
+        },
+        {
+          "title": "cp: copiar dentro de HDFS",
+          "body": "Parecido al `cp` de Unix, se usa para **copiar archivos de un directorio a otro dentro de HDFS**. El fichero original se queda donde estaba y aparece una copia en el destino.\n\nEjemplo: copia `/tmp/BDA01/hadoop-state-pusher.config` en `/tmp`.\n\nSe suele confundir con `put`. La diferencia: `cp` solo trabaja con ficheros que **ya están dentro de HDFS**; no sirve para llevar un fichero de una máquina a HDFS. Para eso se usa `put`. Origen y destino son los dos rutas de HDFS.",
+          "code": "hadoop fs -cp /tmp/BDA01/hadoop-state-pusher.config /tmp",
+          "check": "bda-ud02-q206"
+        },
+        {
+          "title": "mv: mover",
+          "body": "Mueve archivos de HDFS **de una ruta a otra**. A diferencia de `cp`, el fichero **desaparece de la ruta de origen**: con `cp` se hace una copia en la ruta de destino y el origen no desaparece.\n\nEjemplo: `hadoop fs -mv /tmp/BDA01/hadoop-state-pusher.config /tmp/` saca el fichero de `/tmp/BDA01` y lo deja en `/tmp`.\n\nLa frase para recordarlo: `cp` es fotocopiar, `mv` es cambiar de sitio.",
+          "code": "hadoop fs -mv /tmp/BDA01/hadoop-state-pusher.config /tmp/",
+          "check": "bda-ud02-q035"
+        },
+        {
+          "title": "rm: borrar",
+          "body": "Parecido al `rm` de Unix, se usa para **eliminar un archivo** de HDFS. La opción **`-R`** se puede usar para la **eliminación recursiva**: borra también los subdirectorios que están en el directorio indicado, y todo su contenido.\n\nEjemplo de los apuntes: borrar el fichero `/tmp/hadoop-state-pusher.config`.\n\nCuidado con `-R`: así borras de un golpe una carpeta entera con todo lo que lleva dentro. Y recuerda que `-R` es la misma opción que en `ls`, donde significa «recursivo» y sirve para listar los subdirectorios.",
+          "code": "hadoop fs -rm /tmp/hadoop-state-pusher.config",
+          "check": "bda-ud02-q102"
+        },
+        {
+          "title": "setrep: cambiar el factor de replicación",
+          "body": "Modifica el **factor de replicación** de un fichero o un directorio. Ya sabes que el factor por defecto es **3**; con este comando se cambia para un fichero o directorio concreto. Primero va el **nuevo factor** y después la **ruta**.\n\nEjemplo: `hadoop fs -setrep 6 /tmp/BDA01/hadoop-state-pusher.config` deja ese fichero con 6 copias de cada bloque.\n\nNo tiene equivalente en Unix, porque en un disco normal no hay réplicas. Sirve para aplicar lo que has visto en replicación: más copias para datos críticos y muy leídos, menos para datos temporales.",
+          "code": "hadoop fs -setrep 6 /tmp/BDA01/hadoop-state-pusher.config",
+          "check": "bda-ud02-q036"
+        },
+        {
+          "title": "Todos juntos, en orden",
+          "body": "Juntando los ejemplos de los apuntes se ve el recorrido típico de un fichero:\n1. Se crean los directorios con `-mkdir`.\n2. Se sube el fichero con `-put`.\n3. Se comprueba con `-ls` y con `-cat`.\n4. Se copia con `-cp` y se borra la copia con `-rm`.\n5. Se mueve con `-mv`.\n6. Se cambia su factor de replicación con `-setrep`.\n\nTodos los comandos que se ejecutan sobre rutas de HDFS empiezan por `hadoop fs`. Errata de los apuntes: si ejecutas los ejemplos tal cual y en este orden, el `-setrep` final falla, porque antes el `-mv` ha sacado el fichero de `/tmp/BDA01`. Cada ejemplo se pensó por separado. Nada de esto se puede ejecutar en esta app (necesita un clúster Hadoop). Si tienes acceso a un clúster, la lección de práctica en consola te guía paso a paso.",
+          "code": "hadoop fs -mkdir /tmp/BDA01\nhadoop fs -mkdir /tmp/BDA01/hadoop-core\nhadoop fs -put /tmp/hadoop-state-pusher.config /tmp/BDA01\nhadoop fs -ls -R /tmp\nhadoop fs -cat /tmp/BDA01/hadoop-state-pusher.config\nhadoop fs -cp /tmp/BDA01/hadoop-state-pusher.config /tmp\nhadoop fs -rm /tmp/hadoop-state-pusher.config\nhadoop fs -mv /tmp/BDA01/hadoop-state-pusher.config /tmp/\nhadoop fs -setrep 6 /tmp/BDA01/hadoop-state-pusher.config"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Todo empieza por `hadoop fs -comando`. Corchetes `[ ]` son opcionales y `< >` son datos tuyos.\n- `-mkdir` crea directorios; `-ls` los lista (con `-R`, también los subdirectorios); `-cat` muestra el contenido de un fichero.\n- `-put` sube del disco local a HDFS (`-copyFromLocal`); `-get` baja de HDFS al disco local (`-copyToLocal`).\n- `-cp` copia dentro de HDFS y el original se queda; `-mv` mueve y el origen desaparece; `-rm` borra y con `-R` borra de forma recursiva.\n- `-setrep` cambia el factor de replicación de un fichero o directorio.",
+          "check": "bda-ud02-q043"
         }
       ]
     },
@@ -353,24 +609,43 @@
       "section": "2 y 2.1. YARN: introducción",
       "cards": [
         {
-          "title": "Qué es YARN",
-          "body": "**Yet Another Resource Negotiator**: un **gestor de recursos**. Si HDFS es el disco de Hadoop, YARN hace de **sistema operativo**: controla las aplicaciones que se ejecutan. Es la base de todas las aplicaciones de procesamiento o análisis de datos."
+          "title": "Para qué sirve YARN",
+          "body": "Piensa en tu ordenador. Tiene un disco donde guardas cosas y un sistema operativo (Windows, Linux, macOS) que decide qué aplicaciones se ejecutan, con cuánta memoria y en qué orden. Con eso puedes guardar datos y trabajar con ellos.\n\nHadoop hace algo parecido, pero pensado para **analizar** datos más que para operar con ellos. Su disco es **HDFS**, que ya conoces. Su sistema operativo es **YARN**: la parte que ejecuta las aplicaciones de procesamiento y análisis sobre los datos de HDFS.\n\nEn el caso de Roberto, la empresa de transportes quiere cruzar facturación, rutas y sensores de los vehículos para predecir averías u optimizar rutas. Todo eso son aplicaciones que alguien tiene que ejecutar en el clúster, y de eso se ocupa YARN."
         },
         {
-          "title": "Un matiz",
-          "body": "Decir que YARN es el **sistema operativo de Hadoop** tiene lógica, pero **no es del todo correcto**: el sistema operativo de tu ordenador, además de coordinar las aplicaciones, **integra la gestión del almacenamiento**."
+          "title": "Qué significa YARN",
+          "body": "**YARN** son las siglas de **Yet Another Resource Negotiator**, que se puede traducir como «otro negociador de recursos más». Dicho de forma sencilla, es un **gestor de recursos**: reparte entre las aplicaciones la memoria y la CPU del clúster.\n\nEs la base sobre la que se ejecutan todas las aplicaciones de procesamiento o análisis de datos de Hadoop.\n\nLa frase que se recuerda: **HDFS guarda los datos y YARN ejecuta las aplicaciones que los procesan**."
         },
         {
-          "title": "Problemas antes de YARN",
-          "body": "Al principio todo se procesaba con **MapReduce**, y había problemas:\n- **Restringía** el tipo de aplicaciones; era difícil, por ejemplo, el **tiempo real**.\n- Era **poco eficiente** y las respuestas rápidas no eran viables.\n- La **concurrencia** estaba mal resuelta: un trabajo hacía esperar al resto."
+          "title": "El problema de las primeras versiones",
+          "body": "En las primeras versiones de Hadoop todo el procesamiento se hacía con **MapReduce**, un framework (un marco de trabajo) de procesamiento distribuido que verás en el apartado 3. Funcionaba, y permitía hacer aplicaciones complejas sobre mucho volumen de datos, pero tenía tres problemas:\n\n- **Restringía** el tipo de aplicaciones: había que ceñirse a las operaciones y a la forma de ejecutar de MapReduce. Era difícil, por ejemplo, usar los datos de HDFS para procesar en **tiempo real**.\n- Era un modelo **muy poco eficiente**: los casos que necesitan respuestas rápidas no eran viables, o todos iban más lentos.\n- La **concurrencia** estaba mal resuelta: si alguien lanzaba un trabajo MapReduce, los demás tenían que esperar a que terminase para lanzar los suyos.",
+          "check": "bda-ud02-q231"
         },
         {
-          "title": "Hadoop 2",
-          "body": "YARN llegó en la **versión 2 de Hadoop** para **independizar el almacenamiento del procesamiento**, abrir Hadoop a **cualquier tipo de aplicación** (MapReduce, Spark, Tez…) y que trabajen **varios usuarios**. Divide la computación en un **gestor de procesos** y las **aplicaciones**."
+          "title": "Qué se buscaba con YARN",
+          "body": "Con esos problemas, Hadoop no podía crecer hacia una **plataforma de datos común** de la empresa, donde distintos usuarios ejecutan distintos procesos y casos de uso sobre los mismos datos.\n\nPor eso en la **versión 2 de Hadoop** se introdujo YARN. Sus objetivos eran tres:\n\n- **Independizar el almacenamiento del procesamiento**.\n- Abrir Hadoop a **cualquier tipo de aplicación** que quiera trabajar con los datos de HDFS.\n- Permitir que **varios usuarios** trabajen a la vez en la plataforma.",
+          "check": "bda-ud02-q230"
         },
         {
-          "title": "Tareas de YARN",
-          "body": "- Ofrece un **API** mucho menos estricto que MapReduce.\n- **Ejecuta** las aplicaciones en varios nodos con su CPU y memoria.\n- **Sincroniza** las ejecuciones con prioridades que configura el **administrador**.\n- **Monitoriza** y relanza el trabajo si falla un nodo.\n- **Gestiona** los recursos del clúster."
+          "title": "Las capas de Hadoop, antes y después",
+          "body": "En las primeras versiones, MapReduce era el **único motor de computación**: quien quisiera procesar datos tenía que programar siempre con ese paradigma.\n\nCon YARN, la capa de computación se **divide en dos**:\n\n- Un **gestor de los procesos** que se ejecutan en el clúster: coordina aplicaciones, asigna recursos y prioridades y hace que convivan.\n- Las **aplicaciones**, que pueden usar un marco de ejecución más ligero, sin un modelo estricto de cómo ejecutarse. Eso da más libertad para desarrollarlas.\n\nEn resumen: antes MapReduce lo hacía todo; ahora YARN gestiona y las aplicaciones procesan."
+        },
+        {
+          "title": "Qué hace YARN (1): API y ejecución",
+          "body": "YARN realiza cinco tareas. Las dos primeras:\n\n- **Ofrece un API mucho menos estricto que MapReduce.** Un API es la lista de operaciones que una aplicación puede pedirle. Las de YARN son del estilo «ejecuta esta aplicación en el clúster», «la aplicación necesita X de memoria y CPU» o «parar la ejecución de una aplicación». No le impone a la aplicación cómo debe procesar los datos.\n- **Ejecuta las aplicaciones en el clúster**: lanza el código en distintos nodos y les da la CPU y la memoria que necesitan."
+        },
+        {
+          "title": "Qué hace YARN (2): convivencia, fallos y recursos",
+          "body": "Las otras tres tareas:\n\n- **Sincroniza** la ejecución simultánea de las aplicaciones: decide la prioridad de cada una y cuántos recursos le da cuando varias compiten por lo mismo. Estas políticas las configura el **administrador de YARN**.\n- **Monitoriza** las aplicaciones y, si una falla porque se cae un nodo, **vuelve a lanzar el trabajo**. Así se consigue la **tolerancia a fallos**.\n- **Gestiona los recursos del clúster**: vigila qué nodos están activos y cuánta memoria y CPU tiene cada uno.",
+          "check": "bda-ud02-q232"
+        },
+        {
+          "title": "¿YARN es el sistema operativo de Hadoop?",
+          "body": "Se oye mucho que **YARN es el sistema operativo de Hadoop**. Tiene su lógica, porque tu sistema operativo coordina las aplicaciones: asigna prioridades, para las que se han bloqueado, etc. Pero **no es del todo correcto**.\n\nLa diferencia es que el sistema operativo de tu ordenador **además integra la gestión del almacenamiento**, y en Hadoop eso lo hace HDFS, que es una pieza aparte.\n\nPara el examen: YARN gestiona aplicaciones y recursos, y el almacenamiento no es cosa suya."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **YARN** (Yet Another Resource Negotiator) es el **gestor de recursos** de Hadoop y llegó en la **versión 2**.\n- Con solo MapReduce, Hadoop **restringía** las aplicaciones, era **poco eficiente** y la **concurrencia** estaba mal resuelta.\n- YARN **separa el almacenamiento del procesamiento**, admite cualquier tipo de aplicación y varios usuarios.\n- Sus tareas: API poco estricto, ejecutar aplicaciones, sincronizarlas por prioridades, monitorizarlas y relanzarlas si hay fallos, y gestionar los recursos del clúster.\n- Llamarlo «sistema operativo de Hadoop» es útil pero no exacto: no gestiona el almacenamiento."
         }
       ]
     },
@@ -397,20 +672,34 @@
       "section": "2.2. Arquitectura (contenedores)",
       "cards": [
         {
-          "title": "Contenedor",
-          "body": "Es la **unidad mínima de recursos** de ejecución: una cantidad fija de **memoria**, **núcleos** y otros recursos (disco, red). Por ejemplo, 4 GB y 1 núcleo. **Cada tarea** va en su **propio contenedor**; al terminar, el contenedor se elimina y sus recursos pasan a otras tareas."
+          "title": "Qué es un contenedor",
+          "body": "Cuando una aplicación se ejecuta en el clúster, YARN necesita repartir la memoria y la CPU entre muchas tareas sin que se pisen. Para eso usa los **contenedores**.\n\nUn **contenedor** es la **unidad mínima de recursos de ejecución** para las aplicaciones. Representa una cantidad concreta de **memoria**, de **núcleos de procesamiento** (cores) y de otros recursos como disco y red. Por ejemplo, un contenedor puede ser **4 GB de memoria y 1 núcleo**.\n\nImagina cajas de alquiler de un tamaño fijo: cada tarea ocupa una caja y no puede salirse de ella."
         },
         {
-          "title": "Tamaño",
-          "body": "Por defecto, un contenedor tiene **8 GB** de memoria, pero se puede cambiar. En nodos con **poca memoria** y trabajos sencillos se **reduce**; en nodos potentes con tareas complejas se **amplía**, por ejemplo a **16 GB**."
+          "title": "Una tarea, un contenedor",
+          "body": "**Todas las tareas de las aplicaciones YARN se ejecutan en contenedores.** Un trabajo puede tener varias tareas y cada una va en **su propio contenedor**.\n\nEl ciclo es corto:\n\n- Cuando una tarea va a arrancar, YARN le **asigna** un contenedor.\n- Cuando la tarea termina, el contenedor se **elimina** y sus recursos quedan libres para **otras tareas**.\n\nPor ejemplo, si un trabajo se reparte en 10 tareas, habrá 10 contenedores en marcha, uno por tarea. Según vayan acabando, esos huecos los puede coger otro trabajo. Así la memoria y la CPU no se quedan ocupadas sin hacer nada.",
+          "check": "bda-ud02-q233"
         },
         {
-          "title": "Asignación",
-          "body": "Al iniciar un trabajo, YARN asigna contenedores a cada tarea según la **demanda** de la aplicación (se puede indicar cuántos necesita) y los **disponibles**. Si hay menos de los pedidos, aplica las **reglas de prioridad**."
+          "title": "Tamaño del contenedor",
+          "body": "Los contenedores se pueden **configurar** en memoria y en cantidad de elementos de procesamiento. Por defecto, la memoria de un contenedor es de **8 GB**, pero se puede cambiar según los recursos que haya y el tipo de tareas.\n\n- Clúster con nodos de **poca memoria** y trabajos sencillos: se **reduce** el tamaño de los contenedores.\n- Clúster con nodos **más potentes** y tareas complejas: se **amplía**, por ejemplo a **16 GB**.\n\nRecuerda el número: **8 GB por defecto**.\n\nOjo: en la documentación de Hadoop, 8 GB figura más bien como el máximo que puede pedir un contenedor. Para el examen vale lo de los apuntes: 8 GB por defecto."
         },
         {
-          "title": "Límite de tareas",
-          "body": "Las tareas a la vez dependen del **número de contenedores**. **20 nodos** con 256 GB de RAM y 12 cores dan **5 TB de RAM y 240 cores**. Con contenedores de **32 GB** caben **160**: como mucho, **160 tareas concurrentes**."
+          "title": "Cuántos contenedores recibe cada aplicación",
+          "body": "Al iniciar un trabajo, YARN asigna a sus tareas un conjunto de contenedores. Cuántos depende de dos cosas:\n\n- La **demanda de la aplicación**: al lanzar la tarea se le puede indicar cuántos contenedores necesita.\n- La **disponibilidad** en ese momento: cuántos contenedores libres hay en el clúster.\n\nSi hay **menos contenedores disponibles de los que se piden**, YARN aplica las **reglas de prioridad**. Puede asignar contenedores que en ese momento están usando otras aplicaciones.",
+          "check": "bda-ud02-q235"
+        },
+        {
+          "title": "Un ejemplo con números",
+          "body": "Las tareas que pueden correr a la vez están limitadas por el **número de contenedores** del clúster. Ejemplo de los apuntes: un clúster de **20 nodos**, cada uno con **256 GB de RAM y 12 cores**, y toda su capacidad asignada a YARN.\n\n- RAM total: 20 × 256 GB = 5.120 GB, unos **5 TB**.\n- Cores totales: 20 × 12 = **240**.\n- Si cada contenedor es de **32 GB**, caben 5.120 / 32 = **160 contenedores**, es decir, **160 tareas concurrentes como máximo**.\n\nPrueba a cambiar el 32 por un 16 y ejecútalo: salen el doble de contenedores. La división `//` da el resultado sin decimales.",
+          "code": "nodos = 20\nram_por_nodo = 256\ncores_por_nodo = 12\nram_total = nodos * ram_por_nodo\ncores_total = nodos * cores_por_nodo\ncontenedores = ram_total // 32\nprint(ram_total, \"GB de RAM\")\nprint(cores_total, \"cores\")\nprint(contenedores, \"contenedores de 32 GB\")",
+          "output": "5120 GB de RAM\n240 cores\n160 contenedores de 32 GB",
+          "run": true,
+          "check": "bda-ud02-q234"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Un **contenedor** es la unidad mínima de recursos: memoria, núcleos y otros (disco, red). Ejemplo: 4 GB y 1 núcleo.\n- **Cada tarea** se ejecuta en **su propio contenedor**, que se elimina al terminar.\n- Tamaño por defecto: **8 GB** de memoria; se reduce en nodos pequeños y se amplía (por ejemplo a 16 GB) en nodos potentes.\n- El número de contenedores depende de lo que pida la aplicación y de los que haya libres; si faltan, se aplican las **reglas de prioridad**.\n- El **máximo de tareas concurrentes** es el número de contenedores del clúster: 20 nodos de 256 GB con contenedores de 32 GB dan 160."
         }
       ]
     },
@@ -421,28 +710,58 @@
       "section": "2.2. Arquitectura (servicios)",
       "cards": [
         {
-          "title": "Maestro y workers",
-          "body": "Como HDFS, YARN tiene un **maestro**, el **ResourceManager**, que coordina y controla la ejecución, y **nodos worker** con un **NodeManager**, que vigila las tareas y los contenedores de su nodo."
+          "title": "Un maestro y varios workers",
+          "body": "Como en HDFS, YARN tiene un **servicio maestro** que gestiona la ejecución de las aplicaciones y unos **nodos worker** que son los que de verdad ejecutan las tareas.\n\n- El nodo maestro tiene el **ResourceManager**: coordina, asigna y controla la ejecución de todas las tareas.\n- Cada nodo worker tiene un **NodeManager**: vigila el estado de las tareas en ese nodo y el de sus recursos y contenedores."
         },
         {
           "title": "ResourceManager",
-          "body": "Equivale al **Namenode** de HDFS porque es el **maestro** que controla todas las tareas en ejecución. Es el servicio **crítico** de YARN: sin él no se ejecutan aplicaciones. Recibe a los clientes, **asigna recursos** según prioridades, **distribuye** la aplicación, **detecta caídas** para relanzar tareas en otro nodo y **libera** los recursos. Tiene dos componentes: **ApplicationsManager** y **Scheduler**."
+          "body": "El **ResourceManager** es el equivalente al **Namenode** de HDFS: el **maestro** que controla todas las tareas en ejecución y las peticiones pendientes.\n\nCuando un cliente quiere ejecutar una aplicación, habla con él. El ResourceManager:\n\n- **Asigna los recursos** según las políticas de prioridad y lo que haya disponible.\n- **Distribuye** la aplicación (el ejecutable) por los nodos worker que la ejecutarán.\n- **Controla la ejecución**: si cae una tarea, la **relanza en otro nodo**.\n- **Libera los recursos** cuando la ejecución termina.\n\nTiene dos componentes principales: el **ApplicationsManager** y el **Scheduler**."
         },
         {
           "title": "ApplicationsManager y Scheduler",
-          "body": "- **ApplicationsManager**: recibe las peticiones, distribuye las aplicaciones, asigna recursos, coordina y monitoriza, solventa fallos y libera recursos.\n- **Scheduler**: asigna **prioridades** y decide qué recursos o contenedores tendrá cada aplicación."
+          "body": "Los dos componentes del ResourceManager se reparten el trabajo:\n\n- El **ApplicationsManager** recibe las peticiones de los clientes, distribuye las aplicaciones por los workers, asigna recursos, coordina y monitoriza la ejecución, resuelve los fallos y libera los recursos al terminar.\n- El **Scheduler** (planificador) **asigna prioridades** y decide qué recursos o contenedores tendrá cada aplicación.\n\nEl Scheduler admite varios algoritmos para repartir los recursos. Los tres principales son **Capacity**, **Fair** y **FIFO**, y vienen a continuación.",
+          "check": "bda-ud02-q236"
         },
         {
-          "title": "Algoritmos del Scheduler",
-          "body": "- **Capacity**: **colas** con un conjunto de recursos cada una, por ejemplo una por tipo de aplicación. Es el **más habitual**.\n- **Fair**: todas las aplicaciones obtienen, **en promedio**, una parte **igual** de recursos a lo largo del tiempo.\n- **FIFO**: manda el **orden de llegada**; las demás esperan."
+          "title": "Capacity Scheduler",
+          "body": "El **Capacity Scheduler** define **colas de ejecución** y da a cada cola un conjunto de recursos, por ejemplo un porcentaje del total. Al lanzar una aplicación se le asigna una cola y solo puede usar los recursos de esa cola. Es el algoritmo **más habitual**, normalmente con una cola por tipo de aplicación:\n\n- Una cola para **servicios críticos**: prioridad mayor y capacidad para tomar todos los recursos del clúster.\n- Una cola para los trabajos de los **data scientists**: prioridad menor y un límite de recursos bajo.\n- Una cola para **aplicaciones por lotes**: prioridad menor y un límite de recursos.\n\nLos apuntes no dan porcentajes concretos: los números que verás al tocar el término (60 %, 10 %, 30 %) son solo un ejemplo para imaginarlo."
+        },
+        {
+          "title": "Fair Scheduler y FIFO Scheduler",
+          "body": "El **Fair Scheduler** reparte los recursos de modo que **todas las aplicaciones obtengan, en promedio, una parte igual** a lo largo del tiempo. Es el «justo»: nadie acapara.\n\nEl **FIFO Scheduler** da la prioridad según **cuándo se lanzó** cada aplicación. FIFO son las siglas de First In, First Out: la primera en llegar es la primera en atenderse. Toma los recursos que necesita y las lanzadas después tienen que **esperar**. Es como la cola de la panadería.\n\nResumen para no mezclarlos: **Capacity = colas con su porcentaje; Fair = reparto igual en promedio; FIFO = manda el orden de llegada**.",
+          "check": "bda-ud02-q237"
         },
         {
           "title": "NodeManager",
-          "body": "Va en **cada worker**. Informa al ResourceManager del **consumo** de CPU y memoria y de que **sigue activo**, supervisa los **contenedores**, termina tareas **bloqueadas**, guarda un **log en HDFS** y **lanza los ApplicationMaster**. Si cae uno, el ResourceManager lleva el trabajo a otros nodos."
+          "body": "El **NodeManager** corre en **cada nodo worker** y hace estas funciones:\n\n- **Monitoriza** el consumo de recursos (CPU y memoria) de los contenedores y se lo cuenta al ResourceManager.\n- **Avisa** al ResourceManager de que sigue activo, además de informarle de cómo van sus recursos.\n- **Supervisa el ciclo de vida** de los contenedores.\n- **Supervisa las tareas** y termina las que se han quedado bloqueadas.\n- **Guarda un log** (un fichero en HDFS) con todas las operaciones del nodo.\n- **Lanza los procesos ApplicationMaster**, que coordinan los trabajos de cada aplicación (se explican enseguida)."
+        },
+        {
+          "title": "Si un NodeManager se cae",
+          "body": "Los NodeManager, igual que los Datanodes de HDFS, son **tolerantes a fallos**. Si uno se cae, el ResourceManager detecta que ya no funciona y **redirige la ejecución al resto de nodos activos**. El servicio sigue.\n\nPor eso el servicio crítico de YARN no es el NodeManager: perder un worker solo supone tener menos capacidad. En cambio, el ResourceManager es el único que sabe qué se está ejecutando y dónde, y sin él no hay quien reparta el trabajo.",
+          "check": "bda-ud02-q240"
         },
         {
           "title": "ApplicationMaster",
-          "body": "Hay **uno por aplicación** y **negocia** con el ResourceManager los recursos de sus tareas. Va en un **worker** para que el maestro no sea **cuello de botella**. A diferencia del ResourceManager y los NodeManager, **termina** cuando acaba su aplicación."
+          "body": "Hay **un proceso ApplicationMaster por aplicación**. Su trabajo es **negociar con el ResourceManager los recursos** que necesitan las tareas de su aplicación.\n\nSe ejecuta en **uno de los nodos worker**, no en el maestro. El motivo es la **escalabilidad**: si todos los ApplicationMaster estuvieran en el nodo maestro junto al ResourceManager, este nodo sería un **cuello de botella** para lanzar muchas aplicaciones a la vez.\n\nUna analogía: el ResourceManager es el gerente de una obra y cada aplicación tiene su propio capataz (el ApplicationMaster), que le pide al gerente los albañiles que necesita y se marcha cuando acaba su obra."
+        },
+        {
+          "title": "Cuánto vive cada servicio",
+          "body": "A diferencia del ResourceManager y de los NodeManager, el **ApplicationMaster es específico de una aplicación**. Cuando la aplicación termina, **su ApplicationMaster termina también**.\n\n- **ResourceManager y NodeManager**: siempre están ejecutándose, aunque no haya aplicaciones activas en el clúster.\n- **ApplicationMaster**: nace con la aplicación y muere con ella.\n\nCada vez que empieza una aplicación nueva, el ResourceManager asigna **un contenedor** que ejecuta su ApplicationMaster en uno de los nodos del clúster.",
+          "check": "bda-ud02-q238"
+        },
+        {
+          "title": "Qué tienes que saber de verdad",
+          "body": "Puede parecer mucho servicio para tener en la cabeza. Los apuntes lo dicen claro: salvo para los **administradores de sistemas**, el resto de profesionales que usan Hadoop no necesitan conocer todos los servicios al detalle.\n\nImporta más entender **qué hace cada servicio, para qué sirve y dónde se ejecuta** que memorizar su API.\n\nAhora comprueba si te ha quedado claro cuál es la pieza crítica.",
+          "check": "bda-ud02-q239"
+        },
+        {
+          "title": "Dónde corre cada servicio",
+          "body": "Para fijar el reparto:\n\n- **ResourceManager**: nodo maestro; siempre activo; es el punto crítico.\n- **NodeManager**: cada worker; siempre activo; tolerante a fallos.\n- **ApplicationMaster**: un worker, en un contenedor; solo mientras vive su aplicación.\n- **Scheduler** y **ApplicationsManager**: dentro del ResourceManager.",
+          "check": "bda-ud02-q241"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- YARN tiene un **maestro** (**ResourceManager**) y **workers** con un **NodeManager** cada uno.\n- El ResourceManager es el **Namenode de YARN** y el servicio **crítico**: sin él no se ejecutan aplicaciones. Tiene **ApplicationsManager** (gestiona las peticiones y la ejecución) y **Scheduler** (reparte prioridades y recursos).\n- Algoritmos del Scheduler: **Capacity** (colas, el más habitual), **Fair** (parte igual en promedio) y **FIFO** (manda el orden de llegada).\n- El **NodeManager** vigila contenedores y tareas, avisa de que está vivo y lanza los ApplicationMaster; si cae, no pasa nada.\n- El **ApplicationMaster** es uno por aplicación, vive en un worker y termina cuando termina la aplicación."
         }
       ]
     },
@@ -472,16 +791,31 @@
       "section": "2.3. Funcionamiento",
       "cards": [
         {
-          "title": "Lanzar una aplicación",
-          "body": "- El **cliente** pide al **ResourceManager** ejecutar una aplicación y le envía el **código** y unos **parámetros** con los recursos que necesita.\n- El **ApplicationsManager**, tras consultar al **Scheduler**, pide a un **NodeManager** un contenedor para el **ApplicationMaster**.\n- El **NodeManager** crea el contenedor y lo arranca."
+          "title": "Quién arranca una aplicación y cómo",
+          "body": "Cuando alguien quiere ejecutar una aplicación en el clúster, **llama a YARN, en concreto al ResourceManager**. Ese «alguien» es el **cliente**: puede ser una aplicación externa o un usuario que la lanza a mano.\n\nLa secuencia completa tiene seis pasos. Los verás en dos bloques: primero el arranque (pasos 1 a 3) y luego la ejecución (pasos 4 a 6)."
         },
         {
-          "title": "Durante la ejecución",
-          "body": "- El **ApplicationMaster** pide al ApplicationsManager los **contenedores** que necesite.\n- Controla los contenedores con las tareas e informa del **estado** al ResourceManager.\n- El **NodeManager** informa al ResourceManager del **consumo** de recursos y de que el nodo **sigue activo**."
+          "title": "Pasos 1 a 3: el arranque",
+          "body": "1. El **cliente** pide al **ResourceManager** ejecutar una aplicación. En la llamada envía el **código o ejecutable** y unos **parámetros** con los recursos que necesita.\n2. El **ApplicationsManager** comprueba con el **Scheduler** si hay recursos y qué prioridad tiene. Después pide al **NodeManager** de un nodo que cree un **contenedor** donde correrá el **ApplicationMaster** de la aplicación.\n3. El **NodeManager** crea el contenedor y arranca su ejecución.\n\nObserva que lo primero que se crea es el contenedor del ApplicationMaster: el «capataz» llega antes que los obreros.",
+          "check": "bda-ud02-q245"
         },
         {
-          "title": "Maestros con poco trabajo",
-          "body": "En YARN y en HDFS, los **nodos maestros** hacen las **mínimas operaciones** posibles por tarea. Si no, la capacidad de **escalar** se reduciría mucho: el límite del sistema sería lo que aguante el nodo maestro."
+          "title": "Pasos 4 a 6: la ejecución",
+          "body": "4. El **ApplicationMaster** pide al **ApplicationsManager** los **contenedores** necesarios para la aplicación, si hacen falta.\n5. El ApplicationMaster se comunica con los contenedores donde corren las tareas para **controlar su ejecución** y va notificando el estado al **ResourceManager**.\n6. El **NodeManager**, por su lado, informa al ResourceManager del **consumo de recursos** y de que el nodo **sigue activo**.\n\nFíjate en que el cliente ya no aparece: solo pidió la ejecución en el paso 1.",
+          "check": "bda-ud02-q246"
+        },
+        {
+          "title": "El cliente solo habla con el ResourceManager",
+          "body": "Una diferencia importante con HDFS. Allí, los clientes que leían o escribían datos **sí tenían que llegar a los nodos worker** (a los Datanodes). En YARN, el cliente **solo interactúa con el ResourceManager**, así que **no necesita conectividad con los nodos worker**.\n\nLo coordina todo el maestro y los workers ejecutan. Tiene sentido: el cliente solo entrega el código y los parámetros.",
+          "check": "bda-ud02-q242"
+        },
+        {
+          "title": "Por qué los maestros hacen tan poco",
+          "body": "Tanto en YARN como en HDFS, Hadoop procura que los **nodos maestros hagan el menor número de operaciones posible** por cada tarea. El motivo es poder **escalar**.\n\nLos nodos maestros son los únicos que pueden hacer ese trabajo. Si por cada tarea tuvieran que hacer muchas operaciones, el **límite de todo el sistema Hadoop sería lo que aguantase un nodo maestro**. Por eso el ApplicationMaster (la coordinación de cada aplicación) se reparte en los workers."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El cliente pide la ejecución **solo al ResourceManager**, con el ejecutable y los recursos necesarios; no necesita acceso a los workers.\n- El orden: el **ApplicationsManager** consulta al **Scheduler**, un **NodeManager** crea el contenedor del **ApplicationMaster**, este pide más contenedores, controla las tareas e informa al ResourceManager.\n- El **NodeManager** informa del consumo de recursos y de que el nodo está activo.\n- Los **maestros hacen el mínimo** por tarea para que el sistema **escale**."
         }
       ]
     },
@@ -508,28 +842,51 @@
       "section": "3 y 3.1. MapReduce: introducción",
       "cards": [
         {
-          "title": "Qué es",
-          "body": "Un **framework** para escribir aplicaciones que procesan **grandes cantidades de datos** en **paralelo**, en **clústeres** de **hardware commodity**, de forma **confiable** y **tolerante a fallos**. Se inspiró en un paper de **Google**; **Doug Cutting y Mike Cafarella** lo implementaron en Hadoop."
+          "title": "Para qué sirve MapReduce",
+          "body": "Imagina que tienes que contar los votos de todo un país. Si una sola persona los cuenta uno a uno, tarda semanas. Si cada colegio cuenta los suyos y luego se suman los totales, se acaba en unas horas. **MapReduce** es esa idea aplicada a los datos: un **modelo de programación** y un **marco de ejecución** para procesar datos masivos repartiendo el trabajo entre muchas máquinas.\n\nNació de un paper de **Google**, donde contaban cómo procesaban todo lo que recogían sus arañas de las páginas web para construir los índices del buscador. **Doug Cutting y Mike Cafarella** cogieron ese paper e implementaron el mismo modelo dentro de Apache Hadoop. En los apuntes, Roberto (el de la empresa de transportes) lo aprende primero porque forma parte del core de Hadoop y porque hace unos años casi todo el análisis sobre Hadoop se hacía con él. Su empresa quiere analizar estilos de conducción, predecir roturas y optimizar rutas con datos de tráfico.",
+          "check": "bda-ud02-q264"
+        },
+        {
+          "title": "La definición, pieza a pieza",
+          "body": "Esta es la definición que hay que saberse: **Hadoop MapReduce** es un framework para escribir fácilmente aplicaciones que procesan grandes cantidades de datos en paralelo, en grandes clústeres (miles de nodos) de hardware commodity, de manera confiable y tolerante a fallos.\n\nSuena a mucho, pero son seis ideas y las vamos a ver una a una:\n- **framework**: una estructura ya hecha donde tú solo pones tu parte;\n- **grandes cantidades de datos**;\n- **en paralelo**: varias cosas a la vez;\n- **clústeres**: muchas máquinas trabajando juntas;\n- **hardware commodity**: máquinas normales y corrientes;\n- **confiable y tolerante a fallos**: da siempre el mismo resultado y aguanta que algo se rompa.\n\nEn la lección siguiente verás el recorrido paso a paso."
         },
         {
           "title": "Framework",
-          "body": "El desarrollador escribe una función **map** y una **reduce**; el framework se ocupa de **paralelizar**, monitorizar y **recuperarse de errores**, que suele ser el **90 %** del esfuerzo. El framework **invoca el código del usuario**, y no al revés; en eso se parece a la mayoría de **frameworks web**."
+          "body": "En MapReduce, el desarrollador escribe trabajos que consisten sobre todo en una función **map** y una función **reduce**. Todo lo demás lo hace el framework: repartir el trabajo en paralelo, vigilar cómo va la ejecución y recuperarse si algo falla.\n\nEso no es poca cosa. Vigilar la ejecución, controlar errores y gestionar la concurrencia (varias cosas pasando a la vez) es lo más complicado de cualquier sistema masivo, y suele ser el **90 %** del esfuerzo de hacer uno. Con MapReduce te lo ahorras y solo te centras en el algoritmo y la lógica de negocio.\n\nFíjate en quién llama a quién: **el framework invoca tu código, y no al revés**. Es lo que pasa en casi todos los frameworks web: tú escribes qué hacer cuando llega una petición y el framework se encarga del protocolo HTTP, las sesiones o la concurrencia.",
+          "check": "bda-ud02-q070"
         },
         {
           "title": "Divide y Vencerás",
-          "body": "Sigue la filosofía **Divide y Vencerás (DYV)**: divide los datos de entrada en **fragmentos pequeños**, los procesa **por separado y en paralelo** y va **agrupando** los resultados parciales. Eso facilita la escalabilidad y la tolerancia a fallos."
+          "body": "MapReduce procesa grandes cantidades de datos siguiendo la filosofía **Divide y Vencerás** (DYV): para resolver un problema grande, lo partes en trozos pequeños, resuelves cada trozo por separado y vas juntando las soluciones parciales hasta tener la final.\n\nAplicado a datos: se divide todo lo que entra en fragmentos pequeños, se procesa cada uno por su lado y se agrupan los resultados. Mira un ejemplo de juguete: sumar los números del 1 al 100 partiéndolos en 4 trozos de 25. `datos[0:25]` son los 25 primeros, `datos[25:50]` los siguientes, y así. Cada trozo se suma aparte (`sum`) y al final se suman las sumas parciales. Prueba a cambiar 100 por 1000 y los cortes por 250, 500 y 750.",
+          "code": "datos = list(range(1, 101))\ntrozos = [datos[0:25], datos[25:50], datos[50:75], datos[75:100]]\nparciales = [sum(t) for t in trozos]\nprint(parciales)\nprint(sum(parciales))",
+          "output": "[325, 950, 1575, 2200]\n5050",
+          "run": true,
+          "check": "bda-ud02-q072"
         },
         {
-          "title": "Clúster y hardware",
-          "body": "Cada pieza se ejecuta en una **máquina distinta** del clúster, y **YARN** se ocupa de los recursos y los nodos. Puede usar **más de mil nodos**: el paradigma no limita el número de servidores. Usa los **mismos servidores** de la plataforma Hadoop."
+          "title": "En paralelo, en un clúster y con hardware commodity",
+          "body": "Cada fragmento se procesa **en paralelo**: la ejecución se parte en trozos pequeños y todos se ejecutan a la vez. Eso es lo que facilita crecer y aguantar fallos.\n\nEsa ejecución es **distribuida**: cada trozo corre en una máquina distinta, y cada máquina es un servidor del **clúster** Hadoop. De los detalles (qué nodos hay libres, qué recursos se asignan) se ocupa **YARN**. Además, el paradigma no pone límite al número de servidores, así que MapReduce puede correr en clústeres de más de mil nodos.\n\nY no hacen falta servidores especiales: el **hardware commodity** son máquinas corrientes, y MapReduce usa los mismos servidores de la plataforma Hadoop, sin comprar nada aparte.",
+          "check": "bda-ud02-q074"
         },
         {
-          "title": "La apisonadora",
-          "body": "Es **confiable**: un trabajo da siempre el **mismo resultado**. Si falla un nodo, **reprocesa su tarea** en otro. Es **lenta pero segura**: otros frameworks son más rápidos usando **memoria**, pero fallan más. Por eso los procesos pesados de **ventana nocturna** se confían a MapReduce."
+          "title": "Confiable y tolerante a fallos: la apisonadora",
+          "body": "Una ventaja de MapReduce frente a otros modelos más eficientes es que es **confiable**: un trabajo siempre da los mismos resultados. Y aguanta bien los fallos: si un nodo se cae mientras ejecuta una tarea, MapReduce recoge esa tarea y la reprocesa en otro nodo que siga vivo.\n\nSe suele comparar con una **apisonadora**: lenta pero segura. Otros frameworks son más rápidos porque usan, por ejemplo, la memoria, que es volátil (si se apaga, se pierde), o aceleradores especiales, pero fallan más. Por eso los procesos pesados que se ejecutan en **ventana nocturna**, que no necesitan acabar pronto, se confían a MapReduce: tiene más garantía de terminar bien.",
+          "check": "bda-ud02-q073"
         },
         {
-          "title": "Hoy en día",
-          "body": "Se usa **cada vez menos**, pero conviene entenderlo: su modelo aparece en otras herramientas y algunas, como **Hive**, ejecutan **MapReduce por debajo** de sus consultas SQL. Está escrito en **Java**, pero con **Hadoop Streaming** o **Hadoop Pipes** se programa en C++, Python o shell."
+          "title": "Hoy se usa cada vez menos, pero hay que entenderlo",
+          "body": "Los apuntes muestran un gráfico de tendencia de búsquedas en Google: MapReduce se busca cada vez menos (el gráfico es una imagen que no está transcrita). Aun así hay que entenderlo bien, por dos motivos:\n- Su **modelo de programación** (una fase que mira los datos uno a uno y otra que los combina) es común en otras herramientas y frameworks de Big Data.\n- Muchas herramientas que corren sobre Hadoop, como **Hive**, ofrecen cosas de alto nivel, por ejemplo consultas en SQL, pero **por debajo ejecutan MapReduce**. Si un trabajo falla o va lento, entender MapReduce te permite depurarlo.\n\nResumiendo: aunque se use menos, lo tendrás debajo de otras herramientas.",
+          "check": "bda-ud02-q076"
+        },
+        {
+          "title": "Cómo se programa",
+          "body": "Para hacer un trabajo MapReduce hay que programar usando su API, y básicamente consiste en escribir un método **map** y un método **reduce**. El framework hace el resto.\n\nMapReduce está implementado en **Java**, pero tus aplicaciones no tienen por qué estar en Java: con **Hadoop Streaming** o **Hadoop Pipes** se pueden hacer programas MapReduce en lenguajes como C++, Python o shell scripting.\n\nEn las dos siguientes lecciones de lectura verás cómo funciona por dentro y cómo se escribe el código de un ejemplo real.",
+          "check": "bda-ud02-q075"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- MapReduce es un **framework** para procesar muchos datos **en paralelo** en un **clúster** de hardware commodity, con fiabilidad y tolerancia a fallos.\n- Vino de un paper de Google; Cutting y Cafarella lo implementaron en Hadoop.\n- El framework hace el 90 % del esfuerzo (paralelizar, vigilar, recuperarse); tú escribes **map** y **reduce**, y **él llama a tu código**.\n- Sigue **Divide y Vencerás**: fragmentos pequeños, procesados por separado y juntados después.\n- Es una apisonadora: **lenta pero segura**, buena para procesos pesados de noche.\n- Se usa cada vez menos, pero modela otras herramientas y **Hive lo ejecuta por debajo**.\n- Se programa en Java, o en Python, C++ o shell con Hadoop Streaming o Pipes.",
+          "check": "bda-ud02-q077"
         }
       ]
     },
@@ -556,28 +913,75 @@
       "section": "3.2. Funcionamiento",
       "cards": [
         {
-          "title": "Cinco etapas",
-          "body": "Un trabajo pasa en orden por:\n- **Envío** del trabajo, aceptación y distribución en el clúster.\n- Fase **map**.\n- Fase **shuffle**.\n- Fase **order**: la ordenación por clave, que en el ejemplo se llama **sort**.\n- Fase **reduce**.\n\nEl programador **solo suele programar map y reduce**; el resto lo hace MapReduce según la configuración."
+          "title": "Las cinco etapas",
+          "body": "Un trabajo MapReduce pasa por cinco etapas, siempre en este orden:\n- **Envío** del trabajo, aceptación y distribución en el clúster.\n- Fase **map**.\n- Fase **shuffle**.\n- Fase **order** (ordenar). En el ejemplo de los apuntes se la llama **sort**, y va unida a shuffle.\n- Fase **reduce**.\n\nLo que tienes que saber: **el programador solo suele programar map y reduce**. El resto de fases las ejecuta MapReduce solo, según los parámetros de configuración. Piensa en una cadena de montaje donde tú diseñas la primera y la última pieza y el resto de la cinta se mueve sola.",
+          "check": "bda-ud02-q078"
         },
         {
-          "title": "El ejemplo",
-          "body": "Un fichero de unos **25 TB** guarda cotizaciones de bolsa, una por línea: `fecha;empresa;valor actual;valor anterior`. Se quiere saber **cuántas veces ha subido** cada empresa. Leerlo de forma secuencial con un contador llevaría **días**, así que se usa MapReduce."
+          "title": "El ejemplo: cotizaciones de bolsa",
+          "body": "Para ver las fases en marcha, los apuntes usan un caso: un fichero con todas las cotizaciones de todas las empresas de todas las bolsas del mundo desde hace 30 años, una por minuto. Cada línea tiene este formato:\n\n`fecha y hora;nombre de la empresa;valor actual;valor anterior`\n\nPor ejemplo, `20/01/2021 11:54:34;SANTANDER;4,54;4,49`. Con unas 35.000 empresas, son 35.000 cotizaciones por minuto, 25.200.000 al día y 275.940.000.000 líneas en total: unos **25 terabytes en un único fichero**.\n\nEl objetivo es saber **cuántas veces ha subido** la cotización de cada empresa: si el valor actual supera al anterior, suma uno. El resultado sería una lista como `SANTANDER 3888981` y `TELEFONICA 3331923`. Ojo: 35.000 por minuto serían en realidad 50.400.000 al día, no 25.200.000; la cuenta de los apuntes no cuadra, pero el orden de magnitud es lo que importa. Leer el fichero de forma secuencial con un contador por empresa llevaría días; con MapReduce, no."
         },
         {
-          "title": "InputFormat y map",
-          "body": "YARN recibe el trabajo y lanza la aplicación. El **InputFormat** parte el fichero de entrada en **fragmentos**. Por cada fragmento se crea una **tarea map**, que va **en paralelo** en distintos nodos. Map lee cada línea y emite `[empresa, 1]` si el valor actual supera al anterior."
+          "title": "Envío, InputFormat y tareas map",
+          "body": "Primero se crea la aplicación (por ejemplo en Java) y se envía al clúster con el API de MapReduce. El **ResourceManager** de YARN recoge el trabajo y, según los contenedores libres que haya, arranca un **ApplicationsManager** que lanza la aplicación MapReduce. (En los apuntes pone así; en el tema de YARN lo viste como el ApplicationMaster de cada aplicación.)\n\nYa arrancada, la aplicación decide cómo partir el fichero de entrada para procesarlo en paralelo. El componente que lo divide se llama **InputFormat**. Por cada fragmento se crea una **tarea map** que ejecuta tu función map, cada una en un nodo distinto y todas a la vez. Con 25 TB no se lee nada en serie: cada nodo trabaja con su trozo.",
+          "check": "bda-ud02-q079"
+        },
+        {
+          "title": "La fase map",
+          "body": "Map recibe cada línea de su fragmento, la lee y emite un **resultado parcial**: una pareja `[empresa, 1]`, pero solo cuando el valor actual es mayor que el anterior. Si la cotización baja o se queda igual, no emite nada.\n\nLa función map se ejecuta tantas veces como líneas tenga el fragmento, y en tantos nodos como fragmentos haya. Así que no hay un resultado, hay uno por cada nodo, con cosas como `SANTANDER, 1`, `WALLMART, 1`, `TELEFONICA, 1`, `APPLE, 1`, `ALPHABET, 1`...\n\nUna pareja de este tipo es una **clave-valor**: la clave es la empresa y el valor es el 1 que cuenta una subida. La clave es lo que decidirá, más adelante, qué datos se juntan.",
+          "check": "bda-ud02-q080"
+        },
+        {
+          "title": "Map en Python",
+          "body": "Vamos a verlo con un fichero de juguete: 10 líneas en 2 fragmentos de 5. Seis líneas son las de los apuntes y las otras cuatro las he inventado para que haya más subidas, así que las cifras no son las de los apuntes. (Dos erratas corregidas: una línea de TELEFONICA traía `14;29` en vez de `14,29` y la de ALPHABET un `;` de más al final.)\n\n`map_linea` hace lo que haría la función map:\n- `linea.split(\";\")` parte la línea en un trozo por cada punto y coma;\n- `campos[1]` es la empresa (se cuenta desde 0);\n- convierte los dos valores a número cambiando la coma por punto;\n- si el actual es mayor que el anterior, devuelve la pareja `(empresa, 1)`; si no, una lista vacía.\n\nEl bucle recorre cada fragmento como si fuera un nodo distinto (`enumerate(..., start=1)` solo sirve para numerarlos desde 1). Cambia `11,30;11,24` por `11,20;11,24` y verás desaparecer un SANTANDER.",
+          "code": "fragmento1 = [\n    \"20/01/2021 11:54:34;SANTANDER;4,54;4,49\",\n    \"14/05/1995 09:54;TELEFONICA;11,90;12,01\",\n    \"01/01/1997 08:03:21;SANTANDER;11,24;11,49\",\n    \"19/06/2022 11:54:22;APPLE;111,25;114,89\",\n    \"02/01/1997 08:03:21;SANTANDER;11,30;11,24\",\n]\nfragmento2 = [\n    \"23/04/2003 16:32:11;ALPHABET;34,49;36,44\",\n    \"21/12/2020 10:10:56;TELEFONICA;14,31;14,29\",\n    \"22/12/2020 10:10:56;SANTANDER;4,60;4,54\",\n    \"23/12/2020 10:10:56;TELEFONICA;14,40;14,31\",\n    \"24/06/2022 11:54:22;APPLE;115,00;111,25\",\n]\n\ndef map_linea(linea):\n    campos = linea.split(\";\")\n    empresa = campos[1]\n    actual = float(campos[2].replace(\",\", \".\"))\n    anterior = float(campos[3].replace(\",\", \".\"))\n    if actual > anterior:\n        return [(empresa, 1)]\n    return []\n\nfor numero, fragmento in enumerate([fragmento1, fragmento2], start=1):\n    resultado = []\n    for linea in fragmento:\n        resultado += map_linea(linea)\n    print(\"Map del fragmento\", numero, \"->\", resultado)\n",
+          "output": "Map del fragmento 1 -> [('SANTANDER', 1), ('SANTANDER', 1)]\nMap del fragmento 2 -> [('TELEFONICA', 1), ('SANTANDER', 1), ('TELEFONICA', 1), ('APPLE', 1)]",
+          "run": true,
+          "check": "bda-ud02-q081"
         },
         {
           "title": "Shuffle y sort",
-          "body": "Después, de forma **automática y transparente**, las fases **shuffle y sort** toman los resultados parciales, los **ordenan por la clave** (aquí, el nombre de la empresa) y **juntan** todos los valores de cada empresa."
+          "body": "Después, de forma **automática y transparente** para ti, se ejecutan las fases de **shuffle y sort**: se juntan los resultados parciales de todos los nodos, se ordenan por la clave (aquí, el nombre de la empresa) y se agrupan los valores de cada una.\n\nEn el código, `salida_map` es una salida de map ya escrita a mano, para ver esta fase sola. `sorted` ordena las parejas por empresa. Después se recorren y, para cada una, `grupos.setdefault(empresa, []).append(uno)` mete el 1 en la lista de esa empresa (si la empresa aún no tiene lista, la crea vacía antes). Lo que sale es justo lo que recibirá reduce: para cada empresa, la lista de todos sus unos.\n\nAñade `('APPLE', 1)` al final de `salida_map` y mira cómo cambia el agrupado.\n\nEn los apuntes, el listado de ejemplo muestra un `SANTANDER, 2`; como map solo emite unos, parece una errata y lo dejo en unos. En Hadoop esto lo hace el framework por la red, entre nodos; aquí lo simulamos en una sola máquina.",
+          "code": "salida_map = [('SANTANDER', 1), ('SANTANDER', 1), ('TELEFONICA', 1), ('SANTANDER', 1), ('TELEFONICA', 1), ('APPLE', 1)]\n\nordenado = sorted(salida_map)\nprint(\"Ordenado:\", ordenado)\n\ngrupos = {}\nfor empresa, uno in ordenado:\n    grupos.setdefault(empresa, []).append(uno)\nprint(\"Agrupado:\", grupos)\n",
+          "output": "Ordenado: [('APPLE', 1), ('SANTANDER', 1), ('SANTANDER', 1), ('SANTANDER', 1), ('TELEFONICA', 1), ('TELEFONICA', 1)]\nAgrupado: {'APPLE': [1], 'SANTANDER': [1, 1, 1], 'TELEFONICA': [1, 1]}",
+          "run": true,
+          "check": "bda-ud02-q266"
         },
         {
-          "title": "Reduce",
-          "body": "La lista ordenada se divide en **particiones** con la **misma clave** y cada una va a la función **reduce**, que **suma** los valores y emite `[empresa, número de subidas]`. Al final, MapReduce **une** los resultados de todas las reduce en la salida."
+          "title": "La fase reduce",
+          "body": "Por último se divide la lista ordenada en **particiones**, cada una con los datos de una misma clave, y se llama a tu función **reduce**. Esta recibe los valores ya ordenados y unidos de una empresa y los suma, emitiendo `[empresa, número de subidas]`.\n\nEn el ejemplo, `grupos.items()` da cada empresa con su lista. Para cada una, `sum(valores)` suma la lista y se imprime.\n\nFinalmente MapReduce toma los resultados de todas las funciones reduce y los une en el **resultado final**: la lista de empresas con el número de veces que ha subido su cotización. Cambia algún 1 por un 5 en `grupos` y mira cómo cambia la suma.",
+          "code": "grupos = {'APPLE': [1], 'SANTANDER': [1, 1, 1], 'TELEFONICA': [1, 1]}\n\nfor empresa, valores in grupos.items():\n    print(empresa, sum(valores))\n",
+          "output": "APPLE 1\nSANTANDER 3\nTELEFONICA 2",
+          "run": true,
+          "check": "bda-ud02-q265"
         },
         {
-          "title": "Problemas complejos",
-          "body": "MapReduce también resuelve problemas **complejos**, pero antes hay que **estudiar el problema** y **dividirlo** en problemas más sencillos que se resuelvan en paralelo. Lo habitual es **encadenar varios trabajos MapReduce**: el resultado de uno lo coge el siguiente, hasta resolver todo el problema."
+          "title": "Las tres fases juntas",
+          "body": "Aquí está el trabajo entero en pocas líneas: map sobre los dos fragmentos, shuffle y sort, reduce. Es el mismo programa de las tarjetas anteriores, ordenado en tres pasos.\n\nLo importante es lo que ves: los datos de entrada no se leen de principio a fin. Se separan en fragmentos, **cada fragmento se procesa por su cuenta** (en un clúster real, en paralelo en distintos nodos) y solo después se combinan los resultados. Eso es lo que hace posible procesar 25 TB sin esperar días.\n\nLos apuntes añaden aquí un esquema gráfico del ejemplo (imagen no transcrita). Prueba a añadir una línea de MICROSOFT que suba, en `fragmento1`.",
+          "code": "fragmento1 = [\n    \"20/01/2021 11:54:34;SANTANDER;4,54;4,49\",\n    \"14/05/1995 09:54;TELEFONICA;11,90;12,01\",\n    \"01/01/1997 08:03:21;SANTANDER;11,24;11,49\",\n    \"19/06/2022 11:54:22;APPLE;111,25;114,89\",\n    \"02/01/1997 08:03:21;SANTANDER;11,30;11,24\",\n]\nfragmento2 = [\n    \"23/04/2003 16:32:11;ALPHABET;34,49;36,44\",\n    \"21/12/2020 10:10:56;TELEFONICA;14,31;14,29\",\n    \"22/12/2020 10:10:56;SANTANDER;4,60;4,54\",\n    \"23/12/2020 10:10:56;TELEFONICA;14,40;14,31\",\n    \"24/06/2022 11:54:22;APPLE;115,00;111,25\",\n]\n\ndef map_linea(linea):\n    campos = linea.split(\";\")\n    empresa = campos[1]\n    actual = float(campos[2].replace(\",\", \".\"))\n    anterior = float(campos[3].replace(\",\", \".\"))\n    if actual > anterior:\n        return [(empresa, 1)]\n    return []\n\ndef shuffle_y_sort(pares):\n    grupos = {}\n    for empresa, uno in sorted(pares):\n        grupos.setdefault(empresa, []).append(uno)\n    return grupos\n\n\ndef reduce_empresa(empresa, valores):\n    return (empresa, sum(valores))\n\n\n# 1. Cada fragmento pasa por map\nsalida_map = []\nfor fragmento in [fragmento1, fragmento2]:\n    for linea in fragmento:\n        salida_map += map_linea(linea)\nprint(\"Map:\", salida_map)\n\n# 2. Shuffle y sort\ngrupos = shuffle_y_sort(salida_map)\nprint(\"Shuffle y sort:\", grupos)\n\n# 3. Reduce, una vez por empresa\nresultado = [reduce_empresa(e, v) for e, v in grupos.items()]\nprint(\"Reduce:\", resultado)\n",
+          "output": "Map: [('SANTANDER', 1), ('SANTANDER', 1), ('TELEFONICA', 1), ('SANTANDER', 1), ('TELEFONICA', 1), ('APPLE', 1)]\nShuffle y sort: {'APPLE': [1], 'SANTANDER': [1, 1, 1], 'TELEFONICA': [1, 1]}\nReduce: [('APPLE', 1), ('SANTANDER', 3), ('TELEFONICA', 2)]",
+          "run": true,
+          "check": "bda-ud02-q261"
+        },
+        {
+          "title": "Diseñar antes de programar",
+          "body": "El ejemplo parece fácil, pero MapReduce resuelve problemas de procesamiento realmente complejos. Lo que exige es **estudiar el problema primero** y dividirlo en problemas más sencillos que se puedan resolver en paralelo.\n\nLa esencia está en este patrón: una primera fase en la que se toman los datos de entrada **uno a uno** y se hace alguna operación con cada uno, y una segunda fase que combina esos resultados y hace otra operación para devolver el resultado. Antes de escribir ninguna línea de código hay que pensar qué hará map y qué hará reduce. Algunos problemas no son triviales y requieren varios procesos MapReduce anidados.",
+          "check": "bda-ud02-q260"
+        },
+        {
+          "title": "Encadenar trabajos",
+          "body": "Cuando el problema es muy complejo, lo habitual es montar un **flujo de ejecución** donde se concatenan varios procesos MapReduce: el primero hace una parte del trabajo, su salida la coge un segundo proceso que hace otra parte, y así hasta resolver todo.\n\nPiénsalo con el ejemplo: el primer trabajo devuelve cuántas veces ha subido cada empresa. Si ahora quieres ordenarlas de más a menos subidas, eso sería otro trabajo MapReduce que parte de esa salida. Es la forma de resolver problemas grandes: **encadenar varios trabajos MapReduce**, cada uno sencillo.",
+          "check": "bda-ud02-q097"
+        },
+        {
+          "title": "Lo que no se puede resolver",
+          "body": "MapReduce no vale para todo. Su fuerza es dividir los datos de entrada y procesar los trozos por separado. Los problemas en los que **no se pueden dividir los datos de entrada** no se pueden resolver con MapReduce.\n\nPor eso el primer paso es el diseño: si el problema no se deja partir en trozos independientes, ni el mejor clúster del mundo ayudará. Cuando sí se deja, lo que antes eran días leyendo un fichero en serie pasa a ser un trabajo repartido entre muchos nodos.",
+          "check": "bda-ud02-q262"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Cinco etapas, en orden: **envío, map, shuffle, order (sort) y reduce**. Tú solo programas **map y reduce**.\n- El **InputFormat** parte el fichero en fragmentos; cada fragmento tiene su tarea map, en paralelo.\n- **Map** emite parejas clave-valor, aquí `[empresa, 1]`, solo cuando la cotización sube.\n- **Shuffle y sort** juntan los resultados de todos los map, los ordenan por clave y agrupan los valores de cada clave.\n- **Reduce** recibe una clave con todos sus valores y emite `[empresa, número de subidas]`; MapReduce une todo en el resultado final.\n- Hay que **diseñar** primero cómo dividir el problema; lo complejo se resuelve **encadenando varios trabajos**; si no se pueden dividir los datos, no vale MapReduce.",
+          "check": "bda-ud02-q084"
         }
       ]
     },
@@ -607,24 +1011,57 @@
       "section": "3.3. Uso",
       "cards": [
         {
-          "title": "Mapper",
-          "body": "Se suele programar en **Java** con el API de MapReduce. La clase que hereda de **Mapper** tiene un método `map` que MapReduce llama **una vez por línea**. En el ejemplo, parte la línea con `split(\";\")`, compara las cotizaciones y emite `[empresa, 1]` si sube."
+          "title": "De qué va: el programa del ejemplo",
+          "body": "Ahora que sabes cómo funciona MapReduce, toca ver cómo se programa de verdad. Se suele hacer en **Java**, usando las librerías o el API de MapReduce.\n\nSeguimos con el ejemplo de las cotizaciones: un fichero de unos 25 terabytes (275.940.000.000 líneas) con el formato `fecha y hora;nombre de la empresa;valor actual;valor anterior`, por ejemplo `20/01/2021 11:54:34;SANTANDER;4,54;4,49`. Queremos saber cuántas veces ha subido cada empresa; el resultado, algo como `SANTANDER 3888981`.\n\nEl trabajo se reduce a un programa pequeño: una clase para **map**, otra para **reduce** y un método **main** que lo configura. Lo importante es entender el concepto MapReduce, no los detalles de Java, así que los apuntes dejan simples el formateo de cadenas, la conversión de tipos o el control de excepciones, y nosotros también."
         },
         {
-          "title": "Reducer",
-          "body": "La clase que hereda de **Reducer** tiene un método `reduce` que se llama **una vez por empresa**, con **todos los valores** que generó map para ella. Solo tiene que **sumarlos** y emitir `[empresa, suma]`."
+          "title": "La estructura del programa",
+          "body": "Lo primero son los **imports**: avisan de qué piezas de Hadoop va a usar el programa. Los que más verás son `Text` y `IntWritable`, que son los tipos de Hadoop equivalentes a una cadena de texto y a un número entero; `Mapper` y `Reducer`, las dos clases que vas a ampliar; `Job`, que representa el trabajo; y `FileInputFormat` y `FileOutputFormat`, para indicar de dónde se lee y dónde se escribe.\n\nTodo va dentro de una clase llamada `QuotationAnalyzer`. En su interior, en este orden, se escriben el Mapper, el Reducer y `main`. Los siguientes trozos de código son el contenido de ese hueco.\n\n`StringTokenizer` se importa pero el programa no lo usa. Este código no se ejecuta aquí (necesita un clúster Hadoop), así que no tiene salida que enseñar.",
+          "code": "import java.io.IOException;\nimport java.util.StringTokenizer;\n\nimport org.apache.hadoop.conf.Configuration;\nimport org.apache.hadoop.fs.Path;\nimport org.apache.hadoop.io.IntWritable;\nimport org.apache.hadoop.io.Text;\nimport org.apache.hadoop.mapreduce.Job;\nimport org.apache.hadoop.mapreduce.Mapper;\nimport org.apache.hadoop.mapreduce.Reducer;\nimport org.apache.hadoop.mapreduce.lib.input.FileInputFormat;\nimport org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;\n\npublic class QuotationAnalyzer {\n    // aquí dentro van el Mapper, el Reducer y main\n}"
         },
         {
-          "title": "main",
-          "body": "La función **main** crea el trabajo (`Job`) y lo **configura**: qué clase hace de Mapper (`setMapperClass`), cuál de Reducer (`setReducerClass`), los tipos de salida y las rutas de **entrada y salida**. Dividir el fichero, juntar resultados y controlar la ejecución queda en manos de MapReduce."
+          "title": "El Mapper",
+          "body": "La clase `IncreaseQuotationFilterMapper` hereda de **Mapper**. Los cuatro tipos entre `< >` son: clave de entrada (`Object`, que aquí no usamos), valor de entrada (`Text`, la línea), clave de salida (`Text`, la empresa) y valor de salida (`IntWritable`, el 1).\n\nMapReduce llama a `map` **una vez por cada línea** del fichero. Dentro:\n- `value.toString()` convierte la línea a texto normal;\n- `valueString.split(\";\")` la parte por los puntos y comas en un array con la fecha (posición 0), la empresa (1) y las dos cotizaciones (2 y 3);\n- `Float.parseFloat` convierte esos textos en números;\n- si la actual supera a la anterior, `context.write` emite la pareja (empresa, 1).\n\nEl código es el de los apuntes con dos arreglos, porque no compilaba: `new Text(companyName)` en vez de la versión con `SingleCountryData`, y una llave `}` de más. Un aviso que no se ha tocado: los decimales de los datos llevan coma y `Float.parseFloat` espera punto, así que en un caso real habría que cambiarla antes.",
+          "code": "public static class IncreaseQuotationFilterMapper\n        extends Mapper<Object, Text, Text, IntWritable> {\n\n    // MapReduce invocará a este método una vez por cada línea del fichero\n    public void map(Object key, Text value, Context context)\n            throws IOException, InterruptedException {\n\n        // Cogemos la línea que llega como parámetro, la convertimos a String\n        // y la dividimos en los distintos bloques de información\n        String valueString = value.toString();\n        String[] dataOfTheQuotation = valueString.split(\";\");\n\n        // Tomamos los valores que nos interesan: nombre de la empresa y cotizaciones\n        float currentQuotation = Float.parseFloat(dataOfTheQuotation[2]);\n        float lastQuotation = Float.parseFloat(dataOfTheQuotation[3]);\n        String companyName = dataOfTheQuotation[1];\n\n        // Realizamos el filtro: si la cotización crece, enviamos una pareja (nombre de la empresa, 1)\n        if (currentQuotation > lastQuotation)\n            context.write(new Text(companyName), new IntWritable(1));\n    }\n}",
+          "check": "bda-ud02-q087"
+        },
+        {
+          "title": "El Reducer",
+          "body": "La clase `IntSumReducer` hereda de **Reducer**. MapReduce llama a `reduce` **una vez por cada empresa** que salió de la fase map, pasándole la empresa (`key`) y todos los valores que map generó para ella (`values`).\n\nLo único que hace es sumar. Empieza con `int sum = 0` y recorre los valores con el bucle `for (IntWritable val : values)`, que significa «para cada `val` dentro de `values`»; `val.get()` saca el número y se suma a `sum`. Al terminar, `result.set(sum)` guarda la suma y `context.write(key, result)` emite la pareja (empresa, suma).\n\nAviso: en los apuntes pone `Iterable values`, sin el tipo, y no compila bien; lo correcto es `Iterable<IntWritable>`, como aquí. El resto es igual que en los apuntes. Si a la empresa SANTANDER le llegan tres unos, emite (SANTANDER, 3).",
+          "code": "public static class IntSumReducer\n        extends Reducer<Text, IntWritable, Text, IntWritable> {\n\n    private IntWritable result = new IntWritable();\n\n    // MapReduce invocará a este método una vez por cada empresa,\n    // pasando como parámetro todos los valores asociados generados en map.\n    public void reduce(Text key, Iterable<IntWritable> values, Context context)\n            throws IOException, InterruptedException {\n        int sum = 0;\n\n        // Simplemente sumamos los valores, y la suma será el resultado de esa empresa\n        for (IntWritable val : values) {\n            sum += val.get();\n        }\n        result.set(sum);\n        context.write(key, result);\n    }\n}",
+          "check": "bda-ud02-q089"
+        },
+        {
+          "title": "El método main",
+          "body": "`main` es el que **crea el trabajo y lo configura**. Línea a línea:\n- `Job.getInstance(conf, \"QuotationAnalyzer\")` crea el trabajo con ese nombre;\n- `setJarByClass` indica qué clase identifica el .jar que se enviará al clúster;\n- `setMapperClass` y `setReducerClass` dicen qué clase hace de Mapper y cuál de Reducer;\n- `setOutputKeyClass` y `setOutputValueClass` fijan los tipos de la salida (`Text` e `IntWritable`);\n- `addInputPath` y `setOutputPath` toman las rutas de entrada y salida de los argumentos (`args[0]` y `args[1]`);\n- `waitForCompletion(true)` lanza el trabajo y espera a que acabe; sale con 0 si ha ido bien y con 1 si no.\n\nHay también un `setCombinerClass`, que los apuntes no comentan: usa el mismo Reducer para ir sumando en cada nodo antes de enviar los datos, y así viaja menos información por la red.",
+          "code": "public static void main(String[] args) throws Exception {\n    Configuration conf = new Configuration();\n    Job job = Job.getInstance(conf, \"QuotationAnalyzer\");\n    job.setJarByClass(QuotationAnalyzer.class);\n    job.setMapperClass(IncreaseQuotationFilterMapper.class);\n    job.setCombinerClass(IntSumReducer.class);\n    job.setReducerClass(IntSumReducer.class);\n    job.setOutputKeyClass(Text.class);\n    job.setOutputValueClass(IntWritable.class);\n    FileInputFormat.addInputPath(job, new Path(args[0]));\n    FileOutputFormat.setOutputPath(job, new Path(args[1]));\n    System.exit(job.waitForCompletion(true) ? 0 : 1);\n}",
+          "check": "bda-ud02-q268"
+        },
+        {
+          "title": "Qué se ve en el ejemplo",
+          "body": "El ejemplo deja varias cosas claras:\n- Solo hay un **Mapper** y un **Reducer**. Dividir el fichero en bloques, recoger los resultados parciales y controlar la ejecución de todos los trozos es cosa de MapReduce, así que se escribe muy poco código. Lo importante es **diseñar bien** cómo dividir el problema en map y reduce.\n- El Mapper recibe **una línea cada vez**, extrae lo que necesita, comprueba si cuenta y emite `[empresa, 1]` si es una subida.\n- El Reducer se invoca **una vez por empresa** y recibe la empresa con la lista de resultados parciales de map; solo suma y emite `[empresa, suma de los valores recibidos en map]`.\n- `main` genera la tarea y configura qué clase hará de Mapper y cuál de Reducer.",
+          "check": "bda-ud02-q093"
         },
         {
           "title": "Empaquetar y lanzar",
-          "body": "El código se empaqueta en un **.jar** y se lanza desde el **nodo frontera** con `hadoop jar`. Los parámetros van en este orden:\n- el fichero **.jar**;\n- la clase con el método **main**;\n- la ruta del fichero de **entrada**;\n- la ruta de **salida**."
+          "body": "Con el código listo, el siguiente paso es **empaquetarlo** en un fichero `.jar`, que en Java es un solo fichero con todo el programa, por ejemplo `quotation-analyzer.jar`. Para lanzarlo en el clúster se ejecuta el comando de abajo en el **nodo frontera**.\n\nLos parámetros, en este orden:\n- `hadoop jar` es el comando de Hadoop para lanzar aplicaciones empaquetadas como un .jar de Java;\n- el nombre de la clase que contiene la configuración, es decir, el método `main` (`QuotationAnalyzer`);\n- la ruta del fichero de **entrada**;\n- la ruta de **salida**.\n\nLa salida es una carpeta de HDFS donde MapReduce deja los resultados. Los apuntes no muestran lo que escribe la consola al ejecutarlo, así que no hay salida que enseñar.",
+          "code": "$ bin/hadoop jar quotation-analyzer.jar QuotationAnalyzer /data/markets/quotations/input/allquotations.csv /data/markets/quotations/output",
+          "check": "bda-ud02-q091"
         },
         {
-          "title": "En paralelo",
-          "body": "Tanto el **Mapper** como el **Reducer** se ejecutan **en paralelo** en distintos nodos del clúster. Lo importante es **diseñar bien** cómo dividir el problema en map y reduce, sin preocuparse de los detalles de la ejecución."
+          "title": "En paralelo, y un ejemplo más",
+          "body": "Tanto el **Mapper** como el **Reducer** se ejecutan **en paralelo en distintos nodos** del clúster: tú escribes una vez la lógica y MapReduce la reparte por las máquinas. Por eso la preocupación del programador es el diseño (qué hace map, qué hace reduce) y no los detalles de la ejecución.\n\nSi quieres ver un ejemplo más complejo, los apuntes recomiendan el de la web **Guru99**, titulado «ejemplo más completo de MapReduce». No hace falta para entender lo anterior.\n\nLo que sí conviene que te quede es la idea de fondo: el mismo programa pequeño, con una clase map y una clase reduce, sirve igual para un fichero de unos megas que para uno de 25 terabytes, porque lo que cambia es cuántos nodos lo ejecutan, no el código.",
+          "check": "bda-ud02-q096"
+        },
+        {
+          "title": "Autoevaluación: qué hay que implementar",
+          "body": "Para un trabajo MapReduce que se pueda ejecutar en un clúster, solo hace falta implementar **map y reduce**. Shuffle y sort las hace el framework solo; se pueden personalizar, pero no es obligatorio.\n\nPor eso el programa del ejemplo tiene solo un Mapper y un Reducer, y el resto de piezas de la ejecución las pone MapReduce.\n\nEn la lista de la pregunta aparecen cuatro nombres: map, sort, shuffle y reduce. Dos son tuyos (map y reduce, las que contienen la lógica de tu problema) y dos son del framework (sort y shuffle, que juntan y ordenan los resultados de map). Para recordarlo: lo que depende de tu problema lo escribes tú; lo que sirve para cualquier problema lo hace MapReduce.",
+          "check": "bda-ud02-q263"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- MapReduce se programa en **Java**: una clase **Mapper** con `map`, una clase **Reducer** con `reduce` y un `main` que configura el trabajo.\n- `map` se llama **una vez por línea** y emite `[empresa, 1]` si sube; `reduce` se llama **una vez por empresa** y suma sus valores.\n- Solo es obligatorio implementar **map y reduce**; lo demás lo hace el framework.\n- En `main` se indican las clases de Mapper y Reducer, los tipos de salida y las rutas de entrada y de salida.\n- Se empaqueta en un **.jar** y se lanza desde el nodo frontera: `hadoop jar` + .jar + clase con main + ruta de entrada + ruta de salida.\n- Mapper y Reducer corren **en paralelo** en distintos nodos del clúster.",
+          "check": "bda-ud02-q109"
         }
       ]
     },
@@ -2234,6 +2671,569 @@
       "explanation": "split(\";\") divide la línea en fecha y hora, empresa, valor actual y valor anterior.",
       "source": "BDA UD2, apartado 3.3",
       "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q200",
+      "type": "truefalse",
+      "prompt": "El tamaño de un bloque en HDFS no puede modificarse: son 128 MB en todos los clústers.",
+      "answer": false,
+      "explanation": "Falso. 128 MB es el valor por defecto, pero se puede modificar. Según los apuntes, el valor elegido es el mismo para todos los ficheros que se almacenen.",
+      "source": "BDA UD2, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q201",
+      "type": "truefalse",
+      "prompt": "Es bueno tener siempre un factor de replicación alto para no perder datos.",
+      "answer": false,
+      "explanation": "Falso. Si el factor sube, se ocupa más espacio y se penalizan las escrituras. Hay que elegir un factor que sea seguro, pero no demasiado grande.",
+      "source": "BDA UD2, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q202",
+      "type": "truefalse",
+      "prompt": "HDFS tiene una estructura de directorios, subdirectorios y ficheros.",
+      "answer": true,
+      "explanation": "Verdadero. Su sistema de almacenamiento se basa en espacios de nombres, igual que el sistema de ficheros de Windows o Linux.",
+      "source": "BDA UD2, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q203",
+      "type": "choice",
+      "prompt": "¿Cuál de estos servicios de HDFS se ejecuta en más de un nodo?",
+      "options": [
+        "Namenode",
+        "Secondary Namenode",
+        "Datanode",
+        "Ninguno, los tres van en un único nodo"
+      ],
+      "answer": 2,
+      "explanation": "El Datanode es el único que se ejecuta en varios nodos, porque los bloques están repartidos por todo el clúster. Hay un solo Namenode y un solo Secondary Namenode.",
+      "source": "BDA UD2, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q204",
+      "type": "truefalse",
+      "prompt": "En HDFS, los clientes del sistema de ficheros tienen que tener conectividad con todos los Datanodes.",
+      "answer": true,
+      "explanation": "Verdadero. Tanto en las lecturas como en las escrituras, los clientes llaman directamente a los Datanodes para leer o escribir los bloques.",
+      "source": "BDA UD2, apartado 1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q205",
+      "type": "truefalse",
+      "prompt": "El comando ls permite ver el contenido de un directorio.",
+      "answer": true,
+      "explanation": "Verdadero. ls es el comando que se usa para listar o ver el contenido de un directorio.",
+      "source": "BDA UD2, apartado 1.4",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q206",
+      "type": "truefalse",
+      "prompt": "El comando cp permite copiar un fichero de una máquina y llevarlo a HDFS.",
+      "answer": false,
+      "explanation": "Falso. cp copia ficheros dentro de HDFS y no trabaja con ficheros que están fuera. Para subir desde el disco local se usa put.",
+      "source": "BDA UD2, apartado 1.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q207",
+      "type": "truefalse",
+      "prompt": "Si quiero ver el contenido de un fichero, puedo usar el comando ls.",
+      "answer": false,
+      "explanation": "Falso. Para ver el contenido de un fichero se usa cat. ls sirve para ver el contenido de un directorio o los metadatos de un fichero (nombre, creador, permisos, fecha).",
+      "source": "BDA UD2, apartado 1.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q208",
+      "type": "choice",
+      "prompt": "Hoy hay 8 TB de datos y la empresa genera unos 10 TB al año. ¿Cuántos TB habrá dentro de 3 años?",
+      "options": [
+        "30 TB",
+        "18 TB",
+        "38 TB",
+        "80 TB"
+      ],
+      "answer": 2,
+      "explanation": "8 TB de partida + 3 años x 10 TB son 38 TB. Por eso Roberto pide 40 TB netos para cubrir los 3 años.",
+      "source": "BDA UD2, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q209",
+      "type": "choice",
+      "prompt": "Un GPS toma una medida por segundo de 128 bytes. ¿Cuántos bytes genera un vehículo en un día de 10 horas de uso?",
+      "options": [
+        "460.800 bytes",
+        "4.608.000 bytes",
+        "128.000 bytes",
+        "46.080.000 bytes"
+      ],
+      "answer": 1,
+      "explanation": "En 10 horas hay 10 x 3.600 = 36.000 segundos, y por tanto 36.000 medidas. 36.000 x 128 bytes son 4.608.000 bytes.",
+      "source": "BDA UD2, apartado 1",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud02-q211",
+      "type": "choice",
+      "prompt": "Con los bloques por defecto, ¿en cuántos bloques se divide un fichero de 300 MB?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "300"
+      ],
+      "answer": 1,
+      "explanation": "300 / 128 = 2,34, y se redondea hacia arriba: 3 bloques, dos de 128 MB y uno con los 44 MB que sobran.",
+      "source": "BDA UD2, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q212",
+      "type": "choice",
+      "prompt": "Un clúster tiene 12 nodos con 10 discos de 5 TB cada uno. Todos los ficheros usan factor de replicación 3 y se reserva un 30 % para datos parciales. ¿Cuántos TB reales quedan?",
+      "options": [
+        "200 TB",
+        "420 TB",
+        "600 TB",
+        "140 TB"
+      ],
+      "answer": 3,
+      "explanation": "Bruta: 12 x 10 x 5 = 600 TB. Con factor 3: 600 / 3 = 200 TB. Reservando el 30 %: 200 x 0,7 = 140 TB.",
+      "source": "BDA UD2, apartado 1.3",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud02-q213",
+      "type": "truefalse",
+      "prompt": "Un fichero con permisos rwxr-x--- permite al grupo leerlo y ejecutarlo, pero no modificarlo.",
+      "answer": true,
+      "explanation": "Verdadero. Los tres trozos son rwx (propietario), r-x (grupo) y --- (resto). El grupo tiene lectura y ejecución, y le falta la w de escritura.",
+      "source": "BDA UD2, apartado 1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud02-q214",
+      "type": "choice",
+      "prompt": "Un fichero se divide en 4 bloques y tiene factor de replicación 3. ¿Cuántas copias de bloques hay en total en el clúster?",
+      "options": [
+        "4",
+        "7",
+        "12",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Cada bloque tiene 3 copias y son 4 bloques: 4 x 3 = 12 copias, repartidas en nodos distintos.",
+      "source": "BDA UD2, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q215",
+      "type": "choice",
+      "prompt": "Roberto necesita 40 TB netos y todos los ficheros usarán factor de replicación 3. ¿Cuánto disco ocupan los datos con sus copias, sin contar aún la reserva?",
+      "options": [
+        "120 TB",
+        "40 TB",
+        "80 TB",
+        "160 TB"
+      ],
+      "answer": 0,
+      "explanation": "Cada dato ocupa el triple: 40 x 3 = 120 TB. Sobre ese espacio hay que reservar todavía un 30 o 40 % para datos parciales y logs.",
+      "source": "BDA UD2, apartado 1.3",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud02-q217",
+      "type": "choice",
+      "prompt": "¿Cada cuánto envían los Datanodes al Namenode, inicialmente, la lista de los bloques que almacenan?",
+      "options": [
+        "Cada 3 segundos",
+        "Cada hora",
+        "Cada 10 minutos",
+        "Solo cuando arranca"
+      ],
+      "answer": 1,
+      "explanation": "Con cierta periodicidad, inicialmente cada hora. No lo confundas con el latido, que se manda cada 3 segundos y solo indica que el Datanode sigue levantado.",
+      "source": "BDA UD2, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q218",
+      "type": "truefalse",
+      "prompt": "Las tres copias de un bloque se guardan en el mismo Datanode para que la lectura sea más rápida.",
+      "answer": false,
+      "explanation": "Falso. Las copias se guardan en nodos diferentes. Así, si un nodo se cae o un disco se corrompe, quedan las otras copias.",
+      "source": "BDA UD2, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q220",
+      "type": "truefalse",
+      "prompt": "El comando hadoop fs -cp /tmp/BDA01/fichero.config /tmp/ baja el fichero de HDFS al disco local.",
+      "answer": false,
+      "explanation": "Falso. -cp copia de una ruta de HDFS a otra, dentro de HDFS. Para bajar un fichero al disco local se usa -get. En los apuntes, el ejemplo de get lleva por error el comando -cp.",
+      "source": "BDA UD2, apartado 1.4",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud02-q221",
+      "type": "truefalse",
+      "prompt": "Para subir un fichero a HDFS desde la máquina frontera, lo habitual es copiarlo primero a esa máquina y luego usar put.",
+      "answer": true,
+      "explanation": "Verdadero. El terminal trabaja sobre el disco local de la máquina frontera y hadoop fs sobre HDFS, que son espacios distintos. Primero se deja el fichero en el disco local y después put lo sube a HDFS.",
+      "source": "BDA UD2, apartado 1.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q222",
+      "type": "truefalse",
+      "prompt": "Un factor de replicación bajo hace que las escrituras sean más rápidas.",
+      "answer": true,
+      "explanation": "Verdadero. Hay que escribir cada bloque en menos Datanodes. A cambio, aumenta el riesgo de perder datos y las lecturas son más lentas.",
+      "source": "BDA UD2, apartado 1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q223",
+      "type": "choice",
+      "prompt": "¿Cuál de estas cosas NO guarda el Namenode?",
+      "options": [
+        "El contenido de los bloques",
+        "El factor de replicación de cada fichero",
+        "En qué nodo está cada bloque",
+        "Los permisos de cada fichero"
+      ],
+      "answer": 0,
+      "explanation": "El Namenode guarda metadatos: estructura de directorios, datos de cada fichero, factor de replicación, bloques y su ubicación. El contenido de los bloques lo guardan los Datanodes.",
+      "source": "BDA UD2, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q228",
+      "type": "truefalse",
+      "prompt": "El Secondary Namenode se ejecuta normalmente en la misma máquina que el Namenode principal.",
+      "answer": false,
+      "explanation": "Falso. Suele ejecutarse en otra máquina para poder sobrevivir a una caída del Namenode.",
+      "source": "BDA UD2, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q230",
+      "type": "choice",
+      "prompt": "¿Qué buscaba YARN al aparecer en la versión 2 de Hadoop?",
+      "options": [
+        "Sustituir HDFS por otro sistema de almacenamiento distinto",
+        "Hacer que MapReduce fuera más rápido sin cambiar nada más en Hadoop",
+        "Separar el almacenamiento del procesamiento y abrir Hadoop a cualquier aplicación",
+        "Evitar que los usuarios tuvieran que lanzar trabajos por su cuenta"
+      ],
+      "answer": 2,
+      "explanation": "YARN no toca el almacenamiento (sigue siendo HDFS): divide la capa de computación en un gestor de procesos y las aplicaciones. Así se abre a cualquier tipo de aplicación y permite que trabajen varios usuarios a la vez.",
+      "source": "BDA UD2, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q231",
+      "type": "choice",
+      "prompt": "Un usuario lanza un trabajo MapReduce muy largo y otro compañero tiene que esperar a que termine para lanzar el suyo. ¿Qué problema de las primeras versiones de Hadoop es?",
+      "options": [
+        "Que MapReduce restringía el tipo de aplicaciones",
+        "Que MapReduce era poco eficiente",
+        "Que la concurrencia no estaba bien resuelta",
+        "Que HDFS no replicaba los datos"
+      ],
+      "answer": 2,
+      "explanation": "Es el problema de concurrencia: un trabajo hacía esperar al resto. Los otros dos eran que restringía las aplicaciones (difícil el tiempo real) y que era un modelo poco eficiente.",
+      "source": "BDA UD2, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q232",
+      "type": "match",
+      "prompt": "Relaciona cada tarea de YARN con lo que hace.",
+      "pairs": [
+        [
+          "Ejecutar aplicaciones",
+          "Lanzar el código en varios nodos con su CPU y memoria"
+        ],
+        [
+          "Sincronizar",
+          "Decidir prioridades y reparto cuando compiten por recursos"
+        ],
+        [
+          "Monitorizar",
+          "Volver a lanzar el trabajo si falla un nodo"
+        ],
+        [
+          "Gestionar recursos",
+          "Vigilar qué nodos están activos y cuánta memoria y CPU tienen"
+        ]
+      ],
+      "explanation": "Ejecutar, sincronizar, monitorizar y gestionar recursos son las cuatro cosas que hace YARN además de ofrecer un API poco estricto. La tolerancia a fallos sale de monitorizar y relanzar.",
+      "source": "BDA UD2, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q233",
+      "type": "choice",
+      "prompt": "Una tarea termina su trabajo. ¿Qué pasa con su contenedor?",
+      "options": [
+        "Se queda reservado para esa aplicación hasta que acabe todo el trabajo",
+        "Se elimina y sus recursos se asignan a otras tareas",
+        "Pasa a ser el ApplicationMaster de la aplicación",
+        "Se guarda en HDFS como log"
+      ],
+      "answer": 1,
+      "explanation": "Cada tarea tiene su propio contenedor. Cuando acaba, el contenedor se elimina y la memoria y los núcleos que ocupaba quedan libres para otras tareas.",
+      "source": "BDA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q234",
+      "type": "fill",
+      "prompt": "Un clúster tiene 20 nodos con 256 GB de RAM cada uno, todo para YARN. Completa para saber cuántos contenedores caben si cada uno es de 32 GB.",
+      "code": "ram_total = 20 * 256\nprint(ram_total // ___)",
+      "answer": [
+        "32"
+      ],
+      "explanation": "Se divide la RAM total (5.120 GB) entre el tamaño del contenedor (32 GB): salen 160 contenedores, o sea, como mucho 160 tareas concurrentes.",
+      "source": "BDA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q235",
+      "type": "truefalse",
+      "prompt": "Si una aplicación pide más contenedores de los que hay libres, YARN rechaza siempre la petición.",
+      "answer": false,
+      "explanation": "No la rechaza: aplica las reglas de prioridad y puede asignar contenedores que en ese momento usan otras aplicaciones.",
+      "source": "BDA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q236",
+      "type": "choice",
+      "prompt": "¿Qué componente del ResourceManager decide qué prioridad y qué contenedores tendrá cada aplicación?",
+      "options": [
+        "ApplicationsManager",
+        "NodeManager",
+        "ApplicationMaster",
+        "Scheduler"
+      ],
+      "answer": 3,
+      "explanation": "El Scheduler asigna prioridades y recursos. El ApplicationsManager recibe las peticiones, distribuye las aplicaciones y monitoriza su ejecución.",
+      "source": "BDA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q237",
+      "type": "choice",
+      "prompt": "Con el FIFO Scheduler lanzas la aplicación A, que ocupa todos los recursos, y después la B. ¿Qué le pasa a B?",
+      "options": [
+        "Espera, porque manda el orden de lanzamiento",
+        "Se ejecuta a la vez con la mitad de los recursos de A",
+        "Se manda a una cola con un porcentaje fijo de recursos",
+        "Cancela a A para poder empezar antes que ella"
+      ],
+      "answer": 0,
+      "explanation": "FIFO (First In, First Out) da prioridad a la primera lanzada. Repartir a partes iguales es el Fair y las colas con porcentajes son el Capacity.",
+      "source": "BDA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q238",
+      "type": "truefalse",
+      "prompt": "El ResourceManager y los NodeManager se inician con cada aplicación y terminan cuando esta acaba.",
+      "answer": false,
+      "explanation": "Eso es del ApplicationMaster, que es específico de cada aplicación. ResourceManager y NodeManager están siempre en ejecución, aunque no haya aplicaciones activas.",
+      "source": "BDA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q239",
+      "type": "choice",
+      "prompt": "¿Cuál de estos servicios de YARN es crítico, de forma que sin él no se podrían ejecutar aplicaciones?",
+      "options": [
+        "Namenode",
+        "ApplicationMaster",
+        "ResourceManager",
+        "NodeManager"
+      ],
+      "answer": 2,
+      "explanation": "El ResourceManager es el maestro y punto único de fallo. El Namenode es de HDFS, el ApplicationMaster es de una aplicación (si cae, el ResourceManager levanta otro) y los NodeManager pueden caerse sin parar el servicio.",
+      "source": "BDA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q240",
+      "type": "truefalse",
+      "prompt": "Si se cae un NodeManager, el ResourceManager detecta el fallo y redirige las aplicaciones a los demás nodos activos.",
+      "answer": true,
+      "explanation": "Los NodeManager son tolerantes a fallos, igual que los Datanodes en HDFS: el servicio sigue con el resto de workers.",
+      "source": "BDA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q241",
+      "type": "match",
+      "prompt": "Relaciona cada servicio de YARN con dónde se ejecuta y cuánto vive.",
+      "pairs": [
+        [
+          "ResourceManager",
+          "Nodo maestro, siempre activo"
+        ],
+        [
+          "NodeManager",
+          "Cada worker, siempre activo"
+        ],
+        [
+          "ApplicationMaster",
+          "Un worker, mientras dura su aplicación"
+        ],
+        [
+          "Scheduler",
+          "Dentro del ResourceManager, reparte prioridades"
+        ]
+      ],
+      "explanation": "Los dos servicios permanentes son ResourceManager y NodeManager. El ApplicationMaster nace y muere con su aplicación, y el Scheduler es un componente del ResourceManager.",
+      "source": "BDA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q242",
+      "type": "truefalse",
+      "prompt": "Los clientes de YARN necesitan tener acceso a los nodos worker para que la tarea se ejecute.",
+      "answer": false,
+      "explanation": "A diferencia de HDFS, donde los clientes sí accedían a los workers, en YARN el cliente solo interactúa con el ResourceManager y no necesita conectividad con los workers.",
+      "source": "BDA UD2, apartado 2.3",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q245",
+      "type": "choice",
+      "prompt": "En la secuencia de arranque de una aplicación, ¿qué es lo primero que se crea en el clúster?",
+      "options": [
+        "Los contenedores de todas las tareas",
+        "Una copia de la aplicación en el cliente",
+        "Un nuevo ResourceManager",
+        "El contenedor del ApplicationMaster"
+      ],
+      "answer": 3,
+      "explanation": "Tras consultar al Scheduler, el ApplicationsManager pide a un NodeManager un contenedor para el ApplicationMaster. Este después pedirá los contenedores de las tareas.",
+      "source": "BDA UD2, apartado 2.3",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q246",
+      "type": "choice",
+      "prompt": "¿Qué hace el ApplicationMaster durante la ejecución?",
+      "options": [
+        "Guarda en HDFS el registro de operaciones de todo el nodo de trabajo",
+        "Controla los contenedores de las tareas e informa al ResourceManager",
+        "Decide qué algoritmo de reparto usa el Scheduler en el clúster",
+        "Recibe del cliente el ejecutable y los parámetros de la aplicación"
+      ],
+      "answer": 1,
+      "explanation": "Pide contenedores si hacen falta, controla las tareas y va informando del estado. El log lo guarda el NodeManager y el cliente habla solo con el ResourceManager.",
+      "source": "BDA UD2, apartado 2.3",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q260",
+      "type": "truefalse",
+      "prompt": "MapReduce requiere, antes de programar, una etapa de diseño para idear cómo resolver el problema con operaciones map y reduce.",
+      "answer": true,
+      "explanation": "Verdadero. Antes de implementar hay que diseñar bien cómo resolver el problema. Algunos no son triviales y requieren varios procesos MapReduce anidados.",
+      "source": "BDA UD2, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q261",
+      "type": "truefalse",
+      "prompt": "En MapReduce, los datos de entrada se separan en fragmentos y cada fragmento se procesa en paralelo.",
+      "answer": true,
+      "explanation": "Verdadero. Su potencia es que, con datos muy voluminosos, no hace falta leerlos todos en serie: se procesan en paralelo por fragmentos.",
+      "source": "BDA UD2, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q262",
+      "type": "truefalse",
+      "prompt": "Hay problemas que no pueden resolverse con MapReduce.",
+      "answer": true,
+      "explanation": "Verdadero. Por ejemplo, si los datos de entrada no se pueden dividir, MapReduce no sirve.",
+      "source": "BDA UD2, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q263",
+      "type": "choice",
+      "prompt": "¿Qué métodos es obligatorio implementar para hacer un trabajo MapReduce que se pueda ejecutar en un clúster?",
+      "options": [
+        "map, sort y reduce",
+        "shuffle y reduce",
+        "map y reduce",
+        "map, shuffle y sort"
+      ],
+      "answer": 2,
+      "explanation": "Solo map y reduce. Shuffle y sort los ejecuta el framework solo; se pueden implementar, pero no es obligatorio.",
+      "source": "BDA UD2, apartado 3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q264",
+      "type": "truefalse",
+      "prompt": "Doug Cutting y Mike Cafarella crearon el modelo MapReduce desde cero, sin partir de ningún trabajo previo.",
+      "answer": false,
+      "explanation": "Falso. Partieron de un paper publicado por Google, que contaba cómo procesaban lo recogido por sus arañas web, e implementaron ese modelo en Apache Hadoop.",
+      "source": "BDA UD2, apartado 3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q265",
+      "type": "fill",
+      "prompt": "Completa para que reduce sume los valores de la empresa y devuelva 3.",
+      "code": "valores = [1, 1, 1]\ntotal = ___(valores)\nprint(total)",
+      "answer": [
+        "sum"
+      ],
+      "explanation": "sum suma todos los elementos de la lista: 1 + 1 + 1 da 3. Es lo que hace reduce con los valores de cada empresa.",
+      "source": "BDA UD2, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud02-q266",
+      "type": "choice",
+      "prompt": "¿Qué sale al ejecutar este código, que imita el agrupado de shuffle y sort?",
+      "code": "grupos = {}\nfor e in [\"A\", \"B\", \"A\"]:\n    grupos.setdefault(e, []).append(1)\nprint(grupos)",
+      "options": [
+        "{'A': [1], 'B': [1]}",
+        "{'A': [1, 1, 1], 'B': [1]}",
+        "{'A': 2, 'B': 1}",
+        "{'A': [1, 1], 'B': [1]}"
+      ],
+      "answer": 3,
+      "explanation": "Para cada letra se crea su lista la primera vez y se añade un 1 cada vez que aparece: A sale dos veces y B una.",
+      "source": "BDA UD2, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud02-q268",
+      "type": "fill",
+      "prompt": "Completa para indicar al trabajo la clase que hace de map.",
+      "code": "job.___(IncreaseQuotationFilterMapper.class);",
+      "answer": [
+        "setMapperClass"
+      ],
+      "explanation": "En main, setMapperClass dice qué clase hace de map; setReducerClass hace lo mismo con reduce.",
+      "source": "BDA UD2, apartado 3.3",
+      "difficulty": 2
     }
   ],
   "explain": [
@@ -2687,6 +3687,481 @@
             "[1, BETA]",
             "[2, ACME]"
           ]
+        }
+      ]
+    },
+    {
+      "term": "rw-r--r--",
+      "what": "Nueve caracteres en tres trozos de tres: lo que puede hacer el propietario, el grupo y el resto. En cada trozo, r es leer, w es escribir, x es ejecutar y un guion significa que falta ese permiso.",
+      "example": "permisos = \"rw-r--r--\"\nprint(permisos[0:3])\nprint(permisos[3:6])\nprint(permisos[6:9])",
+      "steps": [
+        {
+          "say": "Los nueve caracteres, uno por casilla.",
+          "boxes": [
+            "r",
+            "w",
+            "-",
+            "r",
+            "-",
+            "-",
+            "r",
+            "-",
+            "-"
+          ]
+        },
+        {
+          "say": "Casillas 0 a 2: el propietario puede leer (r) y escribir (w), pero no ejecutar.",
+          "boxes": [
+            "r",
+            "w",
+            "-",
+            "r",
+            "-",
+            "-",
+            "r",
+            "-",
+            "-"
+          ],
+          "mark": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Casillas 3 a 5: el grupo solo puede leer (r).",
+          "boxes": [
+            "r",
+            "w",
+            "-",
+            "r",
+            "-",
+            "-",
+            "r",
+            "-",
+            "-"
+          ],
+          "mark": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "say": "Casillas 6 a 8: el resto de usuarios solo puede leer (r).",
+          "boxes": [
+            "r",
+            "w",
+            "-",
+            "r",
+            "-",
+            "-",
+            "r",
+            "-",
+            "-"
+          ],
+          "mark": [
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "term": "FsImage",
+      "what": "FsImage es la foto de los metadatos y EditLog es el diario de lo que cambia después. Al arrancar, el Namenode aplica el diario sobre la foto y recupera el estado actual.",
+      "example": "fsimage = {\"a.csv\": 3}\neditlog = [(\"crear\", \"b.csv\", 3), (\"borrar\", \"a.csv\", None)]\nfor accion, ruta, factor in editlog:\n    if accion == \"borrar\":\n        del fsimage[ruta]\n    else:\n        fsimage[ruta] = factor\nprint(fsimage)",
+      "steps": [
+        {
+          "say": "La FsImage es la foto: solo está a.csv.",
+          "boxes": [
+            "a.csv"
+          ]
+        },
+        {
+          "say": "El primer cambio del EditLog es crear b.csv: se añade a la foto.",
+          "boxes": [
+            "a.csv",
+            "b.csv"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "El segundo cambio es borrar a.csv: desaparece.",
+          "boxes": [
+            "b.csv"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "El estado actual es la foto más todos los cambios aplicados en orden. Tras una nueva FsImage, el EditLog se borra."
+        }
+      ]
+    },
+    {
+      "term": "checksum",
+      "what": "Un número que se calcula a partir del contenido de un bloque. Se guarda al escribirlo y se vuelve a calcular al leerlo: si los dos números no coinciden, el bloque está corrupto.",
+      "example": "import zlib\nbloque = b\"Ana,Madrid,35\"\nguardado = zlib.crc32(bloque)\nprint(zlib.crc32(bloque) == guardado)\nprint(zlib.crc32(b\"Ana,Madrid,36\") == guardado)",
+      "steps": [
+        {
+          "say": "Al escribir el bloque, el Datanode calcula su checksum y lo guarda."
+        },
+        {
+          "say": "Al leerlo, vuelve a calcularlo con el contenido que hay ahora en el disco."
+        },
+        {
+          "say": "Si el bloque está intacto, los dos números coinciden: `True`."
+        },
+        {
+          "say": "Si un fallo del disco cambió un solo carácter, no coinciden: `False`. El bloque está corrupto y se usa otra réplica."
+        }
+      ]
+    },
+    {
+      "term": "-R",
+      "what": "Opción de recursivo: aplica el comando también a todo lo que hay dentro de los subdirectorios. Con ls lista el contenido de las subcarpetas; con rm las borra con todo lo que llevan dentro.",
+      "example": "hadoop fs -ls /tmp/BDA01\nhadoop fs -ls -R /tmp/BDA01",
+      "steps": [
+        {
+          "say": "Partimos de lo que crearon los mkdir de la lección: /tmp/BDA01, que contiene hadoop-core.",
+          "boxes": [
+            "/tmp/BDA01",
+            "/tmp/BDA01/hadoop-core"
+          ]
+        },
+        {
+          "say": "`ls /tmp/BDA01` solo enseña lo que hay directamente dentro: hadoop-core.",
+          "boxes": [
+            "/tmp/BDA01",
+            "/tmp/BDA01/hadoop-core"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "`ls -R /tmp/BDA01` baja a las subcarpetas y enseña también su contenido. Aquí hadoop-core estaba vacío, pero si tuviera ficheros saldrían uno a uno."
+        }
+      ]
+    },
+    {
+      "term": "-put",
+      "what": "Sube un fichero del disco local de la máquina en la que estás a HDFS. Primero va el origen, local, y al final el destino, en HDFS.",
+      "steps": [
+        {
+          "say": "Antes, el fichero solo está en el disco local de la máquina frontera.",
+          "boxes": [
+            "Disco local: hadoop-state-pusher.config",
+            "HDFS /tmp/BDA01: (vacío)"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "`hadoop fs -put /tmp/hadoop-state-pusher.config /tmp/BDA01` lo copia a HDFS.",
+          "boxes": [
+            "Disco local: hadoop-state-pusher.config",
+            "HDFS /tmp/BDA01: hadoop-state-pusher.config"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "El del disco local sigue ahí: put copia, no mueve. Para bajar de HDFS al disco local se usa `-get`."
+        }
+      ]
+    },
+    {
+      "term": "Capacity Scheduler",
+      "what": "Divide el clúster en **colas**, cada una con un porcentaje de recursos. La aplicación se lanza en una cola y solo usa lo de esa cola.",
+      "steps": [
+        {
+          "say": "Tres colas con porcentajes inventados para el ejemplo.",
+          "boxes": [
+            "Críticos 60 %",
+            "Data science 10 %",
+            "Lotes 30 %"
+          ]
+        },
+        {
+          "say": "Un servicio crítico va a la primera cola, la de mayor prioridad.",
+          "boxes": [
+            "Críticos 60 %",
+            "Data science 10 %",
+            "Lotes 30 %"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Un trabajo de data science va a la segunda: menos prioridad y un límite bajo.",
+          "boxes": [
+            "Críticos 60 %",
+            "Data science 10 %",
+            "Lotes 30 %"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "Fair Scheduler",
+      "what": "Reparte para que, en promedio y a lo largo del tiempo, cada aplicación tenga la misma parte de recursos.",
+      "steps": [
+        {
+          "say": "Una sola aplicación en marcha: usa todo el clúster.",
+          "boxes": [
+            "App A (100 %)"
+          ]
+        },
+        {
+          "say": "Llega otra aplicación: cada una pasa a tener la mitad.",
+          "boxes": [
+            "App A (50 %)",
+            "App B (50 %)"
+          ]
+        },
+        {
+          "say": "Llega una tercera: ahora cada una tiene un tercio.",
+          "boxes": [
+            "App A (33 %)",
+            "App B (33 %)",
+            "App C (33 %)"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "FIFO Scheduler",
+      "what": "First In, First Out: la primera aplicación lanzada toma los recursos y las siguientes esperan.",
+      "steps": [
+        {
+          "say": "Se lanzan A, B y C en este orden.",
+          "boxes": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "say": "A toma los recursos que necesita y se ejecuta.",
+          "boxes": [
+            "A",
+            "B",
+            "C"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "B espera a que A termine; C espera a B.",
+          "boxes": [
+            "A",
+            "B",
+            "C"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "ApplicationMaster",
+      "what": "Proceso que hay uno por aplicación, vive en un worker y pide los recursos de esa aplicación.",
+      "steps": [
+        {
+          "say": "El cliente pide ejecutar una aplicación al ResourceManager.",
+          "boxes": [
+            "Cliente",
+            "ResourceManager"
+          ]
+        },
+        {
+          "say": "Un NodeManager crea un contenedor donde arranca el ApplicationMaster de esa aplicación.",
+          "boxes": [
+            "Cliente",
+            "ResourceManager",
+            "NodeManager",
+            "ApplicationMaster"
+          ],
+          "mark": [
+            3
+          ]
+        },
+        {
+          "say": "El ApplicationMaster pide los contenedores de las tareas y las controla.",
+          "boxes": [
+            "ApplicationMaster",
+            "Tarea 1",
+            "Tarea 2"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Cuando la aplicación acaba, su ApplicationMaster termina también."
+        }
+      ]
+    },
+    {
+      "term": "160 contenedores",
+      "what": "La RAM total del clúster dividida entre el tamaño del contenedor da cuántos caben, y por tanto cuántas tareas a la vez.",
+      "example": "ram_total = 20 * 256\nprint(ram_total // 32)",
+      "steps": [
+        {
+          "say": "20 nodos con 256 GB: 20 × 256 = 5.120 GB."
+        },
+        {
+          "say": "Contenedores de 32 GB: 5.120 / 32 = 160."
+        },
+        {
+          "say": "Máximo 160 tareas concurrentes."
+        }
+      ]
+    },
+    {
+      "term": "Divide y Vencerás",
+      "what": "Partir un problema grande en trozos pequeños, resolver cada uno por separado y juntar las soluciones parciales.",
+      "example": "datos = list(range(1, 101))\ntrozos = [datos[0:25], datos[25:50], datos[50:75], datos[75:100]]\nparciales = [sum(t) for t in trozos]\nprint(parciales, sum(parciales))",
+      "steps": [
+        {
+          "say": "Los datos de entrada, del 1 al 100, se parten en 4 trozos de 25.",
+          "boxes": [
+            "1 a 25",
+            "26 a 50",
+            "51 a 75",
+            "76 a 100"
+          ]
+        },
+        {
+          "say": "Cada trozo se suma por separado, y podría hacerlo un nodo distinto a la vez.",
+          "boxes": [
+            "325",
+            "950",
+            "1575",
+            "2200"
+          ]
+        },
+        {
+          "say": "Las sumas parciales se juntan: 325 + 950 + 1575 + 2200 = 5050.",
+          "boxes": [
+            "5050"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "valueString.split(\";\")",
+      "what": "Parte un texto en varios trozos cada vez que encuentra un punto y coma y los devuelve en una lista.",
+      "example": "linea = \"20/01/2021 11:54:34;SANTANDER;4,54;4,49\"\ncampos = linea.split(\";\")\nprint(campos)\nprint(campos[1])",
+      "steps": [
+        {
+          "say": "Llega la línea entera, que son cuatro datos pegados con punto y coma.",
+          "boxes": [
+            "20/01/2021 11:54:34;SANTANDER;4,54;4,49"
+          ]
+        },
+        {
+          "say": "`split(\";\")` la corta por cada punto y coma, y las posiciones se cuentan desde 0.",
+          "boxes": [
+            "20/01/2021 11:54:34",
+            "SANTANDER",
+            "4,54",
+            "4,49"
+          ]
+        },
+        {
+          "say": "La empresa está en la posición 1, por eso el código usa `dataOfTheQuotation[1]`.",
+          "boxes": [
+            "20/01/2021 11:54:34",
+            "SANTANDER",
+            "4,54",
+            "4,49"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "for (IntWritable val : values)",
+      "what": "Bucle de Java que recorre los valores que le llegan a reduce, uno por vuelta. En Python sería `for val in values`.",
+      "example": "values = [1, 1, 1]\ntotal = 0\nfor val in values:\n    total += val\nprint(total)",
+      "steps": [
+        {
+          "say": "A reduce le llegan los valores de SANTANDER y la suma empieza en 0.",
+          "boxes": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "say": "Vuelta 1: `val` es el primer 1 y la suma pasa a 1.",
+          "boxes": [
+            "1",
+            "1",
+            "1"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Vuelta 2: `val` es el segundo 1 y la suma pasa a 2.",
+          "boxes": [
+            "1",
+            "1",
+            "1"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Vuelta 3: la suma llega a 3 y `context.write` emite (SANTANDER, 3).",
+          "boxes": [
+            "1",
+            "1",
+            "1"
+          ],
+          "mark": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "grupos.setdefault(empresa, []).append(uno)",
+      "what": "Mete el 1 en la lista de su empresa; si la empresa aún no tenía lista, la crea vacía antes.",
+      "example": "grupos = {}\nfor empresa, uno in [(\"APPLE\", 1), (\"SANTANDER\", 1), (\"APPLE\", 1)]:\n    grupos.setdefault(empresa, []).append(uno)\nprint(grupos)",
+      "steps": [
+        {
+          "say": "Llega (\"APPLE\", 1): APPLE no está, se crea su lista vacía y se añade el 1."
+        },
+        {
+          "say": "Llega (\"SANTANDER\", 1): lista nueva con un 1."
+        },
+        {
+          "say": "Llega otra vez (\"APPLE\", 1): ya tiene lista, solo se añade el 1."
+        },
+        {
+          "say": "Resultado: `{'APPLE': [1, 1], 'SANTANDER': [1]}`."
         }
       ]
     }
