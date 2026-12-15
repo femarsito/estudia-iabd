@@ -11,24 +11,55 @@
       "section": "1. Proceso del aprendizaje supervisado",
       "cards": [
         {
+          "title": "Para qué sirve",
+          "body": "Max es becaria de IA en una empresa de servicios hospitalarios. Su primer proyecto: decidir, a partir de datos sanitarios de una persona, si tiene enfermedad de corazón o no. Nadie va a escribirle las reglas una por una; lo que hace es enseñarle a un programa con casos ya resueltos.\n\nEso es el **aprendizaje supervisado**: una rama del Machine Learning (que los ordenadores aprendan de los datos) que resuelve **problemas de predicción**. Le das ejemplos con la respuesta correcta y el programa aprende a dar esa respuesta en casos nuevos.\n\nEn esta unidad vas a ver el proceso completo, varios algoritmos que lo hacen y cómo se programan con una librería de Python que se llama scikit-learn."
+        },
+        {
           "title": "Datos etiquetados",
-          "body": "El aprendizaje supervisado resuelve **problemas de predicción**. Necesita **datos etiquetados**: además de las entradas, conoces la **salida esperada** de cada ejemplo."
+          "body": "Para aprender así necesitas **datos etiquetados**: además de los datos de entrada, tienes la **salida esperada** de cada caso. La salida esperada es la «etiqueta».\n\nEjemplo con el caso de Max. Cada fila es una persona:\n- Entrada: edad, tensión, colesterol.\n- Etiqueta: tiene enfermedad de corazón, sí o no.\n\nSi solo tuvieras edad, tensión y colesterol, sin saber quién está enfermo, no habría de dónde aprender. La etiqueta es la parte «supervisada»: alguien ya ha dicho cuál era la respuesta correcta, como un profesor que corrige.\n\nCuando tienes claro cuál es el dato que quieres predecir (el **dato objetivo**), toca aprendizaje supervisado. Lo que cambia es la técnica, según cómo sea ese dato.",
+          "check": "saa-ud02-q200"
         },
         {
-          "title": "Clasificación",
-          "body": "Predice un **valor discreto**: una categoría o clase de un conjunto finito. Ejemplo: cliente rentable o no rentable. Se evalúa con el **porcentaje de elementos clasificados correctamente**."
+          "title": "Clasificación: una categoría",
+          "body": "En un **problema de clasificación** el resultado a predecir es un **valor discreto**: una categoría, una clase, un conjunto finito de valores. Es decir, lo que sale es una de unas pocas opciones posibles.\n\nEjemplos:\n- Cliente rentable o no rentable (dos opciones).\n- Persona con enfermedad de corazón o sin ella (dos opciones).\n- Tipo de flor: setosa, versicolor o virginica (tres opciones; es el ejemplo que usarás con scikit-learn).\n\nEl algoritmo coge una instancia nueva de datos (una fila, un cliente, una flor) y la mete en una categoría concreta.\n\nFrase para el examen: en clasificación el resultado es una **categoría**."
         },
         {
-          "title": "Regresión",
-          "body": "Predice un **valor continuo**: el precio de una casa, las unidades vendidas o el valor de un coche según marca, año y kilómetros. Se evalúa con **métricas de error**, como el **error absoluto medio (MAE)**."
+          "title": "Regresión: un número",
+          "body": "En un **problema de regresión** el resultado a predecir es un **valor continuo**: un número que puede tomar casi cualquier valor dentro de un rango, no una opción de una lista corta.\n\nEjemplos de los apuntes:\n- El precio de una casa.\n- El número de unidades vendidas de un producto.\n- El valor de un coche a partir de su marca, modelo, año, kilómetros, etc.\n\nUn truco para no liarte: pregúntate si la respuesta es una etiqueta («rentable», «setosa») o una cantidad («187 000 euros», «340 unidades»). Etiqueta, clasificación. Cantidad, regresión.\n\nAunque el nombre confunda, más adelante verás que la «regresión logística» se usa para clasificar. El nombre manda menos que el tipo de resultado.",
+          "check": "saa-ud02-q201"
+        },
+        {
+          "title": "Cómo se mide cada uno",
+          "body": "Los dos tipos de problema se evalúan distinto.\n\n**Clasificación**: se usa el **porcentaje de elementos clasificados correctamente**. Si el modelo acierta 4 de 5, tiene un 80 %.\n\nEl código de abajo hace esa cuenta a mano. `y_real` son las respuestas correctas y `y_pred` lo que ha dicho el modelo. El bucle `for r, p in zip(y_real, y_pred)` recorre las dos listas a la vez, de par en par. Cada vez que real y predicción coinciden, `aciertos` sube uno. `len(y_real)` es cuántos elementos hay en la lista.\n\nPrueba a cambiar alguna predicción de `'Bueno'` a `'Malo'` y ejecútalo: el porcentaje baja.",
+          "code": "y_real = ['Bueno', 'Malo', 'Bueno', 'Bueno', 'Malo']\ny_pred = ['Bueno', 'Malo', 'Malo', 'Bueno', 'Malo']\n\naciertos = 0\nfor r, p in zip(y_real, y_pred):\n    if r == p:\n        aciertos = aciertos + 1\n\nprint(aciertos, 'de', len(y_real))\nprint(aciertos / len(y_real) * 100, '%')",
+          "output": "4 de 5\n80.0 %",
+          "run": true
+        },
+        {
+          "title": "Regresión: el error medio",
+          "body": "En **regresión** no vale acertar o fallar: si el precio real es 300 y el modelo dice 330, no has acertado, pero tampoco estás muy lejos. Por eso se usan **métricas de error**, que miden cuánto se equivoca el modelo en media.\n\nLa que citan los apuntes es el **error absoluto medio (MAE)**. Se calcula así: para cada caso, la diferencia entre lo real y lo predicho, sin signo (valor absoluto); luego, la media de esas diferencias.\n\nEn el código, `abs()` quita el signo y `sum()` suma todos los errores de la lista. Aquí el modelo se equivoca en 10, 10 y 30, y la media es 16,67. Cuanto más bajo, mejor.\n\nCambia `330` por `300` y ejecútalo: el error medio baja porque ya no falla en ese caso.",
+          "code": "real = [200, 150, 300]\npred = [210, 140, 330]\n\nerrores = []\nfor r, p in zip(real, pred):\n    errores.append(abs(r - p))\n\nprint(errores)\nprint(sum(errores) / len(errores))",
+          "output": "[10, 10, 30]\n16.666666666666668",
+          "run": true
         },
         {
           "title": "Los cinco pasos",
-          "body": "- **Preproceso** de los datos.\n- **Separación** en entrenamiento y test.\n- **Entrenamiento** del algoritmo: así se obtiene el modelo.\n- **Predicción** con los datos de test.\n- **Evaluación** de resultados."
+          "body": "Todo problema de aprendizaje supervisado sigue estos pasos, en este orden:\n1. **Preproceso de datos**: limpiarlos y dejarlos listos (quitar errores, rellenar huecos...).\n2. **Separación** de los datos en entrenamiento y test.\n3. **Entrenamiento** del algoritmo, que da como resultado el **modelo**.\n4. **Predicción** del modelo con los datos de test.\n5. **Evaluación** de resultados.\n\nEl resumen de los apuntes: partes de unos datos, los limpias, los divides, con una parte entrenas y obtienes un modelo, lo pruebas con la otra parte que habías apartado y comparas lo que ha dicho el modelo con lo que debería haber dicho.\n\nEl **modelo** es lo que queda después de entrenar: el algoritmo ya ajustado a tus datos, listo para predecir.",
+          "check": "saa-ud02-q202"
         },
         {
-          "title": "Cuántos datos para test",
-          "body": "Normalmente se reserva **entre un 10 y un 40 %** de los datos para test. El modelo **solo se entrena con los de entrenamiento**; después predice sobre los de test y comparas lo que sale con lo que debería haber salido."
+          "title": "Entrenamiento y test",
+          "body": "En el paso 2 se parten los datos en dos montones:\n- **Entrenamiento**: los que el modelo usa para aprender.\n- **Test**: los que se guardan sin enseñárselos, para examinarlo después.\n\nNormalmente se reserva **entre un 10 y un 40 %** de los datos para test.\n\nLa razón es la de un examen. Si el profesor pone en el examen los mismos ejercicios que ya has estudiado con la solución delante, sacas buena nota sin haber aprendido nada. Con ejercicios nuevos, sabe si de verdad has aprendido. Con el modelo igual: solo se entrena con los de entrenamiento, y su nota se calcula con datos que no ha visto.\n\nPor eso no se usan todos los datos para entrenar y evaluar. Se **separan**. Toca el término **entrenamiento y test** para verlo con un ejemplo de diez casos.",
+          "check": "saa-ud02-q203"
+        },
+        {
+          "title": "De los datos a la nota",
+          "body": "Una vez separados, los pasos 3, 4 y 5 son siempre el mismo trío:\n- **Entrenar**: el algoritmo recibe las entradas de entrenamiento y sus etiquetas, y aprende.\n- **Predecir**: al modelo le das solo las entradas de test, sin etiquetas, y te devuelve sus predicciones.\n- **Evaluar**: comparas esas predicciones con las etiquetas reales del test. Si es clasificación, porcentaje de aciertos; si es regresión, error medio.\n\nOjo con el orden: la etiqueta real del test solo se mira al final, para puntuar. Si el modelo la viera antes, sería como copiar en el examen.\n\nEstos tres pasos, con scikit-learn, son tres líneas de código: `fit`, `predict` y una función de evaluación. Los verás en cada algoritmo de la unidad.",
+          "check": "saa-ud02-q204"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El **aprendizaje supervisado** resuelve problemas de predicción y necesita **datos etiquetados**: entradas más salida esperada.\n- **Clasificación**: el resultado es un valor discreto (una categoría). Se evalúa con el porcentaje de elementos clasificados correctamente.\n- **Regresión**: el resultado es un valor continuo (un número). Se evalúa con métricas de error como el MAE, el error absoluto medio.\n- Los cinco pasos: preproceso, separación en entrenamiento y test, entrenamiento, predicción con test y evaluación.\n- Para test se reserva normalmente entre un 10 y un 40 % de los datos, y el modelo solo aprende con los de entrenamiento."
         }
       ]
     },
@@ -56,28 +87,99 @@
       "section": "2. Clasificación bayesiana",
       "cards": [
         {
-          "title": "Naive Bayes",
-          "body": "Grupo de algoritmos de **clasificación** basados en el **teorema de Bayes**. Son **rápidos**, **sencillos** y adecuados para datos con **muchas características**, es decir, de muy alta dimensión."
+          "title": "Qué es Naive Bayes",
+          "body": "Los modelos **Naive Bayes** son un grupo de algoritmos de **clasificación** basados en el **teorema de Bayes**. Dado un registro (un cliente, una flor, un paciente), te dicen a qué clase pertenece.\n\nTres cosas que conviene recordar: son **rápidos**, **sencillos** y funcionan bien con conjuntos de datos con **muchas características**, es decir, de **muy alta dimensión**. Una característica es una columna de entrada (la edad, el colesterol...); alta dimensión significa muchas columnas.\n\nLa idea de fondo es muy humana: miras qué clase hace más probable lo que estás viendo. Para saber qué significa «probable» en cuentas, hace falta un repaso rápido de probabilidades."
         },
         {
-          "title": "Teorema de Bayes",
-          "body": "`P(Ai|B) = P(B|Ai) · P(Ai) / P(B)`\n- `P(Ai)`: probabilidades **a priori**.\n- `P(B|Ai)`: probabilidad de B en la hipótesis Ai.\n- `P(Ai|B)`: probabilidades **a posteriori**."
+          "title": "Probabilidades en dos minutos",
+          "body": "Una **probabilidad** es la fracción de casos en que algo ocurre. Con 1000 clientes, de los cuales 600 son buenos: P(Bueno) = 600/1000 = 0,6. La «P» es de probabilidad.\n\nLa **probabilidad condicionada** cambia el grupo del que cuentas. Se escribe con una barra: P(A = v | Bueno) se lee «probabilidad de que A sea verdadero **dado que** el cliente es bueno». Ahora solo cuentas dentro de los buenos: si 450 de esos 600 respondieron verdadero a la pregunta A, vale 450/600 = 0,75.\n\nLa barra «|» siempre significa «dado que». Lo que hay a la derecha es lo que ya sabes; lo de la izquierda es lo que estás calculando.\n\nCon esto ya puedes leer el teorema de Bayes.",
+          "check": "saa-ud02-q205"
         },
         {
-          "title": "La clase ganadora",
-          "body": "Para un registro con características a1…an se calcula la probabilidad de cada clase y gana la **mayor**. Como `P(a1…an)` es **constante**, basta con buscar el **máximo de P(características | clase) · P(clase)**."
+          "title": "El teorema de Bayes",
+          "body": "El teorema de Bayes relaciona dos probabilidades condicionadas «al revés» una de otra:\n\n`P(Ai | B) = P(B | Ai) · P(Ai) / P(B)`\n\n- `P(Ai)`: probabilidad **a priori**. Lo que crees de Ai antes de mirar nada.\n- `P(B | Ai)`: la probabilidad de B en la hipótesis Ai, o sea, suponiendo que Ai es cierto.\n- `P(Ai | B)`: probabilidad **a posteriori**. Lo que crees de Ai después de ver B.\n\nLos apuntes lo plantean con A1, A2... An: sucesos **mutuamente excluyentes** (no pueden darse a la vez) y **exhaustivos** (entre todos cubren todas las posibilidades), con probabilidad distinta de cero. Piensa en las clases Bueno, Regular y Malo: cada cliente es de una y solo de una.\n\nB es un suceso cualquiera del que conoces los P(B | Ai), por ejemplo «ha respondido verdadero a la pregunta A».",
+          "check": "saa-ud02-q206"
         },
         {
-          "title": "El productorio",
-          "body": "`P(a1…an | clase)` es el **producto** de las `P(ai | clase)` de cada característica. Si las variables de entrada son **continuas** en lugar de discretas, las probabilidades se calculan con la **distribución normal**."
+          "title": "Bayes con números",
+          "body": "Lo vemos con las encuestas que usarás en el apartado 2.1. De 1000 clientes, 600 son buenos (P(Bueno) = 0,6) y 550 respondieron verdadero a la pregunta A (P(A = v) = 0,55). Dentro de los buenos, 450 respondieron verdadero (P(A = v | Bueno) = 0,75).\n\nPregunta: si un cliente ha respondido verdadero a A, ¿qué probabilidad hay de que sea bueno? Es P(Bueno | A = v), y Bayes la da:\n\n0,75 · 0,6 / 0,55 = 0,8182\n\nSe puede comprobar contando: de los 550 que respondieron verdadero, 450 son buenos, y 450/550 también da 0,8182. La fórmula te permite llegar a esa cifra aunque no tengas la tabla entera, solo las tres probabilidades.\n\nCambia `0.55` por `0.6` y ejecútalo: el resultado baja.",
+          "code": "p_bueno = 600 / 1000        # P(Ai), a priori\np_a_dado_bueno = 450 / 600  # P(B | Ai)\np_a = 550 / 1000            # P(B)\n\nprint(round(p_a_dado_bueno * p_bueno / p_a, 4))\nprint(round(450 / 550, 4))",
+          "output": "0.8182\n0.8182",
+          "run": true
         },
         {
-          "title": "Ejemplo: las encuestas",
-          "body": "1000 clientes: 600 buenos, 300 regulares y 100 malos, con tres preguntas de verdadero o falso. **P(Bueno) = 600/1000 = 0,6**. Para cada clase se calcula también P(respuesta | clase): P(A = v | Bueno) = 450/600 = 0,75."
+          "title": "La clase más probable",
+          "body": "El clasificador Naive Bayes busca **la clase más probable** para un registro concreto.\n\nSi el registro tiene las características (a1, ..., an), hay que calcular, para cada clase, `P(clase | a1, ..., an)`: la probabilidad de esa clase **sabiendo** esas características. La mayor gana, y esa es la clase que se le asigna.\n\nEjemplo: un cliente nuevo responde verdadero a las tres preguntas. Calculas P(Bueno | respuestas), P(Regular | respuestas) y P(Malo | respuestas). Si la de Bueno sale más alta, el cliente se clasifica como Bueno.\n\nAhí es donde entra Bayes: no sabes calcular directamente P(clase | características), pero sí P(características | clase), contando los casos de cada clase. Y Bayes pasa de una a otra."
         },
         {
-          "title": "Ejemplo: el resultado",
-          "body": "Para un cliente que responde todo verdadero:\n- Bueno: 0,75 · 0,66 · 0,83 · 0,6 = **0,2465**\n- Regular: 0,17 · 0,5 · 0,83 · 0,3 = 0,0212\n- Malo: 0,5 · 0,75 · 0,25 · 0,1 = 0,0094\nGana **Bueno**, la de mayor valor."
+          "title": "Quitar lo que sobra",
+          "body": "Aplicando Bayes, hay que buscar el máximo de:\n\n`P(a1, ..., an | clase) · P(clase) / P(a1, ..., an)`\n\nFíjate en el denominador. `P(a1, ..., an)` es la probabilidad de que se den esos valores, y **no depende de la clase**: vale lo mismo para Bueno, para Regular y para Malo. Si divides tres números entre la misma cantidad, el mayor sigue siendo el mayor. Se puede quitar sin cambiar quién gana.\n\nQueda: buscar el máximo de **P(características | clase) · P(clase)**.\n\nEsta frase es la que hay que recordar: **para cada clase multiplicas la probabilidad de las características dentro de esa clase por la probabilidad de la clase, y gana la mayor**.",
+          "check": "saa-ud02-q207"
+        },
+        {
+          "title": "Lo ingenuo: independencia",
+          "body": "Falta calcular `P(a1…an | clase)`: la probabilidad de que se den **todas** las características juntas dentro de una clase. Eso es difícil de contar. Naive Bayes lo simplifica así: lo calcula como el **producto** (productorio) de las probabilidades de cada característica por separado:\n\n`P(a1…an | clase)` = P(a1 | clase) · P(a2 | clase) · ... · P(an | clase)\n\nAquí está lo **naive** («ingenuo»): se supone que las características son **independientes** entre sí dentro de la clase, es decir, que saber una no cambia la probabilidad de las demás. Casi nunca es del todo cierto, pero funciona bastante bien y es lo que lo hace rápido.\n\nOjo con esto: los apuntes ponen el productorio, pero no usan la palabra «independientes». Para el examen, la parte ingenua es esa suposición de independencia.",
+          "check": "saa-ud02-q208"
+        },
+        {
+          "title": "Variables continuas",
+          "body": "En el ejemplo de las encuestas las respuestas son verdadero o falso, así que cada probabilidad sale contando. Pero una característica puede ser un número continuo, como la longitud de un pétalo (5,1; 4,9; 4,7...).\n\nNo puedes contar «cuántas flores tienen exactamente 5,1» y sacar algo útil. Con variables de entrada **continuas**, las probabilidades se calculan con la **distribución normal**: la campana de Gauss, con su media y su dispersión para cada clase.\n\nEsto no viene en los apuntes de esta página, pero cae en el test y explica por qué el Naive Bayes que usarás con las flores se llama **GaussianNB**: Gauss es el apellido de esa campana.\n\nRegla rápida: datos de tipo sí o no, se cuenta; datos continuos, distribución normal.",
+          "check": "saa-ud02-q018"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Naive Bayes** es un grupo de clasificadores basados en el teorema de Bayes: rápidos, sencillos y buenos con datos de muy alta dimensión.\n- Teorema de Bayes: `P(Ai | B) = P(B | Ai) · P(Ai) / P(B)`. P(Ai) es la a priori y P(Ai | B) la a posteriori.\n- Se calcula la probabilidad de cada clase para el registro y **gana la mayor**.\n- Como P(a1…an) es constante, basta con **maximizar P(características | clase) · P(clase)**.\n- P(a1…an | clase) es el **producto** de las P(ai | clase). Lo «naive» es suponer que las características son independientes.\n- Aclaración (no está en el texto de los apuntes): con variables continuas, las probabilidades se calculan con la distribución normal; de ahí GaussianNB."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud02-l30",
+      "kind": "read",
+      "title": "Ejemplo: clasificar clientes con Naive Bayes",
+      "section": "2.1. Ejemplo",
+      "cards": [
+        {
+          "title": "El problema",
+          "body": "Un ejemplo hecho a mano, con cuentas que puedes seguir con calculadora. Tienes **1000 encuestas** a 1000 clientes, y cada cliente está etiquetado como **bueno**, **malo** o **regular**.\n\nCada encuesta tiene tres preguntas, A, B y C, que se responden solo con verdadero o falso.\n\nLlega un cliente nuevo, sin etiquetar, que ha contestado **verdadero a las tres**: A = verdadero, B = verdadero, C = verdadero. El objetivo es decidir si es Bueno, Regular o Malo.\n\nNo vas a ver las 1000 filas. Los apuntes resumen todo en una tabla de datos agregados: para cada clase, cuántos clientes hay y cuántos de ellos respondieron verdadero a cada pregunta. Con eso basta."
+        },
+        {
+          "title": "Los datos agregados",
+          "body": "Estos son los recuentos que salen de las 1000 encuestas (verdadero a cada pregunta):\n\n- **Bueno**: 600 clientes. Verdadero en A: 450. En B: 400. En C: 500.\n- **Regular**: 300 clientes. Verdadero en A: 50. En B: 150. En C: 250.\n- **Malo**: 100 clientes. Verdadero en A: 50. En B: 75. En C: 25.\n\nComo comprobación, 600 + 300 + 100 = 1000. Y las respuestas verdadero en A suman 450 + 50 + 50 = 550 en total.\n\nTodo lo que viene ahora es dividir estos números. Si te pierdes en algún cociente, vuelve a esta tarjeta.",
+          "check": "saa-ud02-q210"
+        },
+        {
+          "title": "Paso 1: probabilidad de cada clase",
+          "body": "Primero, cuánto pesa cada clase en el total. Es la probabilidad **a priori** de la clase: se calcula dividiendo los clientes de esa clase entre los 1000.\n\n- P(Bueno) = 600/1000 = **0,6**\n- P(Regular) = 300/1000 = **0,3**\n- P(Malo) = 100/1000 = **0,1**\n\nSuman 1, como tiene que ser: todo cliente es de una de las tres clases.\n\nLa intuición: antes de saber nada de las respuestas del cliente nuevo, lo más razonable es pensar que es Bueno, porque seis de cada diez lo son. Las respuestas harán que esa primera idea se confirme o cambie."
+        },
+        {
+          "title": "Paso 2: cada respuesta dentro de su clase",
+          "body": "Ahora, para cada clase, cuántos respondieron verdadero a cada pregunta. Se divide entre los clientes **de esa clase**, no entre 1000.\n\nBueno (600 clientes):\n- P(A = v | Bueno) = 450/600 = 0,75\n- P(B = v | Bueno) = 400/600 = 0,66\n- P(C = v | Bueno) = 500/600 = 0,83\n\nRegular (300 clientes):\n- P(A = v | Regular) = 50/300 = 0,17\n- P(B = v | Regular) = 150/300 = 0,5\n- P(C = v | Regular) = 250/300 = 0,83\n\nMalo (100 clientes):\n- P(A = v | Malo) = 50/100 = 0,5\n- P(B = v | Malo) = 75/100 = 0,75\n- P(C = v | Malo) = 25/100 = 0,25\n\nLos apuntes dejan dos decimales: 400/600 es 0,666... y ponen 0,66 (cortan, no redondean). Con esos valores los resultados finales coinciden con los de los apuntes.",
+          "check": "saa-ud02-q211"
+        },
+        {
+          "title": "Las tres que no hacen falta",
+          "body": "Los apuntes calculan también tres probabilidades «generales», sin mirar la clase, para el caso en que todo es verdadero:\n\n- P(A = v) = 550/1000 = 0,55\n- P(B = v) = 625/1000 = 0,625\n- P(C = v) = 775/1000 = 0,775\n\nEstas tres **no se usan después en el cálculo**. Forman el denominador P(a1…an) del teorema de Bayes, que es el mismo para las tres clases y por eso se descarta (lo viste en el apartado anterior).\n\nSi al seguir las cuentas te preguntas «¿y esto dónde entra?», la respuesta es que no entra. Son el denominador que se quita.",
+          "check": "saa-ud02-q212"
+        },
+        {
+          "title": "Paso 3: multiplicar",
+          "body": "Para cada clase se multiplica P(A = v | clase) · P(B = v | clase) · P(C = v | clase) · P(clase). Es la fórmula «P(características | clase) · P(clase)» del apartado 2, con el productorio hecho a mano.\n\nEl código lo hace con los números de los apuntes. Cada línea es una clase: las tres primeras cifras son las respuestas A, B y C, y la última es P(clase). `round(..., 4)` deja cuatro decimales.\n\nSalen 0,2465 para Bueno, 0,0212 para Regular y 0,0094 para Malo.\n\nPrueba a cambiar el `0.17` de Regular por `0.9` y ejecútalo: Regular sube de 0,0212 a 0,1121, porque ahora A en verdadero sería muy típico de esa clase. Bueno sigue ganando, pero la ventaja es mucho menor.",
+          "code": "bueno = 0.75 * 0.66 * 0.83 * 0.6\nregular = 0.17 * 0.5 * 0.83 * 0.3\nmalo = 0.5 * 0.75 * 0.25 * 0.1\n\nprint('Bueno', round(bueno, 4))\nprint('Regular', round(regular, 4))\nprint('Malo', round(malo, 4))",
+          "output": "Bueno 0.2465\nRegular 0.0212\nMalo 0.0094",
+          "run": true,
+          "check": "saa-ud02-q213"
+        },
+        {
+          "title": "Quién gana",
+          "body": "Se clasifica al cliente como **Bueno**, porque es la clase con el valor más alto: 0,2465 frente a 0,0212 y 0,0094.\n\nEl código lo comprueba línea a línea:\n- `puntos` es un diccionario: a cada clase le asigna su valor.\n- `max(puntos, key=puntos.get)` busca la clase con el valor más alto. `key=puntos.get` le dice que compare por el valor y no por el nombre; devuelve la clase, `'Bueno'`.\n- `sum(puntos.values())` suma los tres valores.\n- La última línea divide el de Bueno entre esa suma y redondea a tres decimales.\n\nUn aviso que los apuntes no hacen: estos tres números **no son probabilidades de verdad**. No suman 1 (suman 0,2771). Son **puntuaciones** para comparar entre clases, porque hemos quitado el denominador. Si quisieras probabilidades reales, dividirías cada puntuación entre la suma: Bueno saldría en torno al 89 %.",
+          "code": "puntos = {'Bueno': 0.2465, 'Regular': 0.0212, 'Malo': 0.0094}\n\nprint(max(puntos, key=puntos.get))\ntotal = sum(puntos.values())\nprint(round(total, 4))\nprint(round(puntos['Bueno'] / total, 3))",
+          "output": "Bueno\n0.2771\n0.89",
+          "run": true,
+          "check": "saa-ud02-q214"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El cliente nuevo (A, B y C en verdadero) se clasifica calculando, para cada clase, **P(características | clase) · P(clase)**.\n- P(clase) sale de dividir los clientes de la clase entre 1000; cada P(respuesta | clase), de dividir entre los clientes de **esa clase**.\n- Resultados: Bueno 0,2465, Regular 0,0212, Malo 0,0094. **Gana Bueno**, la mayor.\n- P(A = v), P(B = v) y P(C = v) no se usan: son el denominador constante.\n- Los resultados no suman 1: son puntuaciones para comparar, no probabilidades reales."
         }
       ]
     },
@@ -107,24 +209,81 @@
       "section": "2.2. Naive Bayes con Scikit-learn",
       "cards": [
         {
-          "title": "Entrada y salida",
-          "body": "En el ejemplo de iris (cargado con seaborn) separas **características** y **etiqueta**:\n- `x_datos = datos.drop('species', axis=1)`\n- `y_datos = datos['species']`\nLuego `train_test_split(x_datos, y_datos, random_state=1)` devuelve **x_train, x_test, y_train, y_test**."
+          "title": "El problema de las flores",
+          "body": "Ahora lo haces de verdad, con código. Vas a usar **scikit-learn**, la librería de Python para machine learning, y **seaborn**, una librería con gráficos que además trae conjuntos de datos de ejemplo.\n\nEl problema: datos etiquetados de flores, el famoso conjunto **iris**. De cada flor tienes cuatro medidas (longitud y anchura del pétalo y del sépalo, que es la hojita verde que sostiene la flor) y su tipo: **setosa**, **virginica** o **versicolor**.\n\nEl objetivo: un modelo que, dadas las medidas de una flor, diga de qué tipo es. Es un problema de **clasificación**, porque la respuesta es una de tres categorías.\n\nSeaborn y scikit-learn no se pueden ejecutar dentro de la app, así que en este apartado el código se ve con su salida ya ejecutada, sin botón de «Ejecutar»."
+        },
+        {
+          "title": "Cargar los datos",
+          "body": "`sns.load_dataset('iris')` descarga iris de los datos que trae seaborn y lo guarda en `datos`. Siempre podrías importarlo de un archivo CSV; aquí es más cómodo así.\n\nEl resultado es una **tabla** (en pandas se llama DataFrame) de 150 filas y 5 columnas. Las cuatro primeras son las medidas: `sepal_length`, `sepal_width`, `petal_length` y `petal_width` (sépalo y pétalo, largo y ancho, en centímetros). La quinta, `species`, es el tipo de flor.\n\nAl escribir `datos` solo, Python enseña las primeras cinco filas, las últimas cinco y el tamaño. Las filas 0 a 4 son setosa y las 145 a 149, virginica: las flores vienen ordenadas por especie, así que más adelante se mezclarán al separar.\n\nEn `import seaborn as sns`, `as sns` es solo un apodo corto para escribir menos.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\ndatos",
+          "output": "     sepal_length  sepal_width  petal_length  petal_width    species\n0             5.1          3.5           1.4          0.2     setosa\n1             4.9          3.0           1.4          0.2     setosa\n2             4.7          3.2           1.3          0.2     setosa\n3             4.6          3.1           1.5          0.2     setosa\n4             5.0          3.6           1.4          0.2     setosa\n..            ...          ...           ...          ...        ...\n145           6.7          3.0           5.2          2.3  virginica\n146           6.3          2.5           5.0          1.9  virginica\n147           6.5          3.0           5.2          2.0  virginica\n148           6.2          3.4           5.4          2.3  virginica\n149           5.9          3.0           5.1          1.8  virginica\n\n[150 rows x 5 columns]"
+        },
+        {
+          "title": "Separar entrada y salida",
+          "body": "El modelo necesita dos cosas por separado:\n- **x**: las características (las cuatro medidas), la entrada.\n- **y**: la etiqueta, lo que queremos predecir (la especie), la salida.\n\nSe hace con dos líneas:\n- `x_datos = datos.drop('species', axis=1)` quita la columna `species` y se queda con las otras cuatro. El `axis=1` le dice que `species` es una **columna**; con `axis=0` sería una fila.\n- `y_datos = datos['species']` coge solo la columna `species`.\n\nEl código imprime los tamaños con `.shape`: `(150, 4)` es 150 filas por 4 columnas; `(150,)` es una sola columna con 150 valores. Toca `datos.drop('species', axis=1)` para verla paso a paso.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nprint(x_datos.shape)\nprint(y_datos.shape)",
+          "output": "(150, 4)\n(150,)",
+          "check": "saa-ud02-q215"
+        },
+        {
+          "title": "Separar entrenamiento y test",
+          "body": "El apartado 1 decía que hay que separar datos de entrenamiento y de test. Scikit-learn lo hace con `train_test_split`, que **mezcla** las filas al azar y las reparte. Devuelve cuatro cosas, y siempre en este orden:\n\n`x_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)`\n\n- `x_train` e `y_train`: las medidas y las especies para **entrenar**.\n- `x_test` e `y_test`: las medidas y las especies para **examinar**.\n\n`random_state=1` fija la semilla del azar: así la mezcla sale igual cada vez que lo ejecutas y todos obtienen el mismo reparto.\n\nAclaración (no está en los apuntes): si no dices el tamaño, scikit-learn deja un 25 % para test: 38 de las 150 flores. Esas 38 serán las que predecirá el modelo; las otras 112 sirven para entrenar.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nfrom sklearn.model_selection import train_test_split\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)\nprint(x_train.shape)\nprint(x_test.shape)",
+          "output": "(112, 4)\n(38, 4)",
+          "check": "saa-ud02-q216"
         },
         {
           "title": "Los cuatro pasos comunes",
-          "body": "- **Instanciar**: `modelo = GaussianNB()`\n- **Entrenar** con train: `modelo.fit(x_train, y_train)`\n- **Predecir** con test: `modelo.predict(x_test)`\n- **Evaluar**: `accuracy_score(y_test, y_predict)`\nEn el ejemplo sale **0,97**."
+          "body": "Con scikit-learn, **todos** los algoritmos supervisados de esta unidad se usan igual, con cuatro pasos:\n1. **Instanciar** el modelo: crear el objeto del algoritmo, `modelo = GaussianNB()`.\n2. **Entrenarlo** con los datos de entrenamiento: `modelo.fit(x_train, y_train)`. `fit` significa «ajustar».\n3. **Predecir** con los datos de test: `y_predict = modelo.predict(x_test)`. Solo recibe las medidas, sin las especies.\n4. **Evaluar**: `accuracy_score(y_test, y_predict)`. Compara las especies reales con las predichas.\n\nLo único que cambia de un algoritmo a otro es la línea del paso 1. Los otros tres son idénticos. Si aprendes bien este patrón, aprendes cuatro algoritmos a la vez.",
+          "check": "saa-ud02-q217"
+        },
+        {
+          "title": "El modelo, entrenado",
+          "body": "Este es el código completo. Los `#` son comentarios, texto para personas que Python ignora.\n\n- `GaussianNB` es el Naive Bayes para datos continuos (el de la distribución normal que viste en el apartado 2). Lo importas de `sklearn.naive_bayes`.\n- `modelo.fit(x_train, y_train)` entrena: aprende de las 112 flores de entrenamiento, con sus especies.\n- `modelo.predict(x_test)` devuelve la especie que cree el modelo para cada una de las 38 flores de test.\n- `accuracy_score(y_test, y_predict)` es la nota. La última línea se enseña como resultado.\n\nSale `0.9736842105263158`: el modelo acierta un 97 % de las flores de test.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nfrom sklearn.model_selection import train_test_split\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)\n\n# Instanciar el modelo\nfrom sklearn.naive_bayes import GaussianNB\nmodelo = GaussianNB()\n# Entrenar el modelo\nmodelo.fit(x_train, y_train)\n# Realizar una predicción\ny_predict = modelo.predict(x_test)\n# Evaluar el modelo\nfrom sklearn.metrics import accuracy_score\naccuracy_score(y_test, y_predict)",
+          "output": "0.9736842105263158"
+        },
+        {
+          "title": "Qué significa 0,97",
+          "body": "`accuracy_score` es la **exactitud**: la fracción de predicciones correctas. Con 38 flores de test, `0.9736842105263158` es **37 aciertos entre 38** (37/38). Falla en una sola flor.\n\nEs el mismo cálculo que hiciste a mano en el apartado 1, solo que ahora lo hace la función. Para pasar a porcentaje, multiplicas por 100: 97,4 %.\n\nSi quieres ver cada predicción, escribe `y_predict` en una celda: es un **array** (una lista especial de NumPy) con 38 especies, una por flor de test, en el orden de `x_test`.\n\nEl código de abajo enseña las cinco primeras. `'setosa'`, `'versicolor'` y `'virginica'` son texto, y por eso el array dice `dtype='<U10'`: cadenas de hasta 10 caracteres.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.naive_bayes import GaussianNB\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)\nmodelo = GaussianNB()\nmodelo.fit(x_train, y_train)\ny_predict = modelo.predict(x_test)\nprint(len(y_predict))\ny_predict[:5]",
+          "output": "38\narray(['setosa', 'versicolor', 'versicolor', 'setosa', 'virginica'],\n      dtype='<U10')",
+          "check": "saa-ud02-q218"
         },
         {
           "title": "Matriz de confusión",
-          "body": "`ConfusionMatrixDisplay.from_predictions(y_test, y_predict)` enfrenta la **etiqueta real** con la **predicción**. Con las 3 especies de iris sale una matriz **3 × 3**: en la diagonal están los aciertos y el único fallo es una **versicolor clasificada como virginica**."
+          "body": "Un solo número no dice **dónde** se equivoca el modelo. La **matriz de confusión** enfrenta la etiqueta real con la predicción y lo enseña: una fila por cada especie real, una columna por cada especie predicha.\n\nEn la diagonal están los aciertos (real y predicha coinciden). Fuera de la diagonal, los fallos.\n\nCon las tres especies de iris sale una matriz **3 × 3**. En este caso solo falla una flor: una **versicolor** que el modelo ha dicho que era **virginica**. Es la casilla de la fila versicolor, columna virginica.\n\nLa línea `ConfusionMatrixDisplay.from_predictions(y_test, y_predict)` dibuja la matriz como imagen coloreada. Aquí no se puede mostrar el dibujo. En la tarjeta siguiente tienes la misma matriz en números con `confusion_matrix`, otra función de scikit-learn que los apuntes no usan; está solo para que veas los valores.",
+          "code": "from sklearn.metrics import ConfusionMatrixDisplay\nConfusionMatrixDisplay.from_predictions(y_test, y_predict)"
+        },
+        {
+          "title": "La matriz en números",
+          "body": "Misma matriz, en texto. Léela fila a fila (especie real) y columna a columna (especie predicha):\n\n- Fila setosa: 13 predichas setosa, 0 y 0. Todas bien.\n- Fila versicolor: 0 setosa, **15 versicolor**, **1 virginica**. Una se ha equivocado.\n- Fila virginica: 0, 0 y 9 virginica. Todas bien.\n\nSuma la diagonal: 13 + 15 + 9 = 37 aciertos. Y 37/38 es el 0,9737 de antes. Todo cuadra.\n\nEl total de cada fila es cuántas flores de esa especie había en el test: 13 setosa, 16 versicolor y 9 virginica.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.naive_bayes import GaussianNB\nfrom sklearn.metrics import confusion_matrix\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)\ny_predict = GaussianNB().fit(x_train, y_train).predict(x_test)\nconfusion_matrix(y_test, y_predict)",
+          "output": "array([[13,  0,  0],\n       [ 0, 15,  1],\n       [ 0,  0,  9]])",
+          "check": "saa-ud02-q219"
         },
         {
           "title": "LabelEncoder",
-          "body": "`preprocessing.LabelEncoder` cambia cada etiqueta de texto por un **número**: setosa 0, versicolor 1 y virginica 2.\n- `le.fit_transform(...)` hace la conversión.\n- `le.inverse_transform(...)` recupera las **cadenas originales**."
+          "body": "Aclaración: LabelEncoder no sale en el texto de la página de apuntes, pero la práctica de Colab de este apartado y el test lo usan.\n\nMuchos algoritmos trabajan con números, no con textos. **LabelEncoder** (del módulo `preprocessing`) cambia cada etiqueta de texto por un número: setosa 0, versicolor 1 y virginica 2 (por orden alfabético).\n\n- `le = preprocessing.LabelEncoder()` crea el codificador.\n- `le.fit_transform(...)` aprende las etiquetas distintas y devuelve la conversión.\n- `le.inverse_transform(...)` hace el camino contrario y recupera las **cadenas originales**.\n\nEn el código se aplica a toda la columna `species`, que queda como números. Toca `le.fit_transform(...)` para verlo con cuatro flores.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nfrom sklearn import preprocessing\nle = preprocessing.LabelEncoder()\ndatos['species'] = le.fit_transform(datos['species'])\nprint(datos['species'].unique())\nle.inverse_transform([0, 1, 2])",
+          "output": "[0 1 2]\narray(['setosa', 'versicolor', 'virginica'], dtype=object)",
+          "check": "saa-ud02-q220"
         },
         {
-          "title": "Correlación y variantes",
-          "body": "`sns.heatmap(datos.corr(), square=True, annot=True)` dibuja la **correlación** entre características como mapa de calor. Scikit-learn trae varios Naive Bayes en `sklearn.naive_bayes`: **GaussianNB**, MultinomialNB, ComplementNB, BernoulliNB y CategoricalNB."
+          "title": "Correlación",
+          "body": "Aclaración: esto tampoco está en el texto de los apuntes, pero sale en la práctica de Colab. Con las especies ya en números, se puede calcular la **correlación** entre las columnas: un número entre -1 y 1 que dice si dos columnas suben y bajan juntas. Cerca de 1, suben a la vez; cerca de -1, una sube y la otra baja; cerca de 0, no se relacionan.\n\nEn los datos, `petal_length` y `petal_width` tienen 0,96: los pétalos largos son también anchos. `sepal_width` y `sepal_length` tienen -0,12, casi nada.\n\nLa línea `sns.heatmap(datos.corr(), square=True, annot=True)` dibuja esta tabla como un **mapa de calor**: cuadrados de color con el número escrito dentro. El código de abajo la guarda en `ax` para que no escriba nada, e imprime los números de la tabla.\n\nEs un paso de exploración de los datos, no forma parte de los cuatro pasos del modelo.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nfrom sklearn import preprocessing\nle = preprocessing.LabelEncoder()\ndatos['species'] = le.fit_transform(datos['species'])\nax = sns.heatmap(datos.corr(), square=True, annot=True)\nprint(datos.corr().round(2).loc[['petal_length', 'sepal_width']])",
+          "output": "              sepal_length  sepal_width  petal_length  petal_width  species\npetal_length          0.87        -0.43          1.00         0.96     0.95\nsepal_width          -0.12         1.00         -0.43        -0.37    -0.43",
+          "check": "saa-ud02-q092"
+        },
+        {
+          "title": "Otros Naive Bayes",
+          "body": "`GaussianNB` no es el único Naive Bayes de scikit-learn. En `sklearn.naive_bayes` hay varios:\n\n- **GaussianNB**: el de este ejemplo, con distribución normal para datos continuos.\n- MultinomialNB\n- ComplementNB\n- BernoulliNB\n- CategoricalNB\n\nAclaración: esta lista no está en el texto de los apuntes; de momento basta con saber que existen. El cambio de uno a otro es la línea de «Instanciar el modelo»: sustituyes `GaussianNB()` por la clase que toque, y `fit`, `predict` y `accuracy_score` siguen igual.\n\nPara iris, con medidas continuas, el de Gauss es el que encaja.",
+          "check": "saa-ud02-q033"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Los cuatro pasos de scikit-learn: **instanciar**, **entrenar** con `fit`, **predecir** con `predict` y **evaluar** con `accuracy_score`.\n- `datos.drop('species', axis=1)` da las características (x); `datos['species']` da la etiqueta (y).\n- `train_test_split(x_datos, y_datos, random_state=1)` devuelve `x_train, x_test, y_train, y_test`, por ese orden.\n- Con iris sale una exactitud de 0,97: 37 de 38 flores de test bien.\n- La **matriz de confusión** (3 × 3 con tres especies) tiene los aciertos en la diagonal. El único fallo es una versicolor clasificada como virginica.\n- `LabelEncoder` pasa etiquetas a números y `inverse_transform` las recupera."
         }
       ]
     },
@@ -220,28 +379,155 @@
       "section": "3. Vecinos más cercanos",
       "cards": [
         {
-          "title": "La idea",
-          "body": "kNN se basa en la **distancia entre observaciones**: una observación nueva será de una clase parecida a las que tenga **más cerca**. Sirve para **clasificación y regresión**:\n- Clasificación: la **clase mayoritaria** de los vecinos.\n- Regresión: la **media** de sus valores."
+          "title": "Para qué sirve kNN",
+          "body": "Acabas de mudarte y quieres saber si un restaurante es bueno. Preguntas a los vecinos que tienes más cerca y te quedas con lo que dice la mayoría. Eso es **kNN** (k Nearest-Neighbour, «k vecinos más cercanos»): para saber qué es una observación nueva, mira las observaciones que ya conoces y que más se le parecen.\n\nSe basa en la **distancia entre observaciones**: una observación nueva será de una clase similar a las que tenga más cerca. Una **observación** es una fila de datos, por ejemplo un móvil con sus características, y **k** es cuántos vecinos se consultan.\n\nEs un algoritmo de aprendizaje supervisado: necesita datos ya etiquetados con los que comparar."
         },
         {
-          "title": "Pasos",
-          "body": "- Fijar **k**, el número de vecinos.\n- Calcular la distancia del nuevo elemento a **todas las muestras de entrenamiento**.\n- Ordenar por distancia y quedarte con los **k más cercanos**.\n- Decidir: **mayoría** (clasificación) o **media** (regresión)."
+          "title": "Clasificar o predecir un número",
+          "body": "El cálculo de los vecinos es el mismo en los dos casos; solo cambia cómo se juntan sus respuestas:\n- **Clasificación**: el resultado es una categoría (Bueno o Malo, setosa o virginica). kNN elige la **clase mayoritaria** entre los vecinos, como una votación.\n- **Regresión**: el resultado es un número continuo (un precio, unas unidades vendidas). kNN devuelve la **media** de los valores de los vecinos.\n\nPor ejemplo, quieres poner precio a un piso y los tres pisos más parecidos valen 90.000, 110.000 y 160.000 euros: kNN dice 120.000, la media. Y si los tres vecinos de un móvil son Bueno, Bueno y Malo, kNN dice Bueno, que gana 2 a 1.",
+          "check": "saa-ud02-q230"
         },
         {
-          "title": "Distancias",
-          "body": "- **Euclídea**: para números **reales**.\n- **Manhattan**: para números **enteros**. Suma los **valores absolutos** de las diferencias: `|x1 − x2| + |y1 − y2|`."
+          "title": "Los cuatro pasos",
+          "body": "Es todo el algoritmo, y se puede hacer a mano:\n1. **Fijar k**, el número de vecinos más cercanos que vas a tener en cuenta.\n2. **Calcular la distancia** entre el elemento nuevo y **todas** las muestras de entrenamiento.\n3. **Ordenar** por distancia y quedarte solo con los **k más cercanos**.\n4. **Decidir** según el problema: en clasificación, la clase de la mayoría; en regresión, la media.\n\nFíjate en el paso 2: el elemento nuevo se compara con todos los datos de entrenamiento, no solo con unos cuantos. Hasta el paso 3 no se descarta a nadie.",
+          "check": "saa-ud02-q231"
         },
         {
-          "title": "Parámetros",
-          "body": "- **k**: número de vecinos.\n- **radius**: radio del espacio.\n- **weights**: ponderación de la contribución de los vecinos.\n- **distance**: métrica de la distancia."
+          "title": "La distancia entre dos observaciones",
+          "body": "Para saber qué está «cerca» hace falta medirlo. Cada característica es una coordenada: un móvil con batería 8 y cámara 6 es el punto (8, 6) en un mapa de dos ejes. La **distancia** es un número que dice lo lejos que están dos puntos: 0 si son iguales y cada vez más grande cuanto más se separan.\n\nSe puede usar distintas funciones de distancia. Los apuntes citan dos:\n- **Euclídea**: para números **reales**. Es la distancia en línea recta, la raíz de la suma de los cuadrados de las diferencias.\n- **Manhattan**: para números **enteros**. Suma los valores absolutos de las diferencias: `|x1 − x2| + |y1 − y2|`. Es como contar las manzanas que andas por calles en cuadrícula.\n\nAsí lo resumen los apuntes y así hay que contestarlo. En la práctica, las dos sirven con cualquier número.",
+          "check": "saa-ud02-q233"
         },
         {
-          "title": "Ejemplo: los móviles",
-          "body": "Datos (batería, cámara → clase): (8, 6) Bueno, (8, 5) Bueno, (4, 4) Malo y (2, 4) Malo. Nuevo móvil (5, 7), **k = 3**, Manhattan: distancias 4, 5, 4 y 6. Gana **Bueno 2 a 1**. Con un **k par** puede haber **empate**: con k = 4 sale 2 a 2 y se decide **al azar**."
+          "title": "Las dos distancias en Python",
+          "body": "Vamos a medir la distancia entre el móvil (8, 6) y el nuevo (5, 7) de las dos formas.\n\n- `a = (8, 6)` guarda un par de números; `a[0]` es el primero (8) y `a[1]` el segundo (6).\n- `abs(...)` quita el signo a un número: `abs(-3)` es 3.\n- Manhattan: restas cada coordenada, quitas el signo y sumas. Sale 3 + 1 = 4.\n- Euclídea: elevas cada resta al cuadrado (`** 2`), sumas y haces la raíz con `math.sqrt`. Sale la raíz de 10.\n\nPrueba a cambiar `b` por `(8, 6)`: los dos números pasan a 0, porque el punto está en el mismo sitio. Luego prueba con `(8, 9)`.",
+          "code": "import math\na = (8, 6)\nb = (5, 7)\nmanhattan = abs(a[0] - b[0]) + abs(a[1] - b[1])\neuclidea = math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)\nprint(manhattan)\nprint(euclidea)",
+          "output": "4\n3.1622776601683795",
+          "run": true,
+          "check": "saa-ud02-q232"
         },
         {
-          "title": "kNN en Scikit-learn",
-          "body": "`KNeighborsClassifier(15, weights='uniform')`, de `sklearn.neighbors`; el primer argumento es **k**. Para clasificar también está `RadiusNeighborsClassifier` (vecinos dentro de un **rango fijo**) y para regresión, `KNeighborsRegressor` y `RadiusNeighborsRegressor`."
+          "title": "Los parámetros de kNN",
+          "body": "Al preparar el algoritmo se le dan unos ajustes, los **parámetros**:\n- **k**: número de vecinos a considerar. Con k = 3 votan los tres más cercanos.\n- **Radius**: radio del espacio. En vez de contar vecinos, se cogen los que caen dentro de ese radio.\n- **Weights**: ponderación de la contribución de los vecinos. Sirve para que unos vecinos pesen más que otros en la decisión, por ejemplo los más cercanos.\n- **Distance**: la métrica de la distancia, es decir, qué función de las anteriores se usa para medir.\n\nEn el apartado 3.2 verás `k` y `weights` en el código. Los cuatro nombres, con lo que significa cada uno, son de examen.",
+          "check": "saa-ud02-q234"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- kNN clasifica o predice según la **distancia** a las observaciones conocidas: parecido = cercano.\n- **Clasificación**: clase mayoritaria de los k vecinos. **Regresión**: media de sus valores.\n- Pasos: fijar k, calcular la distancia a **todas** las muestras, ordenar y quedarte con las k más cercanas, decidir.\n- Los apuntes dicen: **euclídea** para reales, **Manhattan** para enteros (suma de diferencias en valor absoluto).\n- Parámetros: **k, radius, weights, distance**."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud02-l40",
+      "kind": "read",
+      "title": "Ejemplo: clasificar un móvil con kNN",
+      "section": "3.1. Ejemplo",
+      "cards": [
+        {
+          "title": "El problema",
+          "body": "Vamos a hacer kNN entero, con números pequeños, para ver cada paso. Tenemos **teléfonos móviles** de los que sabemos dos características, ambas con valores entre 0 y 10, y una clase:\n- **x1**: duración de la batería.\n- **x2**: cámara.\n- **Clase**: Bueno o Malo.\n\nLos datos que ya conocemos (x1, x2, clase):\n- (8, 6) Bueno\n- (8, 5) Bueno\n- (4, 4) Malo\n- (2, 4) Malo\n\nLlega un móvil nuevo con **x1 = 5 y x2 = 7**. ¿Es bueno o malo? El plan: **k = 3**, distancia **Manhattan**, calcular la distancia del móvil nuevo a los cuatro, ordenar, quedarnos con los tres más cercanos y que gane la clase mayoritaria."
+        },
+        {
+          "title": "Distancia a cada móvil, a mano",
+          "body": "Manhattan es la suma de las diferencias sin signo. Del móvil nuevo (5, 7) a cada uno:\n- Hasta (8, 6): |8 − 5| + |6 − 7| = 3 + 1 = **4**\n- Hasta (8, 5): |8 − 5| + |5 − 7| = 3 + 2 = **5**\n- Hasta (4, 4): |4 − 5| + |4 − 7| = 1 + 3 = **4**\n- Hasta (2, 4): |2 − 5| + |4 − 7| = 3 + 3 = **6**\n\nEl resultado cuadra con la intuición: el (2, 4) está más lejos de todos, y el (8, 6) y el (4, 4) quedan igual de cerca, a distancia 4. Ese empate entre los dos no es problema porque, con k = 3, los dos entran.",
+          "check": "saa-ud02-q235"
+        },
+        {
+          "title": "Las mismas distancias en Python",
+          "body": "Lo mismo, pero que lo haga el ordenador:\n- `moviles` es una lista con cuatro tuplas: batería, cámara y clase.\n- `nuevo` es el móvil que queremos clasificar.\n- El `for` recorre la lista y en cada vuelta `bateria`, `camara` y `clase` toman los valores de un móvil.\n- `d` es la distancia Manhattan al móvil nuevo.\n- `print` enseña el móvil, su clase y su distancia.\n\nSalen 4, 5, 4 y 6, las mismas que a mano. Cambia `nuevo` a `(6, 5)` y ejecútalo: ahora el más cercano es el (8, 5).",
+          "code": "moviles = [(8, 6, 'Bueno'), (8, 5, 'Bueno'), (4, 4, 'Malo'), (2, 4, 'Malo')]\nnuevo = (5, 7)\nfor bateria, camara, clase in moviles:\n    d = abs(bateria - nuevo[0]) + abs(camara - nuevo[1])\n    print((bateria, camara), clase, d)",
+          "output": "(8, 6) Bueno 4\n(8, 5) Bueno 5\n(4, 4) Malo 4\n(2, 4) Malo 6",
+          "run": true
+        },
+        {
+          "title": "Ordenar y quedarnos con k",
+          "body": "Ahora guardamos cada distancia junto a su clase y las ordenamos:\n- `k = 3` es el número de vecinos.\n- `distancias.append((d, clase))` añade a la lista una pareja: la distancia y la clase.\n- `distancias.sort()` ordena la lista de menor a mayor distancia.\n- `distancias[:k]` coge los k primeros de la lista ordenada. Esos son los **vecinos**.\n\nSalen los de distancia 4 (Bueno), 4 (Malo) y 5 (Bueno). El de distancia 6, el móvil (2, 4), quedaría cuarto y se queda fuera. Los apuntes lo cuentan así: nos quedamos con los de distancia 4 y 5, porque el de distancia 6 sería el cuarto.",
+          "code": "moviles = [(8, 6, 'Bueno'), (8, 5, 'Bueno'), (4, 4, 'Malo'), (2, 4, 'Malo')]\nnuevo = (5, 7)\nk = 3\n\ndistancias = []\nfor bateria, camara, clase in moviles:\n    d = abs(bateria - nuevo[0]) + abs(camara - nuevo[1])\n    distancias.append((d, clase))\n\ndistancias.sort()\nvecinos = distancias[:k]\nprint(distancias)\nprint(vecinos)",
+          "output": "[(4, 'Bueno'), (4, 'Malo'), (5, 'Bueno'), (6, 'Malo')]\n[(4, 'Bueno'), (4, 'Malo'), (5, 'Bueno')]",
+          "run": true,
+          "check": "saa-ud02-q237"
+        },
+        {
+          "title": "Votar: gana la mayoría",
+          "body": "El último paso es contar la clase de cada vecino. `bueno` y `malo` empiezan en 0 y el segundo `for` suma 1 al que corresponda. Después se comparan: `if` mira si hay más Bueno, `elif` si hay más Malo, y `else` recoge el caso en que están igual.\n\nCon k = 3 hay **dos Bueno** (distancias 4 y 5) y **un Malo** (distancia 4). Gana **Bueno 2 a 1**: el móvil nuevo se clasifica como Bueno. Ya tienes un kNN completo en Python puro, sin librerías.\n\nSi le pones `k = 1`, decide solo el vecino más cercano. Prueba y fíjate en que ya no hay votación que contar.",
+          "code": "moviles = [(8, 6, 'Bueno'), (8, 5, 'Bueno'), (4, 4, 'Malo'), (2, 4, 'Malo')]\nnuevo = (5, 7)\nk = 3\n\ndistancias = []\nfor bateria, camara, clase in moviles:\n    d = abs(bateria - nuevo[0]) + abs(camara - nuevo[1])\n    distancias.append((d, clase))\n\ndistancias.sort()\nvecinos = distancias[:k]\n\nbueno = 0\nmalo = 0\nfor d, clase in vecinos:\n    if clase == 'Bueno':\n        bueno = bueno + 1\n    else:\n        malo = malo + 1\n\nprint(vecinos)\nprint('Bueno', bueno, 'Malo', malo)\nif bueno > malo:\n    print('Gana Bueno')\nelif malo > bueno:\n    print('Gana Malo')\nelse:\n    print('Empate')",
+          "output": "[(4, 'Bueno'), (4, 'Malo'), (5, 'Bueno')]\nBueno 2 Malo 1\nGana Bueno",
+          "run": true,
+          "check": "saa-ud02-q236"
+        },
+        {
+          "title": "¿Y si k fuera 4?",
+          "body": "Es la pregunta de autoevaluación de los apuntes. El código de abajo ya tiene `k = 4`; ejecútalo y luego vuelve a poner `k = 3` para comparar. Con cuatro vecinos entra también el de distancia 6, que es Malo, y quedan **2 Bueno y 2 Malo**: empate, no hay clase mayoritaria.\n\nLos apuntes lo resumen así: empatarían los cercanos dos a dos con Bueno y Malo y la decisión sería al azar. En este código el `else` imprime «Empate» en vez de elegir al azar, pero la idea es la misma.\n\nPor eso, con dos clases, un k par se arriesga a empatar y un k impar no: con tres o cinco votos siempre gana alguien.",
+          "code": "moviles = [(8, 6, 'Bueno'), (8, 5, 'Bueno'), (4, 4, 'Malo'), (2, 4, 'Malo')]\nnuevo = (5, 7)\nk = 4\n\ndistancias = []\nfor bateria, camara, clase in moviles:\n    d = abs(bateria - nuevo[0]) + abs(camara - nuevo[1])\n    distancias.append((d, clase))\n\ndistancias.sort()\nvecinos = distancias[:k]\n\nbueno = 0\nmalo = 0\nfor d, clase in vecinos:\n    if clase == 'Bueno':\n        bueno = bueno + 1\n    else:\n        malo = malo + 1\n\nprint(vecinos)\nprint('Bueno', bueno, 'Malo', malo)\nif bueno > malo:\n    print('Gana Bueno')\nelif malo > bueno:\n    print('Gana Malo')\nelse:\n    print('Empate')",
+          "output": "[(4, 'Bueno'), (4, 'Malo'), (5, 'Bueno'), (6, 'Malo')]\nBueno 2 Malo 2\nEmpate",
+          "run": true,
+          "check": "saa-ud02-q239"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Calculas la distancia del elemento nuevo a **todos** los datos y las ordenas de menor a mayor.\n- Con **k = 3** te quedas con los tres más cercanos y gana la clase con más votos.\n- El ejemplo: el móvil (5, 7) tiene vecinos Bueno (4), Malo (4) y Bueno (5) y se clasifica como **Bueno, 2 a 1**.\n- El de distancia 6 es el cuarto y no cuenta con k = 3.\n- Con **k = 4** entra el de distancia 6 (Malo): **empate 2 a 2** y la decisión sería al azar."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud02-l41",
+      "kind": "read",
+      "title": "kNN con Scikit-learn",
+      "section": "3.2. kNN con Scikit-learn",
+      "cards": [
+        {
+          "title": "Qué vamos a hacer",
+          "body": "En el ejemplo de los móviles hiciste kNN con un bucle y cuatro datos. En la práctica se usa **Scikit-learn**, una librería de Python que trae los algoritmos ya hechos: le das los datos y los parámetros y te devuelve el modelo.\n\nLo vamos a usar con un problema clásico, el de las **flores iris**. Hay 150 flores medidas con cuatro números (longitud y anchura del pétalo y del sépalo) y la **especie** a la que pertenecen: setosa, virginica o versicolor. El objetivo es un modelo que, dadas las medidas de una flor, diga de qué especie es.\n\nLos códigos de este apartado no se ejecutan en la app, porque Scikit-learn no está instalada aquí. Las salidas que ves son las que salen de ejecutarlos de verdad."
+        },
+        {
+          "title": "Cargar los datos",
+          "body": "Los datos del iris vienen con **seaborn**, otra librería de Python (también se podrían importar de un fichero CSV).\n- `import seaborn as sns` trae la librería y le pone el nombre corto `sns`.\n- `sns.load_dataset('iris')` carga el iris en una **tabla** que llamamos `datos`.\n- `datos.shape` dice sus dimensiones: 150 filas (una por flor) y 5 columnas.\n- `datos.head()` enseña las cinco primeras filas.\n\nLas cuatro primeras columnas son medidas en centímetros (`sepal` es sépalo y `petal` es pétalo). La quinta, `species`, es la especie: esa es la **etiqueta**, lo que queremos predecir.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nprint(datos.shape)\ndatos.head()",
+          "output": "(150, 5)\n   sepal_length  sepal_width  petal_length  petal_width species\n0           5.1          3.5           1.4          0.2  setosa\n1           4.9          3.0           1.4          0.2  setosa\n2           4.7          3.2           1.3          0.2  setosa\n3           4.6          3.1           1.5          0.2  setosa\n4           5.0          3.6           1.4          0.2  setosa",
+          "check": "saa-ud02-q241"
+        },
+        {
+          "title": "Separar entrada y salida",
+          "body": "Antes de entrenar hay que separar lo que el modelo recibe de lo que tiene que acertar:\n- `x_datos` son las **características** (las cuatro medidas), la entrada.\n- `y_datos` es la **etiqueta** (la especie), la salida esperada.\n\n`datos.drop('species', axis = 1)` devuelve la tabla sin la columna `species`; el `axis = 1` significa que quitas una columna y no una fila. `datos['species']` coge solo esa columna.\n\nFíjate en las dimensiones: 150 flores con 4 medidas, 150 etiquetas, y `datos` sigue entera con sus 5 columnas. `drop` no estropea la tabla original: te da una copia sin esa columna.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nprint(x_datos.shape, y_datos.shape, datos.shape)",
+          "output": "(150, 4) (150,) (150, 5)",
+          "check": "saa-ud02-q242"
+        },
+        {
+          "title": "Entrenamiento y test",
+          "body": "Un modelo no se puede examinar con las mismas flores con las que aprendió: sería como ponerte el examen con las respuestas delante. Por eso se reparten los datos en dos lotes, uno para **entrenar** y otro para **probar** (test).\n\n`train_test_split(x_datos, y_datos, random_state=1)` lo hace y devuelve cuatro cosas, siempre en este orden: `x_train`, `x_test`, `y_train`, `y_test`. Por defecto reserva un 25 % para test, y por eso salen 112 flores de entrenamiento y 38 de test. `random_state=1` fija el azar del reparto, así que sale el mismo cada vez.\n\nLa `x` son las medidas y la `y`, las especies. En cada lote van las mismas flores.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nfrom sklearn.model_selection import train_test_split\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)\nprint(x_train.shape, x_test.shape)",
+          "output": "(112, 4) (38, 4)",
+          "check": "saa-ud02-q243"
+        },
+        {
+          "title": "Instanciar, entrenar, predecir, evaluar",
+          "body": "Estos cuatro pasos son los mismos en casi todos los modelos supervisados de Scikit-learn:\n- **Instanciar**: `KNeighborsClassifier(k, weights=w)` crea el modelo con sus parámetros. Aquí `k = 15` vecinos y `weights = 'uniform'`, es decir, todos los vecinos pesan igual.\n- **Entrenar**: `modelo.fit(x_train, y_train)`. Con kNN, entrenar es guardar las flores de entrenamiento.\n- **Predecir**: `modelo.predict(x_test)` da una especie para cada flor de test.\n- **Evaluar**: `accuracy_score(y_test, y_predict)` compara lo predicho con lo real y devuelve la fracción de aciertos.\n\nSale 0,97 aproximadamente: casi todas bien.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nfrom sklearn.model_selection import train_test_split\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)\n\n# parámetros\nk = 15\nw = 'uniform'\n\n# Instanciar el modelo\nfrom sklearn.neighbors import KNeighborsClassifier\nmodelo = KNeighborsClassifier(k, weights=w)\n# Entrenar el modelo\nmodelo.fit(x_train, y_train)\n# Realizar una predicción\ny_predict = modelo.predict(x_test)\n# Evaluar el modelo\nfrom sklearn.metrics import accuracy_score\naccuracy_score(y_test, y_predict)",
+          "output": "0.9736842105263158",
+          "check": "saa-ud02-q245"
+        },
+        {
+          "title": "Mirar las predicciones",
+          "body": "`y_predict` es la lista de lo que el modelo ha dicho para cada flor de test: 38 especies, una por flor. Es un **array** (una lista de NumPy) y el `dtype=object` del final solo indica que guarda texto.\n\nAhora el 0,97 se entiende: 0,9736842105263158 es 37 entre 38. De las 38 flores de test, el modelo ha acertado 37 y ha fallado una.\n\nEste resultado es el mismo que el de Naive Bayes del apartado 2.2, con las mismas predicciones. Con un problema tan fácil como el iris, algoritmos muy distintos llegan a lo mismo.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nfrom sklearn.model_selection import train_test_split\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)\n\n# parámetros\nk = 15\nw = 'uniform'\n\n# Instanciar el modelo\nfrom sklearn.neighbors import KNeighborsClassifier\nmodelo = KNeighborsClassifier(k, weights=w)\n# Entrenar el modelo\nmodelo.fit(x_train, y_train)\n# Realizar una predicción\ny_predict = modelo.predict(x_test)\n# Evaluar el modelo\nfrom sklearn.metrics import accuracy_score\ny_predict",
+          "output": "array(['setosa', 'versicolor', 'versicolor', 'setosa', 'virginica',\n       'versicolor', 'virginica', 'setosa', 'setosa', 'virginica',\n       'versicolor', 'setosa', 'virginica', 'versicolor', 'versicolor',\n       'setosa', 'versicolor', 'versicolor', 'setosa', 'setosa',\n       'versicolor', 'versicolor', 'virginica', 'setosa', 'virginica',\n       'versicolor', 'setosa', 'setosa', 'versicolor', 'virginica',\n       'versicolor', 'virginica', 'versicolor', 'virginica', 'virginica',\n       'setosa', 'versicolor', 'setosa'], dtype=object)",
+          "check": "saa-ud02-q246"
+        },
+        {
+          "title": "La matriz de confusión",
+          "body": "Para ver **dónde** falla el modelo se usa la matriz de confusión: una tabla que enfrenta la especie real (filas) con la predicha (columnas). `ConfusionMatrixDisplay.from_predictions(y_test, y_predict)` la dibuja como gráfico; aquí, como la app no pinta gráficos, la sacamos con `print(confusion_matrix(...))`, que da los mismos números.\n\nLas filas y columnas siguen el orden setosa, versicolor, virginica. Los aciertos caen en la diagonal: 13 setosa, 15 versicolor y 9 virginica. Fuera de la diagonal solo hay un 1: una **versicolor que el modelo ha dicho que era virginica**. Es el único fallo.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nfrom sklearn.model_selection import train_test_split\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)\n\n# parámetros\nk = 15\nw = 'uniform'\n\n# Instanciar el modelo\nfrom sklearn.neighbors import KNeighborsClassifier\nmodelo = KNeighborsClassifier(k, weights=w)\n# Entrenar el modelo\nmodelo.fit(x_train, y_train)\n# Realizar una predicción\ny_predict = modelo.predict(x_test)\n# Evaluar el modelo\nfrom sklearn.metrics import accuracy_score\nfrom sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix\nConfusionMatrixDisplay.from_predictions(y_test, y_predict)\nprint(confusion_matrix(y_test, y_predict))",
+          "output": "[[13  0  0]\n [ 0 15  1]\n [ 0  0  9]]",
+          "check": "saa-ud02-q248"
+        },
+        {
+          "title": "Otras implementaciones de kNN",
+          "body": "Scikit-learn trae varias clases de kNN, según el tipo de problema y cómo se eligen los vecinos:\n- **Clasificación**: `KNeighborsClassifier` (basado en los **k vecinos más cercanos**) y `RadiusNeighborsClassifier` (basado en los vecinos que haya dentro de un **rango fijo**).\n- **Regresión**: `KNeighborsRegressor` y `RadiusNeighborsRegressor`.\n\nLa regla para acordarte: **Classifier** devuelve una clase y **Regressor** un número; **KNeighbors** cuenta k vecinos y **RadiusNeighbors** mira los que caen dentro de un radio. Las de Radius usan el parámetro **Radius** del apartado 3, y las de KNeighbors, **k**.",
+          "check": "saa-ud02-q247"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Pasos con Scikit-learn: cargar los datos, separar **características y etiqueta**, `train_test_split`, **instanciar, `fit`, `predict` y `accuracy_score`**.\n- `KNeighborsClassifier(k, weights=w)`, de `sklearn.neighbors`: el primer argumento es k.\n- Con el iris y k = 15 acierta 0,97 (37 de 38); solo falla una versicolor clasificada como virginica.\n- La **matriz de confusión** enfrenta lo real con lo predicho y los aciertos van en la diagonal.\n- Clasificación: `KNeighborsClassifier` y `RadiusNeighborsClassifier`. Regresión: `KNeighborsRegressor` y `RadiusNeighborsRegressor`."
         }
       ]
     },
@@ -328,28 +614,97 @@
       "section": "4. Modelos basados en árboles",
       "cards": [
         {
-          "title": "Qué son",
-          "body": "Construyen el modelo con **reglas y estructuras jerárquicas** en forma de árbol. Se traducen fácilmente a reglas **si-entonces**, así que son modelos **muy interpretables**."
+          "title": "Para qué sirven los árboles",
+          "body": "Cuando un médico decide si te manda a urgencias, sigue una cadena de preguntas: «¿tiene fiebre? ¿cuánto tiempo lleva así? ¿tiene dificultad para respirar?». Cada respuesta lleva a otra pregunta o a una decisión. Un **árbol de decisión** es un modelo que funciona igual: construye el modelo mediante **reglas y estructuras jerárquicas**, de modo que la información queda organizada en forma de árbol.\n\nSe usa para clasificar (¿juego al fútbol hoy o no?, ¿de qué especie es esta flor?). Lo especial es que no hace falta ser matemático para entender por qué ha decidido lo que ha decidido: basta con seguir las preguntas."
+        },
+        {
+          "title": "Reglas si-entonces",
+          "body": "Un árbol se lee de arriba abajo. Arriba está la **raíz**, la primera pregunta. De cada pregunta salen **ramas**, una por respuesta, y cada rama lleva a otra pregunta o a un final con la respuesta, que se llama **hoja**.\n\nTodo camino del árbol se traduce a una regla del tipo **si-entonces**: «si hace sol y la humedad es alta, entonces no jugamos». Por eso se dice que los árboles son modelos **muy interpretables**: puedes escribir sus reglas y explicárselas a cualquiera.\n\nEsto los diferencia de otros modelos que dan una respuesta pero no te dicen por qué. La frase para el examen: árbol de decisión = reglas si-entonces = modelo muy interpretable."
         },
         {
           "title": "Ventajas e inconvenientes",
-          "body": "A favor: **no son costosos de construir**, son **rápidos de ejecutar** y **reducen el preprocesamiento**.\nEn contra: los árboles **muy profundos tienden a sobreaprender** y, si el problema es muy complejo, ya no son tan eficientes."
+          "body": "Ventajas, según los apuntes:\n- **No son costosos de construir.**\n- Son **rápidos de ejecutar**.\n- **Reducen el preprocesamiento**: hace falta limpiar y preparar menos los datos antes de usarlos.\n\nInconvenientes:\n- Los árboles **muy profundos tienden a sobreaprender**. Es el **sobreajuste**: el árbol se hace tantas preguntas que acaba memorizando los datos de entrenamiento, con sus rarezas, y luego falla con datos nuevos. Es como el alumno que se aprende de memoria las respuestas de un examen y suspende cuando cambian las preguntas.\n- Si el problema es **muy complejo**, ya no son tan eficientes.",
+          "check": "saa-ud02-q249"
         },
         {
           "title": "Ejemplo: ¿jugamos al fútbol?",
-          "body": "- Raíz: **Tiempo**.\n- Soleado → Humedad: alta **No**, normal **Sí**.\n- Nublado → **Sí**.\n- Lluvioso → Viento: fuerte **No**, débil **Sí**."
+          "body": "Los apuntes parten de una tabla con datos de otros días (el tiempo y otras características) y de si se jugó o no, pero en el texto no salen los valores. Aquí tienes un árbol típico de este problema, con tiempo, humedad y viento, para ver cómo se lee uno. Responde si jugamos al fútbol así:\n- Raíz: **Tiempo**.\n- Soleado → pregunta por la Humedad: alta, **No**; normal, **Sí**.\n- Nublado → **Sí**, sin más preguntas.\n- Lluvioso → pregunta por el Viento: fuerte, **No**; débil, **Sí**.\n\nEn Python, el árbol es un montón de `if` anidados, uno por pregunta. Cada `return` es una hoja. Prueba a cambiar el viento de la tercera llamada a `'Débil'` y fíjate en que la respuesta cambia: con lluvia, decide el viento.",
+          "code": "def juega(tiempo, humedad, viento):\n    if tiempo == 'Soleado':\n        if humedad == 'Alta':\n            return 'No'\n        return 'Sí'\n    if tiempo == 'Nublado':\n        return 'Sí'\n    if viento == 'Fuerte':\n        return 'No'\n    return 'Sí'\n\nprint(juega('Nublado', 'Alta', 'Fuerte'))\nprint(juega('Soleado', 'Alta', 'Débil'))\nprint(juega('Lluvioso', 'Normal', 'Fuerte'))",
+          "output": "Sí\nNo\nNo",
+          "run": true,
+          "check": "saa-ud02-q250"
         },
         {
-          "title": "Cómo se construye",
-          "body": "- Calcular la **calidad del nodo** con la **entropía de Shannon** o el **índice de Gini**.\n- Si no tiene calidad suficiente, se divide con un **atributo separador**; si la tiene, pasa a las reglas.\n- Se ejecuta la regla y los datos se dividen en subconjuntos.\n- Se repite hasta la **condición de parada**."
+          "title": "Cómo se construye un árbol",
+          "body": "El árbol no se dibuja a mano: el algoritmo lo construye solo repitiendo estos pasos:\n1. Calcula la **calidad del nodo**, es decir, lo fácil que es inferir la respuesta con los datos que han llegado ahí. Para eso se usa la **entropía de Shannon** o el **índice de Gini**.\n2. Si no tiene suficiente calidad, se **divide** con un **atributo separador**: otra pregunta que se mete en ese nodo.\n3. Si tiene suficiente calidad, se **añade a las reglas**.\n4. Se ejecuta la regla y el conjunto de datos se divide en subconjuntos.\n5. Se aplica el algoritmo a cada subconjunto, una y otra vez, hasta la **condición de parada**, por ejemplo una profundidad máxima del árbol.\n\nEs como el juego de las veinte preguntas: sigues preguntando hasta que ya sabes la respuesta o te quedas sin turnos."
+        },
+        {
+          "title": "Medir la calidad de un nodo",
+          "body": "Un nodo es de **buena calidad** cuando casi todos los datos que llegan a él tienen la misma respuesta: ya no hace falta preguntar más. Es de mala calidad si hay mezcla. Los apuntes citan dos formas de medirlo, la entropía de Shannon y el **índice de Gini**, sin dar la fórmula. Esto que sigue es una aclaración para entenderlo.\n\nEl índice de Gini vale 0 cuando el nodo es puro (todos iguales) y sube cuanto más mezclados están. Con dos clases, el máximo es 0,5. En el código, `gini(5, 5)` es un nodo con cinco Sí y cinco No, la peor mezcla posible. `gini(10, 0)` es uno con diez Sí: no hay duda. `gini(9, 1)`, casi puro. Cambia los números y mira cómo se mueve.",
+          "code": "def gini(si, no):\n    total = si + no\n    return 1 - (si / total) ** 2 - (no / total) ** 2\n\nprint(gini(5, 5))\nprint(gini(10, 0))\nprint(round(gini(9, 1), 2))",
+          "output": "0.5\n0.0\n0.18",
+          "run": true,
+          "check": "saa-ud02-q251"
         },
         {
           "title": "Criterios de parada",
-          "body": "- **Maximum Branch**: máximo de ramas por nodo.\n- **Leaf Size**: mínimo de observaciones por nodo final.\n- **Split Size**: mínimo de observaciones para dividir un nodo.\n- **max_depth**: profundidad del árbol."
+          "body": "Si el árbol siguiera dividiendo sin límite, acabaría con una hoja por cada dato, que es el sobreajuste de antes. Los **criterios de parada** le dicen cuándo dejar de dividir:\n- **Maximum Branch**: número **máximo de ramas** que puede tener un nodo.\n- **Leaf Size**: número **mínimo de observaciones** en un nodo final (una hoja).\n- **Split Size**: número **mínimo de observaciones** para poder dividir un nodo.\n- **max_depth**: la **profundidad** del árbol, es decir, cuántos niveles de preguntas tiene.\n\nSon los controles para que el árbol no se pase de listo. El nombre `max_depth` lo verás tal cual en el código de Scikit-learn del apartado 4.1.",
+          "check": "saa-ud02-q253"
         },
         {
-          "title": "Árboles en Scikit-learn",
-          "body": "`DecisionTreeClassifier(criterion='gini', max_depth=2)`, de `sklearn.tree`. Con iris acierta **0,97**. El árbol se dibuja con `tree.export_graphviz` y pydot. Para regresión está **DecisionTreeRegressor**."
+          "title": "Lo clave",
+          "body": "- Un árbol de decisión organiza el modelo en **reglas jerárquicas** y se traduce a reglas **si-entonces**: es **muy interpretable**.\n- A favor: barato de construir, rápido de ejecutar y **reduce el preprocesamiento**. En contra: los muy profundos **sobreaprenden** y con problemas muy complejos rinden peor.\n- Se construye midiendo la **calidad del nodo** (entropía de Shannon o índice de Gini) y dividiendo con un atributo separador hasta la parada.\n- Criterios de parada: **Maximum Branch, Leaf Size, Split Size y max_depth**."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud02-l42",
+      "kind": "read",
+      "title": "Árbol de decisión con Scikit-learn",
+      "section": "4.1. Ejemplo en Scikit-learn",
+      "cards": [
+        {
+          "title": "Las mismas flores, otro modelo",
+          "body": "Vuelves al problema de las flores iris del apartado 3.2: cuatro medidas por flor y la especie como etiqueta. La carga de los datos (`sns.load_dataset('iris')`), la separación entre entrada y salida (`drop('species', axis = 1)`) y el reparto entre entrenamiento y test (`train_test_split(..., random_state=1)`) son idénticos. Lo único que cambia es el modelo: en vez de kNN, un árbol de decisión.\n\nLa ventaja de usar el mismo problema es que puedes comparar. Y como los árboles se leen como reglas, esta vez además podrás ver el modelo por dentro, algo que con kNN no era posible. Primero se construye y se evalúa; después se dibuja."
+        },
+        {
+          "title": "Construir y evaluar el árbol",
+          "body": "El código tiene los mismos cuatro pasos de siempre, con otra clase:\n- Dos **parámetros** al principio: `criterio = 'gini'` (cómo se mide la calidad de cada nodo) y `profundidad = 2` (cuántos niveles de preguntas, el `max_depth` del apartado 4).\n- **Instanciar**: `DecisionTreeClassifier(criterion=criterio, max_depth=profundidad)`, de `sklearn.tree`, equivale a `DecisionTreeClassifier(criterion='gini', max_depth=2)`.\n- **Entrenar** con `fit`: aquí el algoritmo construye el árbol con las flores de entrenamiento.\n- **Predecir** con `predict` y **evaluar** con `accuracy_score`.\n\nSale 0,97 otra vez: las mismas predicciones que los otros modelos, con solo dos preguntas.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nfrom sklearn.model_selection import train_test_split\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)\n\n# parámetros\ncriterio = 'gini'\nprofundidad = 2\n\n# Instanciar el modelo\nfrom sklearn.tree import DecisionTreeClassifier\nmodelo = DecisionTreeClassifier(criterion=criterio, max_depth=profundidad)\n# Entrenar el modelo\nmodelo.fit(x_train, y_train)\n# Realizar una predicción\ny_predict = modelo.predict(x_test)\n# Evaluar el modelo\nfrom sklearn.metrics import accuracy_score\naccuracy_score(y_test, y_predict)",
+          "output": "0.9736842105263158",
+          "check": "saa-ud02-q255"
+        },
+        {
+          "title": "Dibujar el árbol (1): preparar",
+          "body": "Para ver el árbol como imagen se usan dos herramientas: **Graphviz**, un programa que dibuja grafos, y **pydot**, la librería de Python que habla con él. Este código no se puede ejecutar en la app, y por eso no tiene salida. Primero la preparación:\n- `import pydot` trae la librería para crear el dibujo.\n- `from IPython.display import Image` trae lo necesario para mostrar una imagen en un cuaderno.\n- `from sklearn import tree` trae las utilidades de árboles de Scikit-learn.\n- `from io import StringIO` trae una especie de fichero que vive en memoria.\n- `dot_data = StringIO()` crea ese fichero vacío. Ahí se escribirá la descripción del árbol.",
+          "code": "import pydot\nfrom IPython.display import Image\nfrom sklearn import tree\nfrom io import StringIO\ndot_data = StringIO()"
+        },
+        {
+          "title": "Dibujar el árbol (2): exportar y mostrar",
+          "body": "Ahora se escribe la descripción y se dibuja:\n- `tree.export_graphviz(...)` convierte el árbol entrenado (`modelo`) a texto en el formato de Graphviz y lo escribe en `out_file = dot_data`.\n- `class_names=modelo.classes_` pone los nombres de las especies en vez de números.\n- `feature_names = x_train.columns` pone los nombres de las medidas (`petal_width`, etc.).\n- `rounded = True` redondea las cajas y `filled = True` las colorea según la clase que domina en cada una.\n- `pydot.graph_from_dot_data(dot_data.getvalue())` lee ese texto y crea el grafo.\n- `Image(graph[0].create_png())` lo convierte en una imagen PNG y la muestra.",
+          "code": "tree.export_graphviz(modelo, out_file = dot_data, class_names=modelo.classes_, feature_names = x_train.columns, rounded = True, filled = True)\ngraph = pydot.graph_from_dot_data(dot_data.getvalue())\nImage(graph[0].create_png())",
+          "check": "saa-ud02-q258"
+        },
+        {
+          "title": "Qué pone en cada caja",
+          "body": "Cada caja del dibujo es un nodo. En la primera, la raíz, ves:\n- **La pregunta** de ese nodo, por ejemplo `petal_width <= 0.8`. Si la flor la cumple, va por la rama True, a la izquierda; si no, por False.\n- **gini = 0.665**: la calidad del nodo. Hay mezcla.\n- **samples = 112**: las flores de entrenamiento que llegan a ese nodo. En la raíz, todas.\n- **value = [37, 34, 41]**: cuántas hay de cada especie, por orden alfabético: 37 setosa, 34 versicolor y 41 virginica.\n- **class = virginica**: la especie con más flores en esa caja.\n\nLas hojas no tienen pregunta. Una hoja con **gini = 0.0** es pura: solo tiene flores de una especie.",
+          "check": "saa-ud02-q261"
+        },
+        {
+          "title": "Leer el árbol de la imagen",
+          "body": "El árbol que dibuja el código hace dos preguntas. Primero `petal_width <= 0.8`: las flores que la cumplen son todas **setosa**. Las demás pasan a `petal_width <= 1.65`: las que la cumplen se clasifican como **versicolor** y el resto, como **virginica**. Traducido a código, son dos `if` seguidos.\n\nPrueba a cambiar `1.2` por `1.7`: pasa de `versicolor` a `virginica`, porque 1,7 ya no es menor o igual que 1,65.\n\nAviso: los apuntes solo traen la imagen del árbol y esto sale de ejecutar el código. Como el árbol no lleva `random_state`, la primera pregunta puede salir como `petal_length <= 2.6`, que separa las setosa igual de bien. La segunda es siempre `petal_width <= 1.65`.",
+          "code": "def especie(petal_width):\n    if petal_width <= 0.8:\n        return 'setosa'\n    if petal_width <= 1.65:\n        return 'versicolor'\n    return 'virginica'\n\nprint(especie(0.2), especie(1.2), especie(2.0))",
+          "output": "setosa versicolor virginica",
+          "run": true,
+          "check": "saa-ud02-q259"
+        },
+        {
+          "title": "Más profundidad, más riesgo",
+          "body": "Con `max_depth=2` el árbol solo hace dos preguntas seguidas. Con `max_depth=1` solo tendría una, y con una pregunta se separan dos grupos, no tres especies. Subiendo la profundidad el árbol puede acertar más en entrenamiento, pero también **sobreaprender**, como viste en el apartado 4.\n\nCambiar de clasificar a predecir un número, como el precio de una casa, también es cambiar de clase: el equivalente de `DecisionTreeClassifier` para regresión es `DecisionTreeRegressor` (no sale en los apuntes). Es el mismo patrón que `KNeighborsClassifier` y `KNeighborsRegressor`."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Los mismos pasos que con kNN: cargar, separar, `train_test_split`, instanciar, `fit`, `predict`, `accuracy_score`.\n- `DecisionTreeClassifier(criterion='gini', max_depth=2)`, de `sklearn.tree`. Con el iris acierta 0,97.\n- `criterion` es cómo se mide la calidad del nodo y `max_depth`, la profundidad máxima.\n- El árbol se dibuja con `tree.export_graphviz`, **pydot** y **Graphviz**; en cada caja salen la pregunta, el gini, las muestras, el reparto por especie y la clase."
         }
       ]
     },
@@ -392,7 +747,7 @@
           "where": "Colab",
           "text": "Dibuja el árbol que ha aprendido el modelo.",
           "code": "import pydot\nfrom IPython.display import Image\nfrom sklearn import tree\nfrom io import StringIO\ndot_data = StringIO()\ntree.export_graphviz(modelo, out_file=dot_data, class_names=modelo.classes_, feature_names=x_train.columns, rounded=True, filled=True)\ngraph = pydot.graph_from_dot_data(dot_data.getvalue())\nImage(graph[0].create_png())",
-          "expected": "Un árbol de dos niveles. En los apuntes, la raíz pregunta petal_width <= 0.8 y por la rama True deja todas las setosa."
+          "expected": "Un árbol de dos niveles. En los apuntes, la raíz pregunta petal_width <= 0.8 y por la rama True deja todas las setosa (al ejecutarlo a veces sale `petal_length <= 2.6`)."
         },
         {
           "where": "Colab",
@@ -429,24 +784,53 @@
       "section": "5. Otros modelos",
       "cards": [
         {
-          "title": "Regresión logística",
-          "body": "**Se llama regresión, pero clasifica**: en los apuntes, `LogisticRegression(random_state=0, max_iter=1000)`, de `sklearn.linear_model`, predice la **especie** de las flores de iris con los mismos pasos (fit, predict, accuracy_score) y acierta 0,97."
+          "title": "Tres modelos más",
+          "body": "Hasta ahora has visto Naive Bayes, kNN y los árboles. Este apartado añade tres más, que son muy usados:\n- **Regresión logística** (`LogisticRegression`): para clasificar.\n- **Regresión lineal** (`LinearRegression`): para predecir un número.\n- **SVM** (Máquinas de Vector Soporte): para clasificar separando las clases con una línea.\n\nLos dos primeros están en Scikit-learn dentro del mismo módulo, `sklearn.linear_model`, y se manejan con los mismos pasos que ya conoces: instanciar, `fit`, `predict` y evaluar. De la SVM, los apuntes explican la idea pero no traen código."
         },
         {
-          "title": "Regresión lineal",
-          "body": "`LinearRegression`, también en `sklearn.linear_model`. En el ejemplo, `y = X · [1, 2] + 3` y, tras `fit`:\n- `reg.coef_` → **[1, 2]**\n- `reg.intercept_` → **3**\n- `reg.predict([[3, 5]])` → **16**"
+          "title": "Regresión logística",
+          "body": "Los apuntes la usan con las flores iris, con la carga y la separación de siempre. Se llama **regresión**, pero aquí **clasifica**: devuelve una especie, no un número. Los apuntes no lo aclaran con palabras, solo la usan para clasificar; esto es una aclaración añadida.\n\nEl modelo es `LogisticRegression(random_state=0, max_iter=1000)`, de `sklearn.linear_model`:\n- `random_state=0` fija el azar para que salga siempre lo mismo.\n- `max_iter=1000` es el máximo de pasos que el algoritmo puede dar para ajustarse; con el valor por defecto a veces no le basta.\n\nSale 0,97 como en los otros modelos, con las mismas predicciones, y la matriz de confusión también es la misma: solo falla una versicolor clasificada como virginica.",
+          "code": "import seaborn as sns\ndatos = sns.load_dataset('iris')\nx_datos = datos.drop('species', axis = 1)\ny_datos = datos['species']\nfrom sklearn.model_selection import train_test_split\nx_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)\n\n# Instanciar el modelo\nfrom sklearn.linear_model import LogisticRegression\nmodelo = LogisticRegression(random_state=0, max_iter=1000)\n# Entrenar el modelo\nmodelo.fit(x_train, y_train)\n# Realizar una predicción\ny_predict = modelo.predict(x_test)\n# Evaluar el modelo\nfrom sklearn.metrics import accuracy_score\naccuracy_score(y_test, y_predict)",
+          "output": "0.9736842105263158",
+          "check": "saa-ud02-q263"
+        },
+        {
+          "title": "Regresión lineal: la idea",
+          "body": "Si la logística clasifica, la **regresión lineal** sí es una regresión de verdad: predice un **valor continuo**. Busca la **recta** (o su versión con varias características) que mejor se ajusta a los datos y la usa para predecir.\n\nPor ejemplo: si cada metro cuadrado de un piso suma 2.000 euros a su precio y hay un precio base de 30.000 euros, el precio es `2.000 · metros + 30.000`. El modelo aprende esos dos números, el **coeficiente** (lo que suma cada característica) y el **término independiente** (el valor de partida), a partir de los datos.\n\nCon dos características, la fórmula es `y = a·x1 + b·x2 + c`, con dos coeficientes (a y b) y un término independiente (c)."
+        },
+        {
+          "title": "El ejemplo de los apuntes, a mano",
+          "body": "El ejemplo de los apuntes usa cuatro puntos con dos características cada uno. Los datos `X` son una tabla de 4 filas y 2 columnas, y `y` se calcula con la fórmula **y = 1·x1 + 2·x2 + 3**:\n- `np.array([[1, 1], ...])` crea la tabla con NumPy.\n- `np.dot(X, np.array([1, 2]))` multiplica cada fila por [1, 2] y suma: la fila [1, 1] da 1·1 + 1·2 = 3.\n- `+ 3` suma el término independiente a todas.\n\nSale `[ 6  8  9 11]`. La segunda línea comprueba a mano el dato nuevo [3, 5]: 3·1 + 5·2 + 3 = 16. Cambia el [3, 5] por [0, 0]: ¿qué esperas que salga? Tiene que salir el término independiente.",
+          "code": "import numpy as np\nX = np.array([[1, 1], [1, 2], [2, 2], [2, 3]])\ny = np.dot(X, np.array([1, 2])) + 3\nprint(y)\nprint(np.dot(np.array([3, 5]), np.array([1, 2])) + 3)",
+          "output": "[ 6  8  9 11]\n16",
+          "run": true,
+          "check": "saa-ud02-q264"
+        },
+        {
+          "title": "LinearRegression en Scikit-learn",
+          "body": "Ahora le pedimos a Scikit-learn que **descubra** la fórmula a partir de `X` e `y`, sin decirle los números:\n- `LinearRegression().fit(X, y)` crea el modelo y lo entrena en el mismo paso.\n- `reg.score(X, y)` dice cuánto se ajusta la recta a los datos: **1.0**, ajuste perfecto, porque los datos cumplen la fórmula exacta.\n- `reg.coef_` son los coeficientes que ha encontrado: **[1., 2.]**, los mismos que pusimos.\n- `reg.intercept_` es el término independiente: **3**. En pantalla sale `3.0000000000000018`: ese resto diminuto es redondeo del ordenador con decimales y se ignora.\n- `reg.predict([[3, 5]])` aplica la fórmula al dato nuevo: **16**. Eso es 3·1 + 5·2 + 3.\n\nEs el ejemplo de la documentación de Scikit-learn.",
+          "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nX = np.array([[1, 1], [1, 2], [2, 2], [2, 3]])\ny = np.dot(X, np.array([1, 2])) + 3\nreg = LinearRegression().fit(X, y)\nprint(reg.score(X, y))\nprint(reg.coef_)\nprint(reg.intercept_)\nprint(reg.predict(np.array([[3, 5]])))",
+          "output": "1.0\n[1. 2.]\n3.0000000000000018\n[16.]",
+          "check": "saa-ud02-q265"
         },
         {
           "title": "SVM: la idea",
-          "body": "Las **Máquinas de Vector Soporte** son aprendizaje supervisado. Representan cada caso como un **punto en un espacio n-dimensional**, donde **n es el número de atributos**, y separan las clases con un **hiperplano** que deja los dos espacios lo más amplios posible."
+          "body": "Las **Máquinas de Vector Soporte** (SVM, Support Vector Machines) son otro método de aprendizaje supervisado que se aplica a problemas de clasificación. «Dibuja» cada caso como un **punto en un espacio de n dimensiones**, donde **n es el número de atributos**: con 2 atributos, un mapa plano; con 3, un espacio con volumen; con más, ya no se puede dibujar.\n\nLa SVM separa las clases en dos zonas lo más amplias posibles con un **hiperplano**: una recta si hay 2 atributos, un plano si hay 3. Cuando llega un caso nuevo, se mira en qué zona cae y se clasifica en esa clase.\n\nLos apuntes resumen la frontera como «el vector entre los dos puntos más cercanos» de las dos clases. Tómalo como una imagen aproximada: la frontera no es ese vector, sino la línea que queda **a la misma distancia** de los puntos más cercanos de cada clase, con el hueco entre los dos grupos lo más ancho posible.",
+          "check": "saa-ud02-q269"
         },
         {
           "title": "Margen y vectores soporte",
-          "body": "Con dos atributos se busca la recta que separa los grupos **equidistante de los puntos más cercanos**. Esa distancia total es el **margen** y los puntos que la definen son los **vectores soporte**. Un dato nuevo se clasifica según el **lado de la recta** en el que cae."
+          "body": "Con dos atributos, la SVM busca la **recta** que separa los dos grupos dejándola **equidistante de los puntos más cercanos de cada clase**. La distancia total de esa franja se llama **margen**, y los puntos que fijan el margen son los **vectores soporte**. La línea oscura es el **clasificador**.\n\nAl evaluar datos nuevos, según de qué lado de la línea caigan, se clasifican como el resto de los puntos de esa región.\n\nImagina dos bandos de personas en un campo y tienes que colocar una cuerda entre ellos lo más lejos posible de ambos. Solo importan los más cercanos a la cuerda: los vectores soporte. Los de atrás no la mueven.\n\nCon más de dos atributos ya no se puede dibujar, pero la idea es la misma: la frontera que deja más hueco a los dos lados.",
+          "check": "saa-ud02-q267"
         },
         {
-          "title": "Por qué se usan tanto",
-          "body": "Sirven para **clasificación y regresión** y suelen rendir muy bien: son de las técnicas **más precisas**. Casos de éxito: reconocimiento óptico de caracteres, detección de caras para enfocar, **filtros de spam** y reconocimiento de imágenes de satélite."
+          "title": "Dónde se usan las SVM",
+          "body": "Como clasificador, las SVM se han usado cada vez más en los últimos años porque sirven para **clasificación y regresión** y su rendimiento suele ser bastante alto: es una de las técnicas **más precisas**.\n\nCampos de aplicación de éxito, según los apuntes:\n- **Reconocimiento óptico de caracteres** (leer letras de una imagen).\n- **Detección de caras** para que las cámaras digitales enfoquen bien.\n- **Filtros de spam** del correo electrónico.\n- **Reconocimiento de imágenes a bordo de satélites**: saber qué partes de una imagen tienen nubes, agua, hielo, etc.",
+          "check": "saa-ud02-q268"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Regresión logística** (`LogisticRegression`, `sklearn.linear_model`): a pesar del nombre, **clasifica**. En el iris acierta 0,97.\n- **Regresión lineal** (`LinearRegression`): predice un número. En el ejemplo, `y = 1·x1 + 2·x2 + 3`: `score` 1.0, `coef_` [1., 2.], `intercept_` 3 y `predict` de [3, 5] da 16.\n- **SVM**: puntos en un espacio de n atributos separados por un hiperplano; con 2 atributos, una recta **equidistante** de los puntos más cercanos.\n- El **margen** es la distancia total y los **vectores soporte** son los puntos que la definen.\n- Sirven para clasificación y regresión y son de las técnicas más precisas."
         }
       ]
     },
@@ -1446,7 +1830,7 @@
     {
       "id": "saa-ud02-q065",
       "type": "choice",
-      "prompt": "Este es el árbol que sale en el ejemplo de iris. ¿Qué especie predice para una flor con `petal_width` = 1,2?",
+      "prompt": "Este es uno de los árboles posibles del ejemplo de iris. ¿Qué especie predice para una flor con `petal_width` = 1,2?",
       "code": "petal_width <= 0.8\n├─ True  → setosa\n└─ False → petal_width <= 1.65\n    ├─ True  → versicolor\n    └─ False → virginica",
       "options": [
         "setosa",
@@ -1501,7 +1885,7 @@
     {
       "id": "saa-ud02-q069",
       "type": "truefalse",
-      "prompt": "En el árbol del ejemplo de iris, la primera pregunta (`petal_width <= 0.8`) deja a un lado todas las setosa.",
+      "prompt": "En el árbol del ejemplo de iris, la primera pregunta (`petal_width <= 0.8`, o `petal_length <= 2.6`, que separa igual) deja a un lado todas las setosa.",
       "answer": true,
       "explanation": "La rama True de la raíz solo tiene setosa (gini = 0) y en la otra rama no queda ninguna. La segunda pregunta separa versicolor de virginica.",
       "source": "SAA UD2, apartado 4.1",
@@ -1975,6 +2359,974 @@
       "explanation": "fit ajusta el modelo y devuelve el propio objeto, por eso se puede encadenar con LinearRegression().",
       "source": "SAA UD2, apartado 5",
       "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q200",
+      "type": "choice",
+      "prompt": "En el caso de Max, cada persona tiene edad, tensión y colesterol, y además se sabe si tuvo enfermedad de corazón. ¿Qué es lo que convierte esto en datos etiquetados?",
+      "options": [
+        "Que cada persona tenga la edad, la tensión y el colesterol registrados",
+        "Que haya muchas columnas de entrada para cada persona",
+        "Que los números estén ordenados de menor a mayor",
+        "Que se conozca la salida esperada de cada una"
+      ],
+      "answer": 3,
+      "explanation": "La etiqueta es la salida esperada de cada caso: aquí, si la persona tiene o no la enfermedad. Edad, tensión y colesterol son las entradas, y sin la salida conocida no habría de dónde aprender.",
+      "source": "SAA UD2, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q201",
+      "type": "choice",
+      "prompt": "Quieres predecir cuántos euros costará el seguro de un coche. ¿Qué tipo de problema es?",
+      "options": [
+        "Clasificación, porque el resultado es una cantidad",
+        "Clasificación, porque el seguro lleva una etiqueta",
+        "Regresión, porque es un valor continuo",
+        "Ninguno: no es aprendizaje supervisado"
+      ],
+      "answer": 2,
+      "explanation": "El precio es un número continuo, no una categoría de una lista corta. Eso es regresión. Clasificación sería, por ejemplo, decidir si el seguro se concede o no.",
+      "source": "SAA UD2, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q202",
+      "type": "order",
+      "prompt": "Ordena los pasos del aprendizaje supervisado tal como los explican los apuntes.",
+      "steps": [
+        "Preprocesar los datos",
+        "Separar entrenamiento y test",
+        "Entrenar el algoritmo para obtener el modelo",
+        "Predecir con los datos de test",
+        "Evaluar los resultados"
+      ],
+      "explanation": "Primero se limpian los datos, luego se separan en entrenamiento y test. Con el entrenamiento se obtiene el modelo, que predice sobre test, y al final se compara con lo que debía salir.",
+      "source": "SAA UD2, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q203",
+      "type": "truefalse",
+      "prompt": "Se separan datos de test para examinar al modelo con casos que no ha visto durante el entrenamiento.",
+      "answer": true,
+      "explanation": "Verdadero. Es como un examen con ejercicios nuevos. Si evaluaras con los mismos datos con los que aprendió, no sabrías si ha aprendido a generalizar o solo se los sabe de memoria.",
+      "source": "SAA UD2, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q204",
+      "type": "fill",
+      "prompt": "Completa el cálculo del porcentaje de aciertos: 4 aciertos de 5 casos.",
+      "code": "aciertos = 4\ntotal = 5\nprint(aciertos / ___ * 100)",
+      "answer": [
+        "total"
+      ],
+      "explanation": "Aciertos entre total, por cien: 4/5 · 100 = 80. Es el porcentaje de elementos clasificados correctamente.",
+      "source": "SAA UD2, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q205",
+      "type": "choice",
+      "prompt": "Hay 1000 clientes, 600 buenos. De los buenos, 450 han respondido verdadero a la pregunta A. ¿Cómo se lee P(A = v | Bueno)?",
+      "options": [
+        "Probabilidad de ser bueno dado que ha respondido verdadero",
+        "Probabilidad de A verdadero, dado que el cliente es bueno",
+        "Probabilidad de A verdadero entre los 1000 clientes",
+        "Probabilidad de que A y B sean verdaderos"
+      ],
+      "answer": 1,
+      "explanation": "La barra significa «dado que»: se cuenta solo dentro del grupo de buenos. Por eso se divide entre 600 y sale 0,75. Dividir entre 1000 daría la probabilidad conjunta, que es otra cosa.",
+      "source": "SAA UD2, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q206",
+      "type": "match",
+      "prompt": "Relaciona cada nombre con lo que es en el teorema de Bayes.",
+      "pairs": [
+        [
+          "Probabilidad a priori",
+          "P(Ai)"
+        ],
+        [
+          "Probabilidad a posteriori",
+          "P(Ai | B)"
+        ],
+        [
+          "Probabilidad de B en la hipótesis Ai",
+          "P(B | Ai)"
+        ],
+        [
+          "Sucesos mutuamente excluyentes y exhaustivos",
+          "No se solapan y cubren todos los casos"
+        ]
+      ],
+      "explanation": "P(Ai) es lo que sabes antes de mirar la evidencia (a priori) y P(Ai | B) lo que sabes después (a posteriori). P(B | Ai) es la de B suponiendo que Ai es cierto.",
+      "source": "SAA UD2, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q207",
+      "type": "choice",
+      "prompt": "Naive Bayes compara las clases con P(características | clase) · P(clase), sin dividir entre P(a1…an). ¿Por qué se puede quitar el denominador?",
+      "options": [
+        "Porque es constante y no cambia quién gana",
+        "Porque su valor es siempre exactamente igual a 1",
+        "Porque depende solo de la clase que acabe ganando",
+        "Porque es más pequeño que el numerador de cada clase"
+      ],
+      "answer": 0,
+      "explanation": "Porque P(a1…an) vale lo mismo para todas las clases. Dividir todos los valores entre el mismo número no cambia cuál es el mayor, así que no cambia la clase ganadora.",
+      "source": "SAA UD2, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q208",
+      "type": "choice",
+      "prompt": "¿Qué es lo «naive» (ingenuo) de Naive Bayes?",
+      "options": [
+        "Que solo sirve cuando hay únicamente dos clases",
+        "Que ignora la probabilidad a priori de cada clase",
+        "Que supone características independientes",
+        "Que no llega a usar el teorema de Bayes"
+      ],
+      "answer": 2,
+      "explanation": "Se supone que las características son independientes entre sí dentro de cada clase, y por eso P(a1…an | clase) es el producto de las P(ai | clase). Los apuntes ponen el producto sin nombrar la independencia, pero eso es lo que implica.",
+      "source": "SAA UD2, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q209",
+      "type": "truefalse",
+      "prompt": "Con variables de entrada continuas, Naive Bayes calcula las probabilidades con la distribución normal.",
+      "answer": true,
+      "explanation": "Verdadero. No se puede contar cuántas flores miden exactamente 5,1 cm, así que se ajusta una campana de Gauss por clase. De ahí el nombre GaussianNB.",
+      "source": "SAA UD2, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q210",
+      "type": "choice",
+      "prompt": "Según los datos agregados de las encuestas, ¿cuántos clientes malos respondieron verdadero a la pregunta B?",
+      "options": [
+        "25",
+        "150",
+        "75",
+        "400"
+      ],
+      "answer": 2,
+      "explanation": "Hay 100 clientes malos y 75 de ellos respondieron verdadero a B. Eso da P(B = v | Malo) = 75/100 = 0,75.",
+      "source": "SAA UD2, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q211",
+      "type": "choice",
+      "prompt": "En el ejemplo, ¿entre cuánto se divide para calcular P(C = v | Regular) = 250/300?",
+      "options": [
+        "Entre los 1000 clientes",
+        "Entre los 775 que respondieron verdadero a C",
+        "Entre los 600 clientes buenos",
+        "Entre los 300 clientes Regular"
+      ],
+      "answer": 3,
+      "explanation": "Las probabilidades condicionadas se calculan dentro de la clase. Hay 300 clientes Regular, no 1000, así que se divide entre 300. Dividir entre 1000 daría 0,25, que no es la que se usa.",
+      "source": "SAA UD2, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q212",
+      "type": "truefalse",
+      "prompt": "En el ejemplo de las encuestas, P(A = v) = 0,55, P(B = v) = 0,625 y P(C = v) = 0,775 se multiplican con el resto para sacar la puntuación de cada clase.",
+      "answer": false,
+      "explanation": "Falso. Son el denominador del teorema de Bayes, igual para las tres clases, y se descarta. En el cálculo final solo entran P(respuesta | clase) y P(clase).",
+      "source": "SAA UD2, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q213",
+      "type": "choice",
+      "prompt": "Cliente nuevo con A, B y C en verdadero. ¿Cuánto sale para Malo con P(A=v|Malo)=0,5, P(B=v|Malo)=0,75, P(C=v|Malo)=0,25 y P(Malo)=0,1?",
+      "options": [
+        "0,0094",
+        "0,094",
+        "0,9375",
+        "0,0375"
+      ],
+      "answer": 0,
+      "explanation": "Se multiplican las tres respuestas y la probabilidad de la clase: 0,5 · 0,75 · 0,25 · 0,1 = 0,009375, que los apuntes redondean a 0,0094.",
+      "source": "SAA UD2, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q214",
+      "type": "truefalse",
+      "prompt": "Las puntuaciones 0,2465, 0,0212 y 0,0094 del ejemplo son probabilidades reales, y por eso se puede elegir la mayor.",
+      "answer": false,
+      "explanation": "Falso. No suman 1 (suman 0,2771), porque se ha quitado el denominador. Son puntuaciones para comparar. Elegir la mayor sigue siendo correcto, pero no son probabilidades.",
+      "source": "SAA UD2, apartado 2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q215",
+      "type": "choice",
+      "prompt": "`x_datos = datos.drop('species', axis=1)` sobre iris. ¿Qué queda en x_datos?",
+      "options": [
+        "Las cuatro medidas, sin la columna species",
+        "Solo la columna species, con sus 150 valores",
+        "Las filas de setosa, que son las primeras 50 de la tabla",
+        "La tabla entera, exactamente igual que antes"
+      ],
+      "answer": 0,
+      "explanation": "drop quita la columna species y se queda con las cuatro medidas (150 filas × 4 columnas). axis=1 indica que lo que se quita es una columna.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q216",
+      "type": "order",
+      "prompt": "Ordena el código para separar los datos de iris y preparar el modelo.",
+      "steps": [
+        "datos = sns.load_dataset('iris')",
+        "x_datos = datos.drop('species', axis=1)",
+        "y_datos = datos['species']",
+        "x_train, x_test, y_train, y_test = train_test_split(x_datos, y_datos, random_state=1)"
+      ],
+      "explanation": "Se carga la tabla, se separan características y etiqueta, y se reparten en entrenamiento y test con train_test_split. Entonces se puede entrenar.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q217",
+      "type": "fill",
+      "prompt": "Completa el paso que entrena el modelo con los datos de entrenamiento.",
+      "code": "modelo = GaussianNB()\nmodelo.___(x_train, y_train)",
+      "answer": [
+        "fit"
+      ],
+      "explanation": "fit es el paso de entrenar: recibe las características (x_train) y sus etiquetas (y_train).",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q218",
+      "type": "choice",
+      "prompt": "En el ejemplo de iris, accuracy_score devuelve 0.9736842105263158 con 38 flores de test. ¿Cuántas ha clasificado bien?",
+      "options": [
+        "36",
+        "38",
+        "37",
+        "35"
+      ],
+      "answer": 2,
+      "explanation": "0,9737 es 37/38: 37 aciertos y un fallo. Si fueran 36 sería 0,947, y con 38 de 38 sería 1.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q219",
+      "type": "choice",
+      "prompt": "En la matriz de confusión de iris, ¿qué indica el 1 de la fila versicolor, columna virginica?",
+      "options": [
+        "Una virginica clasificada como versicolor",
+        "Una setosa clasificada como virginica",
+        "Un acierto de versicolor",
+        "Una versicolor clasificada como virginica"
+      ],
+      "answer": 3,
+      "explanation": "Las filas son la especie real y las columnas, la predicha. Un 1 en esa casilla es una versicolor que el modelo ha clasificado como virginica: el único fallo.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q220",
+      "type": "fill",
+      "prompt": "Completa para recuperar los nombres de las especies a partir de los números 0, 1 y 2.",
+      "code": "le.___([0, 1, 2])",
+      "answer": [
+        "inverse_transform"
+      ],
+      "explanation": "inverse_transform hace el camino contrario que fit_transform: de números a las cadenas originales.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q221",
+      "type": "match",
+      "prompt": "Relaciona cada elemento de scikit-learn con su uso en el ejemplo de iris.",
+      "pairs": [
+        [
+          "GaussianNB",
+          "Naive Bayes para datos continuos"
+        ],
+        [
+          "train_test_split",
+          "Separa entrenamiento y test"
+        ],
+        [
+          "accuracy_score",
+          "Fracción de aciertos"
+        ],
+        [
+          "ConfusionMatrixDisplay",
+          "Dibuja la matriz de confusión"
+        ]
+      ],
+      "explanation": "GaussianNB es el clasificador, train_test_split reparte los datos, accuracy_score da la nota y ConfusionMatrixDisplay dibuja la matriz.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q222",
+      "type": "truefalse",
+      "prompt": "En clasificación se evalúa el modelo con el error absoluto medio (MAE).",
+      "answer": false,
+      "explanation": "Falso. El MAE es una métrica de error de la regresión. En clasificación se mide el porcentaje de elementos clasificados correctamente.",
+      "source": "SAA UD2, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q223",
+      "type": "choice",
+      "prompt": "Entrenas un modelo con el 100 % de los datos y lo evalúas con esos mismos datos. ¿Cuál es el problema?",
+      "options": [
+        "Tardará demasiado en entrenarse con tantos datos",
+        "El MAE solo funciona si se usan datos de test",
+        "El modelo perderá las etiquetas al evaluarse",
+        "No habrá casos nuevos para examinarlo"
+      ],
+      "answer": 3,
+      "explanation": "El modelo ya ha visto esos casos, así que la nota no dice cómo se comportará con datos nuevos. Por eso se reserva una parte para test, normalmente entre un 10 y un 40 %.",
+      "source": "SAA UD2, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q224",
+      "type": "choice",
+      "prompt": "Max quiere clasificar a un cliente con tres preguntas de verdadero o falso. ¿Qué calcula Naive Bayes para cada clase?",
+      "options": [
+        "La distancia al cliente más cercano de la tabla",
+        "P(características | clase) · P(clase)",
+        "El índice de Gini de cada nodo del árbol",
+        "El error absoluto medio de las predicciones"
+      ],
+      "answer": 1,
+      "explanation": "Para cada clase calcula P(características | clase) · P(clase) y gana la mayor. Es lo que se hace en el ejemplo de las encuestas.",
+      "source": "SAA UD2, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q225",
+      "type": "truefalse",
+      "prompt": "En el ejemplo de iris, el modelo se entrena con y_test y se evalúa con y_train.",
+      "answer": false,
+      "explanation": "Falso. Es al revés: se entrena con x_train e y_train y se evalúa con las etiquetas de test (y_test) comparadas con las predicciones.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q226",
+      "type": "choice",
+      "prompt": "En Naive Bayes, ¿qué significa que P(Bueno) = 0,6 en el ejemplo de las encuestas?",
+      "options": [
+        "Que el 60 % de los buenos respondió verdadero",
+        "Que el 60 % de los clientes son buenos",
+        "Que el modelo acierta el 60 %",
+        "Que A es verdadero el 60 % de las veces"
+      ],
+      "answer": 1,
+      "explanation": "Es la probabilidad a priori: 600 de los 1000 clientes son buenos. Es lo que piensas de un cliente antes de ver sus respuestas.",
+      "source": "SAA UD2, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q227",
+      "type": "choice",
+      "prompt": "¿Qué hace `train_test_split` con random_state=1?",
+      "options": [
+        "Elige siempre la fila número 1 como único dato de test",
+        "Deja solo una especie en el conjunto de test",
+        "Quita la primera columna de la tabla",
+        "Reparte los datos igual cada vez que se ejecuta"
+      ],
+      "answer": 3,
+      "explanation": "Mezcla las filas al azar con una semilla fija, así el reparto entre entrenamiento y test sale igual cada vez que se ejecuta.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q228",
+      "type": "choice",
+      "prompt": "Quieres predecir cuántos días tardará un pedido en llegar. ¿Qué métrica de las del apartado 1 encaja?",
+      "options": [
+        "Un error como el MAE",
+        "La matriz de confusión",
+        "El porcentaje de aciertos",
+        "La correlación"
+      ],
+      "answer": 0,
+      "explanation": "Los días son un valor continuo, así que es regresión y se mide con un error como el MAE. El porcentaje de aciertos es para clasificación.",
+      "source": "SAA UD2, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q229",
+      "type": "choice",
+      "prompt": "Tras `modelo.fit(x_train, y_train)`, ¿qué se hace con `modelo.predict(x_test)`?",
+      "options": [
+        "Entrenar el modelo de nuevo, esta vez con los datos de test",
+        "Obtener la especie predicha de cada flor de test",
+        "Calcular el porcentaje de aciertos",
+        "Dibujar la matriz de confusión"
+      ],
+      "answer": 1,
+      "explanation": "predict recibe solo las características de test y devuelve las especies que cree el modelo. Después se comparan con y_test para evaluar.",
+      "source": "SAA UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q230",
+      "type": "choice",
+      "prompt": "Quieres predecir cuántas unidades venderás de un producto con kNN. Sus tres vecinos más parecidos vendieron 100, 140 y 180. ¿Qué devuelve kNN?",
+      "options": [
+        "El valor del vecino más cercano, 100",
+        "La clase mayoritaria de los tres",
+        "La media de los tres, 140",
+        "La suma de los tres, 420"
+      ],
+      "answer": 2,
+      "explanation": "En regresión, kNN devuelve la media de los valores de los vecinos: (100 + 140 + 180) / 3 = 140. La clase mayoritaria es lo que devuelve en clasificación.",
+      "source": "SAA UD2, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q231",
+      "type": "choice",
+      "prompt": "En kNN, ¿qué se hace justo después de calcular la distancia a todas las muestras de entrenamiento?",
+      "options": [
+        "Se ordenan y se eligen las k más cercanas",
+        "Se decide la clase según la mayoría de todas las muestras de entrenamiento",
+        "Se vuelve a fijar el valor de k según las distancias obtenidas",
+        "Se calcula la media de todas las distancias para decidir"
+      ],
+      "answer": 0,
+      "explanation": "El orden es: fijar k, calcular distancias, ordenar y quedarte con las k más cercanas, y decidir. k se fija al principio y la decisión se toma solo con los k vecinos, no con todas las muestras.",
+      "source": "SAA UD2, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q232",
+      "type": "fill",
+      "prompt": "Completa la distancia Manhattan entre los puntos a y b.",
+      "code": "a = (8, 6)\nb = (5, 7)\nd = abs(a[0] - b[0]) + ___(a[1] - b[1])\nprint(d)",
+      "answer": [
+        "abs"
+      ],
+      "explanation": "Manhattan suma los valores absolutos de las diferencias, y en Python el valor absoluto es `abs()`. Aquí sale 3 + 1 = 4.",
+      "source": "SAA UD2, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q233",
+      "type": "choice",
+      "prompt": "Con la distancia Manhattan, ¿qué distancia hay entre el punto (2, 4) y el punto (5, 7)?",
+      "options": [
+        "3",
+        "18",
+        "6",
+        "4,2"
+      ],
+      "answer": 2,
+      "explanation": "|2 − 5| + |4 − 7| = 3 + 3 = 6. El 4,2 sería la distancia euclídea (la raíz de 18) y el 18 sale de sumar los cuadrados sin hacer la raíz.",
+      "source": "SAA UD2, apartado 3",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q234",
+      "type": "truefalse",
+      "prompt": "En kNN, el parámetro `weights` sirve para dar más o menos peso a cada vecino en la decisión.",
+      "answer": true,
+      "explanation": "`weights` es la ponderación de la contribución de los vecinos. Con `'uniform'`, todos pesan lo mismo.",
+      "source": "SAA UD2, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q235",
+      "type": "choice",
+      "prompt": "En el ejemplo de los móviles, ¿qué distancia Manhattan hay entre el móvil nuevo (5, 7) y el móvil (4, 4)?",
+      "options": [
+        "3",
+        "4",
+        "7",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "|4 − 5| + |4 − 7| = 1 + 3 = 4. Es la misma distancia que la del móvil (8, 6), y por eso los dos entran con k = 3.",
+      "source": "SAA UD2, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q236",
+      "type": "truefalse",
+      "prompt": "Con k = 3, el móvil nuevo (5, 7) se clasifica como Bueno porque dos de sus tres vecinos son Bueno.",
+      "answer": true,
+      "explanation": "Los tres vecinos son (8, 6) Bueno a distancia 4, (4, 4) Malo a distancia 4 y (8, 5) Bueno a distancia 5. Gana Bueno 2 a 1.",
+      "source": "SAA UD2, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q237",
+      "type": "fill",
+      "prompt": "Completa para quedarte con los k vecinos más cercanos de la lista ya ordenada.",
+      "code": "distancias.sort()\nvecinos = distancias[:___]",
+      "answer": [
+        "k",
+        "3"
+      ],
+      "explanation": "`distancias[:k]` coge los k primeros elementos de la lista, que al estar ordenada de menor a mayor distancia son los k vecinos más cercanos.",
+      "source": "SAA UD2, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q238",
+      "type": "choice",
+      "prompt": "¿Por qué con k = 4 no se puede decidir por mayoría en el ejemplo de los móviles?",
+      "options": [
+        "Porque con k = 4 hay que cambiar a la distancia euclídea para poder votar",
+        "Porque entra el de distancia 6 y quedan 2 Bueno y 2 Malo",
+        "Porque con k = 4 el móvil nuevo queda fuera del rango de los datos conocidos",
+        "Porque un k par impide calcular las distancias de los cuatro móviles"
+      ],
+      "answer": 1,
+      "explanation": "Con k = 4 entra también el móvil (2, 4), de distancia 6 y clase Malo. Quedan dos Bueno y dos Malo: empate. Las distancias se calculan igual con cualquier k.",
+      "source": "SAA UD2, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q239",
+      "type": "choice",
+      "prompt": "¿Qué pasaría si k fuera 4 en lugar de 3 en el ejemplo de los móviles?",
+      "options": [
+        "Sería Bueno, porque los dos primeros vecinos son Bueno y mandan más",
+        "Sería Malo, porque el vecino nuevo que entra es Malo y desempata",
+        "Empatarían dos a dos y la decisión sería al azar",
+        "Ninguna de las anteriores es correcta, porque k = 4 no es válido"
+      ],
+      "answer": 2,
+      "explanation": "Con k = 4 entra el de distancia 6 (Malo) y quedan 2 Bueno y 2 Malo. No hay mayoría y, como dicen los apuntes, la decisión sería al azar. k = 4 es válido, solo que empata.",
+      "source": "SAA UD2, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q240",
+      "type": "order",
+      "prompt": "Ordena lo que haces para clasificar el móvil nuevo en el ejemplo.",
+      "steps": [
+        "Fijar k = 3 y elegir la distancia Manhattan",
+        "Calcular la distancia del móvil nuevo a los cuatro móviles conocidos",
+        "Ordenar por distancia y quedarte con los tres más cercanos",
+        "Contar las clases de los tres vecinos: gana la mayoritaria"
+      ],
+      "explanation": "Primero se fijan k y la distancia, luego se calculan las distancias a todos, se ordenan para quedarte con los k más cercanos y al final se vota.",
+      "source": "SAA UD2, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q241",
+      "type": "choice",
+      "prompt": "En el iris, `datos.shape` da (150, 5). ¿Qué significa?",
+      "options": [
+        "150 columnas con 5 flores cada una, una por especie",
+        "150 flores y 5 columnas: cuatro medidas y la especie",
+        "150 flores repartidas en 5 especies distintas, tres de ellas con medidas",
+        "5 flores medidas en 150 ocasiones distintas cada una"
+      ],
+      "answer": 1,
+      "explanation": "`shape` da (filas, columnas). Hay 150 filas, una por flor, y 5 columnas: sepal_length, sepal_width, petal_length, petal_width y species.",
+      "source": "SAA UD2, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q242",
+      "type": "truefalse",
+      "prompt": "`datos.drop('species', axis = 1)` borra la columna `species` de la tabla `datos` original.",
+      "answer": false,
+      "explanation": "`drop` devuelve una copia de la tabla sin esa columna y deja `datos` como estaba, con sus 5 columnas. Por eso `x_datos` tiene 4 columnas y `datos` sigue con 5.",
+      "source": "SAA UD2, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q243",
+      "type": "choice",
+      "prompt": "¿En qué orden devuelve `train_test_split` sus cuatro resultados?",
+      "options": [
+        "x_train, y_train, x_test, y_test",
+        "x_test, x_train, y_test, y_train",
+        "x_train, x_test, y_train, y_test",
+        "y_train, y_test, x_train, x_test"
+      ],
+      "answer": 2,
+      "explanation": "Primero las características de entrenamiento y de test (x_train, x_test) y después las etiquetas (y_train, y_test). Si se cambia el orden al escribir el código, las flores y las etiquetas se mezclan.",
+      "source": "SAA UD2, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q244",
+      "type": "fill",
+      "prompt": "Completa para crear un kNN que use los 15 vecinos de la variable `k`.",
+      "code": "k = 15\nmodelo = KNeighborsClassifier(___, weights='uniform')",
+      "answer": [
+        "k",
+        "15"
+      ],
+      "explanation": "El primer argumento de `KNeighborsClassifier` es el número de vecinos, k.",
+      "source": "SAA UD2, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q245",
+      "type": "order",
+      "prompt": "Ordena los pasos comunes de un modelo supervisado en Scikit-learn.",
+      "steps": [
+        "Instanciar el modelo",
+        "Entrenarlo con los datos de entrenamiento (fit)",
+        "Hacer una predicción con los datos de test (predict)",
+        "Evaluar el modelo (accuracy_score)"
+      ],
+      "explanation": "Se crea el modelo, se entrena con `fit`, se predice con `predict` sobre los datos de test y se evalúa comparando lo predicho con lo real.",
+      "source": "SAA UD2, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q246",
+      "type": "choice",
+      "prompt": "`accuracy_score` da 0.9736842105263158 con 38 flores de test. ¿Cuántas ha acertado el modelo?",
+      "options": [
+        "38",
+        "36",
+        "37",
+        "35"
+      ],
+      "answer": 2,
+      "explanation": "La exactitud es aciertos entre total. 37 / 38 = 0,9736842..., así que acierta 37 y falla 1, la versicolor que dice que es virginica.",
+      "source": "SAA UD2, apartado 3.2",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q247",
+      "type": "truefalse",
+      "prompt": "`RadiusNeighborsClassifier` decide con un número fijo de vecinos k, y `KNeighborsClassifier` con los vecinos que haya dentro de un radio.",
+      "answer": false,
+      "explanation": "Es al revés: `KNeighborsClassifier` usa los k vecinos más cercanos y `RadiusNeighborsClassifier` usa los vecinos que caen dentro de un rango fijo.",
+      "source": "SAA UD2, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q248",
+      "type": "choice",
+      "prompt": "Esta es la matriz de confusión del kNN con el iris (filas: especie real; columnas: especie predicha; orden setosa, versicolor, virginica). ¿Qué significa el 1?",
+      "code": "[[13  0  0]\n [ 0 15  1]\n [ 0  0  9]]",
+      "options": [
+        "Una virginica que el modelo ha clasificado como versicolor",
+        "Una versicolor clasificada como virginica",
+        "Una setosa que el modelo no ha sabido clasificar",
+        "Una versicolor acertada que se ha contado dos veces"
+      ],
+      "answer": 1,
+      "explanation": "La fila es la especie real y la columna, la predicha. El 1 está en la fila versicolor y en la columna virginica: una versicolor que el modelo ha dicho que era virginica.",
+      "source": "SAA UD2, apartado 3.2",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q249",
+      "type": "choice",
+      "prompt": "¿Qué significa que un árbol de decisión «sobreaprende»?",
+      "options": [
+        "Que necesita más preprocesamiento de los datos que otros modelos",
+        "Que se detiene antes de tiempo y deja nodos sin dividir en las ramas",
+        "Que da la misma respuesta para cualquier dato nuevo que le llegue",
+        "Que se aprende de memoria el entrenamiento y falla con datos nuevos"
+      ],
+      "answer": 3,
+      "explanation": "Es el sobreajuste: un árbol muy profundo memoriza hasta las rarezas de los datos de entrenamiento y deja de acertar con los datos nuevos.",
+      "source": "SAA UD2, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q250",
+      "type": "choice",
+      "prompt": "Con la función `juega`, ¿qué sale para `juega('Soleado', 'Normal', 'Fuerte')`?",
+      "code": "def juega(tiempo, humedad, viento):\n    if tiempo == 'Soleado':\n        if humedad == 'Alta':\n            return 'No'\n        return 'Sí'\n    if tiempo == 'Nublado':\n        return 'Sí'\n    if viento == 'Fuerte':\n        return 'No'\n    return 'Sí'",
+      "options": [
+        "No, porque el viento es fuerte y con viento fuerte nunca se juega",
+        "Sí, con sol y humedad normal",
+        "No, porque con sol siempre sale No en las dos ramas",
+        "Da error porque falta mirar el viento antes de decidir"
+      ],
+      "answer": 1,
+      "explanation": "Con tiempo soleado el árbol solo pregunta por la humedad. Como es normal, devuelve 'Sí' y el viento ni se mira (solo se mira cuando llueve).",
+      "source": "SAA UD2, apartado 4",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q251",
+      "type": "choice",
+      "prompt": "Un nodo tiene 10 días: 5 con Sí y 5 con No. ¿Qué calidad tiene?",
+      "options": [
+        "Buena, porque tiene los mismos datos de cada respuesta y está equilibrado",
+        "Perfecta, porque gini vale 0 cuando hay tantos Sí como No",
+        "Mala: la mezcla es total (gini = 0,5)",
+        "No se puede medir con el índice de Gini si el nodo es de solo dos clases"
+      ],
+      "answer": 2,
+      "explanation": "Un nodo es bueno cuando casi todos sus datos tienen la misma respuesta. Con 5 y 5 hay la máxima mezcla y no ayuda a decidir; con dos clases, el gini es entonces 0,5.",
+      "source": "SAA UD2, apartado 4",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q252",
+      "type": "truefalse",
+      "prompt": "Un nodo tiene buena calidad cuando casi todos sus datos tienen la misma respuesta.",
+      "answer": true,
+      "explanation": "La calidad mide lo fácil que es inferir la respuesta. Si casi todos los datos del nodo coinciden, la respuesta es clara y no hace falta dividirlo más.",
+      "source": "SAA UD2, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q253",
+      "type": "choice",
+      "prompt": "Quieres evitar hojas con una o dos observaciones. ¿Qué criterio de parada ajustas?",
+      "options": [
+        "Maximum Branch",
+        "max_depth",
+        "Split Size",
+        "Leaf Size"
+      ],
+      "answer": 3,
+      "explanation": "Leaf Size es el número mínimo de observaciones por nodo final. Split Size es el mínimo para dividir un nodo, no para quedarse como hoja.",
+      "source": "SAA UD2, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q254",
+      "type": "truefalse",
+      "prompt": "Maximum Branch limita la profundidad del árbol.",
+      "answer": false,
+      "explanation": "Maximum Branch es el número máximo de ramas por nodo. La profundidad se limita con `max_depth`.",
+      "source": "SAA UD2, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q255",
+      "type": "choice",
+      "prompt": "En el código del árbol con iris, ¿qué hace `modelo.fit(x_train, y_train)`?",
+      "options": [
+        "Dibuja el árbol con Graphviz",
+        "Calcula el porcentaje de aciertos con los datos de test",
+        "Construye el árbol con las flores de entrenamiento",
+        "Elige al azar la profundidad máxima"
+      ],
+      "answer": 2,
+      "explanation": "`fit` entrena el modelo: aquí, el algoritmo construye el árbol con las flores de entrenamiento. Dibujar es otro paso, y la exactitud la da `accuracy_score`.",
+      "source": "SAA UD2, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q256",
+      "type": "truefalse",
+      "prompt": "Si ejecutas varias veces el árbol del iris sin `random_state`, la primera pregunta puede ser `petal_width <= 0.8` o `petal_length <= 2.6`.",
+      "answer": true,
+      "explanation": "Las dos preguntas separan las setosa igual de bien y el algoritmo puede elegir cualquiera. El resultado de la evaluación no cambia. Esto no viene en los apuntes: es una observación al ejecutar el código.",
+      "source": "SAA UD2, apartado 4.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q257",
+      "type": "choice",
+      "prompt": "En `export_graphviz`, ¿qué consiguen `rounded = True` y `filled = True`?",
+      "options": [
+        "Que el árbol se redondee a dos decimales y se rellenen los datos que faltan",
+        "Que el dibujo salga en PNG y no en PDF, y con fondo blanco",
+        "Cajas con esquinas redondeadas y coloreadas según la clase",
+        "Que las hojas se unan en una sola y el árbol quede más corto"
+      ],
+      "answer": 2,
+      "explanation": "`rounded` redondea las esquinas de las cajas y `filled` las colorea según la clase que domina. Es solo aspecto, no cambia el árbol.",
+      "source": "SAA UD2, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q258",
+      "type": "order",
+      "prompt": "Ordena los pasos para dibujar el árbol con pydot.",
+      "steps": [
+        "Importar pydot, tree, Image y StringIO",
+        "Crear el fichero en memoria con `dot_data = StringIO()`",
+        "Escribir el árbol en formato Graphviz con `tree.export_graphviz`",
+        "Leer ese texto con `pydot.graph_from_dot_data` y crear la imagen con `create_png`"
+      ],
+      "explanation": "Primero los imports, luego un fichero vacío en memoria, después `export_graphviz` escribe ahí el árbol y por último pydot lo lee y lo convierte en imagen.",
+      "source": "SAA UD2, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q259",
+      "type": "choice",
+      "prompt": "¿Qué sale con este código?",
+      "code": "def especie(petal_width):\n    if petal_width <= 0.8:\n        return 'setosa'\n    if petal_width <= 1.65:\n        return 'versicolor'\n    return 'virginica'\n\nprint(especie(0.8))",
+      "options": [
+        "virginica",
+        "versicolor",
+        "setosa",
+        "Da error"
+      ],
+      "answer": 2,
+      "explanation": "0.8 es menor o igual que 0.8, así que se cumple el primer `if` y devuelve 'setosa'. Con `<=` el valor del límite también cuenta.",
+      "source": "SAA UD2, apartado 4.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q260",
+      "type": "fill",
+      "prompt": "Completa para que el árbol se escriba en `dot_data`.",
+      "code": "tree.export_graphviz(modelo, out_file = ___, class_names=modelo.classes_)",
+      "answer": [
+        "dot_data"
+      ],
+      "explanation": "`out_file` es dónde se escribe la descripción del árbol. Aquí es el fichero en memoria `dot_data`, que luego lee pydot.",
+      "source": "SAA UD2, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q261",
+      "type": "truefalse",
+      "prompt": "En la caja raíz del árbol, `samples = 112` son las flores de entrenamiento que llegan a ese nodo, que en la raíz son todas.",
+      "answer": true,
+      "explanation": "El reparto deja 112 flores para entrenar y 38 para test. La raíz recibe todas las de entrenamiento y cada pregunta las va repartiendo.",
+      "source": "SAA UD2, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q262",
+      "type": "fill",
+      "prompt": "Completa para importar la regresión logística.",
+      "code": "from sklearn.linear_model import ___",
+      "answer": [
+        "LogisticRegression"
+      ],
+      "explanation": "La regresión logística está en `sklearn.linear_model`, igual que `LinearRegression`.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud02-q263",
+      "type": "choice",
+      "prompt": "En `LogisticRegression(random_state=0, max_iter=1000)`, ¿qué hace `max_iter=1000`?",
+      "options": [
+        "Limita a 1000 las flores que se usan para entrenar",
+        "Pone un tope de 1000 pasos al ajuste del modelo",
+        "Fija cuántas especies puede predecir el modelo como máximo",
+        "Fija el azar para que salga siempre el mismo reparto entre entrenamiento y test"
+      ],
+      "answer": 1,
+      "explanation": "`max_iter` es el máximo de iteraciones, los pasos que el algoritmo da para ajustarse. Fijar el azar es lo que hace `random_state`.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q264",
+      "type": "choice",
+      "prompt": "En el ejemplo, `y = np.dot(X, np.array([1, 2])) + 3`. ¿Cuánto vale `y` para la fila [1, 1]?",
+      "options": [
+        "3",
+        "6",
+        "5",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "Se multiplica cada valor por su coeficiente y se suma el término independiente: 1·1 + 1·2 + 3 = 6.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q265",
+      "type": "choice",
+      "prompt": "Con `coef_` [1., 2.] e `intercept_` 3, ¿qué predice el modelo para el dato [2, 4]?",
+      "options": [
+        "11",
+        "10",
+        "13",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "2·1 + 4·2 + 3 = 2 + 8 + 3 = 13. Es la misma cuenta que dio 16 para [3, 5].",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q266",
+      "type": "truefalse",
+      "prompt": "En el ejemplo de regresión lineal, `reg.score(X, y)` vale 1.0 porque los datos cumplen exactamente la fórmula y = 1·x1 + 2·x2 + 3.",
+      "answer": true,
+      "explanation": "Un score de 1.0 es un ajuste perfecto. Aquí `y` se ha calculado con esa fórmula, así que la recta que encuentra el modelo pasa por todos los puntos.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q267",
+      "type": "truefalse",
+      "prompt": "Si quitas un punto que no es vector soporte, la recta que separa las clases en una SVM no cambia.",
+      "answer": true,
+      "explanation": "La recta solo depende de los vectores soporte, los puntos más cercanos a la frontera. Los demás no la mueven.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud02-q268",
+      "type": "match",
+      "prompt": "Relaciona cada modelo con lo que hace.",
+      "pairs": [
+        [
+          "LogisticRegression",
+          "Clasifica, por ejemplo la especie de una flor"
+        ],
+        [
+          "LinearRegression",
+          "Predice un valor continuo con una recta ajustada"
+        ],
+        [
+          "SVM",
+          "Separa las clases con una frontera lo más ancha posible"
+        ],
+        [
+          "Árbol de decisión",
+          "Clasifica con preguntas encadenadas y reglas si-entonces"
+        ],
+        [
+          "kNN",
+          "Mira los vecinos más cercanos y decide por mayoría"
+        ]
+      ],
+      "explanation": "La regresión logística clasifica a pesar del nombre, la lineal predice un número, la SVM busca el margen máximo, el árbol hace preguntas y kNN vota entre los vecinos.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud02-q269",
+      "type": "choice",
+      "prompt": "Los apuntes resumen el hiperplano de una SVM como «el vector entre los dos puntos más cercanos» de las clases. ¿Cómo queda colocada en realidad la frontera?",
+      "options": [
+        "Atravesando el punto más cercano de cada una de las clases",
+        "Lo más pegada posible a todos los puntos del conjunto",
+        "Equidistante de los puntos más cercanos de cada clase",
+        "En el centro geométrico de todos los datos del conjunto"
+      ],
+      "answer": 2,
+      "explanation": "La frase del vector es una imagen aproximada. La frontera no es ese vector: es la recta que queda a la misma distancia de los puntos más cercanos de cada clase, de modo que el margen sea el mayor posible.",
+      "source": "SAA UD2, apartado 5",
+      "difficulty": 3
     }
   ],
   "explain": [
@@ -2323,6 +3675,347 @@
         },
         {
           "say": "Un dato nuevo se clasifica según el lado: un 3 cae a la izquierda del 4 y es de A."
+        }
+      ]
+    },
+    {
+      "term": "datos.drop('species', axis=1)",
+      "what": "Devuelve la tabla sin la columna `species`. Con `axis=1` le dices que `species` es una **columna**; no cambia `datos`, crea una tabla nueva.",
+      "example": "import pandas as pd\ndatos = pd.DataFrame({'largo': [5.1, 4.9], 'ancho': [3.5, 3.0], 'species': ['setosa', 'setosa']})\nx = datos.drop('species', axis=1)\nprint(x)",
+      "steps": [
+        {
+          "say": "Antes: la tabla tiene tres columnas, las medidas y la especie.",
+          "boxes": [
+            "largo",
+            "ancho",
+            "species"
+          ]
+        },
+        {
+          "say": "`drop('species', axis=1)` marca la columna `species` (con `axis=1` se entiende que es una columna).",
+          "boxes": [
+            "largo",
+            "ancho",
+            "species"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Resultado: solo quedan las medidas. Esa tabla es `x_datos`.",
+          "boxes": [
+            "largo",
+            "ancho"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "accuracy_score(y_test, y_predict)",
+      "what": "Cuenta cuántas predicciones coinciden con la etiqueta real y lo divide entre el total. Es la fracción de aciertos.",
+      "example": "from sklearn.metrics import accuracy_score\ny_test = ['setosa', 'virginica', 'versicolor', 'setosa']\ny_predict = ['setosa', 'virginica', 'virginica', 'setosa']\nprint(accuracy_score(y_test, y_predict))",
+      "steps": [
+        {
+          "say": "Se comparan las dos listas de par en par: real contra predicha.",
+          "boxes": [
+            "setosa = setosa",
+            "virginica = virginica",
+            "versicolor ≠ virginica",
+            "setosa = setosa"
+          ]
+        },
+        {
+          "say": "La tercera falla: era versicolor y el modelo dijo virginica.",
+          "boxes": [
+            "setosa = setosa",
+            "virginica = virginica",
+            "versicolor ≠ virginica",
+            "setosa = setosa"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "3 aciertos entre 4 casos: 3/4 = 0,75."
+        }
+      ]
+    },
+    {
+      "term": "entrenamiento y test",
+      "what": "Los datos se parten en dos montones: con uno el modelo aprende y el otro se guarda para examinarlo con casos que no ha visto.",
+      "example": "from sklearn.model_selection import train_test_split\ndatos = list(range(10))\ntrain, test = train_test_split(datos, test_size=0.3, random_state=1)\nprint(len(train), len(test))",
+      "steps": [
+        {
+          "say": "Diez casos, todos con su etiqueta.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "say": "Se separan al azar el 30 % para test (3 casos) y se esconden.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            2,
+            6,
+            9
+          ]
+        },
+        {
+          "say": "Con los 7 de entrenamiento se aprende; los 3 de test se usan solo para puntuar."
+        }
+      ]
+    },
+    {
+      "term": "P(Ai | B) = P(B | Ai) · P(Ai) / P(B)",
+      "what": "Pasa de lo que sabes contando (P(B | Ai), cuántos de cada clase tienen B) a lo que quieres saber (P(Ai | B), de los que tienen B, cuántos son de esa clase).",
+      "example": "p_bueno = 600 / 1000\np_a_dado_bueno = 450 / 600\np_a = 550 / 1000\nprint(round(p_a_dado_bueno * p_bueno / p_a, 4))",
+      "steps": [
+        {
+          "say": "Quieres P(Bueno | A = v): de los que respondieron verdadero a A, qué parte son buenos."
+        },
+        {
+          "say": "P(A = v | Bueno) = 450/600 = 0,75 (se cuenta dentro de los buenos) y P(Bueno) = 0,6."
+        },
+        {
+          "say": "P(A = v) = 0,55, los 550 que respondieron verdadero entre los 1000."
+        },
+        {
+          "say": "0,75 · 0,6 / 0,55 = 0,8182. Coincide con contar directamente 450 buenos entre 550."
+        }
+      ]
+    },
+    {
+      "term": "distancias[:k]",
+      "what": "Coge los k primeros elementos de la lista. Como la lista está ordenada de menor a mayor distancia, son los k vecinos más cercanos.",
+      "example": "distancias = [(4, 'Bueno'), (4, 'Malo'), (5, 'Bueno'), (6, 'Malo')]\nk = 3\nprint(distancias[:k])",
+      "steps": [
+        {
+          "say": "La lista ya ordenada: cada pareja es (distancia, clase). Las posiciones empiezan en 0.",
+          "boxes": [
+            "4 Bueno",
+            "4 Malo",
+            "5 Bueno",
+            "6 Malo"
+          ]
+        },
+        {
+          "say": "`[:k]` con k = 3 significa «desde el principio hasta la posición 3, sin incluirla»: las posiciones 0, 1 y 2.",
+          "boxes": [
+            "4 Bueno",
+            "4 Malo",
+            "5 Bueno",
+            "6 Malo"
+          ],
+          "mark": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "say": "El de distancia 6 queda fuera. Sale `[(4, 'Bueno'), (4, 'Malo'), (5, 'Bueno')]`."
+        }
+      ]
+    },
+    {
+      "term": "KNeighborsClassifier(k, weights=w)",
+      "what": "Crea un kNN que, para cada flor nueva, busca las k flores de entrenamiento más cercanas y se queda con la especie que más se repite. `weights='uniform'` hace que todos los vecinos pesen igual.",
+      "steps": [
+        {
+          "say": "Imagina un kNN con k = 15 entrenado con las 150 flores del iris. Llega una flor nueva de medidas 5,9 / 3,0 / 5,1 / 1,8."
+        },
+        {
+          "say": "Mide su distancia a las flores de entrenamiento y se queda con las 15 más cercanas."
+        },
+        {
+          "say": "Entre esas 15 hay 12 virginica y 3 versicolor. Cada una vale un voto, porque los pesos son uniformes.",
+          "boxes": [
+            "12 virginica",
+            "3 versicolor"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Gana la mayoría: `predict` devuelve `['virginica']`."
+        }
+      ]
+    },
+    {
+      "term": "índice de Gini",
+      "what": "Un número que mide lo mezclados que están los datos de un nodo. Vale 0 si todos tienen la misma respuesta y sube cuanto más mezclados están; con dos clases, el máximo es 0,5.",
+      "example": "def gini(si, no):\n    total = si + no\n    return 1 - (si / total) ** 2 - (no / total) ** 2\nprint(gini(5, 5))\nprint(gini(10, 0))\nprint(round(gini(9, 1), 2))",
+      "steps": [
+        {
+          "say": "Tres nodos con 10 días cada uno. La fórmula es 1 menos la fracción de Sí al cuadrado menos la de No al cuadrado."
+        },
+        {
+          "say": "5 Sí y 5 No: 1 − 0,25 − 0,25 = 0,5. Mezcla total, mala calidad.",
+          "boxes": [
+            "5 Sí · 5 No → 0.5",
+            "10 Sí · 0 No",
+            "9 Sí · 1 No"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "10 Sí y 0 No: 1 − 1 − 0 = 0. Nodo puro, calidad perfecta.",
+          "boxes": [
+            "5 Sí · 5 No → 0.5",
+            "10 Sí · 0 No → 0.0",
+            "9 Sí · 1 No"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "9 Sí y 1 No: 1 − 0,81 − 0,01 = 0,18. Casi puro.",
+          "boxes": [
+            "5 Sí · 5 No → 0.5",
+            "10 Sí · 0 No → 0.0",
+            "9 Sí · 1 No → 0.18"
+          ],
+          "mark": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "datos.drop('species', axis = 1)",
+      "what": "Devuelve la tabla sin la columna `species`. `axis = 1` indica que lo que se quita es una columna; con `axis = 0` serían filas. La tabla original no cambia.",
+      "example": "import pandas as pd\ndatos = pd.DataFrame({'largo': [5.1, 4.9], 'ancho': [3.5, 3.0], 'species': ['setosa', 'setosa']})\nx = datos.drop('species', axis = 1)\nprint(x)\nprint(list(datos['species']))",
+      "steps": [
+        {
+          "say": "Una tabla de ejemplo con tres columnas.",
+          "boxes": [
+            "largo",
+            "ancho",
+            "species"
+          ]
+        },
+        {
+          "say": "`drop('species', axis = 1)` quita la columna `species` de la copia que devuelve.",
+          "boxes": [
+            "largo",
+            "ancho",
+            "species"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Queda `x` con `largo` y `ancho`: las características, la entrada.",
+          "boxes": [
+            "largo",
+            "ancho"
+          ]
+        },
+        {
+          "say": "`datos['species']` coge solo esa columna: la etiqueta, lo que hay que acertar."
+        }
+      ]
+    },
+    {
+      "term": "LogisticRegression(random_state=0, max_iter=1000)",
+      "what": "Crea un modelo que clasifica: da una puntuación a cada clase, que suman 1, y elige la mayor. `random_state=0` fija el azar y `max_iter=1000` es el máximo de pasos para ajustarse.",
+      "steps": [
+        {
+          "say": "Imagina el modelo ya entrenado con las 150 flores del iris. Llega una flor nueva de 5,9 / 3,0 / 5,1 / 1,8."
+        },
+        {
+          "say": "Calcula una puntuación para cada especie, por orden alfabético. Suman 1.",
+          "boxes": [
+            "setosa 0.000",
+            "versicolor 0.235",
+            "virginica 0.765"
+          ]
+        },
+        {
+          "say": "Se queda con la mayor: virginica, 0,765.",
+          "boxes": [
+            "setosa 0.000",
+            "versicolor 0.235",
+            "virginica 0.765"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Por eso es un clasificador aunque se llame regresión: `predict` devuelve `['virginica']`, una especie y no un número."
+        }
+      ]
+    },
+    {
+      "term": "np.dot(X, np.array([1, 2]))",
+      "what": "Multiplica cada fila de X por [1, 2], elemento a elemento, y suma. Da un número por fila.",
+      "example": "import numpy as np\nX = np.array([[1, 1], [1, 2], [2, 2], [2, 3]])\nprint(np.dot(X, np.array([1, 2])))",
+      "steps": [
+        {
+          "say": "Cuatro filas, cada una con dos valores.",
+          "boxes": [
+            "[1, 1]",
+            "[1, 2]",
+            "[2, 2]",
+            "[2, 3]"
+          ]
+        },
+        {
+          "say": "Fila 0: 1·1 + 1·2 = 3. Fila 1: 1·1 + 2·2 = 5.",
+          "boxes": [
+            "3",
+            "5",
+            "[2, 2]",
+            "[2, 3]"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Fila 2: 2·1 + 2·2 = 6. Fila 3: 2·1 + 3·2 = 8.",
+          "boxes": [
+            "3",
+            "5",
+            "6",
+            "8"
+          ],
+          "mark": [
+            2,
+            3
+          ]
+        },
+        {
+          "say": "Sale `[3 5 6 8]`. Al sumarle 3 a todas queda `[ 6  8  9 11]`, la `y` del ejemplo."
         }
       ]
     }
