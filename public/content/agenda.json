@@ -1,49 +1,21 @@
 {
-  "checked": "2026-12-13",
+  "checked": "2026-12-22",
   "deadlines": [
-    {
-      "id": "pia-t3",
-      "module": "pia",
-      "title": "Tarea 3 · Python",
-      "due": "2026-12-16T23:55",
-      "optimal": "2026-12-09",
-      "note": "Sube la carpeta entera y el enlace al cuaderno ejecutado, con las salidas, en el comentario de la entrega."
-    },
-    {
-      "id": "bda-t2",
-      "module": "bda",
-      "title": "Tarea 2 · Hadoop en Proxmox",
-      "due": "2026-12-21T23:55",
-      "optimal": "2026-12-14"
-    },
     {
       "id": "mia-t2",
       "module": "mia",
       "title": "Tarea 2 · Modelos y n8n",
-      "due": "2026-12-21T23:55",
-      "optimal": "2026-12-14"
-    },
-    {
-      "id": "saa-t2",
-      "module": "saa",
-      "title": "Tarea 2 · KNN y árbol de decisión",
-      "due": "2026-12-21T23:55",
-      "optimal": "2026-12-14"
+      "due": "2027-01-04T23:55",
+      "optimal": "2026-12-14",
+      "note": "El plazo se amplió hasta el 4 de enero. Sigue sin entregar."
     },
     {
       "id": "pia-t4",
       "module": "pia",
       "title": "Tarea 4 · Aprendizaje automático con Python",
       "due": "2027-01-18T23:55",
-      "optimal": "2027-01-11"
-    },
-    {
-      "id": "saa-t3",
-      "module": "saa",
-      "title": "Tarea 3 · Aprendizaje no supervisado",
-      "due": "2027-01-25T23:55",
-      "optimal": "2027-01-18",
-      "note": "Abre el 15 de diciembre."
+      "optimal": "2027-01-11",
+      "note": "Entrega óptima el 11 de enero."
     },
     {
       "id": "sbd-t3",
@@ -51,7 +23,28 @@
       "title": "Tarea 3 · Gestión de datos",
       "due": "2027-02-07T23:55",
       "optimal": "2027-01-17",
-      "note": "Abre el 14 de diciembre."
+      "note": "Se puede entregar después de los exámenes: la límite es el 7 de febrero."
+    },
+    {
+      "id": "saa-t3",
+      "module": "saa",
+      "title": "Tarea 3 · Aprendizaje no supervisado",
+      "due": "2027-01-25T23:55",
+      "optimal": "2027-01-18"
+    },
+    {
+      "id": "mia-t3",
+      "module": "mia",
+      "title": "Tarea 3 · Unidad 3",
+      "due": "2027-01-25T23:55",
+      "optimal": "2027-01-18"
+    },
+    {
+      "id": "sede-feb",
+      "module": "pia",
+      "title": "Elegir sede del examen de febrero (en cada módulo)",
+      "due": "2027-01-15T23:59",
+      "note": "Consulta «Asistencia al examen presencial de Febrero» en la portada de cada módulo. Sin ella no puedes examinarte. Si no vas a un módulo, marca «No asisto»."
     },
     {
       "id": "pia-exam",
@@ -59,43 +52,76 @@
       "title": "Examen presencial de febrero",
       "due": "2027-02-03T18:00",
       "exam": true,
-      "note": "Fecha confirmada en la programación de PIA."
+      "note": "Con ordenador. Hora aproximada leída del calendario oficial."
+    },
+    {
+      "id": "mia-exam",
+      "module": "mia",
+      "title": "Examen presencial de febrero",
+      "due": "2027-02-03T16:00",
+      "exam": true,
+      "note": "Con ordenador. Hora aproximada leída del calendario oficial."
+    },
+    {
+      "id": "bda-exam",
+      "module": "bda",
+      "title": "Examen presencial de febrero",
+      "due": "2027-02-04T09:30",
+      "exam": true,
+      "note": "Con ordenador. Hora aproximada leída del calendario oficial."
+    },
+    {
+      "id": "saa-exam",
+      "module": "saa",
+      "title": "Examen presencial de febrero",
+      "due": "2027-02-04T12:00",
+      "exam": true,
+      "note": "Con ordenador. Hora aproximada leída del calendario oficial."
+    },
+    {
+      "id": "sbd-exam",
+      "module": "sbd",
+      "title": "Examen presencial de febrero",
+      "due": "2027-02-04T16:00",
+      "exam": true,
+      "note": "Con ordenador. Hora aproximada leída del calendario oficial."
     }
   ],
   "exams": {
     "summary": "Los presenciales de febrero son opcionales y eliminan materia: con un 5 o más, esa parte no se repite en junio. El de junio es obligatorio.",
     "facts": [
-      "Fechas: del 1 al 4 de febrero de 2027 según la resolución de sedes. Solo PIA está confirmado: miércoles 3, a las 18:00.",
-      "Sede: un mes antes, más o menos, sale un cuestionario en la portada de cada módulo. Hay que elegirla módulo a módulo; vale cualquiera de las ocho provincias.",
-      "Formato: ningún profesor lo ha dicho. En PIA puede haber un ejercicio de Python (López Montero colgó un examen de Pandas de 2024 para practicar).",
-      "Copiar supone un 0 en todo lo que entraba en esa prueba.",
-      "Muchos exámenes se hacen en ordenador: lee las instrucciones de cada uno antes de ir. Si falla el equipo, se puede hacer en papel."
+      "Calendario oficial de la Junta: los de IABD son el miércoles 3 (MIA hacia las 16:00 y PIA hacia las 18:00) y el jueves 4 (BDA hacia las 9:30, SAA hacia las 12:00 y SBD hacia las 16:00). No coinciden entre sí.",
+      "Los cinco se hacen con ordenador ([PC] en el calendario). Lee las instrucciones de cada uno antes de ir.",
+      "Sede: hay que contestar «Asistencia al examen presencial de Febrero» en la portada de cada módulo antes del 15 de enero a las 23:59. Sin solicitarla en plazo no puedes hacer el examen.",
+      "Hay que llevar el DNI, el carné de conducir o el pasaporte original. No se puede entrar una vez empezado ni salir en los primeros 30 minutos.",
+      "En PIA puede haber un ejercicio de Python: López Montero colgó un examen de Pandas de 2024 para practicar.",
+      "Copiar supone un 0 en todo lo que entraba en esa prueba."
     ],
     "modules": [
       {
         "module": "pia",
         "units": "UD1 a UD4",
-        "date": "Miércoles 3 de febrero, 18:00"
-      },
-      {
-        "module": "bda",
-        "units": "UD1 y UD2",
-        "date": "Sin confirmar (1-4 feb)"
+        "date": "Miércoles 3, hacia las 18:00"
       },
       {
         "module": "mia",
         "units": "UD1 a UD3",
-        "date": "Sin confirmar (1-4 feb)"
+        "date": "Miércoles 3, hacia las 16:00"
+      },
+      {
+        "module": "bda",
+        "units": "UD1 y UD2",
+        "date": "Jueves 4, hacia las 9:30"
       },
       {
         "module": "saa",
         "units": "UD1 a UD3",
-        "date": "Sin confirmar (1-4 feb)"
+        "date": "Jueves 4, hacia las 12:00"
       },
       {
         "module": "sbd",
         "units": "UD1 a UD3",
-        "date": "Sin confirmar (1-4 feb)"
+        "date": "Jueves 4, hacia las 16:00"
       }
     ]
   },
@@ -146,139 +172,15 @@
     }
   ],
   "plan": {
-    "note": "Cada día pone qué hacer, cuánto se tarda y un enlace que te lleva justo ahí. Además, todos los días: «Repaso de hoy» (las preguntas que fallaste y las que toca volver a ver para no olvidarlas). Entre semana ronda la hora; los días libres, tres o cuatro. Si trabajas un fin de semana, pasa ese bloque al siguiente día libre. Si algo no llega, se cae el repaso, nunca una entrega.",
+    "note": "Plan rehecho el 22 de diciembre con tu ritmo real (unas 2.000 palabras por hora). Primero van las tareas y PIA; después BDA; SAA y MIA solo si vas por delante, y SBD queda para junio. Lo que no llegues a hacer antes del 29 de enero se deja para junio. Entre semana son unas dos horas; los días libres, unas tres horas y media. Si vas por delante, sigue con lo del día siguiente. Si algo no llega, se cae el estudio, nunca una entrega.",
     "days": [
-      {
-        "date": "2026-12-14",
-        "items": [
-          {
-            "t": "App, PIA UD3: de «Jupyter y Google Colab» a «Conjuntos y diccionarios» (14 lecciones)",
-            "min": 55,
-            "go": "/unidad/pia-ud03"
-          },
-          {
-            "t": "PIA T3: lee el enunciado entero, descarga los ficheros y crea el cuaderno en Colab",
-            "min": 20
-          }
-        ]
-      },
-      {
-        "date": "2026-12-15",
-        "items": [
-          {
-            "t": "App, PIA UD3: de «Control de flujo» a «Pandas: loc, orden y resumen» (17 lecciones)",
-            "min": 70,
-            "go": "/unidad/pia-ud03"
-          },
-          {
-            "t": "PIA T3: haz los primeros apartados ejecutando cada celda",
-            "min": 45
-          }
-        ]
-      },
-      {
-        "date": "2026-12-16",
-        "items": [
-          {
-            "t": "PIA T3: termina, ejecuta todo de arriba abajo y comprueba que se ven las salidas",
-            "min": 60
-          },
-          {
-            "t": "PIA T3: sube la carpeta y pega el enlace del cuaderno en el comentario. Debe quedar «Enviado para calificar» antes de las 23:55",
-            "min": 15
-          }
-        ]
-      },
-      {
-        "date": "2026-12-17",
-        "items": [
-          {
-            "t": "App, SAA UD2: de «Proceso del aprendizaje supervisado» a «kNN con Scikit-learn» (12 lecciones)",
-            "min": 50,
-            "go": "/unidad/saa-ud02"
-          },
-          {
-            "t": "SAA T2: elige dataset (corazón o viviendas) y haz el KNN en un cuaderno de Colab",
-            "min": 45
-          }
-        ]
-      },
-      {
-        "date": "2026-12-18",
-        "items": [
-          {
-            "t": "App, SAA UD2: de «Árboles de decisión» a «Regresión logística y lineal» (8 lecciones)",
-            "min": 30,
-            "go": "/unidad/saa-ud02"
-          },
-          {
-            "t": "SAA T2: árbol de decisión en el mismo cuaderno y compáralo con el KNN",
-            "min": 45
-          }
-        ]
-      },
-      {
-        "date": "2026-12-19",
-        "items": [
-          {
-            "t": "App, BDA UD2: de «Qué es HDFS» a «Uso de HDFS» (12 lecciones)",
-            "min": 50,
-            "go": "/unidad/bda-ud02"
-          },
-          {
-            "t": "BDA T2: entra en Proxmox, cambia la contraseña y deja SSH funcionando entre los tres nodos (con capturas)",
-            "min": 75
-          },
-          {
-            "t": "BDA T2: nodo 4 entero (pregunta 18)",
-            "min": 45
-          }
-        ],
-        "free": true
-      },
-      {
-        "date": "2026-12-20",
-        "items": [
-          {
-            "t": "App, MIA UD2: de «Agentes racionales y entornos de trabajo» a «Planificación automática» (14 lecciones)",
-            "min": 55,
-            "go": "/unidad/mia-ud02"
-          },
-          {
-            "t": "MIA T2: graba el vídeo de la actividad 1 con audio, pantalla y tu usuario de Moodle a la vista",
-            "min": 45
-          },
-          {
-            "t": "MIA T2: parte 3 con n8n (lo del enunciado; si sobra tiempo, lo de los vídeos de las sesiones)",
-            "min": 75
-          },
-          {
-            "t": "BDA T2: pregunta 16, solo razonar: tres formas de usar los CSV, JSON y logs con MapReduce, Hive o Spark",
-            "min": 30
-          }
-        ],
-        "free": true
-      },
-      {
-        "date": "2026-12-21",
-        "items": [
-          {
-            "t": "Repasa las tres T2 contra lo que pidió cada profesor (ver «Lo que ha aclarado el profesorado»)",
-            "min": 30
-          },
-          {
-            "t": "Entrega SAA T2 (enlace de Colab en el comentario), BDA T2 y MIA T2. Las tres en «Enviado para calificar» antes de las 23:55",
-            "min": 20
-          }
-        ]
-      },
       {
         "date": "2026-12-22",
         "items": [
           {
-            "t": "App, BDA UD2: de «YARN: introducción» a «Uso de MapReduce» (14 lecciones)",
-            "min": 55,
-            "go": "/unidad/bda-ud02"
+            "t": "App, PIA UD3: de «Funciones: parámetros indeterminados, salidas y recursividad» a «Librerías para la IA» (5 lecciones)",
+            "min": 95,
+            "go": "/unidad/pia-ud03"
           }
         ]
       },
@@ -286,9 +188,9 @@
         "date": "2026-12-23",
         "items": [
           {
-            "t": "App, MIA UD2: de «PDDL: dominio, problema y acciones» a «Regulación de la IA» (12 lecciones)",
-            "min": 50,
-            "go": "/unidad/mia-ud02"
+            "t": "App, PIA UD3: de «NumPy» a «Librerías y NumPy» (4 lecciones)",
+            "min": 95,
+            "go": "/unidad/pia-ud03"
           }
         ]
       },
@@ -296,14 +198,9 @@
         "date": "2026-12-24",
         "items": [
           {
-            "t": "Examen de SAA UD2 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/saa-ud02"
-          },
-          {
-            "t": "Examen de BDA UD2 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/bda-ud02"
+            "t": "App, PIA UD3: de «Matplotlib» a «Pandas: qué es, Series y DataFrames» (5 lecciones)",
+            "min": 95,
+            "go": "/unidad/pia-ud03"
           }
         ]
       },
@@ -317,19 +214,9 @@
         "date": "2026-12-26",
         "items": [
           {
-            "t": "App, PIA UD4: de «Qué es el aprendizaje automático y sus tareas» a «Validación y producción» (15 lecciones)",
-            "min": 60,
-            "go": "/unidad/pia-ud04"
-          },
-          {
-            "t": "App, PIA UD4: de «En Colab: ¿llegará a tiempo?» a «En Colab: tipos de entregas» (2 lecciones), haciendo el código en Colab",
-            "min": 10,
-            "go": "/unidad/pia-ud04"
-          },
-          {
-            "t": "Examen de PIA UD3 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/pia-ud03"
+            "t": "App, PIA UD3: de «Pandas: seleccionar con loc e iloc» a «OpenCV: imágenes, color y tamaño» (7 lecciones)",
+            "min": 200,
+            "go": "/unidad/pia-ud03"
           }
         ],
         "free": true
@@ -338,13 +225,19 @@
         "date": "2026-12-27",
         "items": [
           {
-            "t": "App, PIA UD4: de «En Colab: preparación de datos» a «Actividades 3 y 4» (4 lecciones), con Colab",
-            "min": 15,
-            "go": "/unidad/pia-ud04"
+            "t": "App, PIA UD3: de «OpenCV: los ejercicios» a «OpenCV» (3 lecciones)",
+            "min": 35,
+            "go": "/unidad/pia-ud03"
           },
           {
-            "t": "PIA T4: lee el enunciado y empieza el primer apartado",
-            "min": 90
+            "t": "Examen de PIA UD3 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
+            "min": 10,
+            "go": "/quiz/exam/pia-ud03"
+          },
+          {
+            "t": "App, MIA UD2: de «Agentes racionales y entornos de trabajo» a «Agentes reactivos basados en modelos» (6 lecciones)",
+            "min": 155,
+            "go": "/unidad/mia-ud02"
           }
         ],
         "free": true
@@ -353,13 +246,13 @@
         "date": "2026-12-28",
         "items": [
           {
-            "t": "PIA T4: hazla entera",
-            "min": 150
+            "t": "App, MIA UD2: de «Agentes por tablas, reactivos y basados en modelos» a «Agentes por objetivos, por utilidad y que aprenden» (3 lecciones)",
+            "min": 55,
+            "go": "/unidad/mia-ud02"
           },
           {
-            "t": "Examen de PIA UD4 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/pia-ud04"
+            "t": "MIA T2: lee el enunciado entero y graba el vídeo de la actividad 1 (audio y pantalla, sin cara, con tu usuario de Moodle a la vista)",
+            "min": 90
           }
         ],
         "free": true
@@ -368,18 +261,17 @@
         "date": "2026-12-29",
         "items": [
           {
-            "t": "App, SAA UD3: la unidad entera (16 lecciones), haciendo k-means y el dendograma en Colab",
-            "min": 65,
-            "go": "/unidad/saa-ud03"
+            "t": "MIA T2: parte 3 con n8n (lo mínimo del enunciado; si sobra tiempo, lo de los vídeos de las sesiones)",
+            "min": 120
           },
           {
-            "t": "SAA T3: lee el enunciado y prepara el cuaderno",
-            "min": 45
+            "t": "MIA T2: repásala y entrégala. Tiene que quedar «Enviado para calificar» antes del 4 de enero a las 23:55",
+            "min": 30
           },
           {
-            "t": "Examen de SAA UD3 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/saa-ud03"
+            "t": "App, PIA UD4: de «Qué es el aprendizaje automático y sus tipos» a «Tareas del aprendizaje automático» (2 lecciones)",
+            "min": 60,
+            "go": "/unidad/pia-ud04"
           }
         ],
         "free": true
@@ -388,23 +280,9 @@
         "date": "2026-12-30",
         "items": [
           {
-            "t": "App, SBD UD3: la unidad entera (18 lecciones)",
-            "min": 70,
-            "go": "/unidad/sbd-ud03"
-          },
-          {
-            "t": "App, SBD UD2: de «Sistemas de ficheros y RAID» a «Bases de datos NoSQL» (12 lecciones)",
-            "min": 50,
-            "go": "/unidad/sbd-ud02"
-          },
-          {
-            "t": "SBD T3: lee el enunciado y apunta qué te pide",
-            "min": 20
-          },
-          {
-            "t": "Examen de SBD UD3 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/sbd-ud03"
+            "t": "App, PIA UD4: de «Tipos de aprendizaje y tareas» a «ColumnTransformer, Pipeline y SelectKBest» (9 lecciones)",
+            "min": 190,
+            "go": "/unidad/pia-ud04"
           }
         ],
         "free": true
@@ -413,14 +291,9 @@
         "date": "2026-12-31",
         "items": [
           {
-            "t": "App, SBD UD2: de «Sharding y replicación» a «Comandos de MongoDB» (11 lecciones)",
-            "min": 45,
-            "go": "/unidad/sbd-ud02"
-          },
-          {
-            "t": "Examen de SBD UD2 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/sbd-ud02"
+            "t": "App, PIA UD4: de «Elección, entrenamiento y evaluación del modelo» a «Modelos y métricas» (3 lecciones)",
+            "min": 80,
+            "go": "/unidad/pia-ud04"
           }
         ]
       },
@@ -434,13 +307,18 @@
         "date": "2027-01-02",
         "items": [
           {
-            "t": "SAA T3: hazla",
-            "min": 120
+            "t": "App, PIA UD4: de «Validación y búsqueda de hiperparámetros» a «Actividades 3 y 4» (9 lecciones)",
+            "min": 120,
+            "go": "/unidad/pia-ud04"
           },
           {
-            "t": "App, SAA UD1: de «IA fuerte y débil» a «Estructuras de datos» (12 lecciones)",
-            "min": 50,
-            "go": "/unidad/saa-ud01"
+            "t": "Examen de PIA UD4 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
+            "min": 10,
+            "go": "/quiz/exam/pia-ud04"
+          },
+          {
+            "t": "PIA T4: lee el enunciado y prepara el cuaderno en Colab",
+            "min": 60
           }
         ],
         "free": true
@@ -449,18 +327,12 @@
         "date": "2027-01-03",
         "items": [
           {
-            "t": "SAA T3: termina y entrégala",
-            "min": 60
+            "t": "PIA T4: hazla entera, ejecutando cada celda",
+            "min": 150
           },
           {
-            "t": "App, SAA UD1: de «Funciones y clases» a «El ejemplo de preprocesamiento» (11 lecciones)",
-            "min": 45,
-            "go": "/unidad/saa-ud01"
-          },
-          {
-            "t": "Examen de SAA UD1 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/saa-ud01"
+            "t": "PIA T4: ejecuta todo de arriba abajo y entrégala con el enlace del cuaderno. Mejor antes del 11 (fecha óptima)",
+            "min": 30
           }
         ],
         "free": true
@@ -469,8 +341,9 @@
         "date": "2027-01-04",
         "items": [
           {
-            "t": "PIA T4: revísala y entrégala, sin esperar al día 11",
-            "min": 45
+            "t": "App, SAA UD3: parte 1 de 3. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 81,
+            "go": "/unidad/saa-ud03"
           }
         ]
       },
@@ -478,8 +351,9 @@
         "date": "2027-01-05",
         "items": [
           {
-            "t": "SBD T3: primera mitad",
-            "min": 60
+            "t": "App, SAA UD3: parte 2 de 3. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 81,
+            "go": "/unidad/saa-ud03"
           }
         ]
       },
@@ -487,17 +361,18 @@
         "date": "2027-01-06",
         "items": [
           {
-            "t": "SBD T3: termina y entrégala",
-            "min": 90
+            "t": "App, SAA UD3: parte 3 de 3. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 81,
+            "go": "/unidad/saa-ud03"
           },
           {
-            "t": "Examen de Pandas de 2024 (carpeta PIA-practica-examen-pandas del escritorio): 90 minutos, sin mirar soluciones ni usar IA",
-            "min": 90
+            "t": "Examen de SAA UD3 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
+            "min": 10,
+            "go": "/quiz/exam/saa-ud03"
           },
           {
-            "t": "App, SBD UD1: de «Las 5 Vs» a «Relacional, dataset y almacén de datos» (9 lecciones)",
-            "min": 35,
-            "go": "/unidad/sbd-ud01"
+            "t": "SAA T3: lee el enunciado y monta el cuaderno de Colab",
+            "min": 60
           }
         ],
         "free": true
@@ -506,14 +381,8 @@
         "date": "2027-01-07",
         "items": [
           {
-            "t": "App, SBD UD1: de «ACID, teorema CAP y BASE» a «El paisaje de Big Data» (11 lecciones)",
-            "min": 45,
-            "go": "/unidad/sbd-ud01"
-          },
-          {
-            "t": "Examen de SBD UD1 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/sbd-ud01"
+            "t": "SAA T3: hazla y entrégala con el enlace de Colab en el comentario",
+            "min": 150
           }
         ]
       },
@@ -521,9 +390,8 @@
         "date": "2027-01-08",
         "items": [
           {
-            "t": "App, BDA UD1: de «Motivación y origen» a «Distribuciones y Hadoop en la nube» (11 lecciones)",
-            "min": 45,
-            "go": "/unidad/bda-ud01"
+            "t": "MIA UD3: léela en Moodle (aún no está en la app), lo justo para la tarea",
+            "min": 90
           }
         ]
       },
@@ -531,23 +399,12 @@
         "date": "2027-01-09",
         "items": [
           {
-            "t": "App, BDA UD1: de «Arquitectura y tipos de nodos» a «Acceso al entorno Proxmox VE» (9 lecciones)",
-            "min": 35,
-            "go": "/unidad/bda-ud01"
+            "t": "MIA T3: lee el enunciado y hazla",
+            "min": 150
           },
           {
-            "t": "Examen de BDA UD1 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/bda-ud01"
-          },
-          {
-            "t": "App, MIA UD1: la unidad entera (21 lecciones)",
-            "min": 85,
-            "go": "/unidad/mia-ud01"
-          },
-          {
-            "t": "Mira en Moodle si ha abierto MIA UD3",
-            "min": 5
+            "t": "MIA T3: termínala y entrégala",
+            "min": 60
           }
         ],
         "free": true
@@ -556,19 +413,14 @@
         "date": "2027-01-10",
         "items": [
           {
-            "t": "App, PIA UD1: la unidad entera (24 lecciones)",
-            "min": 95,
+            "t": "App, PIA UD1: parte 1 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 88,
             "go": "/unidad/pia-ud01"
           },
           {
-            "t": "App, PIA UD2: de «R y los lenguajes de IA» a «Mensajes por consola» (17 lecciones)",
-            "min": 70,
-            "go": "/unidad/pia-ud02"
-          },
-          {
-            "t": "Examen de MIA UD1 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/mia-ud01"
+            "t": "App, PIA UD1: parte 2 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 88,
+            "go": "/unidad/pia-ud01"
           }
         ],
         "free": true
@@ -577,9 +429,9 @@
         "date": "2027-01-11",
         "items": [
           {
-            "t": "App, PIA UD2: de «Estructuras, secuencias y c()» a «Funciones» (16 lecciones)",
-            "min": 65,
-            "go": "/unidad/pia-ud02"
+            "t": "App, PIA UD1: parte 3 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 88,
+            "go": "/unidad/pia-ud01"
           }
         ]
       },
@@ -587,19 +439,9 @@
         "date": "2027-01-12",
         "items": [
           {
-            "t": "Examen de PIA UD1 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/pia-ud01"
-          },
-          {
-            "t": "Examen de PIA UD2 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/pia-ud02"
-          },
-          {
-            "t": "Mis fallos de PIA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/pia"
+            "t": "App, PIA UD1: parte 4 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 88,
+            "go": "/unidad/pia-ud01"
           }
         ]
       },
@@ -607,14 +449,14 @@
         "date": "2027-01-13",
         "items": [
           {
-            "t": "Examen de MIA UD2 en la app (10 preguntas). Si sacas menos de 7, repite las prácticas que fallaste",
-            "min": 10,
-            "go": "/quiz/exam/mia-ud02"
+            "t": "App, PIA UD1: parte 5 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 88,
+            "go": "/unidad/pia-ud01"
           },
           {
-            "t": "Mis fallos de SBD: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/sbd"
+            "t": "Examen de PIA UD1 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
+            "min": 10,
+            "go": "/quiz/exam/pia-ud01"
           }
         ]
       },
@@ -622,14 +464,9 @@
         "date": "2027-01-14",
         "items": [
           {
-            "t": "Mis fallos de MIA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/mia"
-          },
-          {
-            "t": "Mis fallos de BDA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/bda"
+            "t": "App, PIA UD2: parte 1 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 84,
+            "go": "/unidad/pia-ud02"
           }
         ]
       },
@@ -637,8 +474,13 @@
         "date": "2027-01-15",
         "items": [
           {
-            "t": "MIA UD3 si ya ha abierto (léela en Moodle; en la app saldrá cuando la añadamos). Si no, Mis fallos de SAA",
-            "min": 45
+            "t": "Moodle: elige sede en los módulos a los que vas (hoy cierra, a las 23:59). En el resto, «No asisto»",
+            "min": 10
+          },
+          {
+            "t": "App, PIA UD2: parte 2 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 84,
+            "go": "/unidad/pia-ud02"
           }
         ]
       },
@@ -646,18 +488,14 @@
         "date": "2027-01-16",
         "items": [
           {
-            "t": "MIA UD3 y su tarea si ha abierto",
-            "min": 120
+            "t": "App, PIA UD2: parte 3 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 84,
+            "go": "/unidad/pia-ud02"
           },
           {
-            "t": "Simulacro de BDA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/bda"
-          },
-          {
-            "t": "Simulacro de MIA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/mia"
+            "t": "App, PIA UD2: parte 4 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 84,
+            "go": "/unidad/pia-ud02"
           }
         ],
         "free": true
@@ -666,22 +504,14 @@
         "date": "2027-01-17",
         "items": [
           {
-            "t": "Simulacro de SAA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/saa"
+            "t": "App, PIA UD2: parte 5 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 84,
+            "go": "/unidad/pia-ud02"
           },
           {
-            "t": "Simulacro de SBD (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/sbd"
-          },
-          {
-            "t": "Moodle: elige sede en cada módulo si ya está el cuestionario",
-            "min": 10
-          },
-          {
-            "t": "Moodle: exámenes online 2 de BDA, MIA y SAA (no cuentan, sirven de prueba)",
-            "min": 45
+            "t": "App, PIA UD2: parte 6 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 84,
+            "go": "/unidad/pia-ud02"
           }
         ],
         "free": true
@@ -690,18 +520,9 @@
         "date": "2027-01-18",
         "items": [
           {
-            "t": "Hoy vence la PIA T4: comprueba que pone «Enviado para calificar»",
-            "min": 5
-          },
-          {
-            "t": "Mis fallos de PIA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/pia"
-          },
-          {
-            "t": "Simulacro de PIA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/pia"
+            "t": "App, PIA UD2: parte 7 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 84,
+            "go": "/unidad/pia-ud02"
           }
         ]
       },
@@ -709,8 +530,14 @@
         "date": "2027-01-19",
         "items": [
           {
-            "t": "Moodle: exámenes online 3 y 4 de PIA y 3 de SAA y SBD",
-            "min": 45
+            "t": "App, PIA UD2: parte 8 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 84,
+            "go": "/unidad/pia-ud02"
+          },
+          {
+            "t": "Examen de PIA UD2 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
+            "min": 10,
+            "go": "/quiz/exam/pia-ud02"
           }
         ]
       },
@@ -718,14 +545,8 @@
         "date": "2027-01-20",
         "items": [
           {
-            "t": "Mis fallos de BDA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/bda"
-          },
-          {
-            "t": "Mis fallos de MIA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/mia"
+            "t": "Examen de Pandas de 2024 (carpeta PIA-practica-examen-pandas del escritorio): 90 minutos, sin mirar soluciones ni usar IA",
+            "min": 90
           }
         ]
       },
@@ -733,14 +554,9 @@
         "date": "2027-01-21",
         "items": [
           {
-            "t": "Mis fallos de SAA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/saa"
-          },
-          {
-            "t": "Mis fallos de SBD: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/sbd"
+            "t": "App, BDA UD1: parte 1 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 90,
+            "go": "/unidad/bda-ud01"
           }
         ]
       },
@@ -748,9 +564,9 @@
         "date": "2027-01-22",
         "items": [
           {
-            "t": "App, PIA UD3: de «Pandas» a «Pandas: loc, orden y resumen» (4 lecciones), rehaciendo el código de Pandas en Colab sin mirar",
-            "min": 15,
-            "go": "/unidad/pia-ud03"
+            "t": "App, BDA UD1: parte 2 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 90,
+            "go": "/unidad/bda-ud01"
           }
         ]
       },
@@ -758,12 +574,14 @@
         "date": "2027-01-23",
         "items": [
           {
-            "t": "Repite el examen de Pandas de 2024 sin mirar (90 minutos)",
-            "min": 90
+            "t": "App, BDA UD1: parte 3 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 90,
+            "go": "/unidad/bda-ud01"
           },
           {
-            "t": "Rehaz sin mirar el ejercicio más difícil de cada tarea entregada",
-            "min": 90
+            "t": "App, BDA UD1: parte 4 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 90,
+            "go": "/unidad/bda-ud01"
           }
         ],
         "free": true
@@ -772,33 +590,19 @@
         "date": "2027-01-24",
         "items": [
           {
-            "t": "Simulacro de PIA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/pia"
+            "t": "App, BDA UD1: parte 5 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 90,
+            "go": "/unidad/bda-ud01"
           },
           {
-            "t": "Simulacro de SAA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/saa"
+            "t": "Examen de BDA UD1 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
+            "min": 10,
+            "go": "/quiz/exam/bda-ud01"
           },
           {
-            "t": "Simulacro de SBD (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/sbd"
-          },
-          {
-            "t": "Simulacro de BDA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/bda"
-          },
-          {
-            "t": "Simulacro de MIA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/mia"
-          },
-          {
-            "t": "Apunta en una hoja lo que sigues fallando",
-            "min": 15
+            "t": "App, BDA UD2: de «Qué es HDFS» a «Ficheros, permisos y bloques» (4 lecciones)",
+            "min": 95,
+            "go": "/unidad/bda-ud02"
           }
         ],
         "free": true
@@ -807,17 +611,9 @@
         "date": "2027-01-25",
         "items": [
           {
-            "t": "Hoy vence la SAA T3: comprueba que está enviada",
-            "min": 5
-          },
-          {
-            "t": "Mis fallos de SAA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/saa"
-          },
-          {
-            "t": "Última semana: nada nuevo, solo repasar",
-            "min": 0
+            "t": "App, BDA UD2: de «Arquitectura de HDFS» a «Lectura, escritura y replicación» (5 lecciones)",
+            "min": 115,
+            "go": "/unidad/bda-ud02"
           }
         ]
       },
@@ -825,14 +621,9 @@
         "date": "2027-01-26",
         "items": [
           {
-            "t": "Simulacro de PIA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/pia"
-          },
-          {
-            "t": "Mis fallos de PIA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/pia"
+            "t": "App, BDA UD2: de «Uso de HDFS» a «YARN: introducción» (6 lecciones)",
+            "min": 115,
+            "go": "/unidad/bda-ud02"
           }
         ]
       },
@@ -840,14 +631,9 @@
         "date": "2027-01-27",
         "items": [
           {
-            "t": "Simulacro de SAA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/saa"
-          },
-          {
-            "t": "Mis fallos de SAA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/saa"
+            "t": "App, BDA UD2: de «Contenedores de YARN» a «MapReduce: introducción» (6 lecciones)",
+            "min": 115,
+            "go": "/unidad/bda-ud02"
           }
         ]
       },
@@ -855,14 +641,9 @@
         "date": "2027-01-28",
         "items": [
           {
-            "t": "Mis fallos de SBD: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/sbd"
-          },
-          {
-            "t": "Mis fallos de BDA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/bda"
+            "t": "App, BDA UD2: de «MapReduce: introducción» a «Uso de MapReduce» (4 lecciones)",
+            "min": 115,
+            "go": "/unidad/bda-ud02"
           }
         ]
       },
@@ -870,14 +651,19 @@
         "date": "2027-01-29",
         "items": [
           {
-            "t": "Simulacro de MIA (25 preguntas de todo el módulo, actívalo con tiempo)",
+            "t": "Simulacro de PIA (25 preguntas de todo el módulo, con tiempo)",
             "min": 30,
-            "go": "/quiz/sim/mia"
+            "go": "/quiz/sim/pia"
           },
           {
-            "t": "Mis fallos de MIA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/mia"
+            "t": "Simulacro de SAA (25 preguntas de todo el módulo, con tiempo)",
+            "min": 30,
+            "go": "/quiz/sim/saa"
+          },
+          {
+            "t": "Simulacro de BDA (25 preguntas de todo el módulo, con tiempo)",
+            "min": 30,
+            "go": "/quiz/sim/bda"
           }
         ]
       },
@@ -885,29 +671,19 @@
         "date": "2027-01-30",
         "items": [
           {
-            "t": "Simulacro de PIA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/pia"
+            "t": "Mis fallos de PIA: repite hasta que no quede ninguna",
+            "min": 20,
+            "go": "/quiz/misses/pia"
           },
           {
-            "t": "Simulacro de SAA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/saa"
+            "t": "Mis fallos de SAA: repite hasta que no quede ninguna",
+            "min": 20,
+            "go": "/quiz/misses/saa"
           },
           {
-            "t": "Simulacro de SBD (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/sbd"
-          },
-          {
-            "t": "Simulacro de BDA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/bda"
-          },
-          {
-            "t": "Simulacro de MIA (25 preguntas de todo el módulo, actívalo con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/mia"
+            "t": "Mis fallos de BDA: repite hasta que no quede ninguna",
+            "min": 20,
+            "go": "/quiz/misses/bda"
           },
           {
             "t": "Repasa la hoja de fallos",
@@ -920,11 +696,11 @@
         "date": "2027-01-31",
         "items": [
           {
-            "t": "Repaso ligero de la hoja de fallos y a dormir pronto",
+            "t": "Repaso ligero y a dormir pronto",
             "min": 30
           },
           {
-            "t": "Prepara DNI, mira la sede de cada examen y cómo llegar",
+            "t": "Prepara el DNI original, mira la sede y cómo llegar",
             "min": 15
           }
         ],
