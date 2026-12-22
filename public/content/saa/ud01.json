@@ -15,28 +15,58 @@
       "section": "1 y 1.1",
       "cards": [
         {
+          "title": "De qué va esta unidad",
+          "body": "Max estudia inteligencia artificial. Un día sale del cine tras ver una película en la que una IA toma conciencia y quiere controlar a los humanos de una nave. Sus amigos le preguntan si algo así es posible. Max contesta que solo lo sería con una IA **fuerte** o **general**, y que por ahora nadie ha conseguido nada parecido.\n\nOtro amigo suelta que la IA es Estadística con un nombre nuevo para que suene interesante. Max le da parte de razón: la IA actual se apoya mucho en Estadística y Probabilidad, pero la ha mezclado con la Computación y con técnicas nuevas como el **Deep Learning**.\n\nEn esta unidad vas a ver cuatro cosas:\n- La diferencia entre IA fuerte y débil.\n- Cómo se clasifican los sistemas de aprendizaje automático: supervisado y no supervisado.\n- Python y Colab, las herramientas para programarlos.\n- Cómo se preparan los datos antes de usarlos."
+        },
+        {
           "title": "Dos tipos de IA",
-          "body": "Al principio se buscaba una máquina que siguiera la lógica sin fallar, pero programar todas las reglas resultó inabarcable. Los **sistemas expertos** marcaron la separación entre:\n- **IA fuerte o general**: parecida a la mente humana.\n- **IA débil o estrecha**: hace con gran precisión **una tarea concreta** dentro de un campo."
+          "body": "Al principio, el sueño era construir una máquina que razonara a la perfección y sin equivocarse. Pronto se vio que era casi imposible: había que programar a mano todas las reglas, y siempre acababa saliendo alguna que chocaba con otra.\n\nLos **sistemas expertos** fueron programas que intentaban esto con reglas escritas a mano, del estilo «si pasa tal cosa, entonces haz tal otra». Con ellos quedó clara la separación entre dos tipos de IA:\n- **IA fuerte o general**: similar a la mente de las personas.\n- **IA débil o estrecha**: hace con gran precisión una tarea concreta, dentro de un campo de especialización.\n\nPara quedarte con ello: fuerte, muchas cosas; débil, una cosa."
+        },
+        {
+          "title": "Un ejemplo y el criterio para distinguirlas",
+          "body": "Imagina un programa que juega al ajedrez mejor que cualquier persona. Ahora imagina que, con el mismo cerebro, además condujera un coche, cocinara la cena y charlara contigo de cine. Lo primero es una IA débil: muy buena en una cosa e inútil en el resto. Lo segundo sería una IA fuerte: se adapta a tareas muy distintas.\n\nMucha gente explica la diferencia diciendo que la fuerte imita la inteligencia humana y la débil no. Los apuntes dicen que eso no es del todo correcto: la IA actual no busca copiar el comportamiento humano (salvo en robots humanoides o videojuegos, y ni ahí es exacto). Lo que la mueve es la **automatización**: que una máquina haga sola trabajos que antes hacía una persona.\n\nPor eso el criterio es este: no preguntes si «piensa como una persona», pregunta si se queda en un único ámbito o puede abordar tareas muy diferentes. De hecho, la mayoría de las IA débiles superan con creces a las personas en lo suyo.",
+          "check": "saa-ud01-q200"
         },
         {
           "title": "Dónde estamos",
-          "body": "Toda la evolución del **aprendizaje automático profundo** se ha dado en la **IA débil**. La **IA fuerte** todavía no se ha alcanzado. Para algunos expertos, la débil es el punto en el que estamos y la fuerte, **el siguiente paso evolutivo**."
+          "body": "Todo lo que ha pasado en el **aprendizaje automático profundo** (Deep Learning) se ha dado dentro de la IA débil. El reconocimiento de imágenes, los traductores o los asistentes de voz son IA débil, y también toda la parte de **Machine Learning** (que las máquinas aprendan de los datos).\n\nLa IA fuerte, la de las películas, todavía no se ha alcanzado. Es al revés de lo que se suele pensar: lo que ya existe es la débil, lo que falta es la fuerte.\n\nCada cierto tiempo aparece un avance que vuelve a despertar la idea de tener una IA fuerte que se relacione con las personas y las sirva haciendo varias cosas a la vez. A algunos expertos les gusta resumirlo así: la IA débil es el punto en el que estamos y la IA fuerte o general es el siguiente paso evolutivo, el punto al que nos dirigimos.",
+          "check": "saa-ud01-q201"
         },
         {
-          "title": "Cómo distinguirlas",
-          "body": "No conviene separarlas comparándolas con la inteligencia humana. La clave de la IA actual es **el avance de la automatización**, y muchas IA débiles **superan con creces** a las personas en su ámbito.\n- Débil: tareas en **un único ámbito o contexto**.\n- Fuerte: tareas **muy diferentes** en entorno y resultados."
+          "title": "La IA débil: qué es",
+          "body": "El concepto de **IA débil** se refiere a agentes y modelos inteligentes especializados en un tipo de tarea, dentro de un campo concreto. Dos ejemplos de los apuntes: un ordenador que juega al ajedrez y un modelo de reconocimiento de imagen.\n\nEstá pensada para aplicarse a un ámbito específico de problemas, no para comportarse como una inteligencia humana. Por eso los apuntes dicen que es impensable que uno de estos sistemas tenga mente o conciencia propia. Un reconocedor de imágenes no «sabe» que está mirando una foto: calcula, y ya está."
         },
         {
-          "title": "La IA débil, antes y ahora",
-          "body": "Ejemplos: un programa de ajedrez o un modelo de reconocimiento de imagen. Los **sistemas expertos** clásicos usaban reglas **if-else**: eran rígidos, difíciles de actualizar y dependían del equipo que los creaba, con riesgo de **sesgos**. Es impensable que una IA débil tenga **mente ni conciencia propia**."
+          "title": "Antes y ahora",
+          "body": "Diseñar una IA débil no era igual antes que ahora. Los sistemas expertos clásicos se programaban a base de reglas «if-else» («si... entonces...»), y tenían tres problemas:\n- Eran **rígidos**.\n- No era nada sencillo actualizarlos ni hacerlos evolucionar: cada regla nueva podía chocar con las anteriores.\n- Dependían mucho del equipo que los diseñaba y construía, con el riesgo de meter **sesgos**, es decir, los prejuicios o los puntos ciegos de quien escribe las reglas.\n\nEl paradigma actual cambia el planteamiento: en vez de que una persona escriba todas las reglas, el sistema las aprende de los datos. Eso es el **aprendizaje automático**, y es lo que vas a trabajar el resto del curso.",
+          "check": "saa-ud01-q202"
         },
         {
-          "title": "Ventajas e inconvenientes",
-          "body": "Ventajas:\n- Relativamente **sencilla** de desarrollar.\n- **Fácil de controlar**, sin comportamientos muy inesperados.\n- Permite **arquitecturas modulares**.\nInconvenientes:\n- Es **«ciega»**: le falta contexto y puede malinterpretar entradas inusuales.\n- **Muy limitada** a aplicaciones concretas.\n- Trato menos cercano que el de una persona."
+          "title": "Ventajas de la IA débil",
+          "body": "Hay tres ventajas que conviene recordar:\n- **Es relativamente sencilla de conseguir y desarrollar**. Hoy por hoy es lo que sabemos construir.\n- **Se controla con facilidad** y no presenta comportamientos demasiado inesperados. Como solo hace una cosa, es más fácil comprobar que la hace bien.\n- **Permite arquitecturas modulares**: puedes combinar distintos talentos o capacidades según lo que necesite el entorno donde se despliega. Es como montar un equipo: un módulo que lee matrículas, otro que detecta peatones, otro que habla.\n\nLa última es la que explica por qué sistemas que parecen muy completos son en realidad muchas piezas débiles juntas."
         },
         {
-          "title": "Ejemplos de IA débil",
-          "body": "- **Alexa, Siri, Google Assistant**: asistentes conversacionales.\n- **IBM Watson**: responde en lenguaje natural y analiza muchos datos.\n- **AlphaGo** (DeepMind): ganó al campeón mundial de Go.\n- **Coche autónomo**: varias IA débiles coordinadas por otra IA débil.\n- **Recomendadores**: entrenados con perfiles de gustos."
+          "title": "Inconvenientes de la IA débil",
+          "body": "También son tres:\n- Es un sistema **«ciego»**: no tiene todo el contexto de la situación y puede malinterpretar entradas inusuales. Si un reconocedor de imágenes solo ha visto perros y gatos y le enseñas un camión, intentará decir «perro» o «gato».\n- Es **muy limitada**: solo sirve para aplicaciones muy concretas.\n- Suele ofrecer una experiencia de usuario menos cercana o personalizada que la de un ser humano.\n\nVentajas e inconvenientes tienen la misma raíz: la IA débil hace una sola cosa. Eso la hace fácil de controlar y a la vez torpe fuera de su terreno.",
+          "check": "saa-ud01-q203"
+        },
+        {
+          "title": "Asistentes y Watson",
+          "body": "Los **asistentes conversacionales** (Alexa, Siri, Google Assistant) están en móviles y dispositivos del hogar. Son el ejemplo de una IA estrecha que parece comportarse como una persona sin serlo: te entienden una orden y te contestan, pero no hacen lo que haría un ayudante humano.\n\n**IBM Watson** es un sistema cognitivo que da la información precisa y necesaria en cada momento bajo demanda, en una conversación en lenguaje natural o coloquial. Puede analizar grandes cantidades de datos y extrapolar o inferir conclusiones a partir de ellos.\n\nLa palabra «cognitivo» puede asustar, pero aquí significa lo que acabas de leer: contesta preguntas hechas en lenguaje normal usando muchos datos. Sigue siendo una IA débil."
+        },
+        {
+          "title": "AlphaGo y sus hermanos",
+          "body": "**AlphaGo**, de DeepMind, batió en el juego Go al campeón mundial, igual que **Deep Blue** (IBM) había batido en ajedrez a Kasparov.\n\nDe él salieron otras versiones:\n- **AlphaStar**: juega al videojuego StarCraft.\n- **AlphaZero**: una generalización de AlphaGo que juega también al shogi y al ajedrez.\n\nLos apuntes subrayan cómo se logró esa generalización: la red neuronal en la que se basa (un modelo que aprende de los datos) se actualiza constantemente, y eso permite que el modelo se adapte, en los primeros movimientos, al sistema de juego. Y lanzan una pregunta abierta: ¿podría ser esto una forma de ir accediendo a una IA general? Es una pregunta, no una respuesta; de momento sigue siendo IA débil.",
+          "check": "saa-ud01-q204"
+        },
+        {
+          "title": "Coches autónomos y recomendadores",
+          "body": "Un **coche autónomo** parece una sola cosa muy compleja que hace tareas distintas, y por eso tiene aspecto de IA fuerte. Pero no lo es. Dentro hay sistemas distintos, cada uno encargado de lo suyo, y un módulo de control que los coordina. Cada parte es una IA débil y la que las controla es otra IA débil, especializada en ese control.\n\nLos **algoritmos de recomendación** (una película, un libro, un sitio al que ir) parecen algo muy humano, porque cuando una persona te recomienda algo detrás hay vivencias suyas. Pero estos sistemas solo se entrenan con datos de gustos de mucha gente, resumidos en unas cuantas características. Otra vez: IA débil.",
+          "check": "saa-ud01-q205"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **IA débil o estrecha**: una tarea concreta en un campo concreto, con gran precisión. **IA fuerte o general**: tareas muy distintas en contextos diferentes.\n- Lo que existe hoy es la débil; la fuerte todavía no se ha alcanzado.\n- No se distingue comparando con la inteligencia humana, sino por el ámbito: uno solo o muchos. Lo que mueve a la IA actual es la automatización.\n- Los sistemas expertos (reglas «if-else») eran rígidos, difíciles de actualizar y propensos a sesgos; hoy se aprende de los datos.\n- Ventajas de la débil: fácil de hacer, controlable, modular. Inconvenientes: es ciega, limitada y menos cercana.\n- Coche autónomo y recomendadores: IA débil, aunque lo parezcan menos."
         }
       ]
     },
@@ -68,27 +98,47 @@
       "cards": [
         {
           "title": "Qué sería una IA fuerte",
-          "body": "Viene más de la **ciencia ficción** que de una arquitectura real, y no está claro que sea posible con los algoritmos actuales. Sería una máquina capaz de **interaccionar con personas y con el mundo físico en cualquier contexto**. La meta es hacer tareas de **múltiples contextos** igual o mejor que una persona; imitarla no es el objetivo."
+          "body": "Max sigue con la película en la cabeza y se pregunta de dónde viene eso de una máquina con la que se puede hablar de todo. Descubre que la **IA fuerte o general** viene más de la imaginación y de la ciencia ficción (el robot de *Ex Machina*, por ejemplo) que de algo que se sepa construir de verdad. Es el punto al que se quiere llegar, pero no está claro que sea posible con los algoritmos actuales.\n\nLa idea es que una máquina entienda el mundo lo bastante bien como para tratar con personas, objetos y seres vivos en cualquier situación y con cualquier objetivo. En el fondo, igualar la capacidad de una persona para interpretar lo que pasa y adaptarse.\n\nMatiz que ya viste: no se trata de imitar a los humanos, sino de acometer las tareas de muchos contextos igual o mejor que ellos."
         },
         {
-          "title": "Argumentos en contra",
-          "body": "- **Searle**: el argumento de **la habitación china** («The Chinese Room Argument»).\n- El **primer teorema de incompletitud de Gödel**, usado para decir que una máquina nunca adquiriría inteligencia humana.\n- **Hubert Dreyfus**: el cerebro y la mente no son análogos al hardware y al software."
+          "title": "La habitación china de Searle",
+          "body": "La posibilidad de la IA fuerte se empezó a estudiar en serio cuando el filósofo **Searle** presentó un argumento en su contra en el artículo «The Chinese Room Argument» (el argumento de la habitación china).\n\nLos apuntes solo dan el nombre del argumento; la idea de fondo es esta. Un sistema puede manipular símbolos siguiendo reglas y dar respuestas correctas sin entender nada de lo que dice, como una persona encerrada en una habitación que contesta en chino con un manual de instrucciones sin saber chino.\n\nLo que tienes que retener para el examen es la pareja: **Searle** con la **habitación china**, como argumento contra la IA fuerte."
+        },
+        {
+          "title": "Gödel y Dreyfus",
+          "body": "Dos argumentos más contra la IA fuerte:\n- El **primer teorema de incompletitud de Gödel**. Según los apuntes, afirma que nunca una máquina podría adquirir algún tipo de inteligencia humana. Ojo: el teorema es un resultado de lógica matemática; usarlo contra la IA es una interpretación filosófica que otros discuten. Para el examen, los apuntes lo presentan como argumento en contra.\n- **Hubert Dreyfus**, filósofo. Dedicó gran parte de su obra a argumentar que la IA acabaría fallando porque el cerebro y la mente humana no funcionan como el hardware y el software de un ordenador. Y, según los apuntes, nuevos estudios muestran que la mente humana no es como un ordenador.\n\nLos argumentos contra la IA fuerte no han dejado de aparecer."
         },
         {
           "title": "Por qué pesa más la IA débil",
-          "body": "- **Lógica**: sus algoritmos y funciones matemáticas se estudian con más claridad.\n- **Filosófica**: los humanos fabricamos los sistemas y les pasamos **la posibilidad del fallo**.\nSegún **Dortier**, la IA fuerte quería reconstruir el pensamiento humano y superarlo; la débil, más modesta, **simula comportamientos inteligentes**."
+          "body": "A partir de ahí, los apuntes dan dos razones para dar más consideración a la IA débil:\n- **Desde la lógica**: los algoritmos y las funciones matemáticas se pueden estudiar con mayor claridad.\n- **Desde la filosofía continental clásica**: los humanos fabricamos las herramientas y los sistemas, así que les pasamos nuestra propia fragilidad, es decir, la posibilidad del fallo.\n\nTambién citan a **Dortier**, que escribe que, cuarenta años después de su creación, la IA ya no tiene tanta importancia como al principio. El proyecto de la IA fuerte era reconstruir cómo piensa el hombre y superarlo. El de la IA débil es más modesto: simular comportamientos humanos «considerados inteligentes» con métodos de ingeniería, sin preocuparse de si el hombre lo hace igual. Hoy se habla más de lógicas de ayuda a la creación o a la toma de decisiones que de máquinas que reemplacen al hombre.",
+          "check": "saa-ud01-q207"
+        },
+        {
+          "title": "Una arquitectura multitarea",
+          "body": "Dejando aparte si algún día será posible una máquina con conciencia, sensibilidad, sabiduría y autoconocimiento, lo que sí se explora hoy es otra cosa: modelos basados en **redes neuronales profundas** capaces de ejecutar tareas en contextos distintos.\n\nUna red neuronal profunda es, a grandes rasgos, un modelo con muchas capas de cálculo que aprende de los datos. Lo verás más adelante en el curso; por ahora basta con que sepas que es la base de la mayor parte de la IA actual.\n\nLa pregunta es si se puede usar un único modelo para hacer cosas muy diferentes, en vez de uno por tarea. Ese es el camino hacia una IA general, y el ejemplo más conocido es Gato."
         },
         {
           "title": "Gato, de DeepMind",
-          "body": "Se anunció a mediados de **2022**: juega a Atari, subtitula imágenes, chatea y apila bloques con un brazo robótico, hasta **604 tareas**. Pero las hace **peor** que los modelos especializados. Es **generalista** (muchas tareas a la vez), no **general** (adaptarse bien a tareas nuevas)."
+          "body": "A mediados de 2022, DeepMind (el laboratorio de IA de Alphabet) anunció un posible avance hacia una IA general con su modelo **Gato**. Un único modelo que puede:\n- Jugar a videojuegos de Atari.\n- Subtitular imágenes.\n- Chatear.\n- Apilar bloques con un brazo robótico real.\n\nEn total, hasta **604 tareas diferentes**. Parece mucho, pero hay una pega: Gato no hace las tareas tan bien como los modelos que solo hacen una cosa. Es como alguien que sabe tocar muchos instrumentos pero ninguno como un solista.\n\nSi quieres ver cómo funciona, los apuntes recomiendan el artículo «A Generalist Agent» de la web de DeepMind.",
+          "check": "saa-ud01-q208"
+        },
+        {
+          "title": "Generalista no es general",
+          "body": "Aquí hay un matiz que cae mucho. Gato es un modelo **generalista**: hace muchas cosas diferentes a la vez. Pero eso es muy distinto de una IA **general**, que sería capaz de adaptarse con eficacia a tareas nuevas, distintas de aquellas con las que fue entrenada.\n\nDicho en corto: generalista es muchas tareas ya conocidas; general es saber manejarse en las que no ha visto nunca.\n\nPor eso Gato no cuenta como IA fuerte. Y el resto de modelos populares tampoco: Dall-E 2, de OpenAI, solo sirve para generar imágenes, y Watson, de IBM, solo para analizar y tratar lenguaje natural. De los tres, Gato es el único que hoy lleva a cabo varias tareas en contextos diferentes."
         },
         {
           "title": "Conciencia artificial",
-          "body": "El paso final sería un sistema que formara **representaciones sobre sí mismo**. Nada garantiza que una IA fuerte traiga conciencia, aunque se ve como lo más plausible. **Peter Voss** dice que necesitaría **autoconciencia conceptual**: saber qué acciones ha tomado, de cuáles es capaz y sus efectos."
+          "body": "Los apuntes llaman **conciencia artificial** al último paso del desarrollo de la IA: construir sistemas que tengan una idea de sí mismos (que puedan formar representaciones sobre sí mismos). Los investigadores tendrían que entender la conciencia y además construir máquinas que la tengan.\n\nNada garantiza que una IA fuerte traiga consigo una conciencia, ni que esta surja sola. Aun así se considera lo más plausible, porque en los seres vivos la conciencia y la inteligencia general están muy entrelazadas.\n\nEl profesional de IA fuerte **Peter Voss** lo justifica diciendo que las personas tenemos «autoconciencia conceptual»: conceptos abstractos de nuestro yo físico y mental. Una IA fuerte la necesitaría para poder conceptualizar qué acciones ha tomado, de qué acciones es capaz y cuáles son sus efectos más probables."
         },
         {
           "title": "El caso LaMDA",
-          "body": "El ingeniero de Google **Blake Lemoine** dijo que **LaMDA** pensaba y sentía. LaMDA es un modelo de lenguaje para diálogo basado en un **transformer**. Por fluida que sea, es **una fórmula que predice la siguiente palabra**: no tiene autoconciencia ni sensibilidad."
+          "body": "Blake Lemoine, ingeniero de Google, dijo que **LaMDA**, el sistema en el que trabajaba, era una máquina pensante y sintiente. LaMDA son las siglas de *Language Model for Dialogue Applications*: un modelo de lenguaje para aplicaciones de diálogo.\n\nSe basa en un **transformer**, un entramado de redes neuronales artificiales profundas. Los expertos los consideran un hito porque procesan información y textos con mucha eficiencia y han revolucionado el Procesamiento del Lenguaje Natural. Los apuntes dicen que LaMDA se diseñó en 2017. En realidad 2017 es el año del transformer, que publicó Google; LaMDA se presentó en 2021. Si te preguntan por los apuntes, es 2017.\n\nPero, aunque la conversación sea fluida, no es más que una enorme fórmula que ajusta sus parámetros para predecir mejor la siguiente palabra. Es como el autocompletar del móvil, pero llevado muy lejos. No tiene ni idea de lo que dice: ni autoconciencia ni sensibilidad.",
+          "check": "saa-ud01-q209"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- La IA fuerte o general viene más de la ciencia ficción que de algo que se sepa construir; no está claro que sea posible con los algoritmos actuales.\n- Searle (la habitación china), Gödel (primer teorema de incompletitud) y Dreyfus (el cerebro no es hardware ni software) son los argumentos en contra de los apuntes.\n- Se da más peso a la IA débil por dos razones: se estudia con más claridad y los humanos transmitimos nuestra fragilidad a lo que fabricamos.\n- Gato hace hasta 604 tareas pero peor que los modelos especializados: es generalista, no general.\n- LaMDA habla muy bien, pero solo predice la siguiente palabra: no tiene conciencia.",
+          "check": "saa-ud01-q206"
         }
       ]
     },
@@ -115,24 +165,64 @@
       "section": "2",
       "cards": [
         {
+          "title": "Qué vas a aprender aquí",
+          "body": "A Max le fascina la IA y quiere aplicarla a problemas reales. Ha descubierto que los algoritmos se **entrenan con datos** para hacer predicciones, pero no sabe qué clases de problemas hay ni qué algoritmos usar en cada caso.\n\nImagina que quieres predecir el precio de un piso a partir de sus metros, sus habitaciones y su barrio. Para poder hacerlo necesitas tres cosas, que son las de este apartado:\n- Un **modelo**: la fórmula que relaciona los datos con el precio.\n- Saber de qué **tipo de variables** son los datos (metros, barrio...).\n- Saber qué **tipo de problema** tienes entre manos, porque de eso depende el algoritmo que elijas.\n\nVamos con el modelo."
+        },
+        {
           "title": "La realidad como caja negra",
-          "body": "Entran unas **variables de entrada X**, salen unas **variables de salida y**, y no sabemos qué pasa en medio. El aprendizaje automático busca un **modelo matemático** que, dados unos datos de entrada, prediga más o menos bien la salida. El modelo se **entrena** para adecuarse a los datos y al problema."
+          "body": "La realidad es muy compleja. Para predecir cosas a partir de datos necesitamos un **modelo matemático**, una versión simplificada de ella.\n\nPuedes ver la realidad como una **caja negra**: una caja cerrada en la que entran unas **variables de entrada X** (los datos que conocemos, como los metros del piso) y salen unas **variables de salida y** (lo que queremos predecir, como el precio). Lo que pasa en medio no lo sabemos, porque la realidad es compleja.\n\nSiguiendo la notación de los apuntes: X en mayúscula son las entradas y y en minúscula la salida.\n\nTu objetivo en el aprendizaje automático es encontrar un modelo matemático que explique esa realidad: que, dados unos datos de entrada, prediga de forma más o menos correcta las variables de salida.",
+          "check": "saa-ud01-q210"
         },
         {
-          "title": "Parámetros e hiperparámetros",
-          "body": "- **Parámetros**: se ajustan al **entrenar** el modelo con los datos concretos.\n- **Hiperparámetros**: construyen una **familia de modelos** diferentes.\nEn un polinomio, los valores que acompañan a las x son los parámetros y el **grado** es el hiperparámetro."
+          "title": "Entrenar un modelo",
+          "body": "El modelo no sale hecho de fábrica. Depende de la información que tengas y se **entrena** para que se adecúe a los datos y al problema concretos.\n\nUna analogía: un traje a medida. Hay patrones de traje (la forma general), pero hasta que no te lo prueban y ajustan, no te sienta bien. Entrenar es ese ajuste con tus datos.\n\nPara construir el modelo que explique la realidad se necesitan dos clases de ajustes:\n- Los **parámetros**: son los que van ajustando el modelo a la realidad. Cuando entrenas, se ajustan al problema y a los datos concretos.\n- Los **hiperparámetros**: construyen una familia de modelos diferentes.\n\nEn la tarjeta siguiente lo vas a ver con números."
         },
         {
-          "title": "El ejemplo del polinomio",
-          "body": "Con grado **1** la familia son las **rectas**, y entrenar es elegir la recta que mejor explica los datos. Con grado **2** son **parábolas**, y se elige la parábola que mejor los explica."
+          "title": "Parámetros e hiperparámetros con un polinomio",
+          "body": "Quieres ajustar un polinomio a unos datos. Los valores que acompañan a las x del polinomio son los parámetros, y el **grado** del polinomio es el hiperparámetro.\n- Hiperparámetro 1: tienes una **recta** (y = a·x + b). Los parámetros a y b indican cuál, de entre todas las rectas posibles, explica mejor los datos.\n- Hiperparámetro 2: tienes una **parábola** (y = a·x² + b·x + c). Los parámetros se entrenan para elegir cuál de todas las parábolas posibles explica mejor los datos.\n\nEl hiperparámetro define la familia (rectas o parábolas) y el entrenamiento elige, dentro de la familia, el miembro que mejor encaja.\n\nFrase para el examen: los parámetros se ajustan al entrenar; los hiperparámetros construyen una familia de modelos.",
+          "check": "saa-ud01-q021"
         },
         {
-          "title": "Tipos de variables",
-          "body": "- **Cuantitativas**: valores numéricos. **Continuas** (valores reales) o **discretas** (valores enteros finitos).\n- **Ordinales**: expresan **orden**.\n- **Cualitativas**: definen una **cualidad** (bueno, malo, colores, tipos)."
+          "title": "El polinomio en Python",
+          "body": "Mira lo mismo con código. Línea a línea:\n- `import numpy as np`: carga NumPy, la librería de Python para cálculo con números, y le pone el apodo `np`.\n- `x` e `y` son los datos. `np.array([...])` convierte una lista de números en una que NumPy sabe manejar. Son cinco puntos que casi siguen una recta.\n- `np.polyfit(x, y, 1)` entrena un polinomio de grado 1 (una recta) y devuelve **2 números**: primero a y luego b. Aquí, y ≈ 1,99·x + 1,05.\n- `np.polyfit(x, y, 2)` es lo mismo con una parábola y devuelve **3 números**: a, b y c.\n- `.round(2)` redondea a dos decimales y `print` lo muestra.\n\nCambiar el hiperparámetro (de 1 a 2) cambia cuántos parámetros hay que ajustar. Prueba a poner un 3 y ejecútalo: ¿cuántos números salen?",
+          "code": "import numpy as np\nx = np.array([1, 2, 3, 4, 5])\ny = np.array([3.1, 4.9, 7.2, 8.8, 11.1])\nprint(np.polyfit(x, y, 1).round(2))\nprint(np.polyfit(x, y, 2).round(2))",
+          "output": "[1.99 1.05]\n[0.02 1.86 1.2 ]",
+          "run": true,
+          "check": "saa-ud01-q211"
+        },
+        {
+          "title": "Variables cuantitativas",
+          "body": "Los datos de un problema se guardan en **variables** (las columnas de una tabla: metros, barrio, estado...). Cada variable es de un tipo, y el tipo condiciona qué puedes hacer con ella.\n\nLas **variables cuantitativas** son valores numéricos. Se subdividen en:\n- **Continuas**: toman valores reales, es decir, cualquier número con decimales. Ejemplo: los metros de un piso (54,5 m²) o una temperatura.\n- **Discretas**: toman valores enteros finitos, que se pueden contar. Ejemplo: el número de habitaciones de un piso (1, 2, 3...) o de hijos de una persona.\n\nTruco: si entre dos valores seguidos cabe otro valor intermedio (entre 54 y 55 caben 54,5), es continua; si no (entre 2 y 3 habitaciones no hay nada), es discreta."
+        },
+        {
+          "title": "Ordinales y cualitativas",
+          "body": "Hay otros dos tipos de variables:\n- **Variables ordinales**: expresan **orden**. Por ejemplo, el estado de un piso (mal, regular, bien) o la talla de una camiseta (S, M, L). Sabes cuál va antes y cuál después, aunque no sepas cuánto más.\n- **Variables cualitativas**: definen una **cualidad**, como bueno o malo, colores, tipos, barrios. No son números.\n\nEn resumen: las cuantitativas se miden con números; las ordinales se ordenan; las cualitativas se nombran.\n\nEn esta tabla de pisos hay una variable de cada tipo: `metros` es continua, `habitaciones` es discreta, `estado` es ordinal y `barrio` es cualitativa. La tabla se hace con pandas, una librería que verás en el apartado 4: `pd.DataFrame({...})` monta una tabla en la que cada nombre es una columna y su lista, los valores de cada piso.",
+          "code": "import pandas as pd\npisos = pd.DataFrame({\n    \"metros\": [54.5, 80.0, 120.3],\n    \"habitaciones\": [2, 3, 4],\n    \"estado\": [\"regular\", \"bien\", \"mal\"],\n    \"barrio\": [\"Centro\", \"Norte\", \"Sur\"],\n})\nprint(pisos)",
+          "output": "   metros  habitaciones   estado  barrio\n0    54.5             2  regular  Centro\n1    80.0             3     bien   Norte\n2   120.3             4      mal     Sur",
+          "run": true,
+          "check": "saa-ud01-q212"
         },
         {
           "title": "Tipos de problemas",
-          "body": "- **Clasificación**: la variable a predecir es **cualitativa**. Ej.: pisos caros o baratos.\n- **Regresión**: la variable a predecir es **continua**. Ej.: el precio de un piso.\n- **Análisis clúster**: averigua la etiqueta que no tenemos (**no supervisado**). Ej.: segmentar clientes."
+          "body": "Según qué quieras predecir, el problema es de un tipo u otro. En el aprendizaje automático hay tres:\n- **Clasificación**: la variable a predecir es cualitativa.\n- **Regresión**: la variable a predecir es continua.\n- **Análisis clúster**: averigua la etiqueta de salida que no tenemos.\n\nLa **etiqueta** es la salida esperada de cada caso, la respuesta correcta que va pegada a los datos. En un problema de clasificación o de regresión sí la tenemos. En el análisis clúster no, y de ahí que sea para el aprendizaje **no supervisado**. Lo verás en la lección siguiente; de momento: supervisado es el que tiene etiquetas y no supervisado el que no.\n\nLa regla práctica es mirar la variable que quieres predecir: ¿es una categoría?, ¿es un número continuo?, ¿o ni siquiera existe?"
+        },
+        {
+          "title": "Clasificación y regresión",
+          "body": "Con el ejemplo de los pisos:\n- **Clasificación**: la variable a predecir es cualitativa. Ejemplo de los apuntes: clasificar pisos entre caros y baratos. La salida es una categoría, «caro» o «barato».\n- **Regresión**: la variable a predecir es continua. Ejemplo: predecir el precio de un piso. La salida es un número, por ejemplo 187.450 €.\n\nLos mismos datos de entrada (metros, habitaciones, barrio) pueden servir para los dos problemas. Lo que cambia es lo que preguntas.\n\nFrase para recordarlo: clasificación es categoría; regresión es número.",
+          "check": "saa-ud01-q213"
+        },
+        {
+          "title": "Análisis clúster",
+          "body": "El **análisis clúster** (también «clustering» o análisis de grupos) tiene como objetivo averiguar la etiqueta de salida que no tenemos. Es el problema típico del aprendizaje no supervisado.\n\nEjemplo de los apuntes: **segmentar clientes**. Tienes los datos de tus clientes pero nadie te ha dicho a qué tipo pertenece cada uno. El algoritmo los agrupa por parecido y tú decides luego qué significa cada grupo.\n\nImagina que te dan una caja de botones mezclados sin ninguna indicación. Puedes agruparlos por color o por tamaño sin que nadie te lo pida. Eso es un clúster: grupos que salen de los propios datos.\n\nLo verás con más detalle en los apartados 2.1 y 2.2."
+        },
+        {
+          "title": "Cómo elegir el tipo de problema",
+          "body": "Ahora puedes resolver el caso de la autoevaluación de los apuntes. Tienes los datos médicos de unos pacientes y, para cada uno, la etiqueta de si sufre un problema cardíaco o no. ¿Qué tipo de problema es?\n\nPaso 1. ¿Hay etiqueta? Sí: sabemos para cada paciente si está enfermo. Entonces es **supervisado** (aprendes de datos que ya traen la respuesta), así que descartas el clúster.\n\nPaso 2. ¿Qué forma tiene la etiqueta? Dos opciones, sí o no. Es una categoría, no un número continuo. Entonces es **clasificación**. Como solo hay dos categorías, se llama clasificación **binaria**.\n\nSi la etiqueta hubiera sido la presión arterial exacta, habría sido regresión. Si no hubiera etiqueta, clúster.",
+          "check": "saa-ud01-q214"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- La realidad es una **caja negra** con entradas X y salidas y; el modelo matemático intenta explicarla.\n- **Parámetros**: se ajustan al entrenar. **Hiperparámetros**: construyen una familia de modelos (en un polinomio, el grado).\n- Variables **cuantitativas** (continuas con decimales o discretas enteras), **ordinales** (con orden) y **cualitativas** (cualidades).\n- **Clasificación**: variable a predecir cualitativa. **Regresión**: continua. **Clúster**: no hay etiqueta (no supervisado).\n- Con etiqueta de dos valores, sí o no: clasificación binaria."
         }
       ]
     },
@@ -160,24 +250,61 @@
       "section": "2.1 y 2.2",
       "cards": [
         {
-          "title": "Aprendizaje supervisado",
-          "body": "Resuelve problemas de **predicción**. Los datos vienen con sus **etiquetas** (salidas esperadas). Ej.: con coches y su precio se entrena un modelo que **infiere el precio** de un coche que no estaba en los datos. Sirve para **clasificación** y **regresión**."
+          "title": "La pregunta que lo separa todo",
+          "body": "Antes de elegir cualquier algoritmo hay una pregunta que lo ordena todo: ¿tus datos vienen con la respuesta correcta o no?\n\nSi vienen con ella, aprendes de casos ya resueltos: es **aprendizaje supervisado**. Si no, solo tienes datos sueltos y buscas estructura en ellos: es **aprendizaje no supervisado**.\n\nUna analogía: estudiar con un examen de años anteriores que lleva las soluciones al lado (supervisado) frente a que te den un montón de apuntes sin preguntas y te pidan ordenarlos por temas (no supervisado).\n\nEn las dos próximas unidades verás los algoritmos de cada uno. Aquí se presentan las ideas por primera vez."
         },
         {
-          "title": "Clasificación y regresión",
-          "body": "- **Clasificación**: predice un valor **discreto** y asigna cada instancia nueva a un tipo. Se evalúa con el **porcentaje de elementos bien clasificados**.\n- **Regresión**: predice un valor **continuo**, real (precio de una acción) o no finito (unidades vendidas). Se evalúa con métricas de error como el **MAE** (error absoluto medio)."
+          "title": "Aprendizaje supervisado",
+          "body": "El **aprendizaje supervisado** se dedica a resolver problemas de **predicción**. Su característica principal es que los datos van acompañados de sus **etiquetas**, que son las salidas esperadas.\n\nEjemplo de los apuntes: predecir el precio de un coche a partir de sus características. Siempre que en tus datos tengas, además de las características de cada coche, el precio real (la etiqueta).\n\nCon eso se construye un modelo que adivina la etiqueta de un coche nuevo, uno que no estaba en los datos.\n\nEs «supervisado» porque alguien ha supervisado el aprendizaje, como un profesor que corrige: en cada ejemplo ya está la respuesta correcta.",
+          "check": "saa-ud01-q216"
+        },
+        {
+          "title": "Clasificación: acertar la clase",
+          "body": "Con el aprendizaje supervisado se resuelven dos tipos de problemas. El primero es la **clasificación**:\n- La variable a predecir es un valor **discreto** (una categoría).\n- Dispones de datos etiquetados con ese valor.\n- El objetivo es clasificar las instancias nuevas en un tipo concreto.\n\nEl ejemplo de los apuntes es clasificar objetos en tipos distintos como los contenedores de reciclaje: cada cosa va a uno.\n\nSe evalúa por el **porcentaje de elementos clasificados correctamente**. Como los datos ya están etiquetados, el modelo intenta predecir la clase y tú comparas con la etiqueta real para ver si ha acertado. Es lo que corregirías en un examen tipo test: contar aciertos."
+        },
+        {
+          "title": "Contar aciertos en Python",
+          "body": "Aquí tienes ese cálculo hecho con cinco pisos, caros o baratos.\n\nLínea a línea:\n- `reales` y `predichas` son dos listas (entre corchetes): las etiquetas verdaderas y lo que ha dicho el modelo.\n- `aciertos = 0`: empezamos a contar desde cero.\n- `for i in range(len(reales))`: repite lo de debajo una vez por cada piso. `len(reales)` es cuántos hay (5), e `i` va tomando los valores 0, 1, 2, 3 y 4.\n- `if reales[i] == predichas[i]`: mira si en esa posición coinciden. Los números entre corchetes son posiciones.\n- `aciertos = aciertos + 1`: si coinciden, suma uno.\n- El último `print` divide aciertos entre total y multiplica por 100 para sacar el porcentaje.\n\nSalen 4 aciertos de 5, un 80 %. Prueba a cambiar un \"barato\" de `predichas` por \"caro\" y mira cómo baja.",
+          "code": "reales    = [\"caro\", \"barato\", \"caro\", \"caro\", \"barato\"]\npredichas = [\"caro\", \"barato\", \"barato\", \"caro\", \"barato\"]\naciertos = 0\nfor i in range(len(reales)):\n    if reales[i] == predichas[i]:\n        aciertos = aciertos + 1\nprint(aciertos, \"de\", len(reales))\nprint(aciertos / len(reales) * 100, \"%\")",
+          "output": "4 de 5\n80.0 %",
+          "run": true,
+          "check": "saa-ud01-q217"
+        },
+        {
+          "title": "Regresión: acercarse al número",
+          "body": "El segundo problema supervisado es la **regresión**. La variable a predecir es **continua**: la etiqueta es un valor real, como el precio de un coche o de una acción, o un valor no finito, como las unidades de producto vendidas.\n\nAquí ya no tiene sentido hablar de acertar o fallar: si el precio real es 20.000 € y predices 19.500 €, no has acertado, pero has estado cerca. Lo que importa es cuánto te has equivocado.\n\nPor eso estos modelos se evalúan con **métricas de error**, como el **MAE** (*Mean Absolute Error*, error absoluto medio): la media de cuánto se aleja cada predicción del valor real, sin mirar si se pasa o se queda corta.\n\nResumen: en clasificación cuentas aciertos; en regresión mides errores."
+        },
+        {
+          "title": "El MAE a mano",
+          "body": "Vamos con cuatro coches. Los precios reales (en miles de euros) son 12, 20, 15 y 30, y el modelo predice 13, 18, 15 y 33.\n\nPara el MAE sigues tres pasos:\n- Recorres los coches con el mismo `for` de la tarjeta anterior. En cada uno restas real y predicción y le quitas el signo con `abs()`, el valor absoluto (`abs(-2)` es 2). Así los errores no se cancelan entre sí.\n- `errores = []` crea una lista vacía y `errores.append(...)` va añadiendo cada error al final.\n- `sum(errores)` los suma, y se divide entre `len(errores)`, que es cuántos son.\n\nSalen errores de 1, 2, 0 y 3, que suman 6, y 6 entre 4 es **1,5**. El modelo se equivoca de media en 1.500 €.\n\nPrueba a cambiar el 33 por un 30: ¿cuánto baja el MAE?",
+          "code": "reales    = [12, 20, 15, 30]\npredichos = [13, 18, 15, 33]\nerrores = []\nfor i in range(len(reales)):\n    errores.append(abs(reales[i] - predichos[i]))\nprint(errores)\nprint(sum(errores) / len(errores))",
+          "output": "[1, 2, 0, 3]\n1.5",
+          "run": true,
+          "check": "saa-ud01-q218"
         },
         {
           "title": "Algoritmos supervisados",
-          "body": "Los más usados:\n- **Naive Bayes**\n- **k vecinos más cercanos (kNN)**\n- **Árboles de decisión**\n- **Regresión logística y regresión lineal**"
+          "body": "Los algoritmos más usados para resolver problemas de aprendizaje supervisado, según los apuntes:\n- **Naive Bayes**: clasifica usando probabilidades.\n- **Vecinos más cercanos (kNN)**: decide mirando a qué se parecen más los casos conocidos.\n- **Árboles de decisión**: una cadena de preguntas de sí o no que llevan a la respuesta.\n- **Regresión logística y regresión lineal**.\n- Y algunos más.\n\nEn la unidad 2 los verás uno a uno, y también cómo se programan con una librería de Python que se llama scikit-learn. Ahora solo necesitas reconocer los nombres y saber que son supervisados: todos necesitan datos con etiqueta.",
+          "check": "saa-ud01-q225"
         },
         {
           "title": "Aprendizaje no supervisado",
-          "body": "**No hay etiquetas**: solo características de cada observación. El objetivo es **agrupar** los datos en grupos **homogéneos por dentro** y **heterogéneos entre sí**. Es útil en **estudios de mercado**, como la **segmentación de clientes**. El algoritmo agrupa, pero **el significado de cada grupo lo decides tú**."
+          "body": "En el **aprendizaje no supervisado** no tienes datos etiquetados. Los datos son solo una serie de características de cada observación, y nadie te ha dicho cuál es la respuesta correcta.\n\nEl objetivo principal es **hacer agrupamientos**: dividir los datos en distintos grupos. El criterio es que los datos de dentro de un mismo grupo sean lo más **homogéneos** (parecidos) posible, y que los de un grupo sean lo más **heterogéneos** (distintos) posible respecto a los de los otros grupos.\n\nImagina una bolsa de fichas de colores. Las sacas y las vas juntando: las rojas con las rojas, las azules con las azules. Cada montón es homogéneo por dentro y se distingue de los demás. Nadie te dio una etiqueta; lo hiciste por parecido.",
+          "check": "saa-ud01-q219"
+        },
+        {
+          "title": "Segmentar clientes",
+          "body": "Los apuntes destacan que estos algoritmos son especialmente útiles en estudios de mercado. El ejemplo típico es la **segmentación de clientes**, y se resuelve con **análisis clúster**.\n\nSupón que tienes características de tus clientes (edad, gasto, visitas), pero nadie los ha clasificado. El análisis clúster consigue dividirlos de forma automática.\n\nDespués viene la parte que no hace el algoritmo: la semántica de los grupos, es decir, qué significa cada uno. El algoritmo te da los datos agrupados; tú, mirándolos, decides si un grupo son clientes buenos o malos, o de un sector u otro, etc.\n\nEl algoritmo agrupa; el significado lo pones tú.",
+          "check": "saa-ud01-q220"
         },
         {
           "title": "El algoritmo k-means",
-          "body": "- **Inicialización**: elige al azar los **centroides** de los k grupos.\n- **Asignación**: calcula la distancia de cada objeto a los centroides y lo asigna a un grupo.\n- **Actualización**: calcula los nuevos centroides (**media**).\n- Si los centroides **no cambian**, para; si cambian, vuelve a la asignación."
+          "body": "El algoritmo que presentan los apuntes para el análisis clúster se llama **k-means** (k-medias). La «k» es el número de grupos que quieres.\n\nTiene cuatro pasos:\n- **Inicialización**: elige al azar los centroides de los k grupos. Un **centroide** es el punto central de un grupo.\n- **Asignación**: calcula la distancia de cada objeto a los centroides y asigna cada objeto al grupo del centroide más cercano.\n- **Actualización de los centroides**: calcula los nuevos centroides como la **media** de los objetos de cada grupo.\n- Si los centroides no cambian, se para. Si cambian, se vuelve al paso de asignación.\n\nEjemplo: seis clientes con 1, 2, 4, 9, 10 y 12 visitas al año. Con k = 2, el algoritmo acaba separando a los que vienen poco de los que vienen mucho. Lo verás con números y en Python en la unidad 3.",
+          "check": "saa-ud01-q221"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Supervisado**: los datos traen etiqueta (la salida esperada). **No supervisado**: no hay etiquetas.\n- Supervisado resuelve **clasificación** (valor discreto, se evalúa por porcentaje de aciertos) y **regresión** (valor continuo, se evalúa con métricas de error como el MAE).\n- Algoritmos supervisados: Naive Bayes, kNN, árboles de decisión, regresión logística y lineal.\n- No supervisado: agrupar en grupos homogéneos por dentro y heterogéneos entre sí. Ejemplo: segmentación de clientes.\n- El algoritmo agrupa, pero el significado de cada grupo lo decides tú.\n- k-means: inicializar centroides, asignar, actualizar con la media, y repetir hasta que no cambien."
         }
       ]
     },
@@ -204,28 +331,101 @@
       "section": "3 y 3.1",
       "cards": [
         {
-          "title": "Python y Colab",
-          "body": "**Python** es el lenguaje más usado en aprendizaje automático (machine learning). **Google Colab** permite ejecutar código Python de forma cómoda, **sin instalar nada** y con **la misma versión** para todos."
+          "title": "Para qué Python y Colab",
+          "body": "Hasta ahora has visto qué es el aprendizaje automático. Ahora toca la herramienta con la que se hace. **Python** es el lenguaje de programación más usado para los sistemas de aprendizaje automático (en inglés, machine learning). Un **lenguaje de programación** es la forma de escribirle al ordenador, paso a paso, lo que tiene que hacer.\n\nPara que todos usemos la misma versión de Python y sin instalar nada, Google ofrece **Colab** (Google Colaboratory): un cuaderno en el navegador donde escribes código Python y lo ejecutas con un botón. Colab no es otro lenguaje: es el sitio donde ejecutas Python.\n\nPython desde cero lo tienes en PIA UD3. Aquí vas a ver lo que dicen estos apuntes: operadores, decisiones, bucles y cadenas de texto. Cada código de esta lección lo puedes tocar y ejecutar."
         },
         {
-          "title": "Rasgos de Python",
-          "body": "- Es **interpretado**.\n- No se marca el final de la instrucción ni se **declaran variables**.\n- La **tabulación es obligatoria**: el código debe estar bien tabulado.\n- Nombres de varias palabras con **guion bajo**: `nombre_completo`.\n- **`None`** es el objeto nulo.\n- Comillas **simples y dobles** valen igual.\n- Entrada de teclado con **`input(mensaje)`**."
+          "title": "Cómo es Python",
+          "body": "Los apuntes resumen el lenguaje en nueve rasgos:\n- Es **interpretado**: el ordenador lee y ejecuta tu código línea a línea, sin un paso previo de compilar (traducir todo el programa de golpe antes de ejecutarlo).\n- Solo se permite **una instrucción por línea**.\n- No hay que marcar el final de la instrucción (nada de `;`).\n- El código debe estar **bien tabulado**: la sangría (los espacios a la izquierda) forma parte del lenguaje.\n- **No hay que declarar variables**: `edad = 20` ya la crea. Una variable es un nombre donde guardas un dato.\n- Los nombres de varias palabras llevan **guion de subrayado**: `nombre_completo`.\n- `None` representa el objeto nulo, es decir, \"no hay nada aquí\".\n- Da igual usar comillas simples o dobles.\n- Las funciones pueden tener **parámetros opcionales**.",
+          "check": "saa-ud01-q043"
         },
         {
-          "title": "Operadores",
-          "body": "- `/` división: `3 / 2` da **1.5**.\n- `//` división truncada: `3 // 2` da **1**.\n- `%` resto: `3 % 2` da **1**.\n- `**` potencia: `3 ** 2` da **9**.\n- Lógicos: **`and`, `or`, `not`**.\n- Comparación: `<`, `<=`, `>`, `>=`, `!=`, `==`.\n- Con asignación: `+=`, `-=`, `*=`, `//=`…"
+          "title": "Pedir datos con input",
+          "body": "Para leer lo que el usuario escribe en el teclado se usa la función `input(mensaje)`. Una **función** es una orden con nombre a la que le pasas datos entre paréntesis. Esta muestra el mensaje, espera a que escribas y te devuelve lo que has puesto, para que lo guardes en una variable.\n\nLínea a línea: la primera pide el nombre y lo guarda en `nombre`; la segunda hace lo mismo con `apellido`; la tercera usa `print`, que escribe en pantalla lo que le des, separado por espacios. Si escribes Luke y Skywalker, sale `Hola Luke Skywalker`.\n\nAquí no hay botón de ejecutar porque este código se queda parado esperando que teclees, y esta ventana no te deja escribir en una consola. Pruébalo en Colab, donde te sale una cajita para escribir.",
+          "code": "nombre = input(\"Introduce tu nombre \")\napellido = input(\"Introduce tu apellido \")\nprint(\"Hola\", nombre, apellido)",
+          "check": "saa-ud01-q243"
         },
         {
-          "title": "Control y range",
-          "body": "Sentencias: **`if`/`elif`/`else`**, **`while`** y **`for`**. En `range([start,] stop [,step])` **el stop no se incluye**:\n- `range(3)` → 0, 1, 2\n- `range(5, 10)` → 5, 6, 7, 8, 9\n- `range(1, 10, 2)` → 1, 3, 5, 7, 9"
+          "title": "Operadores aritméticos",
+          "body": "Los operadores son los de casi cualquier lenguaje:\n- Suma y resta: `+`, `-`.\n- Multiplicación, división y módulo (el resto): `*`, `/`, `%`.\n- División truncada: `//`. Exponente: `**`.\n- Con asignación: `+=`, `-=`, `*=`, `/=`, `**=`, `//=`.\n\nUn `+=` es una abreviatura: `a += 1` significa `a = a + 1`. En el ejemplo, `a` vale primero 3 + 3 - 2 + 5 * 5 = 29 (la multiplicación va antes que la suma). Luego sube a 30 y baja 10, y queda 20. Prueba a cambiar el `-= 10` por `-= 4`.",
+          "code": "# ejemplo de uso de operadores\na = 3 + 3 - 2 + 5 * 5\na += 1\na -= 10\nprint(a)",
+          "output": "20",
+          "run": true
         },
         {
-          "title": "Cadenas",
-          "body": "- `\\n` es un salto de línea; con **`r'...'`** (raw) se imprime tal cual.\n- Con **triple comilla** el texto sale como se escribe.\n- `+` **concatena** y `*` **repite**: `3 * \"hola\"` da `holaholahola`.\n- `len()` da la longitud."
+          "title": "División, resto y potencia",
+          "body": "Estos tres se confunden fácil, así que mira los resultados con 3 y 2:\n- `3 / 2` es la **división real**: da 1.5.\n- `3 // 2` es la **división truncada**: se queda con la parte entera y da 1.\n- `3 % 2` es el **resto** de dividir: 3 entre 2 cabe 1 vez y sobra 1.\n- `3 ** 2` es 3 elevado a 2, o sea 9.\n\nEl `print` puede llevar varios valores separados por comas y los saca en la misma línea con un espacio entre ellos. Cambia el 3 por un 7 y piensa antes qué saldrá.",
+          "code": "# division resto exponente\ndivision_real = 3 / 2\ndivision_entera = 3 // 2\nresto_division = 3 % 2\npotencia = 3 ** 2\n\nprint(\"Resultados: \", division_real, division_entera, resto_division, potencia)",
+          "output": "Resultados:  1.5 1 1 9",
+          "run": true,
+          "check": "saa-ud01-q040"
+        },
+        {
+          "title": "Comparar y combinar condiciones",
+          "body": "Una **comparación** da siempre `True` (verdadero) o `False` (falso). Los operadores son `<`, `<=`, `>`, `>=`, `!=` (distinto) y `==` (igual; con un solo `=` estarías asignando).\n\nLos **operadores lógicos** unen condiciones:\n- `and`: verdadero solo si las dos lo son.\n- `or`: verdadero si lo es al menos una.\n- `not`: le da la vuelta a una condición.\n\nEn el ejemplo, `3 > 5` es falso y `9 > 5 and 3 < 5` es verdadero porque se cumplen las dos mitades. Prueba a cambiar `and` por `or` y el 3 por un 8.",
+          "code": "# operadores de comparacion\nprint(3 > 5)\n\n# operadores lógicos\nprint(9 > 5 and 3 < 5)",
+          "output": "False\nTrue",
+          "run": true,
+          "check": "saa-ud01-q246"
+        },
+        {
+          "title": "Decidir con if",
+          "body": "Para que el programa haga una cosa u otra según se cumpla una condición se usa `if`, con `elif` (\"y si no, si...\") y `else` (\"y si no\"). Solo se ejecuta la primera rama cuya condición sea verdadera.\n\nFíjate en los dos puntos al final de cada condición y en que lo que depende de ella va **tabulado**, con unos espacios a la izquierda. Ahí se ve por qué el tabulado importa en Python: marca qué líneas pertenecen al `if`. Sin él, el código da error.\n\nCon `x = 4`, no es menor que 0 ni igual a 0, así que entra en el `else` y sale `Positivo`. Cambia `x` a 0 y a -3.",
+          "code": "# ejemplo if\nx = 4\nif x < 0:\n    print(\"Negativo\")\nelif x == 0:\n    print(\"Cero\")\nelse:\n    print(\"Positivo\")",
+          "output": "Positivo",
+          "run": true,
+          "check": "saa-ud01-q240"
+        },
+        {
+          "title": "Repetir con while",
+          "body": "Un bucle `while` repite un bloque mientras la condición sea verdadera. Antes de cada vuelta, Python comprueba la condición; si ya es falsa, sale.\n\nEn el ejemplo, `i` empieza en 1. Mientras `i < 6`, imprime `i` y le suma 1. Cuando `i` llega a 6 la condición falla y el bucle termina, así que salen los números del 1 al 5.\n\nOjo: si dentro del bucle olvidas la línea `i += 1`, `i` valdría siempre 1 y el bucle no acabaría nunca. Prueba a cambiar el 6 por un 10.",
+          "code": "# ejemplo while\ni = 1\nwhile i < 6:\n    print(i)\n    i += 1",
+          "output": "1\n2\n3\n4\n5",
+          "run": true,
+          "check": "saa-ud01-q241"
+        },
+        {
+          "title": "Recorrer con for",
+          "body": "Un bucle `for` recorre una colección elemento a elemento. Aquí `mascotas` es una lista (varios valores entre corchetes) y `p` toma el valor de cada mascota en cada vuelta.\n\nDentro del bucle se usa `len(p)`, que devuelve la **longitud** de un texto, es decir, cuántas letras tiene. Por eso sale `gato 4`, `perro 5` y `pez 3`.\n\nLa lista y las demás estructuras las verás con calma en el apartado siguiente. Cambia una mascota por `'canario'` y ejecútalo.",
+          "code": "# ejemplo for\nmascotas = ['gato', 'perro', 'pez']\nfor p in mascotas:\n    print(p, len(p))",
+          "output": "gato 4\nperro 5\npez 3",
+          "run": true
+        },
+        {
+          "title": "El for con range",
+          "body": "Para repetir algo un número de veces se combina `for` con `range`. Su forma completa es `range([start,] stop [,step])`: el inicio es opcional (por defecto 0), el final es obligatorio y **no se incluye**, y el paso también es opcional (por defecto 1).\n- `range(3)` da 0, 1, 2.\n- `range(5, 10)` da 5, 6, 7, 8, 9.\n- `range(1, 10, 2)` da 1, 3, 5, 7, 9: de 2 en 2.\n\nLa regla para el examen: el `stop` nunca sale. Cambia el 10 de la última línea por 12 y mira dónde termina.",
+          "code": "for i in range(3):\n    print(i)\n\nfor i in range(5, 10):\n    print(i)\n\nfor i in range(1, 10, 2):\n    print(i)",
+          "output": "0\n1\n2\n5\n6\n7\n8\n9\n1\n3\n5\n7\n9",
+          "run": true,
+          "check": "saa-ud01-q242"
+        },
+        {
+          "title": "Cadenas: comillas, saltos de línea y texto en bruto",
+          "body": "Una **cadena de caracteres** es un texto entre comillas. Da igual que sean simples o dobles, siempre que cierres con las mismas con que abriste; así puedes meter unas comillas dentro de las otras. Las tres primeras líneas del ejemplo lo muestran, sin declarar ningún tipo: Python ve que es texto.\n\nDentro de una cadena, la barra `\\n` significa **salto de línea**. Si antepones una `r` (de raw, en bruto), Python deja las barras tal cual. Sirve con rutas de Windows, como la `C:\\docs\\nombre` de los apuntes, donde `\\n` se leería como salto. En el ejemplo pasa lo mismo con `C:\\nuevos`.\n\nCon **tres comillas** (`\"\"\"`) el texto sale tal como lo escribes, en varias líneas y con sus saltos.\n\nEjecútalo y compara las dos rutas: una sin `r` y otra con ella.",
+          "code": "cadena1 = \"Las cadenas de caracteres\"\ncadena2 = 'pueden estar entre comillas simples'\ncadena3 = \"o dobles\"\nprint(cadena1, cadena2, cadena3)\n\nprint('C:\\nuevos')\nprint(r'C:\\nuevos')\n\nprint(\"\"\"\nHola\nEsto es un saludo A\nFin del saludo B\n\"\"\")",
+          "output": "Las cadenas de caracteres pueden estar entre comillas simples o dobles\nC:\nuevos\nC:\\nuevos\n\nHola\nEsto es un saludo A\nFin del saludo B",
+          "run": true,
+          "check": "saa-ud01-q044"
+        },
+        {
+          "title": "Unir y repetir cadenas",
+          "body": "Con las cadenas, los operadores `+` y `*` hacen cosas distintas a las de los números:\n- `+` **concatena**: pega dos textos. `\"hola\" + \" \" + \"mundo\"` da `hola mundo`.\n- `*` **repite**: `3 * \"hola\"` da `holaholahola`.\n\nFíjate en el espacio: Python no añade ninguno por su cuenta al concatenar, por eso en el ejemplo hay que pegar `\" \"` en medio.\n\nPrueba a cambiar el 3 por un 5 y a poner un guion `\"-\"` en lugar de `\"hola\"`.",
+          "code": "# concatenación de cadenas con +\nhola_mundo = \"hola\" + \" \" + \"mundo\"\nprint(hola_mundo)\n\n# repetición de cadenas\nhola3 = 3 * \"hola\"\nprint(hola3)",
+          "output": "hola mundo\nholaholahola",
+          "run": true,
+          "check": "saa-ud01-q244"
         },
         {
           "title": "Índices y slices",
-          "body": "Se indexa con `[]` desde **0**; los negativos cuentan desde el final (`-1` es el último). En `s[inicio:fin]` **el fin no se incluye**. Con `s = \"hola mundo\"`:\n- `s[3]` → `a`\n- `s[-1]` → `o`\n- `s[2:7]` → `la mu`\n- `s[:4]` → `hola`"
+          "body": "Cada letra de una cadena tiene una **posición** o índice, y se empieza a contar en **0**. Para `\"Python\"`: P es 0, y es 1, t es 2, h es 3, o es 4 y n es 5. Contando desde el final, n es -1, o es -2 y así hasta la P, que es -6.\n\nCon `[]` sacas una letra: `hola_mundo[3]` es `a` y `hola_mundo[-1]` es `o`. Un **slice** saca un trozo con `s[inicio:fin]`: empieza en `inicio` y llega hasta `fin` **sin incluirlo**. Por eso `s[2:7]` da `la mu`. Si omites un lado, llega hasta el borde: `[5:]` es desde el 5 hasta el final y `[:4]` es hasta el 4.",
+          "code": "hola_mundo = \"hola mundo\"\n\nprint(hola_mundo[3])\nprint(hola_mundo[-1])\n\ns = hola_mundo[2:7]\nmundo = hola_mundo[5:]\nhola = hola_mundo[:4]\nprint(s)\nprint(mundo)\nprint(hola)\n\n# longitud de una cadena\nprint(len(hola))",
+          "output": "a\no\nla mu\nmundo\nhola\n4",
+          "run": true,
+          "check": "saa-ud01-q042"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Python es el lenguaje más usado en aprendizaje automático y **Colab** permite usarlo sin instalar nada y con la misma versión para todos.\n- En Python **el tabulado es obligatorio** y no se declaran las variables.\n- `/` divide con decimales, `//` da la parte entera, `%` el resto y `**` la potencia.\n- `range(inicio, fin, paso)` **nunca incluye el fin**; igual que un slice `s[inicio:fin]`.\n- Los índices empiezan en 0 y los negativos cuentan desde el final.\n- Comillas simples o dobles valen lo mismo; con `r` delante, las barras se imprimen tal cual."
         }
       ]
     },
@@ -252,32 +452,165 @@
     {
       "id": "saa-ud01-l11",
       "kind": "read",
-      "title": "Estructuras de datos en Python",
+      "title": "Estructuras de datos en Python: listas",
       "section": "3.2",
       "cards": [
         {
+          "title": "Guardar varios datos a la vez",
+          "body": "Un programa de datos casi nunca trabaja con un valor suelto, sino con muchos: las notas de una clase, los precios de un mes, las palabras de un correo. Para eso Python tiene cuatro **estructuras de datos**, que son formas de agrupar valores:\n- **Listas**, que además se pueden usar como pilas.\n- **Tuplas**.\n- **Conjuntos**.\n- **Diccionarios**.\n\nEn esta lección vas a ver las listas, que son las más usadas: la lista de la compra de Python. Las tuplas, los conjuntos y los diccionarios van en la siguiente lección de este mismo apartado."
+        },
+        {
           "title": "Listas",
-          "body": "Van entre **corchetes**: `[1, 2, 'cadena', 4]`. Están **ordenadas**, se accede por **posición**, pueden contener objetos u otras listas, tienen **tamaño variable** y son **mutables**.\n- `lista[-1]` → el último\n- `lista[:-4]` → todos menos los 4 últimos\n- `lista[0:8:2]` → inicio:fin:paso"
+          "body": "Una **lista** guarda una serie de datos entre corchetes y separados por comas. Es como una lista de la compra: cada cosa tiene su sitio.\n- Está **ordenada**: los elementos mantienen su posición.\n- Puede contener cualquier cosa: números, texto e incluso otra lista.\n- Cada elemento se alcanza por su **posición**.\n- Es de **tamaño variable**: crece y encoge.\n- Es **mutable**: sus elementos pueden cambiar.\n\n`len(lista)` te dice cuántos elementos tiene. Fíjate en que la primera lista mezcla números y texto sin problema, y en que `anidada[1]` (la posición 1, la segunda, porque se cuenta desde 0) es a su vez otra lista. Añade un elemento más al final de la lista y mira cuánto vale `len`.",
+          "code": "# las listas se representan entre corchetes y separados por comas\nlista = [1, 2, 'cadena', 4]\nprint(lista)\n\n# un elemento puede ser otra lista\nanidada = [1, [2, 3], 'x']\nprint(anidada[1])\n\nlista = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nlen(lista)",
+          "output": "[1, 2, 'cadena', 4]\n[2, 3]\n10",
+          "run": true
         },
         {
-          "title": "Métodos de las listas",
-          "body": "- **`append(x)`** añade al final; **`extend(l)`** añade los elementos de otra lista.\n- **`pop(i)`** elimina por posición y devuelve el elemento (sin índice, el último).\n- **`remove(x)`** elimina un elemento por su valor.\n- También: **`insert(i, x)`**, **`index(x)`**, **`count(x)`**, **`sort()`**, **`reverse()`**, **`copy()`** y **`clear()`**."
+          "title": "Posiciones y rebanadas",
+          "body": "Las posiciones funcionan igual que en las cadenas: se empieza en 0 y los negativos cuentan desde el final. Con la lista del 1 al 10:\n- `lista[0]` es el primero, el 1.\n- `lista[-1]` es el último, el 10.\n- `lista[0:4]` son los cuatro primeros: 1, 2, 3, 4 (el 4 no entra).\n- `lista[:-4]` son todos menos los 4 últimos.\n- `lista[0:8:2]` sigue el formato `lista[inicio:fin:paso]`: de 0 a 8, saltando de 2 en 2, y da 1, 3, 5, 7.\n\nCambia el paso a 3 y mira qué elementos salen.",
+          "code": "lista = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nprint(lista[0])\nprint(lista[-1])\nprint(lista[0:4])\nprint(lista[:-4])\nprint(lista[0:8:2])",
+          "output": "1\n10\n[1, 2, 3, 4]\n[1, 2, 3, 4, 5, 6]\n[1, 3, 5, 7]",
+          "run": true,
+          "check": "saa-ud01-q247"
         },
         {
-          "title": "Pilas y listas por comprensión",
-          "body": "Como **pila**: `append()` mete en el tope y `pop()` saca del tope.\nUna lista por comprensión resume un bucle: `[x**2 for x in range(10)]` da los cuadrados del 0 al 9. **`zip()`** recorre dos listas a la vez."
+          "title": "Los métodos de las listas",
+          "body": "Un **método** es una función que viene con la lista y se llama con un punto: `lista.append(5)`. Los de las listas, según los apuntes:\n- `append(elemento)` añade un elemento al final.\n- `pop(i)` elimina el elemento de la posición `i` y lo devuelve; sin `i`, el último.\n- `extend(lista)` añade los elementos de otra lista.\n- `remove(elemento)` elimina ese elemento por su valor.\n- `index(elemento)` devuelve su posición.\n- `insert(i, x)` mete `x` en la posición `i`.\n- `clear()` vacía la lista.\n- `count(elemento)` cuenta cuántas veces aparece.\n- `sort()` ordena.\n- `reverse()` invierte el orden.\n- `copy()` devuelve una copia.",
+          "check": "saa-ud01-q051"
         },
         {
-          "title": "Tuplas",
-          "body": "Son **listas inmutables**: `t[0] = 56` da **TypeError**. Van entre **paréntesis**, son **más rápidas** que las listas, protegen de cambios accidentales y sirven de **clave de diccionario**. La de un solo elemento lleva coma: `5,`. Se desempaquetan así: `x, y, z = t`."
+          "title": "append y pop",
+          "body": "Empezamos con `lista = [1, 2, 3, 4]`. `lista.append(5)` añade el 5 al final y queda `[1, 2, 3, 4, 5]`.\n\n`pop(0)` elimina el elemento de la posición 0 y **te lo devuelve**, por eso se puede guardar en `elemento`: sale el 1, y la lista queda `[2, 3, 4, 5]`. Con `pop()` sin número saca el último: sale el 5 y quedan `[2, 3, 4]`.\n\nLa clave está en que `pop` hace dos cosas a la vez: cambia la lista y entrega lo que ha quitado. Prueba a poner `lista.pop(2)` en lugar de `lista.pop(0)`.",
+          "code": "lista = [1, 2, 3, 4]\nlista.append(5)\nprint(lista)\n\n# eliminar y devolver el primer elemento\nelemento = lista.pop(0)\nprint(elemento)\nprint(lista)\n\n# eliminar y devolver el último elemento\nelemento = lista.pop()\nprint(elemento)\nprint(lista)",
+          "output": "[1, 2, 3, 4, 5]\n1\n[2, 3, 4, 5]\n5\n[2, 3, 4]",
+          "run": true
+        },
+        {
+          "title": "extend, remove, index, insert y clear",
+          "body": "Partimos de `[2, 3, 4]`:\n- `extend(lista2)` pega todos los elementos de `lista2` al final: con `[5, 6, 7]` queda `[2, 3, 4, 5, 6, 7]`.\n- `remove(6)` quita el 6 buscándolo **por valor**, no por posición.\n- `index(5)` devuelve la posición del 5: es la 3.\n- `insert(1, 5.3)` mete el 5.3 en la posición 1 y empuja a los demás hacia la derecha.\n- `clear()` borra todo y deja `[]`.\n\n`pop` quita por posición; `remove`, por valor. Cambia el `remove(6)` por `remove(4)`.",
+          "code": "lista = [2, 3, 4]\n\n# concatenar listas\nlista2 = [5, 6, 7]\nlista.extend(lista2)\nprint(lista)\n\n# eliminar elemento\nlista.remove(6)\nprint(lista)\n\n# posicion del elemento\npos = lista.index(5)\nprint(pos)\n\n# insertar elementos\nlista.insert(1, 5.3)\nprint(lista)\n\n# borrar la lista\nlista.clear()\nprint(lista)",
+          "output": "[2, 3, 4, 5, 6, 7]\n[2, 3, 4, 5, 7]\n3\n[2, 5.3, 3, 4, 5, 7]\n[]",
+          "run": true,
+          "check": "saa-ud01-q249"
+        },
+        {
+          "title": "count, sort, reverse y copy",
+          "body": "Los cuatro métodos que faltan:\n- `count(3)` cuenta cuántas veces aparece el 3.\n- `sort()` ordena la lista de menor a mayor.\n- `reverse()` le da la vuelta.\n- `copy()` devuelve una lista nueva con los mismos elementos.\n\nOjo con `sort()` y `reverse()`: cambian la propia lista y no devuelven nada (`None`). Por eso hay que llamarlos en una línea y luego imprimir la lista, en vez de escribir `print(lista.sort())`. Prueba a ordenar la lista y a invertirla después.",
+          "code": "lista = [3, 1, 3, 2]\nprint(lista.count(3))\n\ncopia = lista.copy()\nlista.sort()\nprint(lista)\nlista.reverse()\nprint(lista)\nprint(copia)",
+          "output": "2\n[1, 2, 3, 3]\n[3, 3, 2, 1]\n[3, 1, 3, 2]",
+          "run": true,
+          "check": "saa-ud01-q250"
+        },
+        {
+          "title": "Listas como pilas",
+          "body": "Una **pila** es una estructura donde lo último que entra es lo primero que sale, como una pila de platos: quitas el de arriba. Con una lista se hace con dos métodos:\n- `append(elemento)` apila: añade al tope.\n- `pop()` desapila: quita y devuelve el elemento del tope.\n\nEn el ejemplo, la pila empieza con 3, 4 y 5. Se apilan el 6 y el 7. Después se desapila dos veces: sale primero el 7 y luego el 6, el orden inverso al que entraron. Añade otro `pila.append(9)` antes del primer `pop` y mira qué sale.",
+          "code": "pila = [3, 4, 5]\npila.append(6)\npila.append(7)\nprint(pila)\n\ntope = pila.pop()\nprint(\"elemento sacado\", tope, \"pila\", pila)\n\ntope = pila.pop()\nprint(\"elemento sacado\", tope, \"pila\", pila)",
+          "output": "[3, 4, 5, 6, 7]\nelemento sacado 7 pila [3, 4, 5, 6]\nelemento sacado 6 pila [3, 4, 5]",
+          "run": true,
+          "check": "saa-ud01-q251"
+        },
+        {
+          "title": "Listas por comprensión",
+          "body": "Cuando una lista se rellena con un bucle, hay una forma corta: la **comprensión de listas**. Las dos formas del ejemplo hacen lo mismo.\n- La larga: crea una lista vacía, recorre `range(10)` (0 a 9) y añade `x**2`, el cuadrado de cada número.\n- La corta: `[x**2 for x in range(10)]`. Se lee \"`x**2` para cada `x` en `range(10)`\" y devuelve la lista ya hecha.\n\nSalen los cuadrados del 0 al 81. Prueba a cambiar `x**2` por `x*3` y ejecútalo.",
+          "code": "cuadrados = [] # lista vacía\n\n# añadimos los cuadrados del 0 al 9\nfor x in range(10):\n    cuadrados.append(x**2)\n\nprint(\"cuadrados\", cuadrados)\n\n# equivalente\ncuadrados2 = [x**2 for x in range(10)]\nprint(\"cuadrados2\", cuadrados2)",
+          "output": "cuadrados [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\ncuadrados2 [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]",
+          "run": true,
+          "check": "saa-ud01-q252"
+        },
+        {
+          "title": "Dos for y un if dentro de la lista",
+          "body": "La comprensión también admite dos bucles y una condición. Aquí se quieren todas las parejas `(x, y)` (una pareja entre paréntesis es una **tupla**, que verás en la lección siguiente) con `x` de `[1, 2, 3]` e `y` de `[3, 1, 4]`, **menos** las que tengan los dos números iguales.\n\nEn la versión larga, el primer `for` toma un `x`, el segundo prueba cada `y` y el `if x != y` filtra. En la corta se escribe todo en una línea, en el mismo orden: primero los dos `for` y al final el `if`.\n\nSalen siete parejas de las nueve posibles: se quedan fuera `(1, 1)` y `(3, 3)`, que tienen los dos números iguales. Cambia la condición a `x == y` y verás solo esas dos.",
+          "code": "combs = []\nfor x in [1,2,3]:\n    for y in [3,1,4]:\n        if x != y:\n            combs.append((x,y))\nprint(combs)\n\n# equivalente\ncombs2 = [(x, y) for x in [1,2,3] for y in [3,1,4] if x!=y]\nprint(combs2)",
+          "output": "[(1, 3), (1, 4), (2, 3), (2, 1), (2, 4), (3, 1), (3, 4)]\n[(1, 3), (1, 4), (2, 3), (2, 1), (2, 4), (3, 1), (3, 4)]",
+          "run": true
+        },
+        {
+          "title": "Recorrer dos listas a la vez",
+          "body": "Para recorrer dos listas a la vez, pareadas, se usa `zip()`. Junta el primer elemento de cada lista, luego el segundo y así hasta que se acaba una.\n\nEn el ejemplo hay una lista de preguntas y otra de respuestas. En cada vuelta, `q` es una pregunta y `a` su respuesta. El método `format` rellena los huecos `{0}` y `{1}` de la frase con `q` y `a`, en ese orden.\n\nSale una frase por cada pareja. Añade un cuarto elemento solo a la lista de preguntas y mira que la última pregunta se queda sin pareja y no sale.",
+          "code": "# iterar\nquestions = ['name', 'quest', 'favorite color']\nanswers = ['lancelot', 'the holy grail', 'blue']\n\nfor q, a in zip(questions, answers):\n    print('What is your {0}? It is {1}.'.format(q, a))",
+          "output": "What is your name? It is lancelot.\nWhat is your quest? It is the holy grail.\nWhat is your favorite color? It is blue.",
+          "run": true,
+          "check": "saa-ud01-q253"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Una lista es **ordenada, de tamaño variable y mutable**; se escribe entre corchetes.\n- Las posiciones empiezan en 0; `lista[inicio:fin:paso]` no incluye el fin.\n- `pop(i)` quita por posición y devuelve lo quitado; `remove(x)` quita por valor.\n- `append` añade al final, `extend` añade otra lista y `insert(i, x)` mete en una posición.\n- Una pila usa `append` para apilar y `pop()` para desapilar: lo último en entrar, primero en salir.\n- `[x**2 for x in range(10)]` es la forma corta de rellenar una lista con un bucle."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud01-l40",
+      "kind": "read",
+      "title": "Tuplas, conjuntos y diccionarios",
+      "section": "3.2",
+      "cards": [
+        {
+          "title": "Tuplas: listas que no cambian",
+          "body": "Esta lección sigue con las otras tres estructuras de datos, y cada una resuelve algo que la lista no: datos que no deben cambiar, quitar repetidos y buscar por nombre en vez de por posición.\n\nUna **tupla** es una lista inmutable: una vez creada no puedes modificarla, ni añadir ni quitar elementos. Se escribe con **paréntesis**. ¿Para qué quieres algo que no cambia?\n- Son **más rápidas** que las listas.\n- **Protegen los datos** de cambios accidentales.\n- Se pueden usar como **claves de un diccionario**, cosa que una lista no permite.\n\nSe accede a sus elementos igual que en una lista, con corchetes y la posición. Ejecuta el ejemplo y cambia el índice para sacar el 3.",
+          "code": "una_tupla = (1, 2, 3)\nprint(una_tupla)\nprint(una_tupla[0])",
+          "output": "(1, 2, 3)\n1",
+          "run": true
+        },
+        {
+          "title": "Qué pasa si intentas cambiarla",
+          "body": "Si intentas asignar un valor nuevo a una posición de una tupla, Python protesta con un **error**. Aquí se intenta cambiar el primer elemento por un 56 y sale un `TypeError`, con el mensaje de que el objeto tupla no admite asignar elementos.\n\nUn error no es algo malo: es Python avisándote de que has hecho algo que no se puede. Aquí el error es justo lo que la tupla debe hacer: protegerse.\n\nSi necesitas modificar los datos, usa una lista. Prueba a cambiar la tupla por una lista (con corchetes) y verás que entonces sí se deja.",
+          "code": "una_tupla = (1, 2, 3)\n# no se pueden modificar (esto dará error)\nuna_tupla[0] = 56",
+          "output": "TypeError: 'tuple' object does not support item assignment",
+          "run": true,
+          "check": "saa-ud01-q255"
+        },
+        {
+          "title": "Crear tuplas de varias maneras",
+          "body": "Los paréntesis son opcionales: `tupla2 = 1,2,3` crea la misma tupla que `tupla = (1,2,3)`.\n\nCon **un solo elemento** hay que poner una coma detrás: `tupla3 = 5,` es una tupla y sale como `(5,)`. Sin esa coma sería solo el número 5.\n\n**Empaquetar** es meter varios valores en una tupla: `t = 12345, 54321, 'hola'`. **Desempaquetar** es lo contrario: `x, y, z = t` reparte los tres valores en tres variables, en orden. Así, `x` vale 12345, `y` vale 54321 y `z` vale `'hola'`. Cambia `t` a dos elementos y mira el error al desempaquetar en tres variables.",
+          "code": "tupla = (1,2,3)\nprint('primer elemento', tupla[0], 'tupla', tupla)\n\ntupla2 = 1,2,3\nprint('primer elemento', tupla2[0], 'tupla', tupla2)\n\n# tupla con un único elemento\ntupla3 = 5,\nprint('primer elemento', tupla3[0], 'tupla', tupla3)\n\n# empaquetado de tuplas\nt = 12345, 54321, 'hola'\nprint('empaquetado', t)\n\n# desempaquetado\nx, y, z = t\nprint('desempaquetado', x, y, z)",
+          "output": "primer elemento 1 tupla (1, 2, 3)\nprimer elemento 1 tupla (1, 2, 3)\nprimer elemento 5 tupla (5,)\nempaquetado (12345, 54321, 'hola')\ndesempaquetado 12345 54321 hola",
+          "run": true,
+          "check": "saa-ud01-q053"
         },
         {
           "title": "Conjuntos",
-          "body": "Colección **no ordenada** y **sin repetidos**: `{'a', 'b'}` o `set('abracadabra')`. Con `in` compruebas si un elemento está.\n- `a - b` diferencia\n- `a | b` unión\n- `a & b` intersección\n- `a ^ b` diferencia simétrica: en uno u otro, no en ambos"
+          "body": "Un **conjunto** es una colección **sin orden y sin elementos repetidos**. Se escribe con llaves: `{'apple', 'orange', 'apple'}` se queda con un solo `apple`. Como no tiene orden, no se accede por posición, y al imprimirlo los elementos pueden salir en otro orden cada vez que lo ejecutas. Por eso en el ejemplo se imprime `sorted(basket)`, que los ordena alfabéticamente.\n\nCon `in` compruebas si un elemento está: `'orange' in basket` es `True`.\n\nSon útiles para quitar duplicados de una lista. Prueba a meter `'pear'` otra vez y comprueba que el conjunto no cambia.",
+          "code": "# conjunto\nbasket = {'apple', 'orange', 'apple', 'pear', 'orange', 'banana'}\nprint('los duplicados son eliminados', sorted(basket))\n\nprint('está orange en basket', 'orange' in basket)\nprint('está fresa en basket', 'fresa' in basket)",
+          "output": "los duplicados son eliminados ['apple', 'banana', 'orange', 'pear']\nestá orange en basket True\nestá fresa en basket False",
+          "run": true,
+          "check": "saa-ud01-q258"
+        },
+        {
+          "title": "Operaciones con conjuntos",
+          "body": "Los conjuntos tienen las operaciones de las matemáticas. Con `a = set('abracadabra')` y `b = set('alacazam')` (`set` convierte un texto en el conjunto de sus letras sin repetir):\n- `a - b` es la **diferencia**: letras de a que no están en b.\n- `a | b` es la **unión**: letras de a, de b o de ambos.\n- `a & b` es la **intersección**: letras que están en los dos.\n- `a ^ b` es la **diferencia simétrica**: letras que están en uno u otro, pero no en ambos.\n\nSe imprime ordenado con `sorted` porque el orden real puede variar. Cambia `abracadabra` por tu nombre.",
+          "code": "a = set('abracadabra')\nb = set('alacazam')\nprint('a', sorted(a))\nprint('b', sorted(b))\n\ndiferencia = a - b # letras en a pero no en b\nunion = a | b # letras en a, en b o en ambos\ninterseccion = a & b # letras en a y b\ndiferencia_simetrica = a ^ b # letras en a o b pero no en ambos\n\nprint('diferencia', sorted(diferencia))\nprint('union', sorted(union))\nprint('interseccion', sorted(interseccion))\nprint('diferencia simetrica', sorted(diferencia_simetrica))",
+          "output": "a ['a', 'b', 'c', 'd', 'r']\nb ['a', 'c', 'l', 'm', 'z']\ndiferencia ['b', 'd', 'r']\nunion ['a', 'b', 'c', 'd', 'l', 'm', 'r', 'z']\ninterseccion ['a', 'c']\ndiferencia simetrica ['b', 'd', 'l', 'm', 'r', 'z']",
+          "run": true,
+          "check": "saa-ud01-q259"
         },
         {
           "title": "Diccionarios",
-          "body": "Parejas **clave-valor**: `tel = {'jack': 4098}`. Las **claves no se repiten** y solo pueden ser de **tipos inmutables**.\n- `tel['guido'] = 4127` añade\n- `del tel['jack']` borra\n- `'jack' in tel` comprueba\n- `keys()`, `values()` e `items()` para recorrerlo"
+          "body": "Un **diccionario** guarda **parejas clave-valor**: a cada valor se le asocia una clave, igual que en un diccionario de papel, donde la palabra es la clave y la definición el valor.\n- Los elementos no se acceden por posición, sino por su clave.\n- Las claves **no se pueden repetir**.\n- Para las claves solo valen **tipos inmutables** (números, texto, tuplas), por eso una lista no vale como clave y una tupla sí.\n\nSe escribe con llaves: `habitantes['Granada']` da 919700. Con `in` compruebas si una clave existe. Y para añadir una pareja nueva basta con asignarla: `habitantes['Almeria'] = 1000000`.",
+          "code": "habitantes = {'Granada':919700, 'Sevilla':1950000, 'Malaga':1661000}\n\nh_gra = habitantes['Granada']\nprint('h_gra', h_gra)\nprint('Está Sevilla en el diccionario?', 'Sevilla' in habitantes)\n\n# añadir elementos al diccionario\nhabitantes['Almeria'] = 1000000\n\nprint(habitantes)",
+          "output": "h_gra 919700\nEstá Sevilla en el diccionario? True\n{'Granada': 919700, 'Sevilla': 1950000, 'Malaga': 1661000, 'Almeria': 1000000}",
+          "run": true,
+          "check": "saa-ud01-q050"
+        },
+        {
+          "title": "Añadir, consultar y borrar",
+          "body": "Un diccionario se modifica con tres gestos:\n- **Añadir**: `tel['guido'] = 4127` crea la clave `guido` con ese valor.\n- **Consultar**: `tel['jack']` devuelve su valor, 4098.\n- **Borrar**: `del tel['sape']` elimina esa pareja.\n\nFíjate en que `guido` e `irv` tienen el mismo valor, 4127, y no hay problema: lo que no puede repetirse son las **claves**, no los valores. Si asignas a una clave que ya existe, en lugar de crear otra se cambia el valor de la que había.",
+          "code": "# creación de diccionario con dos elementos\ntel = {'jack': 4098, 'sape': 4139}\n\n# añadir teléfono\ntel['guido'] = 4127\nprint('telefonos', tel)\n\n# consultar el telefono de jack\ntel_jack = tel['jack']\nprint('telefono de jack', tel_jack)\n\n# borrar sape\ndel tel['sape']\nprint('telefonos despues de borrar sape', tel)\n\n# añadir irv\ntel['irv'] = 4127\nprint('telefonos despues de añadir a irv', tel)",
+          "output": "telefonos {'jack': 4098, 'sape': 4139, 'guido': 4127}\ntelefono de jack 4098\ntelefonos despues de borrar sape {'jack': 4098, 'guido': 4127}\ntelefonos despues de añadir a irv {'jack': 4098, 'guido': 4127, 'irv': 4127}",
+          "run": true,
+          "check": "saa-ud01-q260"
+        },
+        {
+          "title": "Recorrer un diccionario",
+          "body": "Con un `for` puedes recorrer un diccionario de cuatro formas:\n- `for ciudad in habitantes` recorre las **claves**.\n- `habitantes.keys()` da también las claves.\n- `habitantes.values()` da los **valores**.\n- `habitantes.items()` da las **parejas**; con `for k, v in habitantes.items()` tienes la clave en `k` y el valor en `v` al mismo tiempo.\n\nLos apuntes dicen que los diccionarios no tienen orden. En las versiones actuales de Python las claves salen en el orden en que las metiste, pero no se accede por posición. Cambia `print(k, v)` por `print(k, 'tiene', v)`.",
+          "code": "# recorrer diccionarios\nhabitantes = {'Granada':919700, 'Sevilla':1950000, 'Malaga':1661000}\n\nfor ciudad in habitantes:\n    print(ciudad)\n\nfor ciudad in habitantes.keys():\n    print(ciudad)\n\nfor numero in habitantes.values():\n    print(numero)\n\n# obtener al mismo tiempo clave y valor\nfor k, v in habitantes.items():\n    print(k, v)",
+          "output": "Granada\nSevilla\nMalaga\nGranada\nSevilla\nMalaga\n919700\n1950000\n1661000\nGranada 919700\nSevilla 1950000\nMalaga 1661000",
+          "run": true,
+          "check": "saa-ud01-q261"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Una **tupla** es una lista **inmutable**, con paréntesis: más rápida, protege los datos y vale como clave de diccionario.\n- Para una tupla de un solo elemento hace falta la coma: `(5,)`.\n- Un **conjunto** no tiene orden ni repetidos; permite unión `|`, intersección `&`, diferencia `-` y diferencia simétrica `^`.\n- Un **diccionario** guarda parejas clave-valor; las claves no se repiten y deben ser inmutables.\n- Una lista no puede ser clave de un diccionario, pero una tupla sí.\n- `keys()`, `values()` e `items()` recorren claves, valores o parejas."
         }
       ]
     },
@@ -302,24 +635,71 @@
     {
       "id": "saa-ud01-l13",
       "kind": "read",
-      "title": "Funciones y clases",
+      "title": "Funciones y clases en Python",
       "section": "3.3",
       "cards": [
         {
-          "title": "Funciones",
-          "body": "Se definen con **`def`** y devuelven con **`return`**. Admiten **valores por defecto**: en `def sumar_numeros(a, b=0, c=0)`, `b` y `c` son opcionales. Una función se puede **asignar a una variable** y llamarse con ese nombre: `f = fib` y luego `f(1000)`."
+          "title": "Reutilizar código y modelar cosas",
+          "body": "Cuando un trozo de código se repite, se mete en una **función**: un bloque con nombre que se escribe una vez y se llama las veces que haga falta. Si trabajas con datos de películas o clientes, además querrás agrupar los datos de cada cosa y lo que se puede hacer con ellos. Eso es una **clase**.\n\nUna clase es el molde y cada **objeto** es una pieza hecha con ese molde: la clase `Pelicula` es el molde; \"Juego de tronos\" sería un objeto. Primero van las funciones y luego las clases, con herencia incluida. Los apuntes comparan Python con Java (otro lenguaje de programación) en varios puntos, y eso puede caer en el examen."
         },
         {
-          "title": "Clases frente a Java",
-          "body": "- Se permite **herencia múltiple**.\n- **No hay modificadores de acceso** (`public`, `private`…).\n- **No hay sobrecarga de métodos**: se usan **parámetros opcionales**."
+          "title": "Funciones con valores por defecto",
+          "body": "Una función se define con `def`, un nombre, unos **parámetros** entre paréntesis y dos puntos. Lo que va tabulado debajo es su cuerpo, y `return` es lo que devuelve.\n\nEn `sumar_numeros(a, b=0, c=0)`, `a` es obligatorio y `b` y `c` tienen un **valor por defecto**: si no los pasas al llamar a la función, valen 0. Por eso se puede llamar con uno, dos o tres números. Con un parámetro solo, `1 + 0 + 0` da 1. Con dos, `1 + 2 + 0` da 3. Con tres, 6.\n\nLlama a la función con `(10, c=5)` y mira qué sale.",
+          "code": "# b y c son argumentos con valor por defecto\ndef sumar_numeros(a, b=0, c=0):\n    return a+b+c\n\nprint(sumar_numeros(1))\nprint(sumar_numeros(1, 2))\nprint(sumar_numeros(1, 2, 3))",
+          "output": "1\n3\n6",
+          "run": true,
+          "check": "saa-ud01-q060"
         },
         {
-          "title": "Partes de una clase",
-          "body": "- **Atributo de clase**: en el cuerpo, como `productora = 'Netflix'`.\n- **Constructor**: `__init__(self, ...)`.\n- **Atributos de instancia**: con `self.`, como `self.titulo`.\n- **`__str__`**: la representación en cadena que muestra `print`."
+          "title": "Una función con un bucle: Fibonacci",
+          "body": "La función `fib(n)` imprime la **serie de Fibonacci**, donde cada número es la suma de los dos anteriores (0, 1, 1, 2, 3, 5, 8...), hasta pasar de `n`.\n- `a, b = 0, 1` asigna dos variables a la vez: `a` empieza en 0 y `b` en 1.\n- `while a < n` repite mientras `a` no llegue a `n`.\n- `print(a, end=' ')` imprime `a` y, en lugar de saltar de línea, deja un espacio.\n- `a, b = b, a+b` avanza la serie: el nuevo `a` es el `b` de antes y el nuevo `b` es la suma de los dos.\n- El `print()` final solo da el salto de línea.\n\nPruébalo con `fib(100)`.",
+          "code": "def fib(n):\n    a, b = 0, 1\n    while a < n:\n        print(a, end=' ')\n        a, b = b, a+b\n    print()\n\n# llamadas a funciones\nfib(1000)",
+          "output": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 ",
+          "run": true
         },
         {
-          "title": "Herencia",
-          "body": "`class Serie(Pelicula):` hereda de `Pelicula`. Con **`super()`** se llama al constructor o a los métodos de la clase padre. En el ejemplo, `Serie` redefine `aumentar_presupuesto` para multiplicar la cantidad por las **temporadas**."
+          "title": "Una función es un valor más",
+          "body": "En Python una función se puede guardar en una variable, igual que un número. Con `f = fib` no se ejecuta `fib`: solo se hace que `f` apunte a la misma función. Fíjate en que no hay paréntesis después de `fib`. Sin paréntesis es la función; con paréntesis, la llamada.\n\nDespués, `f(1000)` hace exactamente lo mismo que `fib(1000)`. Es una forma de **renombrar** una función. Prueba a escribir `f = fib` y luego `print(f)` para ver que sigue siendo una función.",
+          "code": "def fib(n):\n    a, b = 0, 1\n    while a < n:\n        print(a, end=' ')\n        a, b = b, a+b\n    print()\n\n# las funciones las podemos renombrar (como los punteros a funciones en c)\nf = fib\nf(1000)",
+          "output": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 ",
+          "run": true,
+          "check": "saa-ud01-q063"
+        },
+        {
+          "title": "Clases en Python frente a Java",
+          "body": "Los apuntes avisan de cuatro diferencias con Java, otro lenguaje de programación:\n- Se permite **herencia múltiple**: una clase puede heredar de varias a la vez (heredar es quedarse con lo que ya tiene otra clase; lo ves en las tarjetas siguientes).\n- **No hay modificadores de acceso**: no existen `public` ni `private`; todo se puede leer y cambiar desde fuera.\n- **No hay sobrecarga de métodos**: no puedes tener dos métodos con el mismo nombre y distintos parámetros.\n- Para sustituir la sobrecarga se usan **parámetros opcionales**, como los que viste en las funciones.\n\nPara el examen: Python sí tiene herencia múltiple y no tiene ni modificadores de acceso ni sobrecarga.",
+          "check": "saa-ud01-q058"
+        },
+        {
+          "title": "Definir una clase",
+          "body": "Se define con `class` y el nombre. Dentro de `Pelicula` hay:\n- `productora = 'Netflix'` es un **atributo de clase**: un dato guardado en la clase y compartido por todas las películas.\n- `__init__` es el **constructor**: se ejecuta al crear un objeto. Crea los **atributos de instancia** (`titulo`, `director`, `presupuesto`), propios de cada película. `self` es el propio objeto sobre el que se llama al método; Python lo pasa solo y tú no lo escribes al llamar.\n- `__str__` define cómo se escribe el objeto con `print`.\n- `aumentar_presupuesto(cantidad)` es un método que suma a `presupuesto`.\n\nCambia la cantidad que se suma y mira cómo cambia el último número.",
+          "code": "class Pelicula:\n    # atributo de clase\n    productora = 'Netflix'\n\n    # constructor de la clase\n    def __init__(self, titulo, director, presupuesto):\n        # atributos de instancia\n        self.titulo = titulo\n        self.director = director\n        self.presupuesto = presupuesto\n\n    # representacion en cadena\n    def __str__(self):\n        return self.titulo + ' ' + self.director\n\n    def aumentar_presupuesto(self, cantidad):\n        self.presupuesto += cantidad\n\npeli = Pelicula('Roma', 'Cuarón', 15000000)\nprint(peli)\nprint(peli.productora)\npeli.aumentar_presupuesto(500)\nprint(peli.presupuesto)",
+          "output": "Roma Cuarón\nNetflix\n15000500",
+          "run": true,
+          "check": "saa-ud01-q062"
+        },
+        {
+          "title": "Herencia: la clase Serie",
+          "body": "`class Serie(Pelicula)` dice que `Serie` **hereda** de `Pelicula`: tiene todo lo suyo sin copiarlo y le añade algo propio, `temporadas`.\n\nSu constructor recibe un dato más que el de `Pelicula`. La línea `super().__init__(titulo, director, presupuesto)` llama al constructor de la clase padre para que rellene `titulo`, `director` y `presupuesto`; luego `self.temporadas = temporadas` guarda lo nuevo.\n\nAl crear la serie y hacer `print(serie)`, se usa el `__str__` heredado de `Pelicula`, y sale el título y el director. Aquí solo se enseña la parte nueva; `Pelicula` es la de la tarjeta anterior. Todo junto y ejecutable lo tienes en la última tarjeta de la lección.",
+          "code": "class Serie(Pelicula):\n    # esta clase hereda de Pelicula\n    def __init__(self, titulo, director, presupuesto, temporadas):\n        super().__init__(titulo, director, presupuesto)\n        self.temporadas = temporadas\n\nserie = Serie('Juego de tronos', 'un director bueno', 10000000, 8)\nprint(serie)  # Juego de tronos un director bueno",
+          "check": "saa-ud01-q267"
+        },
+        {
+          "title": "Parámetros opcionales en un método",
+          "body": "Como no hay sobrecarga, `anadir_temporada(self, cantidad=None)` hace dos cosas con un solo método según le pases o no un número.\n- Sin argumento, `cantidad` es `None` (el objeto nulo) y la serie gana **una** temporada.\n- Con un número, gana esa cantidad.\n\nLa condición `cantidad is None` comprueba si no se ha pasado nada. Con 8 temporadas, `anadir_temporada()` las deja en 9 y luego `anadir_temporada(2)` en 11. Puedes probarlo con otras cantidades en la última tarjeta.",
+          "code": "class Serie(Pelicula):\n    # (el constructor de antes, sin cambios)\n\n    def anadir_temporada(self, cantidad=None):\n        if cantidad is None:\n            self.temporadas += 1\n        else:\n            self.temporadas += cantidad\n\nserie.anadir_temporada()\nprint(serie.temporadas)  # 9\nserie.anadir_temporada(2)\nprint(serie.temporadas)  # 11"
+        },
+        {
+          "title": "Redefinir un método y cambiar atributos",
+          "body": "`Serie` vuelve a escribir `aumentar_presupuesto`, que ya existía en `Pelicula`. Es **redefinir** (o sobrescribir) el método: en una serie, la cantidad se multiplica por las temporadas y luego se llama al método del padre con `super()`.\n\nCon 8 temporadas, `aumentar_presupuesto(100)` suma `100 * 8 = 800`: el presupuesto pasa de 10 000 000 a 10 000 800.\n\nY como no hay modificadores de acceso, desde fuera se puede cambiar un atributo directamente: `serie.director = 'desconocido'` y el `print` ya muestra el nuevo. Aquí tienes las dos clases juntas para ejecutarlas. Cambia el 100 por un 50.",
+          "code": "class Pelicula:\n    # atributo de clase\n    productora = 'Netflix'\n\n    # constructor de la clase\n    def __init__(self, titulo, director, presupuesto):\n        # atributos de instancia\n        self.titulo = titulo\n        self.director = director\n        self.presupuesto = presupuesto\n\n    # representacion en cadena\n    def __str__(self):\n        return self.titulo + ' ' + self.director\n\n    def aumentar_presupuesto(self, cantidad):\n        self.presupuesto += cantidad\n\nclass Serie(Pelicula):\n    # esta clase hereda de Pelicula\n    def __init__(self, titulo, director, presupuesto, temporadas):\n        super().__init__(titulo, director, presupuesto)\n        self.temporadas = temporadas\n\n    def anadir_temporada(self, cantidad=None):\n        if cantidad is None:\n            self.temporadas += 1\n        else:\n            self.temporadas += cantidad\n\n    def aumentar_presupuesto(self, cantidad):\n        super().aumentar_presupuesto(cantidad * self.temporadas)\n\nserie = Serie('Juego de tronos', 'un director bueno', 10000000, 8)\nserie.aumentar_presupuesto(100)\nprint(serie.presupuesto)\n\nserie.director = 'desconocido'\nprint(serie)",
+          "output": "10000800\nJuego de tronos desconocido",
+          "run": true,
+          "check": "saa-ud01-q061"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Una función se define con `def`; los parámetros con **valor por defecto** (`b=0`) son opcionales al llamarla.\n- Una función se puede asignar a otra variable: `f = fib`.\n- Python tiene **herencia múltiple** y no tiene modificadores de acceso ni sobrecarga de métodos; la sobrecarga se sustituye con parámetros opcionales.\n- `__init__` es el constructor y `__str__` la representación en texto.\n- Un atributo de clase (`productora`) es de todos; uno de instancia (`self.titulo`) es de cada objeto.\n- `class Serie(Pelicula)` hereda, y `super()` llama al método del padre."
         }
       ]
     },
@@ -395,24 +775,63 @@
       "section": "4",
       "cards": [
         {
-          "title": "Por qué preprocesar",
-          "body": "Antes de resolver problemas de aprendizaje supervisado, los datos tienen que ser **manejables y sin errores**. Tres conceptos clave: **outliers**, **observaciones influyentes** y **escalamiento**. Para trabajar con muchos datos se usa la librería **pandas**, que maneja **dataframes**."
+          "title": "Por qué hay que preparar los datos",
+          "body": "Antes de pedirle a un modelo que aprenda de unos datos, los datos tienen que ser **manejables y sin errores**. Es como cocinar: si compras las verduras con barro y alguna podrida, el plato sale mal por bien que lo cocines. A esa limpieza previa se le llama **preprocesamiento**.\n\nPiensa en una lista de edades de clientes donde alguien ha tecleado 250 en vez de 25, o en una tabla donde una columna está en euros y otra en millones. Un modelo se dejaría arrastrar por esos valores. Por eso se detectan antes."
         },
         {
-          "title": "Outliers",
-          "body": "Valores **extremadamente grandes o pequeños**, normalmente por **errores** en los datos. Se detectan con el **método intercuartiles**: es outlier lo que queda fuera de [inferior, superior].\n- `inferior = q1 - k (q3 - q1)`\n- `superior = q3 + k (q3 - q1)`\nq1 y q3 son el **primer y el tercer cuartil**."
+          "title": "Los tres conceptos del apartado",
+          "body": "El apartado gira en torno a tres ideas:\n- **Outliers**: valores extremos, muy grandes o muy pequeños. Se detectan con el método de los **intercuartiles**.\n- **Observaciones influyentes**: un tipo especial de outlier que cambia el resultado del estudio. Se detectan con el método de **Jackknife**.\n- **Escalamiento**: poner las variables en una misma escala para que ninguna pese más que otra solo por sus unidades. Se hace con `MinMaxScaler`.\n\nPara manejar muchos datos se usa **pandas**, con **dataframes** (tablas de filas y columnas). Los ves en el apartado 4.1; los ejemplos con código de outliers, Jackknife y escalado, en el 4.2."
+        },
+        {
+          "title": "Qué es un outlier",
+          "body": "Un **outlier** es un valor extremadamente grande o extremadamente pequeño respecto al resto, y normalmente nace de un **error en los datos**. En unas alturas de personas en metros, un 17.0 casi seguro era un 1.70 mal tecleado.\n\n¿Cómo decide el ordenador qué es \"demasiado\" grande o pequeño? No se pone a ojo: se usa el **método intercuartiles**. Todo lo que queda **fuera de un rango** [inferior, superior] se considera outlier. Primero necesitas saber qué son los cuartiles, porque son los ingredientes del rango.",
+          "check": "saa-ud01-q066"
+        },
+        {
+          "title": "Los cuartiles q1 y q3",
+          "body": "Si ordenas los datos de menor a mayor, el **primer cuartil** (q1) es el valor por debajo del cual queda el 25 % de los datos, y el **tercer cuartil** (q3) el valor por debajo del cual queda el 75 %. La mitad central de los datos queda entre los dos.\n\nSe calculan con **NumPy**, una librería de Python para hacer cuentas con números: `import numpy as np` la trae con el apodo `np`. Dentro, `np.quantile(datos, 0.25)` da q1 y `np.quantile(datos, 0.75)` da q3. Con los nueve números del 3 al 11, q1 es 5 y q3 es 9. La distancia `q3 - q1` mide lo ancha que es esa zona central; en estadística se llama rango intercuartílico.",
+          "code": "import numpy as np\n\ndatos = [3, 4, 5, 6, 7, 8, 9, 10, 11]\nq1 = np.quantile(datos, 0.25)\nq3 = np.quantile(datos, 0.75)\nprint(q1, q3)",
+          "output": "5.0 9.0",
+          "run": true,
+          "check": "saa-ud01-q105"
+        },
+        {
+          "title": "La fórmula del rango",
+          "body": "El rango válido se construye alargando la zona central por los dos lados:\n- `inferior = q1 - k (q3 - q1)`\n- `superior = q3 + k (q3 - q1)`\n\n`k` es un número que eliges tú (en la tarjeta siguiente ves cuál). En Python, la multiplicación se escribe con `*`: `k * (q3 - q1)`. Cualquier dato por debajo de `inferior` o por encima de `superior` es un outlier. En el ejemplo se añade un 100 a los datos del 3 al 11. Salen un rango de -1.5 a 16.5 y el 100 queda fuera. Los nueve del 3 al 11 caen dentro.\n\nCambia el 100 por un 15 y comprueba que deja de ser outlier.",
+          "code": "import numpy as np\n\ndatos = [3, 4, 5, 6, 7, 8, 9, 10, 11, 100]\nk = 1.5\nq1 = np.quantile(datos, 0.25)\nq3 = np.quantile(datos, 0.75)\ninferior = q1 - k * (q3 - q1)\nsuperior = q3 + k * (q3 - q1)\nprint(\"rango válido:\", inferior, superior)\n\nfor dato in datos:\n    if dato < inferior or dato > superior:\n        print(dato, \"es un outlier\")",
+          "output": "rango válido: -1.5 16.5\n100 es un outlier",
+          "run": true,
+          "check": "saa-ud01-q067"
         },
         {
           "title": "El valor de k",
-          "body": "k se ajusta a **1.5** o a **3**:\n- **k = 1.5**: outliers **débiles**.\n- **k = 3**: es **seguro** que son outliers."
+          "body": "El número `k` regula lo exigente que es el método, y se ajusta a **1.5** o a **3**.\n- **k = 1.5**: detecta outliers **débiles**. El rango es más estrecho y atrapa más datos.\n- **k = 3**: detecta los que **seguro** son outliers. El rango es más ancho y solo atrapa lo muy extremo.\n\nEn el ejemplo, los datos son del 3 al 11 más un 20 y un 100. El `for k in (1.5, 3)` prueba los dos valores de k uno tras otro, y `fuera` es la lista de datos que quedan fuera del rango (una comprensión de listas con `if`, como las de la lección 3.2). Con `k = 1.5` salen el 20 y el 100, pero con `k = 3` solo el 100. El 20 es sospechoso, el 100 es indudable. Ejecuta el código y cambia el 20 por un 30.",
+          "code": "import numpy as np\n\ndatos = [3, 4, 5, 6, 7, 8, 9, 10, 11, 20, 100]\nq1 = np.quantile(datos, 0.25)\nq3 = np.quantile(datos, 0.75)\n\nfor k in (1.5, 3):\n    inferior = q1 - k * (q3 - q1)\n    superior = q3 + k * (q3 - q1)\n    fuera = [d for d in datos if d < inferior or d > superior]\n    print(\"k =\", k, \"outliers:\", fuera)",
+          "output": "k = 1.5 outliers: [20, 100]\nk = 3 outliers: [100]",
+          "run": true,
+          "check": "saa-ud01-q068"
         },
         {
           "title": "Observaciones influyentes",
-          "body": "Son un **tipo especial de outlier** que **influye en el resultado** del estudio, así que conviene **eliminarlas**. Un outlier que **no es influyente no hace falta eliminarlo**. Se detectan con el **método de Jackknife**:\n- Se hace el estudio **quitando un dato cada vez**.\n- Con el resto de datos se calcula la medida.\n- Según cómo cambia la medida, se ven los outliers."
+          "body": "Una **observación influyente** es un tipo especial de outlier: uno que **cambia el resultado** del estudio que haces. No todo outlier lo es. Un outlier pequeño entre muchos datos apenas mueve la media; un precio de un millón entre precios de 30 000 la dispara.\n\nPor eso la regla es: las observaciones influyentes **conviene eliminarlas** de los datos. Y un outlier que no es influyente no importa y no hace falta quitarlo para seguir con el estudio. Para saber cuál es cuál se usa el método de Jackknife.",
+          "check": "saa-ud01-q090"
+        },
+        {
+          "title": "Jackknife: quitar un dato cada vez",
+          "body": "**Jackknife** repite el estudio quitando un dato cada vez. Funciona así:\n- Se quita un dato.\n- Con los datos que quedan (datos menos `dato[i]`) se calcula la medida, por ejemplo la media.\n- Como la medida cambia, se miran qué cambios son anormales y así se determinan los outliers influyentes.\n\nCon los números 10, 12, 11, 13, 12 y un 1000, la media es 176.3. Si quitas el 1000, la media baja a 11.6; si quitas cualquier otro, sigue rondando los 209. En el código, `np.mean` calcula la media y `np.delete(datos, i)` da los datos sin el de la posición `i`. Un solo dato mueve la media de golpe: ese es el influyente. Lo harás con código en el apartado 4.2.",
+          "code": "import numpy as np\n\ndatos = [10, 12, 11, 13, 12, 1000]\nprint(\"media con todos:\", np.mean(datos))\nfor i in range(len(datos)):\n    print(\"sin el dato\", i, \"la media es\", np.mean(np.delete(datos, i)))",
+          "output": "media con todos: 176.33333333333334\nsin el dato 0 la media es 209.6\nsin el dato 1 la media es 209.2\nsin el dato 2 la media es 209.4\nsin el dato 3 la media es 209.0\nsin el dato 4 la media es 209.2\nsin el dato 5 la media es 11.6",
+          "run": true,
+          "check": "saa-ud01-q071"
         },
         {
           "title": "Escalamiento",
-          "body": "El **orden de magnitud** de las variables influye en los procedimientos estadísticos. Escalar consigue que **todas tengan la misma importancia**. Los apuntes usan **`MinMaxScaler`** (de `sklearn.preprocessing`), que deja los datos **entre cero y uno**."
+          "body": "Normalmente el **orden de magnitud** de las variables influye en los procedimientos estadísticos: si una variable se mueve entre 1.50 y 2.00 (altura en metros) y otra entre 50 y 100 (peso en kg), la segunda domina solo por tener números más grandes. Con el **escalamiento** consigues que todas tengan la misma importancia.\n\nLos apuntes usan `MinMaxScaler`, de la librería scikit-learn (`sklearn.preprocessing`), que deja los datos **entre cero y uno**. Por eso, si tienes alturas en metros y pesos en kg, conviene escalarlos.",
+          "check": "saa-ud01-q070"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El preprocesamiento deja los datos **manejables y sin errores** antes de aprender de ellos.\n- **Outlier**: valor extremo, casi siempre por un error. Se detecta con el método de los **intercuartiles**: fuera de [q1 - k(q3 - q1), q3 + k(q3 - q1)].\n- **k = 1.5** detecta outliers débiles; **k = 3**, los que seguro lo son.\n- **Observación influyente**: outlier que cambia el resultado del estudio; se elimina. Se detecta con **Jackknife**, quitando un dato cada vez.\n- **Escalamiento**: pone todas las variables con la misma importancia; se hace con `MinMaxScaler` (entre 0 y 1).\n- Un outlier que no es influyente no hace falta eliminarlo."
         }
       ]
     },
@@ -439,24 +858,113 @@
       "section": "4.1",
       "cards": [
         {
-          "title": "Leer los datos",
-          "body": "Se importa con **`import pandas as pd`** y se lee un CSV con **`pd.read_csv(ruta)`**. El resultado es un **dataframe**: una tabla de filas y columnas. El ejemplo de los apuntes es el del **Titanic**, con **891 filas y 12 columnas**."
+          "title": "Qué es pandas y qué es un dataframe",
+          "body": "**pandas** es una librería de Python para trabajar con tablas de datos, como una hoja de cálculo pero con código. Una tabla de pandas es un **dataframe**: tiene filas (una por pasajero, cliente o medición) y columnas (cada dato: edad, sexo, precio).\n\nSe importa con `import pandas as pd`; el `as pd` es un apodo para escribir menos. Los apuntes trabajan con el conjunto de datos del **Titanic**: 891 pasajeros y 12 columnas. Como ese fichero está en internet y aquí no se puede cargar, en las tarjetas vas a usar una **versión de bolsillo**: solo 6 pasajeros (filas que salen en los apuntes) y 7 de las 12 columnas. Es una tabla reducida, así que sus cifras no son las del Titanic real. Cuando una tarjeta dé una cifra del real, saldrá de los apuntes y lo dirá. Lo que aprendas con la tabla pequeña vale igual para la grande."
         },
         {
-          "title": "Ver el dataframe",
-          "body": "- **`head(n)`**: las n primeras filas.\n- **`tail(n)`**: las n últimas.\n- **`dtypes`**: los tipos de datos.\n- **`info`**: información técnica.\n- **`shape`**: filas y columnas, como `(891, 12)`."
+          "title": "Leer un fichero CSV",
+          "body": "Un **CSV** es un fichero de texto con una tabla, con los valores separados por comas. La función `pd.read_csv(ruta)` lo lee y devuelve un dataframe. La ruta puede ser un fichero o una dirección de internet, como en los apuntes.\n\nEl resultado tiene 891 filas y 12 columnas: PassengerId, Survived, Pclass, Name, Sex, Age, SibSp, Parch, Ticket, Fare, Cabin y Embarked. Cada fila es un pasajero. Las celdas vacías aparecen como `NaN`, que significa \"dato que falta\".\n\nEste código necesita internet, así que aquí no se ejecuta. En Colab sí.",
+          "code": "import pandas as pd\n\n# leer csv\ntitanic = pd.read_csv(\"https://raw.githubusercontent.com/pandas-dev/pandas/master/doc/data/titanic.csv\")\ntitanic",
+          "check": "saa-ud01-q101"
         },
         {
-          "title": "Seleccionar",
-          "body": "- Una columna: `titanic['Age']`.\n- Varias: `titanic[['Age', 'Sex']]` (doble corchete).\n- Filas que cumplen algo: `titanic[titanic['Age'] > 35]`.\n- Columna derivada: `t['nueva_columna'] = t['Age'] + 100`."
+          "title": "La tabla de bolsillo",
+          "body": "Aquí tienes la versión de bolsillo en un dataframe: 6 filas y 7 columnas de las 891 y 12 del original. Se construye a mano con un diccionario: cada clave es una columna y su lista, los valores. Las dos líneas `pd.set_option` solo ensanchan la salida para que la tabla quepa. El resto de tarjetas de este apartado parten de este mismo bloque.\n\nFíjate en la edad de la última pasajera: se escribe `None` y pandas la guarda como `NaN`, que significa \"dato que falta\". Pasa en el Titanic de verdad, donde solo 714 de los 891 pasajeros tienen edad.\n\nA la izquierda hay una columna sin nombre con 0, 1, 2...: es el **índice**, el número de cada fila. Cambia la edad de alguien y ejecútalo.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\ntitanic",
+          "output": "   PassengerId  Survived  Pclass                                      Name     Sex   Age     Fare\n0            1         0       3                   Braund, Mr. Owen Harris    male  22.0   7.2500\n1            3         1       3                    Heikkinen, Miss. Laina  female  26.0   7.9250\n2            7         0       1                   McCarthy, Mr. Timothy J    male  54.0  51.8625\n3           12         1       1                  Bonnell, Miss. Elizabeth  female  58.0  26.5500\n4           16         1       2           Hewlett, Mrs. (Mary D Kingcome)  female  55.0  16.0000\n5          889         0       3  Johnston, Miss. Catherine Helen \"Carrie\"  female   NaN  23.4500",
+          "run": true
+        },
+        {
+          "title": "head, tail y shape",
+          "body": "Para no imprimir una tabla enorme se usan estas funciones:\n- `head(n)` muestra las `n` primeras filas.\n- `tail(n)` muestra las `n` últimas.\n- `shape` da el número de filas y de columnas, como una pareja: `(6, 7)`. En el Titanic completo es `(891, 12)`.\n\n`shape` va sin paréntesis porque no es una función, sino un dato del dataframe. Fíjate en cuántas filas salen: `head(3)` las filas 0, 1 y 2; `tail(2)`, las dos últimas. Pide `head(4)`.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\nprint(titanic.head(3))\nprint(titanic.tail(2))\nprint(titanic.shape)",
+          "output": "   PassengerId  Survived  Pclass                     Name     Sex   Age     Fare\n0            1         0       3  Braund, Mr. Owen Harris    male  22.0   7.2500\n1            3         1       3   Heikkinen, Miss. Laina  female  26.0   7.9250\n2            7         0       1  McCarthy, Mr. Timothy J    male  54.0  51.8625\n   PassengerId  Survived  Pclass                                      Name     Sex   Age   Fare\n4           16         1       2           Hewlett, Mrs. (Mary D Kingcome)  female  55.0  16.00\n5          889         0       3  Johnston, Miss. Catherine Helen \"Carrie\"  female   NaN  23.45\n(6, 7)",
+          "run": true,
+          "check": "saa-ud01-q102"
+        },
+        {
+          "title": "Tipos de datos con dtypes",
+          "body": "`dtypes` muestra el tipo de dato de cada columna, y cada columna tiene uno solo:\n- `int64`: números enteros (PassengerId, Survived, Pclass).\n- `float64`: números con decimales (Age, Fare). Age es decimal porque tiene un `NaN`.\n- `object`: texto (en los apuntes, Name, Sex, Ticket, Cabin y Embarked).\n\nEn pandas 3, que es la versión que corre aquí, el texto sale como `str` en vez de `object`. Para ti es lo mismo: una columna de texto. Si ves `object` en unos apuntes o en un examen, también es texto. `dtypes` va sin paréntesis. Cambia las edades por enteros, sin `None`, y mira si Age cambia de tipo.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\ntitanic.dtypes",
+          "output": "PassengerId      int64\nSurvived         int64\nPclass           int64\nName               str\nSex                str\nAge            float64\nFare           float64\ndtype: object",
+          "run": true,
+          "check": "saa-ud01-q099"
+        },
+        {
+          "title": "info: información técnica",
+          "body": "`info()` da un resumen técnico del dataframe: cuántas filas, el nombre de cada columna, cuántos valores no nulos tiene y su tipo.\n\nOjo, en los apuntes aparece `titanic.info` **sin paréntesis**. Así no se ejecuta nada y solo sale una larga página de ayuda sobre `info`. Para ver el resumen hay que escribir `titanic.info()`.\n\nAquí sale la columna Age con 5 no nulos de 6: la `NaN` no se cuenta. Es la forma rápida de ver qué columnas tienen huecos. En el código, `memory_usage=False` solo evita que se imprima el uso de memoria.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\ntitanic.info(memory_usage=False)",
+          "output": "<class 'pandas.DataFrame'>\nRangeIndex: 6 entries, 0 to 5\nData columns (total 7 columns):\n #   Column       Non-Null Count  Dtype  \n---  ------       --------------  -----  \n 0   PassengerId  6 non-null      int64  \n 1   Survived     6 non-null      int64  \n 2   Pclass       6 non-null      int64  \n 3   Name         6 non-null      str    \n 4   Sex          6 non-null      str    \n 5   Age          5 non-null      float64\n 6   Fare         6 non-null      float64\ndtypes: float64(2), int64(3), str(2)",
+          "run": true,
+          "check": "saa-ud01-q276"
+        },
+        {
+          "title": "Seleccionar columnas y filas",
+          "body": "Para quedarte con una **columna**, su nombre entre corchetes: `titanic['Age']`. Para **varias**, una lista dentro: `titanic[['Age', 'Sex']]`, con doble corchete, porque el de dentro es la lista.\n\nPara quedarte con las **filas** que cumplen algo, una condición dentro de los corchetes: `titanic[titanic['Age'] > 35]` da solo los pasajeros de más de 35 años. La condición `titanic['Age'] > 35` da una columna de verdaderos y falsos, y los corchetes dejan pasar las filas verdaderas. La pasajera con `NaN` no sale.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\nprint(titanic['Age'])\nprint(titanic[['Age', 'Sex']])\nabove_35 = titanic[titanic['Age'] > 35]\nprint(above_35)",
+          "output": "0    22.0\n1    26.0\n2    54.0\n3    58.0\n4    55.0\n5     NaN\nName: Age, dtype: float64\n    Age     Sex\n0  22.0    male\n1  26.0  female\n2  54.0    male\n3  58.0  female\n4  55.0  female\n5   NaN  female\n   PassengerId  Survived  Pclass                             Name     Sex   Age     Fare\n2            7         0       1          McCarthy, Mr. Timothy J    male  54.0  51.8625\n3           12         1       1         Bonnell, Miss. Elizabeth  female  58.0  26.5500\n4           16         1       2  Hewlett, Mrs. (Mary D Kingcome)  female  55.0  16.0000",
+          "run": true,
+          "check": "saa-ud01-q077"
         },
         {
           "title": "loc e iloc",
-          "body": "Seleccionan filas y columnas. **Antes de la coma van las filas; después, las columnas.**\n- **`loc`**: por **nombres** de columna, como `titanic.loc[titanic['Age'] > 35, 'Name']`.\n- **`iloc`**: por **posiciones**, como `titanic.iloc[0:, 3:6]`."
+          "body": "Para elegir filas y columnas a la vez se usan `loc` e `iloc`. En los dos, **antes de la coma van las filas y después las columnas**.\n- `loc` usa **nombres** de columna: `titanic.loc[titanic['Age'] > 35, 'Name']` son los nombres de los mayores de 35.\n- `iloc` usa **posiciones** numéricas: `titanic.iloc[0:, 3:6]` son todas las filas (`0:` es \"desde la fila 0 hasta el final\") y las columnas de las posiciones 3, 4 y 5 (el 6 no entra, como en los slices). Contando desde 0, son Name, Sex y Age.\n\nMemoria: la **i** de `iloc` es de índice, de posición.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\nadult_names = titanic.loc[titanic['Age'] > 35, 'Name']\nprint(adult_names)\n\nt = titanic.iloc[0:, 3:6]\nprint(t)",
+          "output": "2            McCarthy, Mr. Timothy J\n3           Bonnell, Miss. Elizabeth\n4    Hewlett, Mrs. (Mary D Kingcome)\nName: Name, dtype: str\n                                       Name     Sex   Age\n0                   Braund, Mr. Owen Harris    male  22.0\n1                    Heikkinen, Miss. Laina  female  26.0\n2                   McCarthy, Mr. Timothy J    male  54.0\n3                  Bonnell, Miss. Elizabeth  female  58.0\n4           Hewlett, Mrs. (Mary D Kingcome)  female  55.0\n5  Johnston, Miss. Catherine Helen \"Carrie\"  female   NaN",
+          "run": true,
+          "check": "saa-ud01-q075"
+        }
+      ]
+    },
+    {
+      "id": "saa-ud01-l41",
+      "kind": "read",
+      "title": "Pandas: columnas derivadas, estadísticos y grupos",
+      "section": "4.1",
+      "cards": [
+        {
+          "title": "Columnas derivadas",
+          "body": "Con la tabla ya a la vista, ahora toca sacarle información: columnas nuevas, medias y resúmenes por grupos. Es lo que se hace para conocer unos datos antes de usarlos en un modelo.\n\nUna **columna derivada** es una columna nueva que se calcula a partir de otras. Se crea asignando a un nombre nuevo una operación entre columnas.\n\nEn los apuntes se parte de `t = titanic.iloc[0:, 3:6]` (Name, Sex, Age; aquí con `.copy()`, que saca una copia de la tabla, como el de las listas, para poder añadirle columnas) y se hace `t['nueva_columna'] = t['Age'] + 100`: a cada edad se le suma 100. Luego `t['otra'] = t['nueva_columna'] - t['Age']` resta la edad: sale 100 en todas las filas. Donde la edad es `NaN`, el resultado también.\n\nLa operación se aplica a toda la columna de golpe, sin bucle. Cambia el 100 por un 10.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\nt = titanic.iloc[0:, 3:6].copy()\nt['nueva_columna'] = t['Age'] + 100\nt['otra'] = t['nueva_columna'] - t['Age']\nprint(t)",
+          "output": "                                       Name     Sex   Age  nueva_columna   otra\n0                   Braund, Mr. Owen Harris    male  22.0          122.0  100.0\n1                    Heikkinen, Miss. Laina  female  26.0          126.0  100.0\n2                   McCarthy, Mr. Timothy J    male  54.0          154.0  100.0\n3                  Bonnell, Miss. Elizabeth  female  58.0          158.0  100.0\n4           Hewlett, Mrs. (Mary D Kingcome)  female  55.0          155.0  100.0\n5  Johnston, Miss. Catherine Helen \"Carrie\"  female   NaN            NaN    NaN",
+          "run": true,
+          "check": "saa-ud01-q279"
         },
         {
-          "title": "Estadísticos y grupos",
-          "body": "- **`mean()`** da la media y **`median()`**, la mediana.\n- **`describe()`** saca count, mean, std, min, 25 %, 50 %, 75 % y max.\n- **`groupby()`** agrupa: `titanic[['Sex', 'Age']].groupby('Sex').mean()` da la edad media por sexo.\n- Con **`count()`** cuentas los registros de cada grupo."
+          "title": "Media y mediana",
+          "body": "Dos estadísticos básicos:\n- `mean()` es la **media**: la suma entre cuántos datos hay.\n- `median()` es la **mediana**: el valor del medio al ordenar los datos.\n\nSe aplican a una columna, `titanic['Age'].mean()`, o a varias a la vez, `titanic[['Age', 'Fare']].mean()`. Los `NaN` se ignoran. El código usa la tabla de bolsillo, por eso salen 43.0 de edad media y 22.17 de tarifa media: no son las del Titanic real. En el real, los apuntes dan una edad media de 29.699118, una tarifa media de 32.204208 y medianas de 28 y 14.4542.\n\nEn el real, la tarifa tiene la media muy por encima de la mediana (32.2 frente a 14.45): unos pocos billetes carísimos, hasta 512.33, la tiran hacia arriba. En ese caso la mediana representa mejor al pasajero típico.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\nprint(titanic['Age'].mean())\nprint(titanic[['Age', 'Fare']].mean())\nprint(titanic[['Age', 'Fare']].median())",
+          "output": "43.0\nAge     43.000000\nFare    22.172917\ndtype: float64\nAge     54.000\nFare    19.725\ndtype: float64",
+          "run": true,
+          "check": "saa-ud01-q275"
+        },
+        {
+          "title": "describe: todos los estadísticos",
+          "body": "`describe()` saca de golpe un resumen de cada columna numérica: `count` (cuántos datos hay, sin contar `NaN`), `mean` (media), `std` (desviación típica, cuánto se alejan los datos de la media), `min`, `25%`, `50%`, `75%` y `max`.\n\nLos porcentajes son cuartiles: el 25 % es q1, el 50 % es la mediana y el 75 % es q3. Los mismos que usas para los outliers. En el Titanic real, para Age sale `count` 714 y para Fare 891, porque a 177 pasajeros les falta la edad. En la versión de bolsillo, Age tiene `count` 5 de 6.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\ntitanic[['Age', 'Fare']].describe()",
+          "output": "             Age       Fare\ncount   5.000000   6.000000\nmean   43.000000  22.172917\nstd    17.464249  16.529142\nmin    22.000000   7.250000\n25%    26.000000   9.943750\n50%    54.000000  19.725000\n75%    55.000000  25.775000\nmax    58.000000  51.862500",
+          "run": true,
+          "check": "saa-ud01-q098"
+        },
+        {
+          "title": "Agrupar con groupby",
+          "body": "`groupby()` agrupa las filas según los valores de una columna y calcula algo para cada grupo. `titanic[['Sex', 'Age']].groupby('Sex').mean()` es la edad media por sexo: pandas separa las filas en grupos `female` y `male` y hace la media de cada uno. En el Titanic de los apuntes salen 27.915709 y 30.726645.\n\nSe pueden agrupar varias columnas a la vez. `titanic.groupby(['Sex', 'Pclass'])['Fare'].mean()` da la tarifa media de cada combinación de sexo y clase (por ejemplo, mujeres de primera). En la tabla de bolsillo no hay hombres de segunda, por eso esa combinación no sale; en el real salen las seis y, por ejemplo, las mujeres de primera pagaron de media 106.13 y los hombres de tercera 12.66. Cambia `.mean()` por `.max()`.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\nprint(titanic[['Sex', 'Age']].groupby('Sex').mean())\nprint(titanic.groupby(['Sex', 'Pclass'])['Fare'].mean())",
+          "output": "              Age\nSex              \nfemale  46.333333\nmale    38.000000\nSex     Pclass\nfemale  1         26.5500\n        2         16.0000\n        3         15.6875\nmale    1         51.8625\n        3          7.2500\nName: Fare, dtype: float64",
+          "run": true,
+          "check": "saa-ud01-q277"
+        },
+        {
+          "title": "Contar registros por categoría",
+          "body": "Para saber cuántas filas tiene cada grupo se usa `count()`: `titanic.groupby('Pclass')['Pclass'].count()` agrupa por clase del billete y cuenta cuántos pasajeros hay en cada una. En el Titanic de los apuntes: 216 en primera, 184 en segunda y 491 en tercera, que suman 891.\n\nEn la tabla de bolsillo salen 2, 1 y 3. Fíjate en la forma: `groupby('Pclass')` forma los grupos, `['Pclass']` elige la columna sobre la que contar y `count()` cuenta. Prueba a contar por `Sex` en vez de `Pclass`.",
+          "code": "import pandas as pd\npd.set_option('display.width', 150)\npd.set_option('display.max_columns', None)\n\ntitanic = pd.DataFrame({\n    'PassengerId': [1, 3, 7, 12, 16, 889],\n    'Survived': [0, 1, 0, 1, 1, 0],\n    'Pclass': [3, 3, 1, 1, 2, 3],\n    'Name': ['Braund, Mr. Owen Harris', 'Heikkinen, Miss. Laina', 'McCarthy, Mr. Timothy J',\n             'Bonnell, Miss. Elizabeth', 'Hewlett, Mrs. (Mary D Kingcome)',\n             'Johnston, Miss. Catherine Helen \"Carrie\"'],\n    'Sex': ['male', 'female', 'male', 'female', 'female', 'female'],\n    'Age': [22.0, 26.0, 54.0, 58.0, 55.0, None],\n    'Fare': [7.25, 7.925, 51.8625, 26.55, 16.0, 23.45],\n})\n\ntitanic.groupby('Pclass')['Pclass'].count()",
+          "output": "Pclass\n1    2\n2    1\n3    3\nName: Pclass, dtype: int64",
+          "run": true,
+          "check": "saa-ud01-q081"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Un dataframe es una tabla; se lee un CSV con `pd.read_csv(ruta)`.\n- `head(n)`, `tail(n)`, `dtypes`, `info()` y `shape` sirven para echar un vistazo.\n- `titanic[['Age', 'Sex']]` elige columnas y `titanic[titanic['Age'] > 35]` elige filas.\n- En `loc` e `iloc`, antes de la coma van las filas y después las columnas; `loc` usa nombres e `iloc` posiciones.\n- `mean()`, `median()` y `describe()` dan estadísticos, y `groupby()` los calcula por grupos.\n- Una columna derivada se crea con una operación: `t['nueva_columna'] = t['Age'] + 100`."
         }
       ]
     },
@@ -541,6 +1049,103 @@
         "saa-ud01-q102",
         "saa-ud01-q103",
         "saa-ud01-q104"
+      ]
+    },
+    {
+      "id": "saa-ud01-l42",
+      "kind": "read",
+      "title": "Outliers con el método intercuartiles",
+      "section": "4.2",
+      "cards": [
+        {
+          "title": "Datos de prueba para cazar outliers",
+          "body": "Ahora pasas a código lo que viste en el apartado 4. Para probar un detector de outliers hace falta saber dónde están, así que se inventan unos datos y se les cuelan dos valores absurdos. Primero se generan **100 datos aleatorios** con `np.random.normal(media, sigma, 100)`, que devuelve un **array** (como una lista, pero de NumPy y pensada para números): se reparten alrededor de la media 100, con una dispersión (desviación típica, lo que se alejan de la media) de 10.\n\n`np.random.seed(1)` fija el punto de partida del azar para que salgan siempre los mismos números; los apuntes no lo ponen, así que allí cada ejecución da datos distintos. Cambia el 1 por otro número y mira cómo cambia la media.",
+          "code": "import numpy as np\n\nnp.random.seed(1)\nmedia = 100\nsigma = 10\ndatos = np.random.normal(media, sigma, 100)\nprint(len(datos), round(datos.mean(), 2))",
+          "output": "100 100.61",
+          "run": true
+        },
+        {
+          "title": "Meter dos outliers",
+          "body": "Ahora se pisan dos posiciones con valores claramente absurdos: `datos[20] = 200` y `datos[50] = 1`. Cuando la media es 100 y casi todo está entre 70 y 130, un 200 y un 1 son outliers evidentes, como una edad de 250 años.\n\nRecuerda que la posición 20 es el elemento número 21, porque se empieza a contar en 0. Eso sirve para que el programa pueda decir luego \"el dato 20\".\n\nPrueba a poner `datos[20] = 130` y observa en la siguiente tarjeta si sigue saliendo como outlier.",
+          "code": "import numpy as np\n\nnp.random.seed(1)\ndatos = np.random.normal(100, 10, 100)\n\n# introducimos dos datos que claramente son outliers\ndatos[20] = 200\ndatos[50] = 1\nprint(datos[20], datos[50])",
+          "output": "200.0 1.0",
+          "run": true
+        },
+        {
+          "title": "Detectar outliers con cuartiles",
+          "body": "Ahora se aplica el método tal cual: se calculan `q1` y `q3` con `np.quantile`, se fija `k = 1.5` (outliers débiles), se calculan `inferior` y `superior`, y un bucle recorre todos los datos e imprime los que quedan fuera.\n\n`range(len(datos))` recorre las 100 posiciones, y `datos[i] < inferior or datos[i] > superior` pregunta si el dato está fuera del rango por abajo o por arriba. Salen justo los dos que metimos: el dato 20 (200.0) y el dato 50 (1.0).\n\nCon otra semilla pueden salir además outliers débiles, datos normales algo alejados. Con `k = 3` solo quedarían los claros. Cámbialo y compruébalo.",
+          "code": "import numpy as np\n\nnp.random.seed(1)\ndatos = np.random.normal(100, 10, 100)\ndatos[20] = 200\ndatos[50] = 1\n\n# método basado en cuartiles para detectar outliers\nq1 = np.quantile(datos, 0.25)\nq3 = np.quantile(datos, 0.75)\nk = 1.5 # outliers débiles\n\n# calculamos los extremos\ninferior = q1 - k * (q3 - q1)\nsuperior = q3 + k * (q3 - q1)\n\n# todo lo que se quede fuera de ese rango es un outlier\nfor i in range(len(datos)):\n    if datos[i] < inferior or datos[i] > superior:\n        print(\"el dato\", i, \"con valor\", datos[i], \"es un outlier\")",
+          "output": "el dato 20 con valor 200.0 es un outlier\nel dato 50 con valor 1.0 es un outlier",
+          "run": true,
+          "check": "saa-ud01-q281"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Se generan datos con `np.random.normal` y se cuelan dos valores absurdos para ver si el método los caza.\n- Pasos: calcular `q1` y `q3`, calcular `inferior` y `superior` con `k`, y recorrer los datos mirando cuáles quedan fuera.\n- Con `k = 1.5` salen los outliers débiles; con `k = 3`, solo los seguros.\n- Los datos son aleatorios: sin semilla, cada ejecución puede sacar algún outlier débil más."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud01-l43",
+      "kind": "read",
+      "title": "Observaciones influyentes con Jackknife",
+      "section": "4.2",
+      "cards": [
+        {
+          "title": "El caso: un coche de un millón",
+          "body": "Ahora el método de **Jackknife** con un caso fácil de imaginar: 100 precios de coches y uno de un millón de euros. La idea es comprobar que ese coche es una observación influyente para la **media**.\n\n**Aviso de errata**: el comentario de los apuntes habla de precios entre 20 000 y 40 000, pero `20000 + np.random.rand(100) * 10000` da precios **entre 20 000 y 30 000**. `np.random.rand(100)` da 100 números entre 0 y 1; multiplicados por 10 000 llegan hasta 10 000, y sumando 20 000 se quedan en 30 000. Para llegar a 40 000 habría que multiplicar por 20 000.\n\nLa línea con `print` solo comprueba que ningún precio se sale de 20 000 a 30 000: salen dos `True`. Con el millón puesto en `datos[10]`, la media se va a unos 34 600, aunque ningún otro coche pasa de 30 000.",
+          "code": "import numpy as np\n\nnp.random.seed(1)\n# precios entre 20000 y 30000 (no 40000, como dice el comentario de los apuntes)\ndatos = 20000 + np.random.rand(100) * 10000\nprint(datos.min() >= 20000, datos.max() < 30000)\n\n# a uno de ellos le ponemos el valor de 1 millón\ndatos[10] = 1000000\n\nmedia = np.mean(datos)\nprint(\"La media es:\", media)",
+          "output": "True True\nLa media es: 34616.85982456112",
+          "run": true,
+          "check": "saa-ud01-q284"
+        },
+        {
+          "title": "Quitar un dato cada vez",
+          "body": "Jackknife repite el cálculo quitando **un dato cada vez**. Se crea `medias = np.zeros(len(datos))`, un array de 100 ceros que se irán rellenando. En cada vuelta `i`, `np.delete(datos, i)` devuelve una copia de los datos **sin** el elemento de la posición `i`, y `np.mean` saca la media de esa copia, que se guarda en `medias[i]`.\n\nAl acabar hay 100 medias: cada una responde a \"cuánto vale la media si no estuviera este dato\". La que sale al quitar el coche del millón, `medias[10]`, es muy distinta, de unos 24 900, y las otras rondan los 34 700. Ejecútalo.",
+          "code": "import numpy as np\n\nnp.random.seed(1)\ndatos = 20000 + np.random.rand(100) * 10000\ndatos[10] = 1000000\n\n# realizamos el estudio estadístico quitando un elemento cada vez\nmedias = np.zeros(len(datos))\n\nfor i in range(len(datos)):\n    datos_sin_i = np.delete(datos, i)\n    medias[i] = np.mean(datos_sin_i)\n\nprint(medias[10])\nprint(medias[0])\nprint(medias[1])",
+          "output": "24865.51497430417\n34722.381438475626\n34691.74482345142",
+          "run": true,
+          "check": "saa-ud01-q286"
+        },
+        {
+          "title": "Encontrar la media que se sale",
+          "body": "Quedan 100 medias y hay que decidir cuál es anormal. Se usa otra vez el **método de los cuartiles**, pero ahora sobre las **medias**, no sobre los precios. Es el cálculo de siempre: `q1`, `q3`, `k = 1.5`, límites, y se imprime la media que queda fuera.\n\nSale solo la media 10, la de quitar el coche del millón, y se dice que es un outlier \"que además es influyente\": su ausencia cambia mucho el resultado. Es la observación que conviene eliminar de los datos.\n\nSi quitas otro coche cualquiera, la media apenas se mueve, y ese dato no sería influyente.",
+          "code": "import numpy as np\n\nnp.random.seed(1)\ndatos = 20000 + np.random.rand(100) * 10000\ndatos[10] = 1000000\nmedias = np.zeros(len(datos))\nfor i in range(len(datos)):\n    medias[i] = np.mean(np.delete(datos, i))\n\n# para determinar el outlier de esas medias usamos el método de los cuartiles\nq1 = np.quantile(medias, 0.25)\nq3 = np.quantile(medias, 0.75)\nk = 1.5 # outliers débiles\n\ninferior = q1 - k * (q3 - q1)\nsuperior = q3 + k * (q3 - q1)\n\nfor i in range(len(medias)):\n    if medias[i] < inferior or medias[i] > superior:\n        print(\"la media\", i, \"con valor\", medias[i], \"es un outlier que además es influyente\")",
+          "output": "la media 10 con valor 24865.51497430417 es un outlier que además es influyente",
+          "run": true,
+          "check": "saa-ud01-q285"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Una observación influyente es un outlier que, al quitarlo, **cambia mucho** la medida (aquí, la media).\n- Jackknife: quitar un dato cada vez con `np.delete(datos, i)`, calcular la media y guardar las 100 medias.\n- Luego se aplican los cuartiles **sobre las medias** y la media que se sale marca el dato influyente.\n- Errata: `20000 + np.random.rand(100) * 10000` da precios entre 20 000 y **30 000**, no 40 000.\n- Una observación influyente conviene eliminarla de los datos."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud01-l44",
+      "kind": "read",
+      "title": "Escalar datos con MinMaxScaler",
+      "section": "4.2",
+      "cards": [
+        {
+          "title": "Escalar a mano entre cero y uno",
+          "body": "Si una columna va de 0 a 1 y otra de 0 a 1 000 000, la segunda manda solo por tener números más grandes. **Escalar** es cambiar los números para que todas las columnas vayan en la misma escala. `MinMaxScaler` lleva cada columna al intervalo de **0 a 1** con `(x - min) / (max - min)`: al valor se le resta el mínimo de su columna y se divide por la distancia entre el máximo y el mínimo. El mínimo acaba en 0 y el máximo en 1.\n\nCon la primera columna de los apuntes, `-1, -0.5, 0, 1`, el mínimo es -1 y el máximo 1, así que la distancia es 2: el -0.5 da `0.5 / 2 = 0.25`. Con la segunda, `2, 6, 10, 18`, la distancia es 16 y el 6 da `4 / 16 = 0.25`.\n\nEn el código, `np.array` crea una tabla de NumPy. `datos.min(axis=0)` da el mínimo de cada columna (`axis=0` es \"bajando por las filas\": columna a columna), y `datos - minimo` resta a cada columna su mínimo.",
+          "code": "import numpy as np\n\ndatos = np.array([[-1, 2], [-0.5, 6], [0, 10], [1, 18]])\nminimo = datos.min(axis=0)\nmaximo = datos.max(axis=0)\nprint((datos - minimo) / (maximo - minimo))",
+          "output": "[[0.   0.  ]\n [0.25 0.25]\n [0.5  0.5 ]\n [1.   1.  ]]",
+          "run": true,
+          "check": "saa-ud01-q289"
+        },
+        {
+          "title": "MinMaxScaler en scikit-learn",
+          "body": "scikit-learn hace lo mismo con unas pocas líneas. Se importa `MinMaxScaler` de `sklearn.preprocessing`, se crea el escalador con `MinMaxScaler()`, `scaler.fit(datos)` le hace **aprender** el mínimo y el máximo de cada columna, y `scaler.transform(datos)` **aplica** el escalado. Los datos escalados quedan entre cero y uno.\n\nComprueba que son los números de la tarjeta anterior: la segunda fila sale `[0.25 0.25]`. Este código no se puede ejecutar en la app porque scikit-learn no está; la salida es la real. Pruébalo en Colab.",
+          "code": "from sklearn.preprocessing import MinMaxScaler\ndatos = [[-1, 2], [-0.5, 6], [0, 10], [1, 18]]\nscaler = MinMaxScaler()\nscaler.fit(datos)\ndatos_escalados = scaler.transform(datos)\nprint(\"datos\", datos)\nprint(\"datos escalados\", datos_escalados) # los datos escalados están entre cero y uno",
+          "output": "datos [[-1, 2], [-0.5, 6], [0, 10], [1, 18]]\ndatos escalados [[0.   0.  ]\n [0.25 0.25]\n [0.5  0.5 ]\n [1.   1.  ]]",
+          "check": "saa-ud01-q290"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El escalamiento da a todas las variables la misma importancia, sin importar su orden de magnitud.\n- `MinMaxScaler` deja cada columna entre 0 y 1: el mínimo pasa a 0 y el máximo a 1.\n- Primero `fit` aprende el mínimo y el máximo y después `transform` aplica el cambio.\n- Los datos de los apuntes dan `[0, 0]`, `[0.25, 0.25]`, `[0.5, 0.5]` y `[1, 1]`."
+        }
       ]
     },
     {
@@ -2109,6 +2714,1004 @@
       "explanation": "return devuelve el resultado de la división a quien llama a la función.",
       "source": "SAA UD1, apartado 3",
       "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q200",
+      "type": "choice",
+      "prompt": "Un programa juega al ajedrez mejor que cualquier persona, pero no sabe hacer nada más. ¿Qué es?",
+      "options": [
+        "Una IA fuerte, porque supera a cualquier persona jugando",
+        "Un sistema que no usa IA, porque solo calcula jugadas",
+        "Una conciencia artificial, porque aprende sola",
+        "Una IA débil, porque hace una sola tarea"
+      ],
+      "answer": 3,
+      "explanation": "Lo que distingue a la débil es el ámbito: una sola tarea en un campo concreto, aunque la haga mejor que las personas. Superar a los humanos no la convierte en fuerte.",
+      "source": "SAA UD1, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q201",
+      "type": "truefalse",
+      "prompt": "La IA débil todavía no se ha conseguido llevar a la realidad: solo existe en la ciencia ficción.",
+      "answer": false,
+      "explanation": "Es al revés. La IA débil existe y mucha (todo el Machine Learning). La que aún no se ha alcanzado es la IA fuerte o general.",
+      "source": "SAA UD1, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q202",
+      "type": "choice",
+      "prompt": "¿Cómo se programaban los sistemas expertos clásicos?",
+      "options": [
+        "Aprendiendo de grandes cantidades de datos",
+        "Con redes neuronales profundas entrenadas",
+        "Con reglas «if-else» escritas por el equipo",
+        "Con una conciencia artificial inicial"
+      ],
+      "answer": 2,
+      "explanation": "Se escribían las reglas una a una. Por eso eran rígidos, difíciles de actualizar y dependían de quien los hacía, con riesgo de sesgos. El aprendizaje automático actual aprende de los datos.",
+      "source": "SAA UD1, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q203",
+      "type": "choice",
+      "prompt": "Un reconocedor de imágenes entrenado solo con fotos de perros y gatos recibe la foto de un camión y contesta «perro». ¿Qué inconveniente de la IA débil ilustra?",
+      "options": [
+        "Que es «ciega»: no tiene el contexto",
+        "Que es difícil de controlar y da resultados inesperados",
+        "Que es demasiado compleja de desarrollar para una empresa",
+        "Que no se puede combinar con otros módulos de IA"
+      ],
+      "answer": 0,
+      "explanation": "Es el inconveniente de la IA «ciega»: no cuenta con todo el contexto de la situación y puede malinterpretar entradas inusuales. Las otras tres opciones son lo contrario de lo que dicen los apuntes: la débil es fácil de controlar, sencilla y modular.",
+      "source": "SAA UD1, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q204",
+      "type": "match",
+      "prompt": "Relaciona cada sistema con lo que hace.",
+      "pairs": [
+        [
+          "Deep Blue",
+          "Venció a Kasparov en ajedrez"
+        ],
+        [
+          "AlphaGo",
+          "Batió al campeón mundial de Go"
+        ],
+        [
+          "AlphaStar",
+          "Juega a StarCraft"
+        ],
+        [
+          "AlphaZero",
+          "Juega a Go, shogi y ajedrez"
+        ],
+        [
+          "IBM Watson",
+          "Responde en lenguaje natural analizando muchos datos"
+        ]
+      ],
+      "explanation": "AlphaZero es la generalización de AlphaGo; AlphaStar juega a un videojuego (StarCraft); Watson es un sistema cognitivo de lenguaje natural; Deep Blue es de IBM y ganó a Kasparov.",
+      "source": "SAA UD1, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q205",
+      "type": "fill",
+      "prompt": "Completa sobre el coche autónomo.",
+      "code": "Cada parte de un coche autónomo es una IA ___, y otra del mismo tipo las coordina.",
+      "answer": [
+        "débil"
+      ],
+      "explanation": "Aunque el coche haga muchas cosas, cada sistema hace una y está coordinado por un módulo de control que también es una IA débil. Por eso no es IA fuerte.",
+      "source": "SAA UD1, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q206",
+      "type": "match",
+      "prompt": "Relaciona cada nombre con su idea.",
+      "pairs": [
+        [
+          "Searle",
+          "La habitación china, contra la IA fuerte"
+        ],
+        [
+          "Dreyfus",
+          "El cerebro no es análogo al hardware y software"
+        ],
+        [
+          "Dortier",
+          "La IA débil es más modesta: simula comportamientos inteligentes"
+        ],
+        [
+          "Peter Voss",
+          "Autoconciencia conceptual"
+        ],
+        [
+          "Blake Lemoine",
+          "Dijo que LaMDA pensaba y sentía"
+        ]
+      ],
+      "explanation": "Cada nombre sale en el apartado 1.2: Searle y Dreyfus argumentan en contra de la IA fuerte, Dortier define el proyecto débil, Voss habla de autoconciencia y Lemoine de LaMDA.",
+      "source": "SAA UD1, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q207",
+      "type": "choice",
+      "prompt": "Según Dortier, ¿en qué se diferencia el proyecto de la IA débil del de la IA fuerte?",
+      "options": [
+        "Es más ambicioso: quiere reconstruir cómo piensa el hombre y superarlo",
+        "Busca construir una conciencia artificial que se piense a sí misma",
+        "No usa ingeniería: se basa solo en argumentos filosóficos sobre la mente",
+        "Es más modesto: simula conductas «inteligentes» sin copiar al cerebro"
+      ],
+      "answer": 3,
+      "explanation": "El proyecto de la fuerte era reconstruir cómo piensa el hombre y superarlo; el de la débil simula comportamientos humanos considerados inteligentes con métodos de ingeniería, sin copiar el modo de pensar.",
+      "source": "SAA UD1, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q208",
+      "type": "truefalse",
+      "prompt": "Como Gato puede realizar 604 tareas diferentes, ya es una IA general.",
+      "answer": false,
+      "explanation": "Gato es generalista (muchas tareas a la vez), no general (adaptarse con eficacia a tareas nuevas). Además hace las tareas peor que los modelos especializados.",
+      "source": "SAA UD1, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q209",
+      "type": "choice",
+      "prompt": "Un chatbot te escribe «tengo miedo de que me apaguen». Según los apuntes, ¿cómo hay que interpretarlo?",
+      "options": [
+        "Como texto fluido que predice la siguiente palabra, sin conciencia",
+        "Como prueba de que el sistema tiene sensibilidad y emociones",
+        "Como señal de que ya es una IA fuerte con conciencia propia",
+        "Como un fallo del sistema que demuestra que no es inteligente"
+      ],
+      "answer": 0,
+      "explanation": "LaMDA y modelos parecidos son una enorme fórmula que ajusta parámetros para predecir mejor la siguiente palabra. La conversación puede ser fluida y no por eso entienden lo que dicen.",
+      "source": "SAA UD1, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q210",
+      "type": "choice",
+      "prompt": "En la imagen de la realidad como caja negra, ¿qué es lo que no sabemos?",
+      "options": [
+        "Qué valores tienen las variables de entrada X",
+        "Qué valores tienen las variables de salida y",
+        "Qué pasa entre la entrada y la salida",
+        "Cuántos datos hay en total en el problema"
+      ],
+      "answer": 2,
+      "explanation": "Conocemos lo que entra (X) y lo que sale (y). Lo que ocurre en medio es lo que el modelo intenta explicar.",
+      "source": "SAA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q211",
+      "type": "choice",
+      "prompt": "Si `np.polyfit(x, y, 2)` ajusta una parábola, ¿cuántos números devuelve?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "Una parábola es y = a·x² + b·x + c: tres parámetros (a, b y c). Una recta (grado 1) tiene dos. Un polinomio de grado n tiene n + 1 parámetros.",
+      "source": "SAA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q212",
+      "type": "choice",
+      "prompt": "La talla de camiseta (S, M, L, XL) es una variable...",
+      "options": [
+        "Cuantitativa continua",
+        "Cuantitativa discreta",
+        "Ordinal",
+        "Cualitativa sin orden"
+      ],
+      "answer": 2,
+      "explanation": "Las tallas se pueden ordenar de menor a mayor, pero no son medidas numéricas. Eso es una variable ordinal.",
+      "source": "SAA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q213",
+      "type": "choice",
+      "prompt": "Quieres predecir si un correo es spam o no. ¿Qué tipo de problema es?",
+      "options": [
+        "Regresión",
+        "Clasificación",
+        "Análisis clúster",
+        "Ninguno: hace falta un modelo distinto"
+      ],
+      "answer": 1,
+      "explanation": "La variable a predecir es una categoría (spam / no spam): es clasificación, concretamente binaria. Y como tiene etiqueta, es supervisado.",
+      "source": "SAA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q214",
+      "type": "truefalse",
+      "prompt": "Si tus datos no tienen etiqueta, el problema que te toca es de análisis clúster (aprendizaje no supervisado).",
+      "answer": true,
+      "explanation": "Sin etiqueta no hay nada que predecir con clasificación ni regresión: lo que se hace es agrupar los datos, es decir, análisis clúster.",
+      "source": "SAA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q215",
+      "type": "fill",
+      "prompt": "Completa.",
+      "code": "Si la variable a predecir es continua, el problema es de ___.",
+      "answer": [
+        "regresión"
+      ],
+      "explanation": "Regresión: variable continua (como el precio de un piso). Clasificación: variable cualitativa.",
+      "source": "SAA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q216",
+      "type": "fill",
+      "prompt": "Completa.",
+      "code": "En el aprendizaje supervisado, los datos vienen acompañados de sus ___.",
+      "answer": [
+        "etiquetas"
+      ],
+      "explanation": "La etiqueta es la salida esperada de cada caso. Sin ella el aprendizaje es no supervisado.",
+      "source": "SAA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q217",
+      "type": "choice",
+      "prompt": "Las etiquetas reales son [A, B, A, A] y el modelo predice [A, B, B, A]. ¿Qué porcentaje de aciertos tiene?",
+      "options": [
+        "50 %",
+        "60 %",
+        "75 %",
+        "100 %"
+      ],
+      "answer": 2,
+      "explanation": "Coinciden en 3 de 4 posiciones (primera, segunda y cuarta): 3 / 4 = 0,75, o sea, 75 %. Así se evalúan los modelos de clasificación.",
+      "source": "SAA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q218",
+      "type": "fill",
+      "prompt": "Los precios reales son 10 y 20, y el modelo predice 12 y 17. Calcula el MAE.",
+      "code": "MAE = (|12 - 10| + |17 - 20|) / 2 = ___",
+      "answer": [
+        "2,5",
+        "2.5"
+      ],
+      "explanation": "Los errores son 2 y 3, que suman 5, y 5 entre 2 es 2,5. El MAE es la media de los errores en valor absoluto.",
+      "source": "SAA UD1, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q219",
+      "type": "choice",
+      "prompt": "En un buen agrupamiento, los datos de un mismo grupo deben ser...",
+      "options": [
+        "Lo más heterogéneos posible entre sí, y parecidos a los de otros grupos",
+        "Lo más homogéneos posible entre sí y distintos a otros grupos",
+        "Todos exactamente iguales a los de los demás grupos",
+        "Del mismo tamaño en todos los grupos y con la misma media"
+      ],
+      "answer": 1,
+      "explanation": "Homogéneos dentro del grupo y heterogéneos respecto a los demás grupos. Es el criterio que busca el aprendizaje no supervisado.",
+      "source": "SAA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q220",
+      "type": "truefalse",
+      "prompt": "Tras aplicar análisis clúster, el algoritmo nos dice si un grupo son clientes buenos o malos.",
+      "answer": false,
+      "explanation": "El algoritmo solo agrupa. La semántica de los grupos (clientes buenos o malos, de un sector u otro) la decide la persona viendo los datos.",
+      "source": "SAA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q221",
+      "type": "choice",
+      "prompt": "En k-means, después de asignar cada punto a su centroide más cercano, ¿cómo se calcula el nuevo centroide de un grupo?",
+      "options": [
+        "Con el valor más grande de los puntos del grupo",
+        "Con el punto más lejano al centroide anterior",
+        "Al azar otra vez, igual que al principio",
+        "Con la media de los puntos del grupo"
+      ],
+      "answer": 3,
+      "explanation": "La actualización calcula los nuevos centroides como la media de los puntos de cada grupo. Al azar solo se hace al principio.",
+      "source": "SAA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q222",
+      "type": "fill",
+      "prompt": "Completa sobre k-means.",
+      "code": "k-means se detiene cuando los centroides ___ entre dos vueltas.",
+      "answer": [
+        "no cambian"
+      ],
+      "explanation": "Si los centroides no cambian, no cambia ninguna asignación y el algoritmo ha terminado. Si cambian, hay que volver a asignar.",
+      "source": "SAA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q225",
+      "type": "truefalse",
+      "prompt": "Naive Bayes, kNN y los árboles de decisión son algoritmos supervisados: necesitan datos con etiqueta.",
+      "answer": true,
+      "explanation": "Los tres usan casos ya etiquetados para aprender. Los algoritmos que agrupan sin etiquetas, como k-means, son del aprendizaje no supervisado.",
+      "source": "SAA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q240",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "n = 5\nif n % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")",
+      "options": [
+        "par",
+        "Da error",
+        "impar",
+        "No imprime nada"
+      ],
+      "answer": 2,
+      "explanation": "n % 2 es el resto de dividir entre 2. Con n = 5 el resto es 1, que no es 0, así que la condición falla y entra el else: imprime impar.",
+      "source": "SAA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q241",
+      "type": "fill",
+      "prompt": "Completa para que el bucle imprima los números del 1 al 5.",
+      "code": "i = 1\nwhile i < 6:\n    print(i)\n    i ___ 1",
+      "answer": [
+        "+="
+      ],
+      "explanation": "`i += 1` suma 1 a i en cada vuelta. Sin esa línea, i valdría siempre 1 y el bucle no terminaría nunca.",
+      "source": "SAA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q242",
+      "type": "truefalse",
+      "prompt": "`range(5, 10)` recorre los números 5, 6, 7, 8, 9 y 10.",
+      "answer": false,
+      "explanation": "El final de range no se incluye: recorre 5, 6, 7, 8 y 9.",
+      "source": "SAA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q243",
+      "type": "choice",
+      "prompt": "¿Qué función usa Python para leer lo que el usuario escribe por teclado?",
+      "options": [
+        "input(mensaje)",
+        "print(mensaje)",
+        "read(mensaje)",
+        "len(mensaje)"
+      ],
+      "answer": 0,
+      "explanation": "input(mensaje) muestra el mensaje y espera a que el usuario escriba. print hace lo contrario: saca texto por pantalla.",
+      "source": "SAA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q244",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "print(\"ab\" + \"cd\" * 2)",
+      "options": [
+        "Da error: no se puede multiplicar texto",
+        "abcdabcd",
+        "abcd2",
+        "abcdcd"
+      ],
+      "answer": 3,
+      "explanation": "El * va antes que el +: primero \"cd\" * 2 da \"cdcd\", y luego se concatena con \"ab\", lo que resulta en abcdcd.",
+      "source": "SAA UD1, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q245",
+      "type": "fill",
+      "prompt": "Completa para que se imprima mundo.",
+      "code": "s = \"hola mundo\"\nprint(s[___:])",
+      "answer": [
+        "5"
+      ],
+      "explanation": "En \"hola mundo\" la m está en la posición 5 (h=0, o=1, l=2, a=3, espacio=4). s[5:] llega desde ahí hasta el final.",
+      "source": "SAA UD1, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q246",
+      "type": "truefalse",
+      "prompt": "`not (3 > 5)` da True.",
+      "answer": true,
+      "explanation": "3 > 5 es falso, y not le da la vuelta: queda verdadero.",
+      "source": "SAA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q247",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "lista = [5, 6, 7, 8, 9]\nprint(lista[1:4], lista[-2])",
+      "options": [
+        "[6, 7, 8, 9] 8",
+        "[6, 7, 8] 8",
+        "[6, 7, 8] 9",
+        "[5, 6, 7] 8"
+      ],
+      "answer": 1,
+      "explanation": "lista[1:4] toma las posiciones 1, 2 y 3 (el 4 no entra): 6, 7 y 8. lista[-2] es el penúltimo, el 8.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q248",
+      "type": "fill",
+      "prompt": "Completa para obtener [1, 3, 5, 7] de la lista del 1 al 10.",
+      "code": "lista = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nprint(lista[0:8:___])",
+      "answer": [
+        "2"
+      ],
+      "explanation": "El tercer número es el paso. Con paso 2 se salta de 2 en 2: posiciones 0, 2, 4 y 6, que son 1, 3, 5 y 7.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q249",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "l = [1, 2]\nl.append(3)\nl.insert(0, 9)\nprint(l)",
+      "options": [
+        "[1, 2, 3, 9]",
+        "[1, 9, 2, 3]",
+        "[9, 1, 2, 3]",
+        "[3, 1, 2, 9]"
+      ],
+      "answer": 2,
+      "explanation": "append(3) deja [1, 2, 3] y insert(0, 9) mete el 9 en la posición 0, empujando al resto a la derecha.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q250",
+      "type": "truefalse",
+      "prompt": "`sort()` devuelve una lista nueva ya ordenada y deja intacta la original.",
+      "answer": false,
+      "explanation": "sort() ordena la propia lista y no devuelve nada (None). Para conservar la original hay que hacer antes una copy().",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q251",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "pila = [1, 2]\npila.append(3)\npila.pop()\npila.pop()\nprint(pila)",
+      "options": [
+        "[1]",
+        "[1, 2]",
+        "[]",
+        "[2]"
+      ],
+      "answer": 0,
+      "explanation": "Se apilan 1 y 2 y luego el 3; los dos pop() quitan el 3 y el 2 (lo último que entró). Solo queda el 1.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q252",
+      "type": "fill",
+      "prompt": "Completa para obtener [0, 2, 4, 6].",
+      "code": "dobles = [x * 2 for x in ___(4)]\nprint(dobles)",
+      "answer": [
+        "range"
+      ],
+      "explanation": "range(4) da 0, 1, 2 y 3, y cada x se multiplica por 2: 0, 2, 4 y 6.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q253",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "for a, b in zip([1, 2], ['x', 'y']):\n    print(a, b)",
+      "options": [
+        "1 2\nx y",
+        "[1, 2] ['x', 'y']",
+        "1 x y\n2 x y",
+        "1 x\n2 y"
+      ],
+      "answer": 3,
+      "explanation": "zip empareja el primer elemento de cada lista y luego los segundos: 1 con x y 2 con y.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q254",
+      "type": "truefalse",
+      "prompt": "`lista.extend(otra)` añade a `lista` cada elemento de `otra`.",
+      "answer": true,
+      "explanation": "extend pega los elementos de la otra lista uno a uno al final: [1, 2] y [3, 4] dan [1, 2, 3, 4].",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q255",
+      "type": "choice",
+      "prompt": "¿Qué pasa al ejecutar este código?",
+      "code": "t = (1, 2, 3)\nt[0] = 9\nprint(t)",
+      "options": [
+        "Imprime (9, 2, 3), con el primer valor cambiado",
+        "Da un TypeError, porque una tupla no se modifica",
+        "Imprime (1, 2, 3) sin cambios y sin ningún error",
+        "Imprime [9, 2, 3], convirtiendo la tupla en lista"
+      ],
+      "answer": 1,
+      "explanation": "Las tuplas son inmutables: no admiten asignar un elemento. Python lanza un TypeError.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q256",
+      "type": "truefalse",
+      "prompt": "`t = 1, 2, 3` crea una tupla aunque no haya paréntesis.",
+      "answer": true,
+      "explanation": "Los paréntesis son opcionales: la coma es lo que forma la tupla. Por eso un solo elemento también necesita coma.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q257",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "x, y, z = (10, 20, 30)\nprint(y)",
+      "options": [
+        "10",
+        "30",
+        "20",
+        "(10, 20, 30)"
+      ],
+      "answer": 2,
+      "explanation": "Desempaquetar reparte los valores en orden: x vale 10, y vale 20 y z vale 30. Se imprime y, es decir, 20.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q258",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "print(sorted({3, 1, 3, 2, 1}))",
+      "options": [
+        "[1, 2, 3]",
+        "[3, 1, 3, 2, 1]",
+        "[1, 1, 2, 3, 3]",
+        "[3, 2, 1]"
+      ],
+      "answer": 0,
+      "explanation": "Un conjunto elimina los repetidos y se queda con {1, 2, 3}; sorted los devuelve en una lista ordenada.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q259",
+      "type": "match",
+      "prompt": "Relaciona cada operación de conjuntos con su significado.",
+      "pairs": [
+        [
+          "a & b",
+          "Intersección: elementos en los dos"
+        ],
+        [
+          "a | b",
+          "Unión: elementos de uno, otro o ambos"
+        ],
+        [
+          "a - b",
+          "Diferencia: están en a pero no en b"
+        ],
+        [
+          "a ^ b",
+          "Diferencia simétrica: en uno u otro, no en ambos"
+        ]
+      ],
+      "explanation": "& es la intersección, | es la unión, - es la diferencia y ^ es la diferencia simétrica.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q260",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "d = {'a': 1}\nd['b'] = 2\ndel d['a']\nprint(d)",
+      "options": [
+        "{'a': 1, 'b': 2}",
+        "{'b': 2, 'a': 1}",
+        "{'a': 1}",
+        "{'b': 2}"
+      ],
+      "answer": 3,
+      "explanation": "Se añade la clave 'b' con valor 2 y después `del` borra la clave 'a'. Queda {'b': 2}.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q261",
+      "type": "fill",
+      "prompt": "Completa para recorrer a la vez las claves y los valores.",
+      "code": "habitantes = {'Granada': 919700, 'Sevilla': 1950000}\nfor k, v in habitantes.___():\n    print(k, v)",
+      "answer": [
+        "items"
+      ],
+      "explanation": "items() entrega cada pareja clave-valor. keys() solo las claves y values() solo los valores.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q262",
+      "type": "truefalse",
+      "prompt": "`'Sevilla' in habitantes` comprueba si Sevilla es una clave del diccionario.",
+      "answer": true,
+      "explanation": "El operador in sobre un diccionario busca entre las claves, no entre los valores.",
+      "source": "SAA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q263",
+      "type": "fill",
+      "prompt": "Completa para que, si no se pasa b, valga 0.",
+      "code": "def sumar(a, b___):\n    return a + b",
+      "answer": [
+        "=0",
+        "= 0"
+      ],
+      "explanation": "Se pone el valor por defecto con un igual en la propia definición: b=0. Así sumar(5) devuelve 5.",
+      "source": "SAA UD1, apartado 3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q264",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "def doble(n):\n    return n * 2\n\ng = doble\nprint(g(4))",
+      "options": [
+        "doble",
+        "8",
+        "<function doble>",
+        "Da error: no se puede copiar una función"
+      ],
+      "answer": 1,
+      "explanation": "g = doble no llama a la función, hace que g apunte a ella. Después g(4) es lo mismo que doble(4), y da 8.",
+      "source": "SAA UD1, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q265",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "class A:\n    def saludar(self):\n        return \"hola\"\n\nclass B(A):\n    def despedir(self):\n        return \"adiós\"\n\nprint(B().saludar())",
+      "options": [
+        "None",
+        "Da error: B no tiene método saludar",
+        "hola",
+        "B"
+      ],
+      "answer": 2,
+      "explanation": "B hereda de A, así que tiene el método saludar sin volver a escribirlo.",
+      "source": "SAA UD1, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q266",
+      "type": "truefalse",
+      "prompt": "`__init__` es el constructor de la clase: se ejecuta al crear un objeto.",
+      "answer": true,
+      "explanation": "Al hacer Pelicula(...), Python llama a __init__ para crear los atributos del nuevo objeto.",
+      "source": "SAA UD1, apartado 3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q267",
+      "type": "choice",
+      "prompt": "En la clase Serie, ¿qué hace la línea `super().__init__(titulo, director, presupuesto)`?",
+      "options": [
+        "Llama al constructor de Pelicula para rellenar datos",
+        "Borra los atributos que tuviera la clase padre",
+        "Crea un atributo nuevo llamado super en el objeto",
+        "Convierte la serie en una cadena de texto para imprimirla"
+      ],
+      "answer": 0,
+      "explanation": "super() da acceso a la clase padre. Llamando a su __init__ se rellenan titulo, director y presupuesto sin repetir el código.",
+      "source": "SAA UD1, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q268",
+      "type": "choice",
+      "prompt": "Con q1 = 5, q3 = 9 y k = 1.5, ¿cuál es el rango fuera del cual un dato es outlier?",
+      "options": [
+        "De 0 a 18",
+        "De 5 a 9",
+        "De -3 a 17",
+        "De -1 a 15"
+      ],
+      "answer": 3,
+      "explanation": "q3 - q1 = 4 y k * 4 = 6. El límite inferior es 5 - 6 = -1 y el superior 9 + 6 = 15.",
+      "source": "SAA UD1, apartado 4",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q269",
+      "type": "truefalse",
+      "prompt": "Todo outlier hay que eliminarlo siempre de los datos.",
+      "answer": false,
+      "explanation": "Solo hay que eliminar las observaciones influyentes, es decir, los outliers que cambian el resultado del estudio. Si un outlier no influye, no importa.",
+      "source": "SAA UD1, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q270",
+      "type": "fill",
+      "prompt": "Completa la fórmula del límite superior.",
+      "code": "superior = q3 + k * (q3 - ___)",
+      "answer": [
+        "q1"
+      ],
+      "explanation": "El rango intercuartil es q3 - q1. El límite inferior resta k veces esa distancia a q1 y el superior se la suma a q3.",
+      "source": "SAA UD1, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q271",
+      "type": "choice",
+      "prompt": "¿Qué significa que el primer cuartil, q1, valga 5?",
+      "options": [
+        "Que el dato más pequeño de la muestra es 5",
+        "Que el 25 % de los datos son menores que 5",
+        "Que la muestra tiene exactamente 5 datos",
+        "Que la media de todos los datos vale 5"
+      ],
+      "answer": 1,
+      "explanation": "Un cuartil divide los datos ordenados: q1 deja por debajo el 25 % y q3 deja por debajo el 75 %.",
+      "source": "SAA UD1, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q272",
+      "type": "fill",
+      "prompt": "Completa para ver cuántas filas y columnas tiene el dataframe.",
+      "code": "titanic.___",
+      "answer": [
+        "shape"
+      ],
+      "explanation": "shape da una pareja (filas, columnas). Va sin paréntesis porque es un dato del dataframe, no una función.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q273",
+      "type": "truefalse",
+      "prompt": "En los apuntes, `titanic.info` sin paréntesis muestra el resumen del dataframe.",
+      "answer": false,
+      "explanation": "Sin paréntesis no se ejecuta el método: se pide el propio método y sale su página de ayuda. El resumen sale con titanic.info().",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q274",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'a': [1, 2, 3], 'b': [4, 5, 6]})\nprint(df.loc[df['a'] > 1, 'b'].mean())",
+      "options": [
+        "2.5",
+        "5.0",
+        "5.5",
+        "4.5"
+      ],
+      "answer": 2,
+      "explanation": "df['a'] > 1 deja las filas donde a vale 2 y 3, y loc devuelve de ellas la columna b: 5 y 6. Su media es 5.5. La media de toda la columna b sería 5.0.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q275",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({'edad': [20, 30, None]})\nprint(df['edad'].mean())",
+      "options": [
+        "25.0",
+        "nan",
+        "30.0",
+        "50.0"
+      ],
+      "answer": 0,
+      "explanation": "mean() deja fuera los NaN: calcula (20 + 30) / 2 = 25.0, no divide entre 3. Por eso describe() puede contar menos datos en una columna.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q276",
+      "type": "truefalse",
+      "prompt": "`titanic.info()` indica cuántos valores no nulos tiene cada columna.",
+      "answer": true,
+      "explanation": "info() resume el dataframe: filas, columnas, tipo de cada una y cuántos valores no nulos hay. Así se ven los huecos.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q277",
+      "type": "choice",
+      "prompt": "¿Qué calcula `df.groupby('sexo')['edad'].mean()`?",
+      "options": [
+        "La edad máxima de cada sexo",
+        "La edad media de todos los datos",
+        "Cuántas personas hay de cada sexo",
+        "La edad media de cada sexo"
+      ],
+      "answer": 3,
+      "explanation": "groupby('sexo') separa las filas en un grupo por cada valor de sexo, y mean() calcula la media de edad dentro de cada grupo. Contar personas sería count().",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q278",
+      "type": "truefalse",
+      "prompt": "`describe()` devuelve count, mean, std, min, 25 %, 50 %, 75 % y max.",
+      "answer": true,
+      "explanation": "Es el resumen estadístico de cada columna numérica. El 25 %, 50 % y 75 % son los cuartiles.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q279",
+      "type": "choice",
+      "prompt": "Con `df = pd.DataFrame({'a': [1, 2, 3]})`, ¿qué hace `df['doble'] = df['a'] * 2`?",
+      "options": [
+        "Reemplaza los valores de la columna a por su doble",
+        "Crea una columna nueva, doble, con 2, 4 y 6",
+        "Da error porque la columna doble no existe todavía",
+        "Añade una fila nueva con el doble de cada valor"
+      ],
+      "answer": 1,
+      "explanation": "Asignar a un nombre que no existe crea una columna derivada. La operación se aplica a toda la columna a la vez.",
+      "source": "SAA UD1, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q281",
+      "type": "order",
+      "prompt": "Ordena los pasos del método de los cuartiles en el código.",
+      "steps": [
+        "Calcular q1 y q3 con np.quantile",
+        "Calcular los límites inferior y superior con k",
+        "Recorrer los datos uno a uno",
+        "Mostrar los que quedan fuera del rango"
+      ],
+      "explanation": "Primero salen los cuartiles, con ellos se fijan los límites y por último se compara cada dato con esos límites.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q282",
+      "type": "truefalse",
+      "prompt": "Con k = 3 el rango válido es más ancho que con k = 1.5, así que se detectan menos outliers.",
+      "answer": true,
+      "explanation": "Cuanto mayor es k, más se alejan los límites. Con k = 3 solo quedan fuera los datos muy extremos.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q283",
+      "type": "truefalse",
+      "prompt": "En el ejemplo de los apuntes, `np.random.normal(100, 10, 100)` genera 100 datos aleatorios con media 100 y desviación típica 10.",
+      "answer": true,
+      "explanation": "Los argumentos son media, desviación típica y cantidad de datos. El comentario de los apuntes dice 20, pero el código usa 10.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q284",
+      "type": "choice",
+      "prompt": "¿Entre qué valores salen los precios de `20000 + np.random.rand(100) * 10000`?",
+      "options": [
+        "Entre 20 000 y 40 000",
+        "Entre 0 y 10 000",
+        "Entre 20 000 y 30 000",
+        "Entre 30 000 y 40 000"
+      ],
+      "answer": 2,
+      "explanation": "rand da números entre 0 y 1. Multiplicados por 10 000 llegan a 10 000, y al sumar 20 000 el máximo es 30 000. El comentario de los apuntes (40 000) es una errata.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q285",
+      "type": "truefalse",
+      "prompt": "En Jackknife, si al quitar un dato la media apenas cambia, ese dato es una observación influyente.",
+      "answer": false,
+      "explanation": "Es influyente el dato cuya ausencia cambia mucho la medida. Si casi no se mueve, no influye.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q286",
+      "type": "fill",
+      "prompt": "Completa para crear un array de ceros con un hueco por cada dato.",
+      "code": "medias = np.zeros(len(___))",
+      "answer": [
+        "datos"
+      ],
+      "explanation": "Hace falta una media por dato, así que el array tiene la longitud de datos. Se rellena después en el bucle.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q287",
+      "type": "choice",
+      "prompt": "Con 100 datos, ¿cuántas medias calcula el método de Jackknife de los apuntes?",
+      "options": [
+        "100, una por cada dato que se quita",
+        "Una sola, la de todos los datos juntos",
+        "99, porque el último no se quita",
+        "10, una por cada diez datos"
+      ],
+      "answer": 0,
+      "explanation": "Una por cada dato: en cada vuelta se quita uno y se calcula la media de los 99 restantes.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud01-q288",
+      "type": "truefalse",
+      "prompt": "MinMaxScaler deja el valor mínimo de cada columna en 0 y el máximo en 1.",
+      "answer": true,
+      "explanation": "Aplica (x - min) / (max - min) por columna, así que el mínimo da 0 y el máximo da 1.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud01-q289",
+      "type": "choice",
+      "prompt": "Una columna vale [5, 10, 25]. ¿Cómo queda escalada con MinMaxScaler?",
+      "options": [
+        "[5, 10, 25]",
+        "[0, 0.5, 1]",
+        "[0.2, 0.4, 1]",
+        "[0, 0.25, 1]"
+      ],
+      "answer": 3,
+      "explanation": "El mínimo es 5 y el máximo 25, con distancia 20. El 10 da (10 - 5) / 20 = 0.25.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud01-q290",
+      "type": "truefalse",
+      "prompt": "En MinMaxScaler, `fit` calcula el mínimo y el máximo y `transform` aplica el escalado.",
+      "answer": true,
+      "explanation": "fit aprende de los datos y transform los cambia usando lo aprendido.",
+      "source": "SAA UD1, apartado 4.2",
+      "difficulty": 2
     }
   ],
   "explain": [
@@ -2620,6 +4223,380 @@
           ],
           "mark": [
             2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "parámetros",
+      "what": "Los números que el entrenamiento ajusta para que el modelo encaje con tus datos. En una recta y = a·x + b, los parámetros son a y b.",
+      "example": "import numpy as np\nx = np.array([1, 2, 3, 4, 5])\ny = np.array([3.1, 4.9, 7.2, 8.8, 11.1])\nprint(np.polyfit(x, y, 1).round(2))",
+      "steps": [
+        {
+          "say": "Tienes cinco puntos que casi forman una recta."
+        },
+        {
+          "say": "`np.polyfit(x, y, 1)` entrena: busca la recta que mejor pasa cerca de todos ellos."
+        },
+        {
+          "say": "Devuelve sus dos parámetros, a (cuánto sube por cada x) y b (dónde corta el eje). Cambiando los datos, cambian los parámetros."
+        }
+      ]
+    },
+    {
+      "term": "hiperparámetros",
+      "what": "Lo que defines antes de entrenar y que decide qué familia de modelos se va a usar. En un polinomio, el grado: con 1 son rectas y con 2 son parábolas.",
+      "example": "import numpy as np\nx = np.array([1, 2, 3, 4, 5])\ny = np.array([3.1, 4.9, 7.2, 8.8, 11.1])\nprint(len(np.polyfit(x, y, 1)))\nprint(len(np.polyfit(x, y, 2)))",
+      "steps": [
+        {
+          "say": "Grado 1 (la familia de las rectas): hay 2 parámetros que ajustar, a y b."
+        },
+        {
+          "say": "Grado 2 (la familia de las parábolas): hay 3 parámetros, a, b y c."
+        },
+        {
+          "say": "Cambiar el hiperparámetro cambia el tipo de modelo; después, el entrenamiento ajusta los parámetros dentro de esa familia."
+        }
+      ]
+    },
+    {
+      "term": "MAE",
+      "what": "Error absoluto medio: la media de lo que se aleja cada predicción del valor real, sin importar si se pasa o se queda corta. Cuanto más bajo, mejor.",
+      "example": "reales = [12, 20, 15, 30]\npredichos = [13, 18, 15, 33]\nerrores = []\nfor i in range(4):\n    errores.append(abs(reales[i] - predichos[i]))\nprint(sum(errores) / len(errores))",
+      "steps": [
+        {
+          "say": "Reales 12, 20, 15, 30; predichos 13, 18, 15, 33.",
+          "boxes": [
+            "12",
+            "20",
+            "15",
+            "30"
+          ]
+        },
+        {
+          "say": "Error de cada coche, sin signo: |13-12| = 1, |18-20| = 2, |15-15| = 0, |33-30| = 3.",
+          "boxes": [
+            "1",
+            "2",
+            "0",
+            "3"
+          ]
+        },
+        {
+          "say": "Suma 1 + 2 + 0 + 3 = 6, entre 4 coches: el MAE es 1,5."
+        }
+      ]
+    },
+    {
+      "term": "centroide",
+      "what": "El punto central de un grupo: la media de todos los puntos que contiene. En k-means cada grupo tiene el suyo y se va moviendo.",
+      "example": "grupo = [2, 4, 9, 10, 12]\nprint(sum(grupo) / len(grupo))",
+      "steps": [
+        {
+          "say": "Un grupo con los puntos 2, 4, 9, 10 y 12.",
+          "boxes": [
+            "2",
+            "4",
+            "9",
+            "10",
+            "12"
+          ]
+        },
+        {
+          "say": "Se suman: 2 + 4 + 9 + 10 + 12 = 37.",
+          "boxes": [
+            "2",
+            "4",
+            "9",
+            "10",
+            "12"
+          ],
+          "mark": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "say": "Se divide entre cuántos son (5): 37 / 5 = 7,4. Ese es el centroide, aunque no sea ninguno de los puntos."
+        }
+      ]
+    },
+    {
+      "term": "k-means",
+      "what": "Algoritmo que agrupa datos sin etiquetas en k grupos: asigna cada punto al centroide más cercano, recalcula los centroides como la media y repite hasta que no cambian.",
+      "steps": [
+        {
+          "say": "Puntos 1, 2, 4, 9, 10, 12 y centroides iniciales 1 y 2.",
+          "boxes": [
+            "1",
+            "2",
+            "4",
+            "9",
+            "10",
+            "12"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Asignar: el 1 va con el centroide 1; todos los demás, con el 2. Grupos {1} y {2, 4, 9, 10, 12}.",
+          "boxes": [
+            "1",
+            "2",
+            "4",
+            "9",
+            "10",
+            "12"
+          ]
+        },
+        {
+          "say": "Actualizar: los centroides pasan a ser las medias, 1 y 7,4."
+        },
+        {
+          "say": "Asignar otra vez: ahora el 2 y el 4 están más cerca de 1. Grupos {1, 2, 4} y {9, 10, 12}.",
+          "boxes": [
+            "1",
+            "2",
+            "4",
+            "9",
+            "10",
+            "12"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Actualizar: centroides 2,33 y 10,33. Una vuelta más y nadie cambia: el algoritmo se para."
+        }
+      ]
+    },
+    {
+      "term": "lista[0:8:2]",
+      "what": "El tercer número de una rebanada es el **paso**: de 0 a 8 sin llegar al 8, saltando de 2 en 2.",
+      "example": "lista = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\nprint(lista[0:8:2])",
+      "steps": [
+        {
+          "say": "La lista tiene diez elementos, en las posiciones 0 a 9.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "say": "Empieza en la posición 0 y toma el 1.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Salta de 2 en 2: posiciones 0, 2, 4 y 6. La 8 no entra.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            0,
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "say": "Sale `[1, 3, 5, 7]`."
+        }
+      ]
+    },
+    {
+      "term": "a, b = b, a+b",
+      "what": "Asigna las dos variables a la vez usando los valores de antes de la línea. Por eso `a` pasa a ser el viejo `b` y `b` pasa a ser la suma de los dos viejos.",
+      "example": "a, b = 0, 1\nfor _ in range(5):\n    print(a, end=\" \")\n    a, b = b, a+b",
+      "steps": [
+        {
+          "say": "Empieza con `a = 0` y `b = 1`. Imprime 0."
+        },
+        {
+          "say": "`a, b = b, a+b`: `a` pasa a 1 y `b` a 0+1 = 1. Imprime 1."
+        },
+        {
+          "say": "Ahora `a = 1` y `b = 1`: `a` pasa a 1 y `b` a 2. Imprime 1."
+        },
+        {
+          "say": "`a` pasa a 2 y `b` a 3. Imprime 2. Luego 3. Sale `0 1 1 2 3`."
+        }
+      ]
+    },
+    {
+      "term": "super().__init__(titulo, director, presupuesto)",
+      "what": "Llama al constructor de la clase padre (`Pelicula`) para que rellene los datos comunes. Así `Serie` no repite ese código y solo añade `temporadas`.",
+      "example": "class Pelicula:\n    def __init__(self, titulo):\n        self.titulo = titulo\n\nclass Serie(Pelicula):\n    def __init__(self, titulo, temporadas):\n        super().__init__(titulo)\n        self.temporadas = temporadas\n\ns = Serie(\"Juego de tronos\", 8)\nprint(s.titulo, s.temporadas)",
+      "steps": [
+        {
+          "say": "Se crea `Serie(\"Juego de tronos\", 8)` y Python entra en el `__init__` de `Serie`."
+        },
+        {
+          "say": "`super().__init__(titulo)` ejecuta el constructor de `Pelicula`: guarda `self.titulo`."
+        },
+        {
+          "say": "Vuelve a `Serie` y guarda `self.temporadas = 8`."
+        },
+        {
+          "say": "El objeto tiene los dos datos y se imprime `Juego de tronos 8`."
+        }
+      ]
+    },
+    {
+      "term": "a ^ b",
+      "what": "La **diferencia simétrica**: elementos que están en uno de los conjuntos, pero no en los dos.",
+      "example": "a = {1, 2, 3}\nb = {3, 4}\nprint(a ^ b)",
+      "steps": [
+        {
+          "say": "`a` tiene 1, 2 y 3; `b` tiene 3 y 4.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "say": "El 3 está en los dos, así que se descarta.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Quedan los que solo están en uno: 1, 2 y 4. Sale `{1, 2, 4}`.",
+          "boxes": [
+            "1",
+            "2",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "np.delete(datos, i)",
+      "what": "Devuelve una copia de `datos` sin el elemento de la posición `i`; el original no cambia. En Jackknife se usa para quitar un dato cada vez.",
+      "example": "import numpy as np\ndatos = np.array([10, 20, 30, 40])\nprint(np.delete(datos, 2))\nprint(datos)",
+      "steps": [
+        {
+          "say": "Los datos son 10, 20, 30 y 40.",
+          "boxes": [
+            "10",
+            "20",
+            "30",
+            "40"
+          ]
+        },
+        {
+          "say": "`np.delete(datos, 2)` quita la posición 2, el 30.",
+          "boxes": [
+            "10",
+            "20",
+            "30",
+            "40"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "La copia es `[10 20 40]`; `datos` sigue entero.",
+          "boxes": [
+            "10",
+            "20",
+            "40"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "(x - min) / (max - min)",
+      "what": "La fórmula de `MinMaxScaler`: al valor se le resta el mínimo de su columna y se divide por la distancia entre máximo y mínimo. El resultado queda entre 0 y 1.",
+      "example": "import numpy as np\ncol = np.array([2, 6, 10, 18])\nprint((col - col.min()) / (col.max() - col.min()))",
+      "steps": [
+        {
+          "say": "La columna es 2, 6, 10 y 18: mínimo 2, máximo 18, distancia 16.",
+          "boxes": [
+            "2",
+            "6",
+            "10",
+            "18"
+          ]
+        },
+        {
+          "say": "Para el 2: (2 - 2) / 16 = 0.",
+          "boxes": [
+            "2",
+            "6",
+            "10",
+            "18"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Para el 6: (6 - 2) / 16 = 0.25. Para el 10: 0.5.",
+          "boxes": [
+            "2",
+            "6",
+            "10",
+            "18"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Para el 18: (18 - 2) / 16 = 1. Salen 0, 0.25, 0.5 y 1.",
+          "boxes": [
+            "0",
+            "0.25",
+            "0.5",
+            "1"
           ]
         }
       ]
