@@ -15,28 +15,119 @@
       "section": "1.1. Las 5 Vs",
       "cards": [
         {
-          "title": "Por qué Big Data",
-          "body": "Big Data aparece porque hay **cantidades de datos tan grandes que desbordan los sistemas de una sola máquina**. Para saber si un procesamiento es de verdad Big Data se miran **las 5 Vs**: **volumen, velocidad, variedad, veracidad y valor**."
+          "title": "Por qué existe Big Data",
+          "body": "Esta lección te enseña a reconocer si algo es Big Data: por qué nace y las dos primeras de las cinco características, el volumen y la velocidad.\n\nFelisa y Luis tienen una empresa de logística, FL Logistics. Con el primer almacén les bastó un servidor potente. Al abrir el tercero, ese servidor no podía con tanta información y pusieron uno por almacén, más otro central para juntar los resultados. Con el décimo almacén, el servidor central está saturado y la empresa no puede seguir creciendo.\n\nEse es el problema de fondo. **Big Data** (macrodatos) nace porque hay cantidades de datos tan grandes que **desbordan los recursos de una máquina individual**. Cuando una sola máquina, por buena que sea, no llega, hay que repartir el trabajo entre muchas.\n\nUn aviso práctico: casi toda la literatura sobre Big Data está en inglés. Si quieres profundizar, busca primero en inglés, porque la Wikipedia inglesa tiene más información que la española.",
+          "check": "sbd-ud01-q001"
         },
         {
-          "title": "Volumen",
-          "body": "Es la **gran cantidad de bytes** que forman los datos. **Ningún organismo fija** a partir de qué tamaño algo es Big Data: hoy estos sistemas trabajan con **petabytes (PB)** e incluso **exabytes (EB)**. Las previsiones daban **4,4 ZB en 2013** y **163 ZB en 2025**, con crecimiento exponencial."
+          "title": "Las 5 Vs de un vistazo",
+          "body": "¿Cómo sabes si lo que necesitas procesar es de verdad Big Data y no un simple fichero grande? Se mira con cinco características que en toda la bibliografía se llaman **las 5 Vs**:\n\n- **Volumen**: cuántos bytes hay.\n- **Velocidad**: lo rápido que se generan y lo rápido que hay que integrarlos.\n- **Variedad**: en cuántas formas distintas vienen.\n- **Veracidad**: si se pueden creer, es decir, su calidad.\n- **Valor**: lo útiles que son para quien decide.\n\nEn esta lección vemos el volumen y la velocidad. La variedad, la veracidad y el valor van en la lección siguiente.\n\nPara recordarlas, piensa en la empresa de logística: muchísimos datos de almacenes, que llegan sin parar, en formatos distintos (tablas, vídeos de cámaras), con errores, y que solo valen algo si ayudan a decidir."
         },
         {
-          "title": "Unidades",
-          "body": "Un **byte son 8 bits**. En base 10 cada salto multiplica por **1000**: kB (10³), MB (10⁶), GB (10⁹), TB (10¹²), PB, EB, ZB y YB (10²⁴). En base 2 están el **KiB (2¹⁰ = 1024 bytes)**, el MiB (2²⁰)… hasta el YiB (2⁸⁰). Ojo: «1 MB» puede ser 10⁶ o 2²⁰ según el fabricante."
+          "title": "Volumen: las unidades",
+          "body": "El **volumen** es la cantidad de bytes de información que forman los datos. Para hablar de cifras enormes hay que conocer las unidades.\n\nLo mínimo es el **bit**, que guarda un 0 o un 1. Un **byte (B)** son 8 bits. A partir de ahí, en base 10, cada escalón vale 1000 veces el anterior:\n\n- kilobyte (kB): 1000 bytes, o sea 10³\n- megabyte (MB): 10⁶\n- gigabyte (GB): 10⁹\n- terabyte (TB): 10¹²\n- petabyte (PB): 10¹⁵\n- exabyte (EB): 10¹⁸\n- zettabyte (ZB): 10²¹\n- yottabyte (YB): 10²⁴\n\nEl exponente te dice cuántos ceros lleva: 1 GB son 1 seguido de 9 ceros de bytes. El código imprime los primeros. Prueba a añadir el exabyte, que es 10**18.",
+          "code": "unidades = {\"kB\": 10**3, \"MB\": 10**6, \"GB\": 10**9, \"TB\": 10**12, \"PB\": 10**15}\nfor nombre, valor in unidades.items():\n    print(nombre, \"=\", valor, \"bytes\")",
+          "output": "kB = 1000 bytes\nMB = 1000000 bytes\nGB = 1000000000 bytes\nTB = 1000000000000 bytes\nPB = 1000000000000000 bytes",
+          "run": true
         },
         {
-          "title": "Velocidad",
-          "body": "Los datos **se siguen produciendo muy deprisa**: cada 60 segundos, unos 350.000 tweets, 300 horas de vídeo en YouTube y 171 millones de correos. El problema no es solo que crezca el volumen, sino **obtenerlos rápido e integrarlos** con los que ya tienes. De aquí nacen las estrategias de **streaming**."
+          "title": "kB frente a KiB",
+          "body": "Los ordenadores cuentan en base 2, y por eso existe otra serie de unidades. El **kibibyte (KiB)** son 1024 bytes (2¹⁰), el **mebibyte (MiB)** son 2²⁰ bytes, el **gibibyte (GiB)** son 2³⁰, y así hasta el yobibyte (YiB), que son 2⁸⁰.\n\nLo que confunde es que en la práctica se usan las siglas de base 10 (kB, MB, GB) para las dos cosas. Si ves «1 MB», puede ser 10⁶ bytes o 2²⁰ bytes. Depende del fabricante y de lo que se mida: memoria RAM, unidades de almacenamiento, hardware de red.\n\nPor eso 1 TB y 1 TiB no son lo mismo: se llevan casi un 10 %, y a esa escala son muchos gigas. Cambia el 12 por un 9 y el 40 por un 30 y compara un GB con un GiB.",
+          "code": "tb = 10**12    # 1 TB, base 10\ntib = 2**40    # 1 TiB, base 2\nprint(\"1 TB  =\", tb, \"bytes\")\nprint(\"1 TiB =\", tib, \"bytes\")\nprint(\"Diferencia:\", round((tib - tb) / tb * 100, 1), \"%\")",
+          "output": "1 TB  = 1000000000000 bytes\n1 TiB = 1099511627776 bytes\nDiferencia: 10.0 %",
+          "run": true,
+          "check": "sbd-ud01-q200"
         },
         {
-          "title": "Variedad",
-          "body": "- **Estructurados**: filas de tablas con un **esquema** (típicamente relacionales).\n- **Semiestructurados**: tienen estructura pero no son relacionales: **CSV, XML, JSON**.\n- **No estructurados**: sin esquema: **vídeo, imagen, audio**. Son **más del 80 %** del total.\n- **Metadatos**: datos sobre los datos (autor, fecha, resolución…)."
+          "title": "Cuántos datos hay",
+          "body": "Las gráficas de los apuntes muestran que la capacidad mundial de almacenamiento creció con regularidad desde los años 80 y que hacia 2007 el 94 % de la información ya se guardaba en digital.\n\nComo referencia, los apuntes dicen que en 2013 había en el mundo unos **4,4 zettabytes** de datos y que se esperaba llegar a **163 zettabytes en 2025**, con crecimiento exponencial. Son previsiones, no medidas.\n\n¿A partir de qué cantidad algo es Big Data? Ningún organismo lo fija. Los apuntes se quedan con esto: **los sistemas Big Data de hoy trabajan con petabytes (PB) e incluso exabytes (EB)**.\n\nEl código de abajo es un cálculo mío, no de los apuntes: dice cuántas veces más datos serían y cuánto tendrían que crecer de media cada año (12 años) para pasar de una cifra a la otra.",
+          "code": "zb_2013 = 4.4\nzb_2025 = 163\nprint(\"Veces más datos:\", round(zb_2025 / zb_2013, 1))\nprint(\"Crecimiento medio al año:\", round(((zb_2025 / zb_2013) ** (1 / 12) - 1) * 100, 1), \"%\")",
+          "output": "Veces más datos: 37.0\nCrecimiento medio al año: 35.1 %",
+          "run": true,
+          "check": "sbd-ud01-q201"
         },
         {
-          "title": "Veracidad y valor",
-          "body": "**Veracidad**: los datos no siempre son fieles a la realidad. El **ruido** son datos que no pueden convertirse en información; la **señal**, los que sí. Lo automático tiene menos ruido que lo humano. **Valor**: lo útil que es el dato. Depende de su **veracidad**, del **tiempo**, de que esté **completo** y de su **interpretación**."
+          "title": "De dónde vienen los datos",
+          "body": "Los datos salen de casi todo lo que hacemos. Los apuntes enumeran estas fuentes:\n\n- datos de usuarios y clientes de instituciones y empresas;\n- transacciones: compras, transferencias;\n- sensores de temperatura, humedad, etc.;\n- redes sociales: textos, imágenes, vídeos;\n- salud: historiales y pruebas a pacientes;\n- geolocalización por GPS;\n- **logs**: el registro de los accesos a páginas web;\n- Internet de las cosas (IoT);\n- genómica, cada vez que se secuencia un genoma;\n- meteorología: satélites y predicciones;\n- cámaras (imagen y vídeo) y micrófonos (sonido);\n- RFID, la identificación por radiofrecuencia;\n- sectores energético e industrial;\n- **Open Data**: datos abiertos que liberan organismos públicos o privados y son de dominio público.\n\nNo hace falta aprender la lista de memoria, pero sí saber poner ejemplos."
+        },
+        {
+          "title": "Velocidad: no paran de llegar",
+          "body": "Además de muchos, los datos **se siguen produciendo a gran velocidad**. Se calcula que en el mundo, cada 60 segundos, se generan:\n\n- 350.000 tweets;\n- 300 horas de vídeo subidas a YouTube (más las de otras plataformas);\n- 171 millones de correos electrónicos;\n- 330 GB de información de los sensores de los motores de aviones comerciales.\n\nY eso se repite cada minuto, con unos 7870 millones de personas en el mundo (dato de 2022) y todas las fuentes de la tarjeta anterior.\n\nEl código lo pasa a un día entero: multiplica por 60 minutos y por 24 horas. Cambia el 24 por un 1 y verás lo que pasa en una sola hora.",
+          "code": "por_minuto = {\"tweets\": 350000, \"horas de vídeo\": 300, \"correos\": 171000000, \"GB de sensores\": 330}\nfor cosa, cantidad in por_minuto.items():\n    print(cosa, \"al día:\", cantidad * 60 * 24)",
+          "output": "tweets al día: 504000000\nhoras de vídeo al día: 432000\ncorreos al día: 246240000000\nGB de sensores al día: 475200",
+          "run": true
+        },
+        {
+          "title": "El problema real de la velocidad",
+          "body": "Aquí hay un matiz que se puede preguntar. El problema de la velocidad **no se reduce a que el volumen siga creciendo**. Eso, por sí solo, se arregla dimensionando el almacenamiento: si has comprado el doble de lo que necesitas, tienes mucho tiempo antes de quedarte sin sitio.\n\nLo difícil es **lo rápido que hay que obtener los datos e integrarlos con los que ya tienes**. Ejemplo inventado: una web registra cada clic. Si tardas horas en incorporar esos clics a tus datos, ya no sirven para reaccionar.\n\nDe esa necesidad nacen las estrategias de procesamiento tipo **streaming**, que tratan los datos según van llegando. Las verás en el apartado 4 de esta unidad.\n\nFrase para recordar: en la velocidad, lo que cuenta es lo deprisa que hay que absorber los datos."
+        },
+        {
+          "title": "Un cálculo, con una errata",
+          "body": "Los apuntes proponen este cálculo: guardar cada día un valor de 4 bytes por cada persona del mundo, durante un año. Se multiplican los bytes por persona, las personas y los días: 4 × 7870 millones × 365.\n\n**Errata de los apuntes**: en la pregunta pone 7870 millones de personas, pero la solución calcula con 7890 millones y llega a 11,5194 TB. Con 7870 millones salen 11,4902 TB. El resultado no cambia de orden: **unos 11,5 terabytes al año**, para algo tan pequeño como 4 bytes por persona y día. Si en un examen te dan la cifra de los apuntes (11,5194 TB), está calculada con 7890.\n\nLa idea de fondo: un dato diminuto, multiplicado por todo el mundo y por cada día, ya es un volumen respetable. El código hace las dos cuentas.",
+          "code": "bytes_por_persona = 4\ndias = 365\nfor personas in (7870000000, 7890000000):\n    total = bytes_por_persona * personas * dias\n    print(personas, \"personas:\", total / 10**12, \"TB\")",
+          "output": "7870000000 personas: 11.4902 TB\n7890000000 personas: 11.5194 TB",
+          "run": true,
+          "check": "sbd-ud01-q202"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Big Data aparece porque los datos **desbordan los recursos de una máquina individual**.\n- Las **5 Vs** son volumen, velocidad, variedad, veracidad y valor.\n- Volumen: no hay un umbral oficial; hoy se habla de **petabytes e incluso exabytes**. En base 10 cada escalón es 1000 veces el anterior; el KiB son 1024 bytes y «1 MB» puede significar 10⁶ o 2²⁰ bytes.\n- Velocidad: el problema no es que el volumen crezca, sino **lo rápido que hay que obtener los datos e integrarlos**; de ahí sale el streaming.\n- Erratas a recordar: en el cálculo de los 4 bytes por persona, la solución usa 7890 millones (11,5194 TB), no 7870."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud01-l30",
+      "kind": "read",
+      "title": "Variedad, veracidad y valor",
+      "section": "1.1.3 a 1.1.5. Variedad, veracidad y valor",
+      "cards": [
+        {
+          "title": "Variedad y datos estructurados",
+          "body": "Esta lección completa las 5 Vs con las tres que faltan: variedad, veracidad y valor.\n\nLa **variedad** habla de lo distintas que son las formas en que viene la información. No es lo mismo una tabla de pedidos que el vídeo de una cámara del almacén, y un sistema Big Data tiene que convivir con las dos cosas. Los apuntes distinguen cuatro tipos.\n\nEl primero son los **datos estructurados**: los que están en registros (filas) de bases de datos, normalmente relacionales (las de tablas, que verás en el apartado 3). Viven en tablas con un **esquema**, que dice de qué tipo es cada columna: entero, decimal, texto, fecha...\n\nEjemplo: un pedido con su número, su fecha y su importe. Todos los registros siguen el mismo patrón y es fácil buscar y operar con ellos."
+        },
+        {
+          "title": "Datos no estructurados",
+          "body": "Los **datos no estructurados** son los que no se rigen por ningún esquema: vídeos, imágenes, audios. No hay columnas ni tipos que te digan qué hay dentro de cada fichero.\n\nSe estima que **más del 80 %** de los datos del mundo son no estructurados. Tiene sentido si comparas tamaños: un vídeo ocupa típicamente varios megabytes, y un registro de una base de datos ocupa típicamente varios bytes. Hacen falta muchísimos registros para igualar un solo vídeo.\n\nLa consecuencia práctica es que la mayor parte de lo que se genera no cabe en una tabla relacional con su esquema, y hay que guardarla y tratarla de otra manera.",
+          "check": "sbd-ud01-q204"
+        },
+        {
+          "title": "Datos semiestructurados",
+          "body": "Los **datos semiestructurados** siguen una cierta estructura, pero **no son relacionales**: no son filas de una tabla con un esquema fijo. Se guardan por lo general en ficheros de texto con un formato preestablecido. Así mantienen la flexibilidad del fichero y a la vez se sabe qué significa cada trozo. Los formatos típicos son **CSV**, **XML** y **JSON**.\n\nEl código tiene dos pedidos inventados en JSON con campos distintos. `json.loads` convierte el texto en un diccionario de Python (pares nombre y valor). `pedido[\"etiquetas\"]` pide el campo `etiquetas`. `otro.get(\"etiquetas\")` lo pide sin quejarse: si no existe, da `None` (nada) en vez de error. `list(otro.keys())` saca la lista de campos. En una tabla relacional los dos pedidos tendrían las mismas columnas. Prueba a añadir un campo nuevo al primero.",
+          "code": "import json\npedido = json.loads('{\"id\": 7, \"cliente\": \"Ana\", \"etiquetas\": [\"frágil\", \"urgente\"]}')\notro = json.loads('{\"id\": 8, \"cliente\": \"Luis\", \"nota\": \"recoger en almacén 3\"}')\nprint(pedido[\"etiquetas\"])\nprint(otro.get(\"etiquetas\"))\nprint(list(otro.keys()))",
+          "output": "['frágil', 'urgente']\nNone\n['id', 'cliente', 'nota']",
+          "run": true
+        },
+        {
+          "title": "Metadatos",
+          "body": "Los **metadatos** son datos extra, muchas veces generados de forma automática, que se guardan acerca de los propios datos para poder interpretarlos después. Son datos sobre los datos.\n\nLos apuntes dan estos ejemplos:\n\n- información sobre su estructura;\n- la fuente y el autor;\n- la fecha de creación;\n- la resolución en píxeles, si es una imagen o un vídeo;\n- la duración, si es un vídeo;\n- la frecuencia de muestreo, si es un audio;\n- el tipo de compresión.\n\nUna foto de tu móvil es el caso típico: además de la imagen, el fichero guarda cuándo se hizo, con qué cámara y la resolución. Eso no es la foto, es información sobre la foto.",
+          "check": "sbd-ud01-q203"
+        },
+        {
+          "title": "Veracidad: señal y ruido",
+          "body": "La **veracidad** tiene que ver con la calidad de los datos: no siempre son tan buenos como querrías ni son fieles a la realidad. Se relaciona con la **relación señal/ruido** de cualquier flujo de información:\n\n- El **ruido** son datos que no se pueden convertir en información, porque no la contienen o porque está corrupta y no se puede recuperar.\n- La **señal** son los datos que sí se pueden convertir en información con sentido.\n\nEjemplo inventado: una web guarda los clics de sus usuarios. Los clics reales son señal. Los registros cortados o ilegibles por un fallo del servidor son ruido, porque no hay nada que rescatar.\n\nOjo con la palabra: aquí «ruido» no es el sonido de un micrófono barato ni el de una habitación ruidosa."
+        },
+        {
+          "title": "Qué hacer con la veracidad",
+          "body": "Con datos de veracidad dudosa hay que hacer dos cosas.\n\nLa primera es **conocer en qué condiciones se adquirieron**, para poder estimar su veracidad. No es lo mismo una medida de un sensor calibrado que la de uno estropeado.\n\nLa segunda es que, en muchos casos, hace falta **un procesamiento específico** para resolver los problemas y eliminar la información inválida.\n\nUna regla general: los datos producidos **de forma automática**, como los que se generan al hacer transacciones, suelen tener menos ruido que los **producidos por personas**, como los posts de un blog. Una máquina registra siempre lo mismo y del mismo modo. Una persona escribe como quiere, se equivoca o exagera.",
+          "check": "sbd-ud01-q096"
+        },
+        {
+          "title": "Valor: utilidad y tiempo",
+          "body": "El **valor** de los datos es lo útiles que son para una institución, una empresa o una persona. Depende de varias cosas.\n\nUna es la veracidad: por lo general, cuanto más fieles a la realidad, más valor se saca de ellos.\n\nOtra es el **tiempo transcurrido** desde que se produjeron. Si operas en bolsa, el precio de una acción de hace 1 segundo vale mucho más que el de hace 1 hora. En general, cuanto más rápido llega el dato desde donde se produce hasta donde se toman las decisiones, más valor se puede obtener de él.\n\nFíjate que así conecta con la velocidad: un dato lento pierde valor aunque sea totalmente cierto.",
+          "check": "sbd-ud01-q206"
+        },
+        {
+          "title": "Valor: completos y bien interpretados",
+          "body": "Hay dos condiciones más para que un dato tenga valor.\n\nUna es que esté **completo**. No basta con que lo que llega sea correcto (veracidad): tiene que llegar todo lo que necesitas. Ejemplo inventado: pedidos con el cliente y el importe bien, pero sin la dirección de entrega. No tienen ningún error y aun así valen poco, porque falta lo que necesitas.\n\nLa otra es la **interpretación**. Los apuntes ponen este ejemplo: un sensor enterrado mide bien la temperatura del suelo. Si usas esa medida para un estudio sobre la temperatura ambiente, estarás interpretando mal el dato. El dato es perfectamente veraz, pero su uso es erróneo y el valor baja.\n\nResumen: veraz (lo que viene es correcto), completo (viene todo) y bien interpretado."
+        },
+        {
+          "title": "¿Sirven los datos antiguos?",
+          "body": "Los apuntes plantean esta duda: si los datos pierden valor con el tiempo y tenemos muchos datos antiguos, ¿merece la pena usarlos siempre junto con los nuevos? La respuesta es **no siempre; depende del caso**.\n\n- En el **análisis descriptivo** suele ser útil conservar los datos antiguos, porque dan tendencias: algo con lo que comparar los datos nuevos.\n- En los **modelos predictivos**, como acertar con una oferta para un cliente, interesa tener cuantos más datos nuevos mejor, para no depender de los antiguos, porque **los gustos de los usuarios cambian**.\n\nAsí que no se trata de borrar lo viejo ni de guardarlo todo: se decide según lo que quieras hacer con ello."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Variedad**: estructurados (tablas con esquema), no estructurados (vídeo, imagen, audio; más del 80 % del total), semiestructurados (CSV, XML, JSON) y metadatos (datos sobre los datos).\n- **Veracidad**: se mide con la relación señal/ruido; el ruido no se puede convertir en información. Hay que conocer cómo se obtuvieron los datos y, a veces, limpiarlos. Lo automático suele tener menos ruido que lo humano.\n- **Valor**: depende de la veracidad, del tiempo, de que los datos estén completos y de interpretarlos bien.\n- Los datos antiguos sirven para ver tendencias, pero los modelos predictivos quieren datos recientes.",
+          "check": "sbd-ud01-q205"
         }
       ]
     },
@@ -77,24 +168,50 @@
       "section": "1.2. Qué conseguimos gracias a Big Data",
       "cards": [
         {
-          "title": "Qué permite hacer",
-          "body": "- **Capturar** los datos desde sus orígenes.\n- **Integrarlos** para almacenarlos de modo unificado.\n- **Almacenarlos distribuidos y replicados**, con alta disponibilidad.\n- **Tratarlos de forma distribuida**, con muchas máquinas en paralelo.\n- Aplicar **minería de datos** para crear modelos predictivos y usarlos en sistemas automáticos.\n- Crear **visualizaciones y cuadros de mando**."
+          "title": "Para qué sirve Big Data",
+          "body": "Tener muchos datos no ayuda por sí mismo. Ayuda cuando puedes **capturarlos, guardarlos, tratarlos y convertirlos en decisiones**. Las metodologías y tecnologías Big Data hacen posible todo eso con volúmenes que una sola máquina no aguanta.\n\nEn esta lección tienes tres cosas: las operaciones que se pueden hacer con los datos, los beneficios que traen y la escalera que va desde algo que ocurre en el mundo (un pago con tarjeta, por ejemplo) hasta una decisión que da valor.\n\nCon la empresa de logística en la cabeza: capturar los datos de cada almacén, juntarlos, analizarlos con muchas máquinas a la vez y sacar un cuadro de mando que diga dónde se pierde dinero."
         },
         {
-          "title": "Beneficios",
-          "body": "Registros más detallados integrando varias fuentes, **optimizar operaciones**, identificar **nuevos mercados**, hacer **predicciones**, detectar **fraude e impagos**, apoyar la **toma de decisiones**, descubrimientos científicos, **ayudar a los médicos** a detectar enfermedades y crear fármacos con menos efectos secundarios."
+          "title": "Qué se puede hacer con los datos (1)",
+          "body": "Las operaciones que permiten Big Data, según los apuntes, empiezan por la parte de «mover y guardar»:\n\n- **Capturarlos desde sus orígenes**: de sensores, web, cámaras, sistemas de la empresa...\n- **Integrarlos** para almacenarlos de un modo unificado, es decir, juntar fuentes distintas en un mismo sitio.\n- **Almacenarlos de forma distribuida y replicada**: repartidos entre varias máquinas y con copias. Así se consiguen altos valores de **disponibilidad**: si una máquina falla, los datos siguen estando en otra.\n- **Tratarlos de forma distribuida**, con un número alto de máquinas que los procesan **en paralelo**, cada una con su parte.\n\nDistribuido quiere decir repartido entre varias máquinas. Replicado, que hay copias de lo mismo."
         },
         {
-          "title": "De los eventos a la información",
-          "body": "- **Eventos**: ocurren constantemente (un pago con tarjeta, una medición meteorológica, una prueba médica).\n- **Datos**: los eventos quedan reflejados y se almacenan como registros o ficheros.\n- **Información**: datos con **contexto**, organizados de forma lógica, como todos los pagos con tarjeta en una misma tabla."
+          "title": "Qué se puede hacer con los datos (2)",
+          "body": "La segunda parte de las operaciones es la de «sacarles partido»:\n\n- Aplicar **minería de datos** (la última tarjeta la explica) para crear **modelos predictivos**. Un modelo predictivo es una representación de la realidad, construida a partir de muchos datos, que sirve para estimar lo que va a pasar.\n- **Usar esos modelos** para hacer predicciones dentro de sistemas automáticos. Por ejemplo, un sistema que decide solo si un pago se bloquea o no.\n- Crear **visualizaciones y cuadros de mando** (pantallas con gráficos e indicadores) con los propios datos y con los modelos, para dar soporte a la toma de decisiones.\n\nOrden mental: capturar, integrar, almacenar, tratar, modelar, predecir y mostrar."
         },
         {
-          "title": "Del conocimiento al valor",
-          "body": "- **Conocimiento**: información tratada con significado; **modelos** que representan la realidad y sirven para predecir.\n- **Sabiduría**: esos modelos más el **entendimiento** para saber cómo emplearlos.\n- **Valor**: la sabiduría no actúa sola. El **valor añadido** es la diferencia entre el resultado basado en ella y el que tendrías sin tener en cuenta los datos."
+          "title": "Beneficios: negocio",
+          "body": "Con esas operaciones se obtienen beneficios, «entre otros». Los primeros, más ligados a empresas e instituciones:\n\n- generar **registros más detallados**, integrando varias fuentes;\n- **optimizar las operaciones** de instituciones y empresas;\n- poder **actuar de modo inteligente** basándose en la evidencia de los datos;\n- **identificar nuevos mercados**;\n- hacer **predicciones** con modelos creados a partir de los datos;\n- **detectar fraude e impagos**;\n- dar **soporte a la toma de decisiones**.\n\nPiensa en un banco que detecta un patrón raro de pagos y bloquea una tarjeta a tiempo, o en una tienda que descubre una zona donde nadie le compra porque nadie la conoce."
         },
         {
-          "title": "Minería y ciencia de datos",
-          "body": "Son las disciplinas que **terminan de obtener el valor**. La **minería de datos** es una rama de la **inteligencia artificial** que usa técnicas de **aprendizaje automático**. La **ciencia de datos** es en el fondo lo mismo, con énfasis en que se hace en **entornos Big Data**. A veces se usan como sinónimos."
+          "title": "Beneficios: ciencia y salud",
+          "body": "La otra mitad de los beneficios tiene que ver con la ciencia y la salud:\n\n- hacer **descubrimientos científicos**;\n- **ayudar a los médicos a detectar enfermedades**, a partir del historial de los pacientes y de las pruebas que se les hacen;\n- **crear nuevos fármacos** más efectivos y con menos efectos secundarios.\n\nEl esquema es el mismo que en una empresa: muchos datos (historiales, pruebas, resultados), integrados y analizados con modelos, para que alguien decida mejor.\n\nUn detalle de examen: los apuntes preguntan cuáles son beneficios posibles de Big Data (decisiones, operaciones, enfermedades, descubrimientos) y la respuesta es que **todos** lo son.",
+          "check": "sbd-ud01-q020"
+        },
+        {
+          "title": "De los eventos a los datos",
+          "body": "Los datos pasan por varias capas hasta dar valor. Se empieza por los **eventos**: cosas que ocurren en el mundo todo el rato. Una estación meteorológica mide temperatura y humedad; una cámara toma imágenes dentro de una fábrica; alguien pide un préstamo, hace una llamada o paga con tarjeta; un hospital hace una prueba médica.\n\nUn evento, por sí solo, desaparece. Para conservarlo hay que reflejarlo de algún modo, y así aparecen los **datos**: registros de bases de datos y ficheros en distintos formatos. Ya se pueden guardar y usar después.\n\nDato es el pago registrado. Evento es el hecho de pagar.\n\nPero un dato suelto todavía no dice mucho. Falta darle contexto, y eso es el siguiente escalón."
+        },
+        {
+          "title": "Información y conocimiento",
+          "body": "Cuando les damos contexto a los datos y los organizamos de forma lógica, tenemos **información**. Por ejemplo, todos los pagos con tarjeta quedan en una misma tabla, o las carpetas separan las fotos, los audios y las facturas.\n\nSi trabajamos esa información dándole un significado, obtenemos **conocimiento**. Con muchos datos se crean **modelos** que representan la realidad y sirven para hacer predicciones. Por ejemplo, un modelo que, a partir de miles de pagos pasados, dice cuáles tienen pinta de fraude.\n\nHasta aquí: evento, dato, información, conocimiento. Cada paso añade algo al anterior: registro, contexto y significado.",
+          "check": "sbd-ud01-q208"
+        },
+        {
+          "title": "Sabiduría y valor",
+          "body": "El **conocimiento**, en forma de modelos predictivos, todavía no decide nada. Si le añadimos **el entendimiento necesario para saber cómo emplearlos**, tenemos **sabiduría**: saber qué hacer con la predicción del modelo.\n\nPero la sabiduría por sí misma tampoco genera ninguna acción. El **valor** llega cuando actúas basándote en ella, y esas acciones serán mejores que las que tomarías sin datos. La diferencia entre el resultado con datos y el resultado sin ellos es el **valor añadido**.\n\nEjemplo de juguete, con números míos: una campaña por correo a 10.000 clientes. Sin datos, la mandas a todos y compra el 2 %. Con un modelo, la mandas a los 2.000 que más probablemente compran y compra el 15 %.",
+          "code": "sin_datos = 10000 * 0.02    # compras si la campaña va a todos\ncon_datos = 2000 * 0.15     # compras si va solo a los elegidos por el modelo\nprint(\"Compras sin datos:\", sin_datos)\nprint(\"Compras con datos:\", con_datos)\nprint(\"Valor añadido en compras:\", con_datos - sin_datos)",
+          "output": "Compras sin datos: 200.0\nCompras con datos: 300.0\nValor añadido en compras: 100.0",
+          "run": true
+        },
+        {
+          "title": "Minería de datos y ciencia de datos",
+          "body": "Aunque se suele meter todo en «Big Data», en la práctica quienes terminan de **obtener el valor** de los datos son la minería de datos y la ciencia de datos, que usan las tecnologías de Big Data.\n\n- La **minería de datos** es una rama de la Inteligencia Artificial que emplea técnicas de **aprendizaje automático** para obtener valor de los datos.\n- La **ciencia de datos** es en el fondo la misma minería de datos, pero haciendo énfasis en que se realiza **en entornos Big Data**.\n\nOjo: en la práctica los dos términos se usan como equivalentes. A veces se reserva «minería de datos» para Big Data y «ciencia de datos» para lo que no lo es, justo al revés. Lo que cae en examen es la definición de los apuntes.",
+          "check": "sbd-ud01-q207"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Big Data permite **capturar, integrar, almacenar (distribuido y replicado), tratar en paralelo, modelar, predecir y visualizar**.\n- Beneficios: operaciones más optimizadas, predicciones, detección de fraude e impagos, apoyo a decisiones, descubrimientos científicos, ayuda médica y nuevos fármacos.\n- La escalera completa es **evento, dato, información, conocimiento, sabiduría y valor**.\n- Valor añadido es la diferencia entre el resultado con datos y el que habría sin ellos.\n- La minería de datos es una rama de la IA con aprendizaje automático; la ciencia de datos es esa misma minería en entornos Big Data."
         }
       ]
     },
@@ -122,23 +239,53 @@
       "cards": [
         {
           "title": "Qué es un clúster",
-          "body": "Conjunto de computadoras (**servidores o nodos**) conectadas por red que trabajan **como una única unidad**. Es la **infraestructura básica** de Big Data. Antes se montaban con equipos especializados muy caros; hoy, con computadoras de uso común (**commodity hardware**). **Ley de Moore**: cada **2 años** aproximadamente se duplican los transistores de los procesadores."
+          "body": "Volvamos a Felisa y Luis: su servidor central está saturado y comprar otro mayor no es la solución. La salida que usa Big Data es el **clúster**.\n\nUn **clúster** es un conjunto de computadoras, también llamadas **servidores** o **nodos**, conectadas entre sí por red para **trabajar como una única unidad**, resolviendo las cargas de trabajo entre todas. Es la infraestructura básica en la que se apoyan los sistemas Big Data.\n\nImagina una cocina con un solo cocinero estrella frente a una cocina con diez cocineros normales que se reparten los platos. El clúster es la segunda cocina.\n\nEsta lección sirve para entender esa infraestructura: qué ventajas da y cómo crece."
+        },
+        {
+          "title": "Commodity hardware y Ley de Moore",
+          "body": "Antes, los clústeres se construían con computadoras especializadas y muy caras. Después aparecieron plataformas de computación distribuida que usan **computadoras de uso común**, lo que se llama **commodity hardware**, gracias a que estas han mejorado mucho sus prestaciones.\n\nDetrás está la **Ley de Moore**: aproximadamente **cada 2 años se duplica el número de transistores** de los procesadores nuevos. Con los años, un ordenador corriente hace lo que antes necesitaba una máquina de lujo.\n\nLos apuntes dicen que usar clústeres da cuatro ventajas respecto a usar computadoras sueltas. Van en las tarjetas siguientes."
+        },
+        {
+          "title": "Las cuatro ventajas",
+          "body": "El uso de clústeres da cuatro ventajas respecto a las computadoras individuales:\n\n- **Alto rendimiento**: más velocidad, repartiendo el trabajo.\n- **Alta disponibilidad**: el servicio sigue aunque fallen nodos.\n- **Equilibrado de carga**: que ningún nodo se sobrecargue mientras otros esperan.\n- **Escalabilidad**: poder ampliar la potencia añadiendo nodos.\n\nSi te preguntan «qué ventajas tiene un clúster», esa es la lista. Cada una responde a un problema distinto: velocidad, caídas, sobrecarga y crecimiento.\n\nFrase para recordarlas: rendimiento, disponibilidad, equilibrio y escalabilidad."
         },
         {
           "title": "Alto rendimiento",
-          "body": "Cada nodo es una **computadora completa**, con procesador, memoria y almacenamiento. Las cargas **paralelizables** se dividen en **subtareas** que se reparten entre los nodos. Así se resuelven problemas que una sola máquina no acabaría en un tiempo razonable, por potente que sea."
+          "body": "Cada nodo es una **computadora completa**, con su propio procesador, memoria y almacenamiento. Por eso las cargas de trabajo que se pueden **paralelizar** (partir en trozos que se hacen a la vez) se aceleran mucho si las divides en **subtareas** y las repartes entre los nodos.\n\nAsí se resuelven problemas muy complejos que una sola máquina, por potente que sea, no resolvería en un tiempo razonable.\n\nUn ejemplo con números inventados: 1200 unidades de trabajo y un nodo que hace 100 unidades por hora. Con un nodo tardas 12 horas; con 4 nodos, 3 horas, si el trabajo se puede dividir bien. Cambia la lista de nodos para probar otros tamaños de clúster.",
+          "code": "trabajo = 1200      # unidades de trabajo\nvelocidad = 100     # unidades por hora de un nodo\nfor nodos in (1, 2, 4, 12):\n    print(nodos, \"nodos:\", trabajo / (velocidad * nodos), \"horas\")",
+          "output": "1 nodos: 12.0 horas\n2 nodos: 6.0 horas\n4 nodos: 3.0 horas\n12 nodos: 1.0 horas",
+          "run": true,
+          "check": "sbd-ud01-q209"
         },
         {
           "title": "Alta disponibilidad",
-          "body": "Los nodos **se monitorizan entre sí** y detectan los que dejan de estar disponibles (fallo eléctrico, avería, corte de comunicaciones). Entonces se **rearranca** el nodo caído, se **arranca otro** que lo supla o responde **otro nodo con una réplica** de los datos."
+          "body": "Los nodos del clúster **se monitorizan continuamente entre ellos**. Así se detecta que un subconjunto de nodos no está disponible, ya sea por un fallo eléctrico, una avería o un corte de las comunicaciones. Cuando eso pasa, se toman medidas para que los servicios o los datos de esas máquinas **sigan disponibles**.\n\nLos apuntes citan dos:\n\n- **Rearrancar** el nodo caído o **arrancar uno nuevo** que lo sustituya.\n- **Responder las peticiones desde otro nodo** del clúster que también tenga una **réplica** de esos datos.\n\nSin esto, un fallo de una máquina sería un fallo del servicio. En un clúster, es solo un nodo menos, y el trabajo lo asume otro."
         },
         {
           "title": "Equilibrado de carga",
-          "body": "También se llama balance o balanceo. Son algoritmos que reparten el trabajo para evitar **cuellos de botella**, que aumentan la latencia media. Se monitoriza la carga y cada paquete de trabajo va a un nodo según:\n- el **tamaño del trabajo**;\n- el **estado de carga** de cada nodo;\n- la **potencia de procesamiento** de cada nodo."
+          "body": "El **equilibrado de carga** (también balance o balanceo) son algoritmos que reparten las cargas de trabajo entre los nodos para evitar **cuellos de botella**. Un cuello de botella aparece cuando se mandan trabajos a nodos sobrecargados, lo que **aumenta la latencia media** con la que terminan los trabajos. La latencia es el tiempo que pasa hasta tener el resultado.\n\nPara repartir, se monitoriza el estado de cada nodo y, para cada paquete de trabajo, se decide a qué nodo va según:\n\n- el **tamaño del trabajo**;\n- el **estado de carga** de cada nodo;\n- la **potencia de procesamiento** de cada nodo.\n\nComo cuando eliges caja en el supermercado: miras cuánta gente hay, cuánta compra lleva cada uno y lo rápida que es la cajera.",
+          "check": "sbd-ud01-q210"
+        },
+        {
+          "title": "Un reparto de ejemplo",
+          "body": "Este código reparte seis trabajos entre tres nodos. El nodo A tiene el doble de potencia que B y C. Para cada trabajo se elige el nodo que **terminaría antes** si lo recibiera, mirando el tamaño del trabajo, la carga que ya lleva y su potencia.\n\nLínea a línea: `potencia` y `carga` son diccionarios (pares nombre y valor) con lo que tiene cada nodo. El `for tam` toma cada trabajo por turnos. El `for n in carga` calcula cuánto tardaría cada nodo: (su carga + el trabajo) / su potencia. Si ese tiempo es menor que el mejor hasta ahora, el nodo pasa a ser el elegido. Después se suma el trabajo a su carga.\n\nAl final el nodo potente se queda con más trabajo y los tres acaban casi a la vez, que es lo que busca el equilibrado. Prueba a cambiar la potencia de A de 2 a 1.",
+          "code": "potencia = {\"A\": 2, \"B\": 1, \"C\": 1}\ncarga = {\"A\": 0, \"B\": 0, \"C\": 0}\ntrabajos = [8, 6, 5, 4, 3, 2]\n\nfor tam in trabajos:\n    elegido = None\n    mejor = 1000\n    for n in carga:\n        tiempo = (carga[n] + tam) / potencia[n]\n        if tiempo < mejor:\n            elegido = n\n            mejor = tiempo\n    carga[elegido] += tam\n    print(\"trabajo de\", tam, \"->\", elegido)\n\nfor n in carga:\n    print(n, \"tiempo total:\", carga[n] / potencia[n])",
+          "output": "trabajo de 8 -> A\ntrabajo de 6 -> B\ntrabajo de 5 -> C\ntrabajo de 4 -> A\ntrabajo de 3 -> A\ntrabajo de 2 -> C\nA tiempo total: 7.5\nB tiempo total: 6.0\nC tiempo total: 7.0",
+          "run": true
         },
         {
           "title": "Escalabilidad",
-          "body": "La potencia se amplía **añadiendo nodos**, así que no hace falta estimarla a priori, algo que suele acabar en sobreestimación.\n- **Escalado vertical**: mejorar el hardware de una máquina. Lo limita lo mejor del mercado y en la práctica **no da escalabilidad**.\n- **Escalado horizontal (scale-out)**: **añadir nodos**. Es el que da escalabilidad de verdad."
+          "body": "Un clúster está formado por un número indeterminado de nodos. Eso da más potencia de cálculo al usarlos juntos en una tarea, y además permite **hacer crecer esa potencia añadiendo nodos**: la potencia es **ampliable**. A eso se llama **escalabilidad**.\n\nEs muy deseable en Big Data porque **desaparece la necesidad de estimar la potencia necesaria de antemano**. Cuando se estima a priori, casi siempre se sobreestima para tener margen de seguridad y se paga de más. Con un clúster escalable empiezas con unos pocos nodos y añades más según haga falta.\n\nPara la empresa de logística: en vez de apostar por «el mejor servidor» para los diez almacenes, empiezan con los nodos que necesitan y suman uno cada vez que abren un almacén.",
+          "check": "sbd-ud01-q024"
+        },
+        {
+          "title": "Escalado vertical y horizontal",
+          "body": "Hay dos formas de «crecer», y conviene distinguirlas:\n\n- El **escalado vertical** consiste en mejorar el hardware de **una** computadora (procesador, memoria o almacenamiento). Está limitado por el mejor hardware que exista en el mercado. Por eso, aunque se llame «escalado», **no consigue de verdad la escalabilidad**.\n- El **escalado horizontal** consiste en **añadir más nodos** al clúster. Es el que sí permite la escalabilidad. En inglés, «scale-out».\n\n**Aviso sobre los apuntes**: al vertical lo llaman «scale-in», y eso es lo que puede caer en el examen. Fuera de los apuntes lo habitual es «scale-up» (y «scale-in» suele significar quitar nodos), así que podría ser una errata. Aprende el nombre de los apuntes, pero quédate con la idea: vertical es «poner una máquina mejor» y horizontal es «poner más máquinas».\n\nSi un clúster necesita más almacenamiento, la respuesta es **escalado horizontal, añadiendo nodos**.",
+          "check": "sbd-ud01-q211"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Un **clúster** es un conjunto de computadoras (nodos) conectadas por red que trabajan como una única unidad. Hoy se montan con **commodity hardware**.\n- La **Ley de Moore**: cada unos 2 años se duplican los transistores de los procesadores.\n- Cuatro ventajas: **alto rendimiento, alta disponibilidad, equilibrado de carga y escalabilidad**.\n- El equilibrado de carga reparte según el **tamaño del trabajo**, la **carga** y la **potencia** de cada nodo, para evitar cuellos de botella.\n- El **escalado vertical** (mejor máquina) tiene tope; el **escalado horizontal** (más nodos) es el que da escalabilidad."
         }
       ]
     },
@@ -167,28 +314,52 @@
       "section": "3.1 a 3.3. Base de datos relacional, dataset y almacén de datos",
       "cards": [
         {
+          "title": "Conceptos de almacenamiento",
+          "body": "Pedro y María tienen un problema: la tabla que necesitan tiene tantos campos y tantos registros que no cabe ni en el disco más grande que se puede comprar. Tendrían que partirla y repartir los trozos entre varios ordenadores, y luego saber dónde está cada cosa al consultar.\n\nEsta lección sirve para entender por qué una base de datos de toda la vida no basta con Big Data. Son seis conceptos de almacenamiento: aquí van los tres primeros y en la siguiente los otros tres.\n\n- **Base de datos relacional**: el tipo más usado del mundo, pero no escalable para Big Data.\n- **Dataset**: un conjunto de datos, quizás enorme.\n- **Almacén de datos**: un sistema especial para guardar datos, típicamente para analítica.\n- **ACID**: propiedades de las bases de datos transaccionales.\n- **Teorema CAP**: qué se puede conseguir en una base de datos distribuida.\n- **BASE**: un principio de diseño para bases de datos distribuidas."
+        },
+        {
           "title": "Base de datos relacional",
-          "body": "Guarda registros en **tablas**: **filas** (una por registro) y **columnas** (los atributos). Cada tabla tiene un **esquema** que fija qué atributos hay y de qué **tipo** son: entero, decimal, texto, fecha… El lenguaje habitual para trabajar con ellas es **SQL**."
+          "body": "Una **base de datos relacional** es un almacén de información que guarda **registros dentro de tablas**. Cada tabla tiene **filas** (una por registro) y **columnas** (los atributos de cada registro). Piensa en una hoja de cálculo muy estricta.\n\nPara cada tabla se define un **esquema**: qué atributos tienen los registros y de qué **tipo** son (entero, decimal, texto, fecha...). Antes de insertar nada hay que tener ese esquema.\n\nEl lenguaje habitual para trabajar con ellas es **SQL**. No confundas SQL con MySQL: SQL es el lenguaje, MySQL es un programa concreto.\n\nAl motor que gestiona la base se le llama **RDBMS** (sistema de gestión de bases de datos relacionales). Es el programa, no un tipo de dato."
         },
         {
-          "title": "Por qué rinde tanto",
-          "body": "La uniformidad de las tablas da un **altísimo rendimiento en búsquedas**, dentro de una tabla o entre varias a través de sus **relaciones** (de ahí «relacional»). La clave son los **índices sobre columnas**, que aceleran tanto la búsqueda como el enlace de registros relacionados."
+          "title": "Un ejemplo en SQL",
+          "body": "Este código crea una tabla `envios`, mete dos filas y pregunta por las pesadas. Usa `sqlite3`, una librería de Python con una base de datos relacional pequeña. Lo que va entre comillas es SQL.\n\nLínea a línea:\n\n- `sqlite3.connect(\":memory:\")` abre una base que vive solo en la memoria, para probar.\n- `CREATE TABLE` crea la tabla con su esquema: `id` entero (`INTEGER`), `destino` texto (`TEXT`) y `peso` decimal (`REAL`).\n- `INSERT INTO ... VALUES` añade una fila, con los valores en el orden de las columnas.\n- `SELECT destino, peso FROM envios WHERE peso > 5` pide esas dos columnas, solo de las filas que pesan más de 5.\n- El `for` recorre lo que devuelve y lo imprime entre paréntesis.\n\nSale solo Sevilla: Madrid pesa 3.0. No se ejecuta en la app, pero la salida es real.",
+          "code": "import sqlite3\nbd = sqlite3.connect(\":memory:\")\nbd.execute(\"CREATE TABLE envios (id INTEGER, destino TEXT, peso REAL)\")\nbd.execute(\"INSERT INTO envios VALUES (1, 'Sevilla', 12.5)\")\nbd.execute(\"INSERT INTO envios VALUES (2, 'Madrid', 3.0)\")\nfor fila in bd.execute(\"SELECT destino, peso FROM envios WHERE peso > 5\"):\n    print(fila)",
+          "output": "('Sevilla', 12.5)",
+          "check": "sbd-ud01-q032"
         },
         {
-          "title": "Su límite",
-          "body": "Es el tipo de base de datos **más usado del mundo** y rinde muy bien en transacciones, pero **no es escalable para Big Data**: sus motores no están pensados para tablas tan grandes que **no caben en un mismo servidor**."
+          "title": "Por qué rinde tanto: los índices",
+          "body": "Todos los registros de una tabla tienen la misma forma, y por eso los motores relacionales rinden muy bien en las búsquedas. Se hacen dentro de una tabla o afectando a varias a la vez, a través de las **relaciones** entre ellas (de ahí «relacional»).\n\nUna de las claves es poder crear índices sobre las columnas. Un **índice** es como el índice de un libro: una lista aparte, ordenada, que dice dónde está cada cosa para no mirar todas las páginas. Acelera la búsqueda en una tabla y el enlazado de registros de tablas distintas.\n\nEn el código, `EXPLAIN QUERY PLAN` delante de una consulta no la ejecuta: pide a la base que cuente cómo la haría. `fetchone()[3]` coge la primera línea de esa respuesta y, en ella, el texto del plan. `CREATE INDEX` crea el índice sobre `destino`. Sin índice sale `SCAN` (recorre toda la tabla) y con índice, `SEARCH ... USING INDEX` (va directa).",
+          "code": "import sqlite3\nbd = sqlite3.connect(\":memory:\")\nbd.execute(\"CREATE TABLE envios (id INTEGER, destino TEXT, peso REAL)\")\nconsulta = \"EXPLAIN QUERY PLAN SELECT * FROM envios WHERE destino = 'Sevilla'\"\nprint(bd.execute(consulta).fetchone()[3])\nbd.execute(\"CREATE INDEX idx_destino ON envios (destino)\")\nprint(bd.execute(consulta).fetchone()[3])",
+          "output": "SCAN envios\nSEARCH envios USING INDEX idx_destino (destino=?)",
+          "check": "sbd-ud01-q212"
+        },
+        {
+          "title": "Su límite en Big Data",
+          "body": "Las bases relacionales son el tipo **más usado del mundo** y rinden muy bien para hacer transacciones. Pero sus motores **no están pensados para el caso en que una tabla sea tan grande que no quepan todos sus registros en un mismo servidor**. Es el problema de Pedro y María.\n\nLa razón: **escalan en vertical**. Para tener más potencia o más almacenamiento, ponemos un servidor mejor. Y ya sabes que el escalado vertical tiene un tope: no siempre se puede comprar una CPU más potente, más memoria o más disco.\n\nPor eso, en un entorno Big Data suponen un cuello de botella. La respuesta a «¿son apropiadas las relacionales para Big Data?» es **no**, no son escalables para Big Data.\n\nSi recuerdas una sola frase de esta tarjeta: relacional, mucho rendimiento, pero escala solo en vertical.",
+          "check": "sbd-ud01-q035"
         },
         {
           "title": "Dataset",
-          "body": "**Colección de datos con cierta relación** por la que tiene sentido tratarlos juntos: tweets, posts, imágenes, registros de una base de datos (relacional o no) o las medidas de una estación meteorológica. Puede guardarse en **texto plano** (CSV, XML, JSON o sin formato), en **tablas** o en **ficheros multimedia**."
+          "body": "Un **dataset** (conjunto de datos) es una colección de datos que guardan cierta relación entre sí, y por eso tiene sentido tratarlos juntos.\n\nEjemplos de dataset:\n\n- una colección de tweets o de posts;\n- una colección de imágenes;\n- una serie de registros de una base de datos relacional o de una no relacional;\n- una sucesión de medidas de una estación meteorológica.\n\nPuede estar guardado en **ficheros de texto plano** (CSV, XML, JSON, o sin formato concreto), en **tablas de una base de datos** o en **ficheros multimedia** (imagen, vídeo, audio).\n\nLo que define a un dataset es la relación entre sus datos, no cómo están guardados ni de qué tipo son. Puede mezclar imágenes con texto, audio o vídeo si la tarea lo necesita.",
+          "check": "sbd-ud01-q214"
+        },
+        {
+          "title": "Un dataset en código",
+          "body": "Un dataset sencillo: unas medidas de temperatura inventadas, guardadas como texto CSV (valores separados por comas). Con `pandas`, la librería de Python para trabajar con tablas, se convierte en una tabla de la que se pueden sacar cuentas.\n\nLínea a línea: `StringIO(texto)` hace que el texto parezca un fichero; `pd.read_csv` lo lee y crea la tabla `df`; `print(df)` la muestra; y `df[\"temperatura\"].mean()` calcula la media de esa columna, que se redondea a 1 decimal.\n\nLos datos están relacionados (todos son medidas de temperatura de una estación en un día) y por eso forman un dataset. Prueba a añadir una fila más con otra estación y fíjate en la media.",
+          "code": "import pandas as pd\nfrom io import StringIO\ntexto = \"\"\"fecha,estacion,temperatura\n2022-05-01,Sevilla,24.5\n2022-05-01,Huelva,21.0\n2022-05-02,Sevilla,26.1\"\"\"\ndf = pd.read_csv(StringIO(texto))\nprint(df)\nprint(round(df[\"temperatura\"].mean(), 1))",
+          "output": "        fecha estacion  temperatura\n0  2022-05-01  Sevilla         24.5\n1  2022-05-01   Huelva         21.0\n2  2022-05-02  Sevilla         26.1\n23.9",
+          "run": true
         },
         {
           "title": "Almacén de datos",
-          "body": "El **data warehouse** es un repositorio **central** de una empresa o institución con datos **actuales e históricos**. Sirve para **inteligencia de negocio (BI)** y consultas analíticas, así que además de tablas relacionales suele incluir subsistemas **OLAP**. Se carga **periódicamente** desde sistemas **SCM, ERP o CRM** con procesos **ETL**."
+          "body": "Un **almacén de datos** (en inglés, data warehouse) es un **repositorio central de datos de toda una institución o empresa**, donde se guardan datos actuales y también históricos.\n\nSe usa para la **inteligencia de negocio (BI)**, que es analizar los datos para decidir mejor, y para consultas analíticas. Por eso, además de tablas relacionales, suele incluir subsistemas de tipo **OLAP**, pensados para analizar (se ven en el apartado 4).\n\nLos datos llegan periódicamente desde sus fuentes (sistemas de la empresa como el de cadena de suministro SCM, el ERP de gestión interna o el CRM de clientes) mediante procesos **ETL**, que extraen, transforman y cargan los datos. Por eso el almacén suele contener una **instantánea** del estado de los datos a cierta fecha.\n\nConsecuencia: **no se usa para transacciones**, sino para analítica, que es su función. Y sí puede contener una base relacional dentro.",
+          "check": "sbd-ud01-q213"
         },
         {
-          "title": "Una instantánea",
-          "body": "Como se carga cada cierto tiempo, el almacén guarda una **instantánea del estado de los datos** a una fecha. Por eso, en general, **no se usa para transacciones**, sino para inteligencia de negocio y analítica."
+          "title": "Lo clave",
+          "body": "- Una **base de datos relacional** guarda registros en tablas con **esquema**, se usa con **SQL** y consigue su rendimiento con **índices**. Escala en vertical, por eso **no vale para Big Data**.\n- Un **dataset** es una colección de datos relacionados, en texto plano, en tablas o en ficheros multimedia.\n- Un **almacén de datos** es un repositorio central, actual e histórico, que se carga con **ETL** y sirve para **BI y analítica**, no para transacciones.\n- Un almacén puede incluir tablas relacionales y subsistemas **OLAP**."
         }
       ]
     },
@@ -215,28 +386,114 @@
       "section": "3.4 a 3.6. ACID, teorema CAP y BASE",
       "cards": [
         {
-          "title": "ACID",
-          "body": "Principio de diseño de las bases de datos para **uso transaccional**. Tiene cuatro características **de obligado cumplimiento**: **Atomicidad, Consistencia, Aislamiento y Durabilidad**. Hace un **control pesimista de la concurrencia** (da por hecho que lo que pueda fallar fallará): el motor **bloquea registros** e incluso tablas completas."
+          "title": "Qué es una transacción",
+          "body": "Antes de ACID, una palabra: **transacción**. Es un conjunto de operaciones sobre una base de datos que tiene que contar como una sola. El ejemplo clásico es una transferencia: se resta dinero de una cuenta y se suma a otra. Si solo se hace una de las dos, el dinero desaparece o se duplica.\n\n**ACID** es el principio fundamental de diseño de las bases de datos creadas para uso **transaccional**. Tiene 4 características de obligado cumplimiento, una por letra:\n\n- **A**: atomicidad (atomicity)\n- **C**: consistencia (consistency)\n- **I**: aislamiento (isolation)\n- **D**: durabilidad (durability)\n\nEsta lección sirve para saber qué garantías hay que pedir a una base de datos antes de usarla con dinero o con pedidos. El teorema CAP y BASE van en la siguiente."
         },
         {
-          "title": "Las cuatro letras",
-          "body": "- **Atomicidad**: todo o nada. Si de dos inserciones falla la segunda, la primera no se consolida.\n- **Consistencia**: se comprueban **esquemas y restricciones** antes de escribir.\n- **Aislamiento**: nadie ve los resultados de una transacción **hasta que termina**.\n- **Durabilidad**: lo escrito se guarda en almacenamiento **no volátil** y no se pierde si se apaga la máquina."
+          "title": "Control pesimista",
+          "body": "Este tipo de gestión hace un **control pesimista de la concurrencia**. La **concurrencia** es que varios usuarios o procesos accedan a la vez al mismo recurso. Pesimista quiere decir que da por hecho que **cualquier problema que pueda ocurrir ocurrirá tarde o temprano**, por poco probable que sea. Es la Ley de Murphy.\n\nPara conseguirlo, el motor **bloquea registros individuales e incluso tablas enteras** en ciertos momentos, de modo que la consistencia se mantiene siempre.\n\nPiensa en un cajero con una sola ventanilla: hasta que no termina con un cliente, no atiende al siguiente. Nadie se cuela en medio."
+        },
+        {
+          "title": "Atomicidad",
+          "body": "La **Atomicidad** significa que una operación o **tiene éxito del todo o falla del todo**. Si falla, la base de datos queda **exactamente como estaba** antes de empezar.\n\nEl ejemplo de los apuntes: una transacción inserta dos registros. La primera inserción funciona, pero la segunda falla (por ejemplo, porque un atributo no cumple con el esquema de la tabla). El motor **no consolida la primera**. No se quedan registros a medias.\n\n«Atómico» viene de átomo, lo que no se puede dividir. Lo mismo que con el dinero de la transferencia: o se hace entera, o no se hace.\n\nEn la siguiente tarjeta lo ves en código."
+        },
+        {
+          "title": "Atomicidad en código",
+          "body": "Dos cuentas inventadas, Ana con 100 y Luis con 50. Se intenta pasar 150 de Ana a Luis, pero hay una regla: el saldo no puede ser negativo.\n\nLínea a línea: `CHECK (saldo >= 0)` es esa regla, puesta en la tabla. `UPDATE ... SET saldo = saldo + 150 WHERE nombre = 'Luis'` cambia el saldo de Luis. `bd.commit()` confirma de forma definitiva lo hecho. El `try` intenta las dos operaciones y, si una rompe la regla, el `except` recoge el error.\n\nSe suma 150 a Luis (sale bien) y se resta 150 a Ana (quedaría en -50: error). Entonces `bd.rollback()` **deshace todo lo de la transacción**, también la suma que había salido bien. `fetchall()` devuelve todas las filas: Ana sigue con 100 y Luis con 50. Sin atomicidad, Luis tendría 200 y el dinero habría salido de la nada.\n\nNo se ejecuta en la app (usa `sqlite3`), pero la salida es real.",
+          "code": "import sqlite3\nbd = sqlite3.connect(\":memory:\")\nbd.execute(\"CREATE TABLE cuentas (nombre TEXT, saldo INTEGER CHECK (saldo >= 0))\")\nbd.execute(\"INSERT INTO cuentas VALUES ('Ana', 100)\")\nbd.execute(\"INSERT INTO cuentas VALUES ('Luis', 50)\")\nbd.commit()\ntry:\n    bd.execute(\"UPDATE cuentas SET saldo = saldo + 150 WHERE nombre = 'Luis'\")\n    bd.execute(\"UPDATE cuentas SET saldo = saldo - 150 WHERE nombre = 'Ana'\")\n    bd.commit()\nexcept sqlite3.IntegrityError as error:\n    bd.rollback()\n    print(\"Fallo:\", error)\nprint(bd.execute(\"SELECT * FROM cuentas\").fetchall())",
+          "output": "Fallo: CHECK constraint failed: saldo >= 0\n[('Ana', 100), ('Luis', 50)]",
+          "check": "sbd-ud01-q217"
+        },
+        {
+          "title": "Consistencia",
+          "body": "La **Consistencia** asegura que la base de datos **siempre se ve desde fuera en un estado consistente**. Para ello, antes de escribir comprueba que los datos cumplen los **esquemas y las restricciones** de las tablas.\n\nGracias a eso, una base de datos que está en estado consistente **sigue en estado consistente después de una transacción con éxito**. En el ejemplo de antes, la restricción «el saldo no puede ser negativo» es la que impide que se escriba una cuenta con -50.\n\nCuidado con las palabras: esta consistencia de ACID es **comprobar reglas** antes de escribir. La consistencia del teorema CAP, que verás luego, es otra cosa: que todos los nodos muestren la última escritura. Se llaman igual, pero no significan lo mismo.",
+          "check": "sbd-ud01-q216"
+        },
+        {
+          "title": "Aislamiento",
+          "body": "El **Aislamiento** asegura que **los resultados de una transacción no son visibles para otras operaciones hasta que la transacción ha terminado**.\n\nEl ejemplo de los apuntes: una transacción inserta 2 registros. Mientras tanto, ningún otro usuario o proceso puede hacer una consulta en la que aparezca solo el primero. **Verá los dos** si la transacción ha terminado, o **ninguno** si aún no ha terminado.\n\nEs como una obra con una valla: los demás no ven el edificio a medias, solo el solar o el edificio terminado.\n\nEs la propiedad que hace necesario el bloqueo de registros y tablas del control pesimista: mientras una transacción escribe, las demás esperan o ven lo anterior."
+        },
+        {
+          "title": "Durabilidad",
+          "body": "La **Durabilidad** asegura que **los resultados de las escrituras (inserciones o actualizaciones) son permanentes**. Si la máquina se apaga justo después de hacer la transacción, no se pierde nada.\n\nPara conseguirlo, la información se **persiste**, es decir, se guarda en un sistema de almacenamiento **no volátil** (disco, por ejemplo), que mantiene los datos sin corriente. Queda descartada una base de datos que mantenga la información **solo en memoria**, porque la memoria se vacía al apagar.\n\nPiensa en un pago con tarjeta: cuando el terminal dice «aprobado», ese pago tiene que seguir existiendo aunque en ese momento se vaya la luz del banco.",
+          "check": "sbd-ud01-q215"
         },
         {
           "title": "El precio de la durabilidad",
-          "body": "La durabilidad descarta una base de datos que guarde la información **solo en memoria**. El almacenamiento no volátil es unas **100 veces (2 órdenes de magnitud) más lento** que la memoria, y eso **limita la velocidad** de las bases de datos ACID."
+          "body": "La durabilidad tiene un coste. Los accesos a almacenamiento no volátil son **unos 2 órdenes de magnitud, es decir, unas 100 veces, más lentos** que los accesos a memoria. Como ACID obliga a guardar en disco, **la durabilidad limita la velocidad** a la que pueden trabajar las bases de datos que cumplen ACID.\n\nEl cálculo, con unidades de tiempo inventadas: si escribir en memoria cuesta 1 y en disco 100, mil escrituras cuestan 1000 frente a 100.000. Cambia el número de escrituras y mira cómo se mantiene la proporción.",
+          "code": "memoria = 1      # tiempo de una escritura en memoria\ndisco = 100      # unos 2 órdenes de magnitud más lento\nescrituras = 1000\nprint(\"Solo en memoria:\", escrituras * memoria)\nprint(\"Con durabilidad (disco):\", escrituras * disco)",
+          "output": "Solo en memoria: 1000\nCon durabilidad (disco): 100000",
+          "run": true,
+          "check": "sbd-ud01-q042"
         },
         {
-          "title": "Teorema CAP",
-          "body": "También **conjetura de Brewer**. Una base de datos **distribuida** cumple **como máximo 2 de 3**:\n- **Consistencia**: toda lectura muestra la última escritura **o un error**, nunca un estado desfasado.\n- **Disponibilidad**: toda petición recibe respuesta **no errónea**, aunque no sea la última.\n- **Tolerancia al particionamiento**: funciona aunque se corte la comunicación entre nodos."
+          "title": "¿Relacional significa ACID?",
+          "body": "Los apuntes plantean una duda: las bases de datos relacionales se usan a diario para operaciones transaccionales, ¿son por tanto ACID?\n\nLa pregunta está mal formulada. **Que se usen para transacciones no implica que sean ACID.**\n\nLa pregunta correcta es otra: cuando vayamos a usar una base de datos para operaciones transaccionales, ¿debemos asegurarnos de que cumple con ACID? Y la respuesta es **sí**.\n\nLo dicho en una frase: ACID es un requisito que pides a la base de datos para usarla en transacciones, no algo que venga de serie por ser relacional.",
+          "check": "sbd-ud01-q218"
         },
         {
-          "title": "Por qué no las tres",
-          "body": "- **C+A**: los nodos tienen que estar comunicados, así que se pierde **P**.\n- **C+P**: durante el particionamiento los nodos no pueden seguir disponibles: se pierde **A**.\n- **A+P**: sin comunicación no hay consistencia: hay que aceptar **lecturas inconsistentes**.\nPrimero se decide a cuál se renuncia."
+          "title": "Lo clave",
+          "body": "- **ACID** es el principio de diseño de las bases de datos para uso transaccional: **Atomicidad, Consistencia, Aislamiento y Durabilidad**.\n- Hace un **control pesimista** de la concurrencia y **bloquea** registros y tablas.\n- Atomicidad: todo o nada. Consistencia: se comprueban esquemas y restricciones. Aislamiento: nadie ve una transacción a medias. Durabilidad: lo escrito se guarda en almacenamiento no volátil.\n- La durabilidad es unas **100 veces más lenta** que la memoria y limita la velocidad.\n- Usar una base para transacciones no la hace ACID: hay que comprobar que lo sea."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud01-l31",
+      "kind": "read",
+      "title": "Teorema CAP y BASE",
+      "section": "3.5 y 3.6. Teorema CAP y BASE",
+      "cards": [
+        {
+          "title": "El problema de repartir una base de datos",
+          "body": "Una **base de datos distribuida** reparte sus datos entre varios nodos, normalmente con copias en más de uno. Es lo que hace falta cuando los datos no caben en una máquina. El teorema CAP sirve para saber qué se puede esperar de ellas y qué hay que sacrificar.\n\nEl **teorema CAP**, también llamado **conjetura de Brewer**, dice que una base de datos distribuida **solo puede cumplir como máximo 2 de estas 3 propiedades**:\n\n- **C**: consistencia (consistency)\n- **A**: disponibilidad (availability)\n- **P**: tolerancia a particionamiento (partition tolerance)\n\nEs decir, **nunca se cumple C+A+P**. Hay que elegir entre C+A, C+P o A+P. Al elegir una base de datos distribuida, primero decides a cuál de las tres renuncias y luego te aseguras de que cumple las otras dos.",
+          "check": "sbd-ud01-q046"
         },
         {
-          "title": "BASE",
-          "body": "Principio de bases distribuidas que **prefiere la disponibilidad a la consistencia**: en CAP es **A+P**.\n- **Básicamente disponible**: siempre responde, con éxito o con error, aunque caigan nodos.\n- **Estado blando**: la misma lectura dos veces puede dar resultados distintos sin escribir nada.\n- **Consistencia eventual**: llega cuando el cambio se ha propagado a **todos los nodos**."
+          "title": "Consistencia y disponibilidad",
+          "body": "Las dos primeras propiedades, según los apuntes:\n\n- **Consistencia** (no es la C de ACID): cualquier lectura, sobre el nodo que sea, muestra el estado posterior a la última escritura, hecha en cualquier nodo, **o un error**. La base **puede devolver un error** si no puede darte lo último, pero **nunca un estado ya desfasado**.\n- **Disponibilidad**: toda petición recibe una respuesta **sin error**, pero **sin garantía de que sea la de la última escritura**.\n\nFíjate en el contraste. La consistencia prefiere fallar a mentir. La disponibilidad prefiere contestar siempre, aunque no sea lo último.\n\nEjemplo: escribes x = 2 en un nodo y otro cliente lee x en otro nodo que aún tiene x = 1. Si responde 1, tiene disponibilidad pero no consistencia. Si da un error, tiene consistencia pero no disponibilidad."
+        },
+        {
+          "title": "Tolerancia al particionamiento",
+          "body": "Un **particionamiento** ocurre cuando se pierde la comunicación con o entre algunos nodos: se corta un cable, cae un enlace de red, un nodo queda aislado. El grupo de nodos se «parte» en trozos que no se hablan.\n\nLa **tolerancia al particionamiento** significa que **el sistema sigue funcionando y dando respuestas aunque eso pase**. Eso implica que se pueden recibir lecturas de unos nodos que **no incluyan lo escrito en otros**.\n\nLos cortes son poco frecuentes, pero pueden ocurrir en cualquier momento. Y casi ninguna empresa admite que su base de datos deje de funcionar justo entonces.\n\nPor eso en muchísimos casos **se quiere P**, y entonces solo queda decidir entre C+P y A+P."
+        },
+        {
+          "title": "Por qué solo 2 de 3",
+          "body": "Los apuntes lo razonan con tres casos:\n\n- **C+A**: los nodos deben comunicarse para asegurar la consistencia y poder contestar siempre sin error. Entonces **no se puede tolerar un particionamiento**.\n- **C+P**: si se corta la comunicación, los nodos no pueden seguir **disponibles** el tiempo necesario hasta que termine el corte y recuperen un estado consistente.\n- **A+P**: para mantener disponible la base durante un corte, hay que aceptar **lecturas inconsistentes**; la consistencia no es posible porque requiere comunicación entre nodos.\n\nCon una frase: si la red se corta, o contestas (y puedes dar algo desfasado) o te callas (y das un error). **Las dos cosas a la vez no pueden ser.**\n\nSi P es obligatorio, se elige entre C+P y A+P según lo que necesite el sistema. Dos ejemplos inventados: unas reservas que no deben vender dos veces la misma plaza piden **C+P**, antes un error que un dato desfasado. Una web que ha de seguir respondiendo aunque algún nodo tenga datos algo antiguos pide **A+P**.",
+          "check": "sbd-ud01-q219"
+        },
+        {
+          "title": "El teorema CAP en código",
+          "body": "Dos nodos con x = 1 y la red entre ellos cortada. Alguien escribe x = 2 en el nodo 1. Otro cliente lee x en el nodo 2.\n\n`def leer_en_nodo2(modo):` define una función, un bloque con nombre que se ejecuta cuando lo llamas; recibe el `modo` elegido. Cada nodo es un diccionario (pares nombre y valor) como `{\"x\": 1}`. Si la red funciona, el cambio se copia al nodo 2. En **C+P** con la red cortada, el nodo 2 no puede asegurar que tiene lo último y **devuelve un error**. En **A+P** contesta con lo que tiene, 1, que está desfasado. Los dos `print` llaman a la función una vez por modo.\n\nCambia `red_cortada = True` por `False`: la red funciona, el dato llega y se lee 2 en los dos modos. No contradice el teorema: sin particionamiento no hay que escoger.",
+          "code": "def leer_en_nodo2(modo):\n    nodo1 = {\"x\": 1}\n    nodo2 = {\"x\": 1}\n    red_cortada = True\n    nodo1[\"x\"] = 2                  # alguien escribe en el nodo 1\n    if not red_cortada:\n        nodo2[\"x\"] = nodo1[\"x\"]     # la red funciona: el cambio llega\n    if modo == \"C+P\" and red_cortada:\n        return \"ERROR: no puedo asegurar que sea lo último\"\n    return nodo2[\"x\"]\n\nprint(\"C+P:\", leer_en_nodo2(\"C+P\"))\nprint(\"A+P:\", leer_en_nodo2(\"A+P\"))",
+          "output": "C+P: ERROR: no puedo asegurar que sea lo último\nA+P: 1",
+          "run": true,
+          "check": "sbd-ud01-q223"
+        },
+        {
+          "title": "Qué es BASE",
+          "body": "**BASE** es un principio de diseño de bases de datos basado en las restricciones que impone el teorema CAP. Lo usan muchas implementaciones de bases de datos distribuidas.\n\nEs una base de datos que **prefiere la disponibilidad antes que la consistencia**. Desde el punto de vista del teorema CAP, es **A+P**.\n\nLas siglas significan:\n\n- **B**: básicamente disponible (basically available)\n- **S**: estado blando (soft state)\n- **E**: consistencia eventual (eventual consistency)\n\nComparado con ACID: ACID es pesimista y bloquea para que todo sea consistente; BASE prefiere seguir respondiendo y que la consistencia llegue después."
+        },
+        {
+          "title": "Las tres ideas de BASE",
+          "body": "- **Básicamente disponible**: la base **siempre responde** a las solicitudes, con un resultado o con un aviso de error, aun si hay particionamiento (algunos nodos caídos o inaccesibles). A veces la lectura viene de un nodo que no ha recibido la última escritura, y puede no ser consistente.\n- **Estado blando**: la base puede estar en un **estado inconsistente en el momento de una lectura**. Puedes hacer **dos veces la misma lectura y obtener dos resultados distintos sin que haya habido ninguna escritura entre medias**. Solo hay cierta probabilidad de estar viendo el estado final.\n- **Consistencia eventual**: tras una escritura, la consistencia solo se alcanza cuando **el cambio se ha propagado a todos los nodos**. Mientras tanto, se ve el estado blando.\n\nEventual no significa «nunca»: significa «al final, no ya».",
+          "check": "sbd-ud01-q221"
+        },
+        {
+          "title": "BASE en código",
+          "body": "Tres nodos con x = 1. Se escribe x = 2 en el nodo N1. El cambio todavía no ha llegado a N2 ni a N3: están en la lista `pendientes`.\n\nLeemos dos veces en N2 **sin escribir nada entre medias**. `pendientes.pop(0)` saca el primer nombre de la lista (primero N2, luego N3) y a ese nodo le llega el cambio. La primera lectura sale 1, el cambio llega a N2 y la segunda sale 2: **estado blando**, la misma lectura da dos resultados.\n\nCuando llega también a N3, los tres valen 2: **consistencia eventual**. La última línea lo comprueba: `set` quita los valores repetidos y, si queda uno solo, todos son iguales.\n\nPrueba a que el cambio llegue antes a N3: cambia el orden de `pendientes`.",
+          "code": "nodos = {\"N1\": 1, \"N2\": 1, \"N3\": 1}\npendientes = [\"N2\", \"N3\"]       # nodos que aún no han recibido la escritura\nnodos[\"N1\"] = 2                 # escritura en N1\nprint(\"Lectura 1 en N2:\", nodos[\"N2\"])\nnodos[pendientes.pop(0)] = 2    # el cambio llega a N2\nprint(\"Lectura 2 en N2:\", nodos[\"N2\"])\nnodos[pendientes.pop(0)] = 2    # el cambio llega a N3\nprint(\"Todos iguales:\", len(set(nodos.values())) == 1)",
+          "output": "Lectura 1 en N2: 1\nLectura 2 en N2: 2\nTodos iguales: True",
+          "run": true,
+          "check": "sbd-ud01-q220"
+        },
+        {
+          "title": "BASE y las transacciones",
+          "body": "Si BASE da prioridad a la disponibilidad a costa de la consistencia, ¿es una buena elección para uso transaccional? **No**, porque en los usos transaccionales **la consistencia es obligatoria**.\n\nEsa es la razón por la que ACID y BASE conviven: cada una sirve a un uso.\n\n- **ACID**: transacciones, donde nada puede quedar a medias ni verse desfasado. La durabilidad lo frena.\n- **BASE**: sistemas distribuidos que tienen que seguir respondiendo, y donde ver un dato un poco antiguo durante un rato no es grave. Por ejemplo, el contador de «me gusta» de una publicación (ejemplo mío, no de los apuntes).\n\nRecuerda: BASE es A+P y su consistencia llega tarde. Por eso no vale para cobrar.",
+          "check": "sbd-ud01-q222"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Teorema CAP**: una base de datos distribuida cumple como máximo 2 de **C**onsistencia, disponibilidad (**A**vailability) y tolerancia a **P**articionamiento. Nunca las tres.\n- Si hay particionamiento, hay que elegir entre **C+P** (error antes que dato desfasado) y **A+P** (responder siempre, aunque sea con un dato antiguo).\n- **BASE** es el principio de las distribuidas que prefieren disponibilidad: **A+P**.\n- BASE: básicamente disponible, estado blando y consistencia eventual.\n- **BASE no sirve para transacciones**: ahí la consistencia es obligatoria y hay que usar ACID."
         }
       ]
     },
@@ -262,32 +519,109 @@
     {
       "id": "sbd-ud01-l11",
       "kind": "read",
-      "title": "Procesamiento en paralelo y distribuido",
+      "title": "Procesamiento en paralelo",
       "section": "4.1 y 4.2. Procesamiento en paralelo y distribuido",
       "cards": [
         {
-          "title": "Dos procesadores no son el doble",
-          "body": "La **Sega Saturn** (1995) llevaba **2 procesadores** y no rendía el doble que uno: programarla era más difícil, había errores difíciles de detectar por el paralelismo, el **balanceo de carga no era perfecto**, un procesador esperaba a menudo al otro y la **comunicación** entre ambos añadía sobrecarga. Además era más cara de fabricar."
+          "title": "Para qué sirve esta lección",
+          "body": "Esta lección te explica qué es el procesamiento en paralelo (un ordenador que hace varias cosas a la vez) y por qué repartir un trabajo entre procesadores no sale gratis. Con eso entenderás luego por qué Big Data necesita tantas máquinas.\nLa sección 4 entera tiene seis ideas, de lo pequeño a lo grande, repartidas en cuatro lecciones:\n- **Procesamiento en paralelo**: varios procesos a la vez dentro del mismo procesador. Es esta lección.\n- **Procesamiento distribuido**: varios procesos de un mismo trabajo en máquinas distintas.\n- **Estrategias de procesamiento**: cómo trabajamos según el tipo de actividad.\n- **OLTP**: procesamiento transaccional.\n- **OLAP**: procesamiento para analítica.\n- **Principio SCV**: qué propiedades se pueden conseguir a la vez en un sistema de procesamiento distribuido.\nEmpezamos con una videoconsola que salió mal."
         },
         {
-          "title": "Procesamiento en paralelo",
-          "body": "Varias tareas **al mismo tiempo, con procesos dentro del mismo procesador**. Los sistemas operativos multitarea son anteriores al hardware paralelo: su gestor **reparte el tiempo** en ventanas de milisegundos. La multitarea real llegó con las **placas multiprocesador** y luego, para el usuario normal, con los procesadores **multihilo** y, algo después, **multinúcleo**."
+          "title": "Sega Saturn: la suma que no sumaba",
+          "code": "mhz_un_procesador = 28.6\nsobre_el_papel = mhz_un_procesador * 2\nprint(\"Sega Saturn, sobre el papel:\", sobre_el_papel, \"MHz\")\nprint(\"PlayStation:\", 33.8, \"MHz\")",
+          "run": true,
+          "body": "En 1995 Sega lanzó la **Sega Saturn** con **2 procesadores** de 28,6 MHz cada uno. Los MHz (megahercios) miden la velocidad del reloj de un procesador: más MHz, más rápido sobre el papel. Su rival, la PlayStation, llevaba **uno solo** de 33,8 MHz. Sobre el papel, la Saturn arrasaba: 28,6 × 2 = 57,2 MHz.\nEl código hace esa cuenta. La primera línea guarda el valor en una variable (un nombre que recuerda un dato), la segunda multiplica y `print` muestra los resultados por pantalla.\nPrueba a cambiar el 2 por un 4 y ejecútalo: saldrán 114.4 MHz (Python escribe el punto decimal). La realidad no fue así: la tarjeta siguiente cuenta por qué.",
+          "output": "Sega Saturn, sobre el papel: 57.2 MHz\nPlayStation: 33.8 MHz"
+        },
+        {
+          "title": "Por qué fracasó",
+          "body": "Sumar megahercios era engañoso. La arquitectura multiprocesador fue una de las causas del fracaso de la Saturn, por cuatro motivos:\n- **Difícil de programar**: los desarrolladores tenían que buscar cómo repartir el trabajo entre los dos procesadores, y eso les quitaba tiempo de hacer buenos juegos. Muchos estudios acababan usando uno solo.\n- **Errores raros**: al ejecutarse en paralelo, los fallos eran muy difíciles de detectar.\n- **Rendimiento menor del esperado**: era imposible tener los dos siempre a pleno rendimiento, porque no hay un **balanceo de carga** perfecto (el equilibrado de carga de los clústeres: repartir el trabajo a partes iguales). A menudo uno esperaba el resultado del otro, y comunicarse entre ellos costaba tiempo.\n- **Más cara**: dos procesadores, comprados a Hitachi, salían más caros que uno.\nPara recordarlo: **dos procesadores no son un procesador el doble de rápido**.",
+          "check": "sbd-ud01-q240"
+        },
+        {
+          "title": "Multitarea: parece paralelo, a veces no lo es",
+          "body": "El **procesamiento en paralelo** tiene que ver con la capacidad de los sistemas operativos modernos de hacer **varias tareas al mismo tiempo**. Los sistemas operativos multitarea existen desde mucho antes de que hubiera hardware para hacerlo de verdad. Para conseguirlo, tienen un **gestor de procesos** que reparte el tiempo del procesador entre los procesos en marcha, en ventanas de unos pocos milisegundos.\nSi solo tienes un procesador que no es multihilo (ahora ves qué es eso), es **multitarea simulada**: como las ventanas duran milisegundos, tú tienes la impresión de que el ordenador hace varias cosas a la vez, pero en cada instante solo hace una. Piensa en un camarero que atiende cinco mesas pasando de una a otra muy rápido: no sirve a todas en el mismo segundo.",
+          "check": "sbd-ud01-q241"
+        },
+        {
+          "title": "Cómo llegó la multitarea real",
+          "body": "Para hacer más de una cosa de verdad al mismo tiempo hace falta hardware, y llegó por pasos:\n- **Placas base multiprocesador**: placas donde se pueden instalar varios procesadores. Con ellas, los sistemas operativos pudieron por fin hacer más de una tarea realmente a la vez.\n- **Procesadores multihilo**, después: pueden ejecutar varios hilos a la vez. Un **hilo** es una secuencia de instrucciones en marcha, una línea de trabajo dentro de un programa.\n- **Procesadores multinúcleo**, algo más tarde: varios núcleos en un mismo procesador, que por lo general también son multihilo.\nCon multihilo y multinúcleo, la multitarea real se democratizó y llegó al usuario convencional."
         },
         {
           "title": "Multinúcleo y multihilo",
-          "body": "- **Multinúcleo**: el procesador tiene varios núcleos, cada uno con una **CPU completa**.\n- **Multihilo**: una CPU atiende **más de un hilo** (normalmente 2); el segundo usa los recursos que el primero no está usando. Si los dos necesitan el mismo, uno espera. Por eso **2 núcleos y 4 hilos no equivalen a 4 núcleos**."
+          "body": "No son lo mismo, y es una pregunta típica:\n- **Multinúcleo**: el procesador tiene varios núcleos, y cada uno es una **CPU completa**.\n- **Multihilo**: una CPU diseñada para atender a **más de un hilo** (por lo general 2). El segundo hilo aprovecha recursos que el primero no usa en ese momento. Por ejemplo, multiplica dos valores mientras el primero espera a que llegue un dato desde la memoria.\nPero a veces los dos hilos necesitan el mismo recurso, por ejemplo multiplicar a la vez, y uno se queda parado esperando al otro. Por eso un procesador \"de 2 núcleos y 4 hilos\" **no equivale a uno de 4 núcleos físicos**.",
+          "check": "sbd-ud01-q056"
         },
         {
-          "title": "Paralelizable o no",
-          "body": "La dificultad es dividir una tarea en **subtareas independientes**, y **no siempre es posible**.\n- **Sí**: sumar muchísimos números. Un paquete por núcleo y otro proceso suma los resultados parciales.\n- **No**: sumar o restar cada número según el resultado actual sea par o impar. Cada paso **necesita el anterior**."
+          "title": "Tareas independientes y tareas que hay que dividir",
+          "body": "Cuando las tareas son **independientes**, no hay problema para paralelizarlas: reproducir un audio, grabar vídeo con la webcam y escribir en un editor de textos van cada una por su lado.\nEl problema llega con **una sola tarea muy compleja**, como analizar una enorme cantidad de datos, que es el trabajo típico en Big Data. Para repartirla hay que dividirla en **subtareas independientes**, y eso:\n- **no siempre es posible**;\n- y, aunque lo sea, a veces es muy complicado.\nDos ideas falsas que conviene tener claras: no todas las tareas se pueden paralelizar para que vayan más rápido, y el mayor problema no es juntar los resultados al final (a veces eso es casi inmediato o ni hace falta), sino poder dividir el trabajo.\nLas dos tarjetas siguientes dan un ejemplo de cada caso: repartir números entre núcleos."
         },
         {
-          "title": "Procesamiento distribuido",
-          "body": "El trabajo se reparte entre **máquinas de un clúster** comunicadas por red. Cada una suele tener un procesador multinúcleo, así que hay un **doble nivel de paralelismo**: entre nodos y dentro de cada procesador. Los **frameworks de Big Data** lo gestionan de forma automática y **transparente** para el desarrollador."
+          "title": "Una tarea que sí se paraleliza: sumar",
+          "code": "numeros = list(range(1, 13))   # 1, 2, 3 ... hasta 12\nn_nucleos = 3\ntam = len(numeros) // n_nucleos   # 4 números por paquete\n\npaquetes = []\nfor i in range(n_nucleos):\n    paquetes.append(numeros[i * tam:(i + 1) * tam])\nprint(\"Paquetes:\", paquetes)\n\nparciales = []\nfor p in paquetes:\n    parciales.append(sum(p))      # esto lo haría cada núcleo por su cuenta\nprint(\"Resultados parciales:\", parciales)\nprint(\"Total:\", sum(parciales))\nprint(\"Suma directa:\", sum(numeros))",
+          "run": true,
+          "body": "Sumar mil billones de números es **paralelizable**. Se separan en tantos paquetes como núcleos, cada núcleo suma su paquete y otro proceso suma los resultados parciales.\nEl código lo hace con 12 números y 3 núcleos, línea a línea:\n- `list(range(1, 13))` genera los números del 1 al 12 en una lista.\n- `len(numeros) // 3` da el tamaño del paquete: 4 (`//` es la división sin decimales).\n- El bucle `for` repite su bloque una vez por núcleo, y `numeros[i * tam:(i + 1) * tam]` corta el paquete número `i`.\n- `sum(p)` suma un paquete: eso haría cada núcleo por su cuenta.\nLos paquetes no dependen entre sí, y el total sale igual que sumando todo de golpe. Prueba a poner `n_nucleos = 4` y ejecútalo.",
+          "output": "Paquetes: [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]\nResultados parciales: [10, 26, 42]\nTotal: 78\nSuma directa: 78"
         },
         {
-          "title": "Dónde se comunican",
-          "body": "De más rápida a más lenta:\n- **Misma máquina**: RAM, ficheros o base de datos, sin pasar por la red.\n- **Mismo switch**: varios órdenes de magnitud más lenta, pero obligatoria en Big Data.\n- **Fuera del switch**: más lenta cuantos **más saltos** entre switches.\n- **Fuera del CPD**: la más lenta de todas."
+          "title": "Una tarea que no se paraleliza: depender del paso anterior",
+          "code": "numeros = [5, 3, 7, 2, 7, 4]\n\ndef procesar(lista, resultado=0):\n    for n in lista:\n        if resultado % 2 == 0:    # el resultado actual es par\n            resultado = resultado + n\n        else:                     # es impar\n            resultado = resultado - n\n    return resultado\n\nprint(\"En serie:\", procesar(numeros))\n\n# Intento de repartirlo en dos bloques\nbloque1 = procesar(numeros[:3])\nbloque2 = procesar(numeros[3:])   # arranca desde 0 sin saber qué dio el bloque 1\nprint(\"Por bloques:\", bloque1, bloque2, \"-> suma\", bloque1 + bloque2)",
+          "run": true,
+          "body": "Ahora la regla de los apuntes: se empieza con resultado 0 y, por cada número, **si el resultado actual es par se suma, y si es impar se resta**. Cada paso necesita saber lo que dio el anterior.\nEn el código, `def procesar` define una función, como la del teorema CAP. `resultado % 2 == 0` pregunta si el resultado es par (el resto de dividir entre 2 es 0); si no, es impar. Con la lista entera, en serie, sale 4.\nSi lo repartes en dos bloques (`numeros[:3]` son los tres primeros y `numeros[3:]`, el resto), el segundo arranca desde 0 sin saber que el primero acabó en 9, impar. La suma da 14, no 4. **Mal repartido, el resultado cambia.**\nLa única salida es que el segundo bloque espere al primero, el tercero al segundo, y así sucesivamente: no hay forma eficiente de repartirlo.",
+          "output": "En serie: 4\nPor bloques: 9 5 -> suma 14",
+          "check": "sbd-ud01-q242"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Paralelo**: varios procesos a la vez dentro del mismo procesador. La multitarea con un solo procesador es **simulada**: ventanas de milisegundos.\n- **Multinúcleo**: varias CPU completas. **Multihilo**: una CPU que atiende varios hilos y los hace compartir recursos. \"2 núcleos y 4 hilos\" no es igual a 4 núcleos.\n- **No todas las tareas se pueden paralelizar**: sí si se dividen en subtareas independientes, no si cada paso necesita el resultado del anterior.\n- Repartir tiene un coste: balanceo imperfecto, esperas y comunicación. Dos procesadores no son uno el doble de rápido.\n- Ejemplo estrella: sumar muchísimos números sí se paraleliza; la regla par/impar no."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud01-l40",
+      "kind": "read",
+      "title": "Procesamiento distribuido",
+      "section": "4.2. Procesamiento distribuido",
+      "cards": [
+        {
+          "title": "Para qué sirve esta lección: del paralelo al distribuido",
+          "body": "Esta lección explica qué cambia cuando el trabajo se reparte entre varios ordenadores en vez de entre los núcleos de uno solo, y por qué la distancia entre ellos importa tanto.\nEl **procesamiento distribuido** es primo del paralelo, con una diferencia: el trabajo se hace en **máquinas distintas** (los **nodos** de un **clúster**, como viste en el apartado 2) que se comunican por red.\nPiensa en una mudanza. Paralelo es que dos personas carguen cajas en el mismo camión. Distribuido es repartir las cajas entre varios camiones que salen de sitios distintos y se coordinan por teléfono. Más capacidad, pero más coordinación.\nPara recordarlo: **paralelo, dentro de una máquina; distribuido, entre máquinas conectadas por red**."
+        },
+        {
+          "title": "Doble nivel de paralelismo",
+          "body": "Cada máquina del clúster suele tener un procesador multinúcleo. Así el trabajo se reparte en **dos niveles**: entre los **nodos** del clúster y, dentro de cada nodo, entre los núcleos de su procesador.\nEso añade una complejidad extra: decidir cuál es la forma eficiente de aprovechar los dos niveles a la vez. La buena noticia es que los **frameworks de Big Data** que existen (conjuntos de herramientas ya hechas, como Hadoop o Spark, que salen en la sección 6) hacen esa gestión de forma **automática y transparente** para el desarrollador. Tú escribes lo que quieres calcular y el framework decide qué se hace en qué nodo y en qué núcleo.",
+          "check": "sbd-ud01-q244"
+        },
+        {
+          "title": "Comunicar cuesta tiempo",
+          "body": "Para trabajar juntos, los procesos suelen tener que comunicarse. Muchas veces un proceso entrega a otro un conjunto de datos con **resultados parciales**. Toda comunicación necesita su tiempo, así que al diseñar un sistema Big Data hay que tener claro cuánto tarda según **dónde estén** los procesos.\nEs como pasarle un documento a alguien: al compañero de tu mesa (misma máquina), a otra mesa de la misma planta (dos máquinas en el mismo switch), a otra planta (fuera del switch) o por mensajería a otra ciudad (fuera del CPD). Cuanto más lejos, más tarda.\nUn **switch** es el aparato que conecta los equipos de una red local, y un **CPD** es el centro de proceso de datos, el edificio donde están los servidores. Las tarjetas siguientes recorren los cuatro escalones, de más rápido a más lento."
+        },
+        {
+          "title": "Misma máquina: la más rápida",
+          "body": "Cuando los dos procesos están en la **misma máquina**, la comunicación es la más rápida posible, porque los datos **no pasan por la red**. Los procesos intercambian datos a través de recursos de la propia máquina:\n- **Memoria RAM**.\n- **Sistema de ficheros**: uno escribe un fichero y el otro lo lee.\n- **Base de datos**: útil, pero lenta.\nPor eso en un clúster interesa que los procesos que más hablan entre sí estén juntos. Ojo con la base de datos: también es un recurso de la máquina, pero escribir y leer en ella es mucho más lento que usar la RAM o un fichero. Los apuntes la ponen como \"útil pero lenta\".",
+          "check": "sbd-ud01-q245"
+        },
+        {
+          "title": "Dos máquinas en el mismo switch",
+          "body": "Cuando hay que pasar de una máquina a otra, la comunicación por red es **muchísimo más lenta** que dentro de la misma máquina: varios órdenes de magnitud (cada uno es multiplicar por 10, como en la durabilidad). El motivo es que los datos tienen que salir por el interfaz de red (la tarjeta que conecta con la red), enviarse con el protocolo que toque (las reglas de comunicación) y la otra máquina debe leerlos desde su propio interfaz de red.\nAun así es **totalmente obligatoria en Big Data**, porque los entornos Big Data se basan precisamente en usar muchos nodos de un clúster.\nDentro de la red, lo más rápido es que los dos nodos estén **conectados al mismo switch**, porque la información da el menor número de saltos entre elementos de la red."
+        },
+        {
+          "title": "Fuera del switch: cuantos más saltos, más lento",
+          "body": "Si los nodos no cuelgan del mismo switch, la información tiene que dar **saltos entre switches** interconectados, y cuantos más haga, más lenta es la comunicación.\nLas bocas de un switch son limitadas. Por eso, normalmente, **todos los servidores de un mismo rack** (el armario de servidores) del CPD se conectan a un switch, y hay una **jerarquía de switches** que comunica unos racks con otros.\nEl software que gestiona el clúster conoce esa jerarquía. Con ella decide dónde poner los datos y dónde procesarlos para **minimizar los saltos entre switches**. Así el trabajo se acerca a los datos y estos viajan lo menos posible.",
+          "check": "sbd-ud01-q246"
+        },
+        {
+          "title": "Fuera del CPD: la más lenta",
+          "body": "Los nodos del clúster suelen estar todos dentro del mismo CPD. Pero los datos casi nunca se originan ahí: nacen **fuera**, y hay que hacerlos llegar. Y los resultados que produce el clúster suelen consumirse **fuera**, así que hay que sacarlos.\nEsa comunicación va a una velocidad **muy inferior** a la que se consigue a través de un switch. Es el tipo de comunicación **más lento de todos**.\nRegla que se deduce de todo lo anterior: cuanto más lejos están los procesos que se comunican, más tarda la comunicación. Por eso un clúster bien diseñado intenta mantener el trabajo cerca de los datos."
+        },
+        {
+          "title": "La escalera de la comunicación",
+          "body": "Resumen ordenado, del más rápido al más lento:\n1. **Misma máquina**: RAM, ficheros, base de datos. Sin red.\n2. **Mismo switch**: por red, pero con el mínimo de saltos.\n3. **Fuera del switch**: más saltos entre switches de la jerarquía, más lento.\n4. **Fuera del CPD**: el más lento, para traer datos y sacar resultados.\nUna errata de los apuntes: en la autoevaluación de esta sección, la explicación de la opción de los metros de cable dice «La longitud de los cables es algo que marque la diferencia», pero le falta un «no». Lo correcto es que **la longitud del cable no es lo que marca la diferencia**: lo que cuenta es el número de saltos entre switches.",
+          "check": "sbd-ud01-q247"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Distribuido** es paralelo repartido entre **máquinas de un clúster** que se comunican por red.\n- Hay **doble nivel de paralelismo**: entre nodos y entre núcleos dentro de cada nodo. Los frameworks de Big Data lo gestionan de forma transparente.\n- Comunicar cuesta tiempo. De más rápido a más lento: misma máquina, mismo switch, fuera del switch, fuera del CPD.\n- Dentro de la máquina se usan RAM, ficheros o base de datos (esta última, lenta). Entre máquinas hay red, y es obligatoria en Big Data.\n- Cuantos **más saltos entre switches**, más lenta la comunicación. El software del clúster conoce la jerarquía de switches para reducirlos."
         }
       ]
     },
@@ -312,32 +646,116 @@
     {
       "id": "sbd-ud01-l13",
       "kind": "read",
-      "title": "Estrategias, OLTP, OLAP y SCV",
+      "title": "Estrategias de procesamiento, OLTP y OLAP",
       "section": "4.3 a 4.6. Estrategias de procesamiento, OLTP, OLAP y principio SCV",
       "cards": [
         {
-          "title": "Cuatro estrategias",
-          "body": "- **Por lotes** (batch u offline): sin prisa, **horas o incluso días**. Analítica con gran cantidad de datos.\n- **Transaccional**: respuesta obligatoria, a ser posible **por debajo de 1 segundo**. No puede afectar a mucho volumen.\n- **Tiempo real** (realtime): resultados en poco tiempo. Analítica interactiva, normalmente descriptiva.\n- **Streaming**: al **ritmo del flujo** de datos de entrada."
+          "title": "Para qué sirve esta lección: cuatro formas de procesar datos",
+          "body": "No se procesan igual los datos para un informe que se lee mañana que para confirmar un pago ahora mismo. Esta lección te enseña a distinguir cuatro estrategias de procesamiento y dos sistemas que verás mucho, OLTP y OLAP.\nEn Big Data se usan distintas **estrategias de procesamiento**, y se eligen según la **cantidad y naturaleza** de los datos y lo que necesite la actividad:\n- **Por lotes** (en inglés *batch*).\n- **Transaccional**.\n- **En tiempo real** (*realtime*).\n- **Streaming**, un anglicismo que no se traduce al castellano.\nLa diferencia de fondo está en dos preguntas: ¿cuánto puede tardar la respuesta? y ¿los datos están quietos o llegan sin parar?"
         },
         {
-          "title": "Tiempo real y streaming",
-          "body": "El tiempo real con mucho volumen suele apoyarse en subsistemas **OLAP**, a menudo en memoria. El streaming actualiza sus estructuras según llegan datos, así que las tiene **en memoria**, y eso pone un **tope** a lo que trata a la vez. Lo transaccional ocurre en tiempo real, pero un **análisis en tiempo real no es transaccional**."
+          "title": "Por lotes",
+          "body": "El procesamiento **por lotes** (*batch*, o también *offline*, por contraposición a *online*, que es el tiempo real) no necesita dar respuesta en poco tiempo. Puede tardar **horas o incluso días**.\nSe usa sobre todo para **analítica con gran cantidad de datos**, a veces con todos los datos disponibles para esa tarea. Por ejemplo: cada noche se analiza todo el histórico de ventas y el informe está listo a la mañana siguiente. Nadie lo está esperando delante de la pantalla.\nFrase para recordarlo: **por lotes = mucho dato, sin prisa**."
         },
         {
-          "title": "OLTP",
-          "body": "Sistema **orientado a transacciones**: datos operacionales del día a día que necesitan hacerse en tiempo real (de ahí **online**). Suele trabajar con **bases de datos relacionales** y solo hace acciones sencillas (**insertar, seleccionar, actualizar, eliminar**), sin analítica. Así responde en **menos de un segundo**."
+          "title": "Transaccional",
+          "body": "Al contrario que en los lotes, aquí el tiempo de respuesta es **de obligado cumplimiento muy corto**, a ser posible **por debajo de un segundo**. Se usa cuando se realizan **transacciones**: pagar en una tienda online, reservar una habitación, sacar dinero del cajero.\nPor esa restricción de tiempo, el procesamiento transaccional **no puede afectar a un gran volumen de datos**: se toca poco, y rápido. Cada operación mueve unos pocos registros.\nFrase para recordarlo: **transaccional = poco dato, muy rápido**.",
+          "check": "sbd-ud01-q249"
         },
         {
-          "title": "OLAP",
-          "body": "Procesa **consultas analíticas** en tiempo real. Es parte de la **BI** y de la minería de datos, del análisis descriptivo al **prescriptivo**. Usa bases **multidimensionales** («**cubos OLAP**») con los datos **denormalizados**. A veces están en **RAM**, lo que limita cuántos datos se tratan a la vez."
+          "title": "Tiempo real",
+          "body": "Como el transaccional, el **tiempo real** produce resultados en poco tiempo. Se usa para **analíticas interactivas**, por lo general **descriptivas**: una persona está consultando estadísticas sobre los datos, y por eso la respuesta debe ser rápida. Piensa en un panel de ventas en el que filtras por tienda y se actualiza al momento.\nPara poder hacerlo con mucho volumen de datos se suelen emplear subsistemas de tipo **OLAP**, muchas veces guardados **en memoria**. OLAP se explica más abajo en esta lección.\n**Online** y **tiempo real** se usan como sinónimos: el opuesto de *offline*, o por lotes."
         },
         {
-          "title": "Principio SCV",
-          "body": "CAP trata del **almacenamiento** distribuido; SCV, del **procesamiento** distribuido. Un sistema cumple **como máximo 2 de 3**:\n- **Velocidad** (speed): cuánto tarda en procesar desde que llegan los datos.\n- **Consistencia**: la **precisión** de los resultados (todos los datos o muestreo).\n- **Volumen**: cuántos datos puede procesar."
+          "title": "Tiempo real y transaccional: una flecha en un solo sentido",
+          "body": "Es habitual oír que el procesamiento transaccional ocurre en tiempo real, y es **totalmente cierto**. Así que \"tiempo real\" puede referirse tanto a una **transacción** como a un **análisis**.\nPero al revés no funciona. No es correcto decir que un procesamiento analítico en tiempo real es transaccional, porque \"transaccional\" ya incluye que existe una **transacción**, y cuando solo estás analizando datos no la hay.\nLo puedes recordar así: **todo lo transaccional es tiempo real, pero no todo lo que es tiempo real es transaccional**. El panel de ventas es tiempo real y no es transaccional; el pago con tarjeta es las dos cosas.",
+          "check": "sbd-ud01-q248"
         },
         {
-          "title": "Por qué no las tres",
-          "body": "- **S+C**: no se puede procesar mucho **volumen**, porque alarga la respuesta.\n- **C+V**: no se puede ir a alta **velocidad**.\n- **V+S**: hay que **muestrear** un subconjunto, y el resultado no es **consistente**.\nEn Big Data el alto volumen **siempre está presente**."
+          "title": "Streaming",
+          "body": "El **streaming** se parece al tiempo real porque también necesita un tiempo de respuesta corto. Pero la clave es otra: tiene que producirse **a la velocidad a la que llega el flujo** de datos de entrada (de ahí el nombre, *stream* es flujo o corriente).\nEso complica el diseño del sistema. Las estructuras donde se guarda lo necesario para calcular deben poder **actualizarse según llegan datos nuevos**. Por eso esa información se guarda **en memoria**, lo que implica un **tope máximo** en el tamaño de datos que se pueden tratar a la vez.\nResumen: **tiempo real = responder rápido; streaming = seguir el ritmo de datos que entran constantemente**. Un sensor que manda una lectura cada segundo es el ejemplo típico.",
+          "check": "sbd-ud01-q250"
+        },
+        {
+          "title": "OLTP: procesamiento transaccional en línea",
+          "code": "import sqlite3\nbd = sqlite3.connect(\":memory:\")\nbd.execute(\"CREATE TABLE reservas (id INTEGER, cliente TEXT, noches INTEGER)\")\nbd.execute(\"INSERT INTO reservas VALUES (1, 'Ana', 2)\")\nbd.execute(\"INSERT INTO reservas VALUES (2, 'Luis', 3)\")\nbd.execute(\"UPDATE reservas SET noches = 4 WHERE id = 2\")\nbd.execute(\"DELETE FROM reservas WHERE id = 1\")\nprint(bd.execute(\"SELECT * FROM reservas\").fetchall())",
+          "body": "**OLTP** (*Online Transaction Processing*) es un sistema **orientado a transacciones**. Trabaja con los **datos operacionales del día a día**, relacionados con acciones que hay que hacer en tiempo real (de ahí lo de *online*).\nLas transacciones se hacen por lo general contra **bases de datos relacionales** (tablas con filas y columnas) e incluyen solo **acciones sencillas**: insertar, seleccionar, actualizar o eliminar. Sin analítica. Así se consiguen tiempos de respuesta **inferiores a un segundo**. No es lo habitual usar una base de datos de grafos (otro tipo de base de datos), ni tener todo en RAM, ni un almacenamiento distribuido tipo HDFS o S3 (sistemas que reparten ficheros entre muchos nodos, como verás en el apartado 5): esos no son para OLTP.\nEl código usa `sqlite3`, el módulo de Python para una base relacional pequeña, con `\":memory:\"` para que sea temporal. `INSERT` crea reservas, `UPDATE` cambia las noches de la 2, `DELETE` borra la 1 y `SELECT` lee lo que queda.",
+          "output": "[(2, 'Luis', 4)]",
+          "check": "sbd-ud01-q251"
+        },
+        {
+          "title": "OLAP: procesamiento analítico en línea",
+          "body": "**OLAP** (*Online Analytical Processing*) es un sistema orientado a procesar **consultas analíticas en tiempo real**. Es parte integral de la **inteligencia de negocio (BI)**, que ya viste, y de la minería de datos. Se usa en todos los niveles de la analítica, desde el análisis **descriptivo** (qué ha pasado) hasta el **prescriptivo** (qué conviene hacer).\nGuarda los datos en bases **multidimensionales**, a veces llamadas **cubos OLAP** (se ven en las dos tarjetas siguientes), muy optimizadas para contestar en poquísimo tiempo consultas complejas que en el mundo relacional afectarían a **varias tablas**. Para lograrlo guardan los datos **denormalizados**. A veces los mantienen en **RAM**, y entonces hay un **límite** de datos a la vez.\nLo típico: estructuras multidimensionales en RAM. Los datos normalizados son de las bases relacionales. Que parte del sistema use discos SSD o que los datos vengan de HDFS o S3 puede pasar, pero no es lo que define a OLAP.\nUna tienda usa OLTP para cobrar a un cliente y OLAP para que la directora vea las ventas por ciudad y mes.",
+          "check": "sbd-ud01-q253"
+        },
+        {
+          "title": "Normalizado y denormalizado",
+          "code": "import pandas as pd\n\n# Normalizado: cada dato en su tabla, sin repetir\nclientes = pd.DataFrame({\"id_cliente\": [1, 2], \"ciudad\": [\"Sevilla\", \"Cádiz\"]})\npedidos = pd.DataFrame({\"id_pedido\": [10, 11, 12],\n                        \"id_cliente\": [1, 2, 1],\n                        \"importe\": [50, 30, 20]})\n\n# Denormalizado: una sola tabla ancha, con la ciudad repetida\nancha = pedidos.merge(clientes, on=\"id_cliente\")\nprint(ancha)\nprint(ancha.groupby(\"ciudad\")[\"importe\"].sum().to_string())",
+          "run": true,
+          "body": "En las bases relacionales los datos se **normalizan**: cada dato va en una sola tabla para no repetirlo. Aquí la ciudad de cada cliente está solo en `clientes`, y `pedidos` apunta al cliente con su `id_cliente`. Para saber las ventas por ciudad hay que cruzar las dos tablas cada vez.\n**Denormalizar** es lo contrario: juntar todo en una tabla ancha donde los datos se repiten. Línea a línea:\n- `import pandas as pd` carga pandas, la librería de tablas de Python.\n- `pd.DataFrame({...})` crea una tabla: cada nombre es una columna y su lista, los valores.\n- `pedidos.merge(clientes, on=\"id_cliente\")` pega las dos tablas emparejando las filas con el mismo `id_cliente`. La ciudad queda repetida en cada pedido.\n- `ancha.groupby(\"ciudad\")[\"importe\"].sum()` agrupa las filas por ciudad y suma los importes de cada grupo: Sevilla 70 y Cádiz 30.\nCon la tabla ancha no hay que cruzar nada para consultar. OLAP hace esto a lo grande. Cambia un importe y ejecútalo.",
+          "output": "   id_pedido  id_cliente  importe   ciudad\n0         10           1       50  Sevilla\n1         11           2       30    Cádiz\n2         12           1       20  Sevilla\nciudad\nCádiz      30\nSevilla    70",
+          "check": "sbd-ud01-q252"
+        },
+        {
+          "title": "El cubo OLAP",
+          "code": "import pandas as pd\n\nventas = pd.DataFrame({\n    \"ciudad\":  [\"Sevilla\", \"Sevilla\", \"Cádiz\", \"Cádiz\", \"Sevilla\"],\n    \"mes\":     [\"enero\", \"febrero\", \"enero\", \"febrero\", \"enero\"],\n    \"importe\": [50, 20, 30, 40, 10],\n})\nprint(ventas.pivot_table(index=\"ciudad\", columns=\"mes\",\n                         values=\"importe\", aggfunc=\"sum\"))",
+          "run": true,
+          "body": "Un **cubo OLAP** es una tabla con varias **dimensiones**: formas de mirar los mismos datos. Aquí hay dos, ciudad y mes, y una medida, el importe (lo que se suma). Con una tercera, por ejemplo producto, ya sería un cubo de verdad. Estos cubos están optimizados para responder rápido a preguntas como «ventas por ciudad y mes».\nLínea a línea:\n- `pd.DataFrame({...})` crea la tabla `ventas`, con cinco ventas.\n- `ventas.pivot_table(...)` la reorganiza: `index=\"ciudad\"` pone una fila por ciudad, `columns=\"mes\"` una columna por mes, `values=\"importe\"` dice qué número va en cada casilla y `aggfunc=\"sum\"` que, si hay varias ventas en la misma casilla, se sumen.\n- Resultado: Sevilla vendió 60 en enero (50 + 10) y 20 en febrero.\nCambia `\"sum\"` por `\"count\"` y verás cuántas ventas hay en cada casilla.",
+          "output": "mes      enero  febrero\nciudad                 \nCádiz       30       40\nSevilla     60       20",
+          "check": "sbd-ud01-q255"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Por lotes**: mucho dato, sin prisa (horas o días). **Transaccional**: poco dato, menos de 1 segundo. **Tiempo real**: analítica interactiva rápida. **Streaming**: al ritmo del flujo, con las estructuras en memoria y, por tanto, con tope de datos.\n- Todo lo transaccional es tiempo real, pero un análisis en tiempo real no es transaccional.\n- **OLTP**: transacciones del día a día sobre bases de datos **relacionales**, acciones sencillas, sin analítica.\n- **OLAP**: consultas analíticas rápidas sobre bases **multidimensionales** (cubos), con datos **denormalizados**, a veces en RAM.\n- OLTP registra; OLAP analiza.",
+          "check": "sbd-ud01-q254"
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud01-l41",
+      "kind": "read",
+      "title": "Principio SCV",
+      "section": "4.6. Principio SCV",
+      "cards": [
+        {
+          "title": "Para qué sirve esta lección: el principio SCV",
+          "body": "Esta lección explica por qué, cuando procesas muchísimos datos, no puedes tenerlo todo: o rápido, o exacto, o con todo el volumen. Es el **principio SCV**.\nEn la sección 3 viste el teorema CAP, que habla de **guardar y leer** datos en sistemas distribuidos. El principio SCV va del **procesamiento** distribuido: no trata de escribir y leer (de forma consistente o no), sino de lo que se calcula sobre los datos dentro de los nodos.\nSe parece a CAP en que **solo se pueden tener 2 de 3** características, como mucho:\n- **Velocidad** (*speed*).\n- **Consistencia** (*consistency*).\n- **Volumen** (*volume*).\nDe ahí el nombre SCV. Las tres tarjetas siguientes explican cada letra."
+        },
+        {
+          "title": "Velocidad",
+          "body": "La **velocidad** es cuánto se tarda en procesar los datos **desde que llegan** al sistema analítico. Por lo general no se cuenta lo que se tarda en capturarlos: solo lo que cuesta generar la estadística o ejecutar el algoritmo.\nEs más alta en un sistema de analítica **en tiempo real** que en uno de analítica **por lotes**. En tiempo real el resultado tiene que estar enseguida; por lotes, puede esperar horas.\nEjemplo: un informe que se genera en 2 segundos tiene alta velocidad; uno que tarda toda la noche, baja."
+        },
+        {
+          "title": "Consistencia: ojo, aquí significa precisión",
+          "body": "En SCV la **consistencia** es la **precisión de los resultados** de la analítica. **No es la misma C que en el teorema CAP**: allí era que cualquier lectura muestre la última escritura.\nLa precisión depende de qué datos se usen. Si se emplean **todos los datos disponibles**, la precisión es alta. Si se usa **muestreo**, es decir, seleccionar solo un **subconjunto** de los datos para sacar el resultado antes, la precisión es menor, pero se tarda menos.\nImagina que quieres saber la edad media de un país: preguntar a toda la población es exacto pero lento; preguntar a 1.000 personas es rápido pero el resultado es aproximado.",
+          "check": "sbd-ud01-q257"
+        },
+        {
+          "title": "Volumen",
+          "body": "El **volumen** es la **cantidad de datos que se pueden procesar**. En un entorno Big Data, el alto volumen es una característica **siempre presente**: es una de las 5 Vs.\nEso tiene una consecuencia práctica: como el volumen es obligatorio, lo que realmente se decide es **cuál de las otras dos sacrificar**, la velocidad o la consistencia. Tu decisión suele ser S o C, porque V ya viene dada.\nEs la clave para entender los tres escenarios de la tarjeta siguiente.",
+          "check": "sbd-ud01-q258"
+        },
+        {
+          "title": "Por qué no se pueden las tres",
+          "body": "Igual que con CAP, se razona con tres escenarios. En cada uno cumples dos y pierdes la tercera:\n- **Velocidad y consistencia (S+C)**: no puedes procesar un alto **volumen**, porque cuantos más datos, más tiempo de respuesta.\n- **Consistencia y volumen (C+V)**: no puedes hacerlo a alta **velocidad**, porque procesar muchísimos datos de forma exacta lleva tiempo.\n- **Volumen y velocidad (V+S)**: tienes que usar **muestreo**, así que el resultado **no es consistente**.\nFrase redonda: **con mucho dato, o lo haces rápido y aproximado, o lo haces exacto y lento**.",
+          "check": "sbd-ud01-q256"
+        },
+        {
+          "title": "Muestreo en acción",
+          "code": "ventas = [(i * 37) % 101 for i in range(100000)]   # 100.000 importes entre 0 y 100\n\nmedia_exacta = sum(ventas) / len(ventas)\nprint(\"Con todos los datos:\", media_exacta, \"->\", len(ventas), \"datos\")\n\nmuestra = ventas[::100]      # uno de cada 100\nmedia_muestra = sum(muestra) / len(muestra)\nprint(\"Con una muestra:\", media_muestra, \"->\", len(muestra), \"datos\")\nprint(\"Diferencia:\", round(abs(media_exacta - media_muestra), 3))",
+          "run": true,
+          "body": "Una muestra es solo una parte de los datos. Se crean 100.000 importes de venta con una fórmula y se calcula la media de dos maneras. Línea a línea:\n- `[(i * 37) % 101 for i in range(100000)]` fabrica una lista: para cada `i` de 0 a 99.999 calcula `i * 37` y se queda con el resto de dividir entre 101 (`%`), que da un número de 0 a 100.\n- `sum(ventas) / len(ventas)` es la media con **todos** los datos: la suma entre cuántos son. Sale 49,99953 mirando 100.000 datos.\n- `ventas[::100]` coge uno de cada 100 (de principio a fin, saltando de 100 en 100): solo 1.000 datos. Su media es 49,98.\n- `round(abs(a - b), 3)` es la diferencia sin signo y con 3 decimales: 0,02.\nCasi igual, pero no exacta, mirando un 1% de los datos. A veces ese error vale la pena a cambio de rapidez y a veces no. Cambia el 100 por 1000 y mira cómo se mueve la diferencia.",
+          "output": "Con todos los datos: 49.99953 -> 100000 datos\nCon una muestra: 49.98 -> 1000 datos\nDiferencia: 0.02",
+          "check": "sbd-ud01-q259"
+        },
+        {
+          "title": "Tiempo real o lotes con todos los datos",
+          "body": "Los apuntes plantean dos preguntas típicas.\n¿Se puede hacer analítica **en tiempo real con todos los datos** en Big Data? **No**. El volumen es obligatorio y el tiempo real exige velocidad (S). Estamos en V+S, así que hay que analizar un **subconjunto** y el resultado no es del todo consistente.\n¿Se puede hacer **procesamiento por lotes con todo el conjunto**? **Sí**. Por lotes la velocidad (S) ya no es necesaria, así que estamos en C+V: se usan **todos los datos sin muestreo** y el resultado es consistente.\nPor eso en Big Data los informes exactos se dejan para los lotes y las respuestas inmediatas se apoyan en muestras o resúmenes.",
+          "check": "sbd-ud01-q260"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **SCV** trata del **procesamiento** distribuido (CAP trata del almacenamiento). Solo se pueden tener **2 de las 3**.\n- **Velocidad**: tiempo desde que llegan los datos hasta tener el resultado. **Consistencia**: **precisión** del resultado (distinta de la C de CAP). **Volumen**: cantidad de datos procesados.\n- En Big Data el **volumen siempre está presente**.\n- S+C: no hay volumen. C+V: no hay velocidad. V+S: hay muestreo y el resultado no es consistente.\n- Tiempo real con todos los datos: no. Lotes con todos los datos: sí."
         }
       ]
     },
@@ -375,28 +793,55 @@
     {
       "id": "sbd-ud01-l15",
       "kind": "read",
-      "title": "La arquitectura por capas",
+      "title": "La arquitectura por capas de Big Data",
       "section": "5. La arquitectura por capas de Big Data",
       "cards": [
         {
-          "title": "El flujo por capas",
-          "body": "Cada proyecto puede elegir su arquitectura, pero lo habitual es que los datos pasen por capas: **ingestión → colección → almacenamiento → procesamiento → consulta y analítica → visualización**. **Seguridad** y **monitorización** son **transversales**: acompañan a todas."
+          "title": "Un programa para todo, o muchos que se pasan los datos",
+          "body": "En 2002, Susana y Silvia tienen que montar un sistema que trate muchísimos datos, y su programa hace demasiadas cosas distintas. Silvia propone separar: un programa para cada cosa y que se comuniquen entre ellos. Esa idea es la **arquitectura por capas**: cada capa hace una tarea y pasa el resultado a la siguiente. Esta lección te enseña cuáles son esas capas y qué hace cada una.\nCada proyecto puede elegir su arquitectura, pero de forma generalizada los datos pasan por una serie de capas: **ingestión → colección → almacenamiento → procesamiento → consulta y analítica → visualización**. Además hay dos capas **transversales**, que afectan a todas: **seguridad** y **monitorización**.\nSon ocho capas en total. Las vemos una a una, y al final las ves funcionando con un ejemplo."
         },
         {
-          "title": "Ingestión y colección",
-          "body": "- **Ingestión**: obtiene los datos de **múltiples fuentes**. Casi todas existían antes que el sistema, así que es **el sistema el que se adapta** a ellas: usa su protocolo e interpreta sus datos.\n- **Colección**: **integra y unifica** fuentes y formatos distintos en un único conjunto con sentido, casi listo para usar."
+          "title": "Ingestión: traer los datos",
+          "body": "La **capa de ingestión** es el primer paso: obtener los datos desde **múltiples fuentes**, con las que hay que conectarse de algún modo.\nLa gran mayoría de las fuentes **ya existían antes** del sistema Big Data. Por eso **el sistema es el que se adapta a las fuentes** y no al revés: usa el protocolo de cada una y es capaz de interpretar los datos que le llegan.\nEjemplo: una tienda tiene un TPV que manda ventas en un formato, una web que las manda en otro y unos sensores en un tercero. No puedes pedirles que cambien; tu sistema aprende a hablar con cada uno.\nFrase para el examen: **en la ingestión, el sistema se adapta a las fuentes**."
+        },
+        {
+          "title": "Colección: unificar",
+          "body": "Una vez que se obtienen y se interpretan los datos, hay que **integrarlos para darles una estructura propia**. Esto lo hace la **capa de colección**.\nLas fuentes pueden ser muchas y de naturaleza muy variada, y cada una emite información en un formato distinto. Hay que **unificar todo** para representarlo como un **único conjunto de datos con sentido**, ya prácticamente listo para usarse.\nSi la ingestión es recibir paquetes de proveedores distintos, la colección es abrirlos y ponerlo todo en las mismas estanterías, con las mismas etiquetas.\nDiferencia que se confunde mucho: ingestión **obtiene e interpreta**; colección **integra y unifica**.",
+          "check": "sbd-ud01-q262"
         },
         {
           "title": "Almacenamiento y procesamiento",
-          "body": "- **Almacenamiento**: guarda los datos en sistemas de **almacenamiento distribuido** diseñados para ello.\n- **Procesamiento**: da **infraestructura** a la capa de consulta y analítica para tratar muchos datos (por lotes, tiempo real, streaming o híbrido). **Solo hace lo que le pide** la capa superior y no obtiene valor por sí misma."
+          "body": "- **Capa de almacenamiento**: esa gran cantidad de datos que da origen al concepto Big Data tiene que **guardarse**. Se emplean **sistemas de almacenamiento distribuido** diseñados especialmente para ello (por ejemplo HDFS o S3).\n- **Capa de procesamiento**: es la que da **infraestructura** a la capa de consulta y analítica para poder tratar con gran cantidad de datos. Facilita el procesamiento **por lotes, en tiempo real, streaming o híbrido** (mezcla de varios). Pero solo hace **lo que le pide la capa superior**: por sí sola **no obtiene valor del dato**.\nLa capa de procesamiento es como la cocina de un restaurante, con sus fogones y su gente, que no cocina nada hasta que llega una comanda. Las estrategias de procesamiento que has visto antes pertenecen a esta capa."
         },
         {
-          "title": "Analítica y visualización",
-          "body": "- **Consulta y analítica**: aquí se **empieza a obtener valor** del dato, con estadística, algoritmia o análisis, siempre apoyándose en el procesamiento.\n- **Visualización**: la usa el **usuario final**, con reportes estáticos o **cuadros de mando** interactivos. Desde ella se suelen tomar las **decisiones de negocio**."
+          "title": "Consulta y analítica",
+          "body": "En la **capa de consulta y analítica** es donde **se empieza a obtener valor del dato**. Aquí se realiza la estadística, la algoritmia o el análisis que se considere oportuno, y siempre **apoyándose en la capa previa de procesamiento**: le pide lo que necesita.\nEs la diferencia clave con la capa anterior:\n- **Procesamiento**: da la potencia para tratar muchos datos y solo hace lo que le piden.\n- **Consulta y analítica**: decide qué se pide, y de ahí sale el valor.\nEn el ejemplo del restaurante, procesamiento es la cocina y consulta y analítica es el cocinero que decide el plato. Una de las 5 Vs de la sección 1 es el **valor** de los datos; este es el punto donde empieza.",
+          "check": "sbd-ud01-q261"
         },
         {
-          "title": "Las capas transversales",
-          "body": "- **Seguridad**: protege los datos con métodos **físicos y de software**, frente a ataques o uso malintencionado **desde dentro y desde fuera**.\n- **Monitorización**: vigila los datos y el propio sistema. La de datos incluye **auditoría, testeo, gestión y control** para que sean correctos y frescos, y es parte de la **gobernanza de datos**."
+          "title": "Visualización",
+          "body": "La **capa de visualización** es la que usa el **usuario final**. Puede consultar **reportes estáticos** (un informe ya hecho) o acceder a **cuadros de mando interactivos**, con distintas visualizaciones y controles desde los cuales decide qué información ver y cómo quiere verla representada.\nPor lo general, **desde esta capa se toman las decisiones de negocio**. Es la parte visible de todo el sistema: el director no ve el clúster ni HDFS, ve el cuadro de mando.\nEjemplo: una directora abre un cuadro de mando interactivo con las ventas por ciudad y filtra por mes para decidir dónde abrir una tienda nueva.\nFrase para el examen: **visualización = lo que ve el usuario final y donde decide el negocio**."
+        },
+        {
+          "title": "Seguridad: capa transversal",
+          "body": "La **capa de seguridad** es **transversal**: no está en un punto del recorrido, sino que da soporte a todas las capas. Se ocupa de asegurar los datos con métodos **físicos y de software**.\nIncluye la protección ante el **ataque o uso malintencionado**, tanto **desde dentro como desde fuera** de la empresa o institución. Es decir, hay que protegerse del atacante externo y también de alguien de dentro que use mal los datos.\nEjemplos de lo que cubre: quién puede acceder a qué datos, cómo se protege la sala de servidores (físico) y qué software controla los permisos.\nSi te preguntan qué capas son transversales, recuerda la pareja: **seguridad y monitorización**.",
+          "check": "sbd-ud01-q264"
+        },
+        {
+          "title": "Monitorización y gobernanza",
+          "body": "La **capa de monitorización** también es **transversal**. Da soporte a todo lo relacionado con vigilar tanto **los datos** como **el propio sistema**.\nLa monitorización de datos incluye **auditoría, testeo, gestión y control**. El objetivo es que los datos con los que se va a obtener valor sean **correctos y frescos**, es decir, que ni estén mal ni estén desfasados.\nTal monitorización es una parte importante de los mecanismos de **gobernanza de datos**: el conjunto de reglas y responsabilidades sobre cómo se gestionan los datos de una organización.\nCon la seguridad forman las dos capas que cruzan todo el recorrido: una protege los datos y la otra comprueba que están bien.",
+          "check": "sbd-ud01-q263"
+        },
+        {
+          "title": "Las capas con un ejemplo",
+          "code": "import json\n\n# Ingestión: cada fuente llega a su manera\nfuente_tienda = '[{\"producto\": \"Café\", \"importe\": 2.5}]'   # JSON\nfuente_web = \"producto;importe\\nTé;1.8\"                    # texto con ;\n\n# Colección: todo al mismo formato\ndatos = []\nfor p in json.loads(fuente_tienda):\n    datos.append({\"producto\": p[\"producto\"], \"importe\": p[\"importe\"]})\nfor linea in fuente_web.split(\"\\n\")[1:]:\n    producto, importe = linea.split(\";\")\n    datos.append({\"producto\": producto, \"importe\": float(importe)})\nprint(datos)\n\n# Consulta y analítica: ya se puede calcular algo\ntotal = 0\nfor d in datos:\n    total = total + d[\"importe\"]\nprint(\"Total vendido:\", total)",
+          "run": true,
+          "body": "Un ejemplo muy pequeño con tres capas:\n- **Ingestión**: dos fuentes que llegan de forma distinta. Una tienda manda JSON (texto con claves y valores) y una web manda texto separado por punto y coma, con una primera línea de cabecera.\n- **Colección**: `json.loads` convierte el JSON en datos de Python; `split(\"\\n\")[1:]` corta el texto por líneas y se salta la cabecera; `split(\";\")` separa cada línea en producto e importe, y `float` convierte el importe en número. Todo acaba en el mismo formato: una lista de diccionarios con `producto` e `importe`.\n- **Consulta y analítica**: con los datos unificados se puede calcular algo, aquí el total vendido.\nAñade una tercera venta a `fuente_web` (otra línea tras `\\n`) y ejecútalo.",
+          "output": "[{'producto': 'Café', 'importe': 2.5}, {'producto': 'Té', 'importe': 1.8}]\nTotal vendido: 4.3"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El flujo habitual: **ingestión → colección → almacenamiento → procesamiento → consulta y analítica → visualización**.\n- **Ingestión**: obtiene y entiende los datos; el sistema se adapta a las fuentes. **Colección**: unifica en un único conjunto con sentido.\n- **Almacenamiento**: guarda en sistemas distribuidos. **Procesamiento**: da la infraestructura (lotes, tiempo real, streaming, híbrido), pero no saca valor por sí solo.\n- **Consulta y analítica**: empieza el valor. **Visualización**: lo que ve el usuario final, de donde salen las decisiones de negocio.\n- **Transversales**: seguridad (física y de software, dentro y fuera) y monitorización (datos correctos y frescos, base de la gobernanza)."
         }
       ]
     },
@@ -425,20 +870,48 @@
       "section": "6. El paisaje de Big Data",
       "cards": [
         {
-          "title": "Qué es el paisaje",
-          "body": "El **Big Data Landscape** es el panorama de **herramientas y utilidades** para desarrollar proyectos Big Data, muchas veces agrupadas por **capa** o por **tipo de actividad**. **No hay una imagen única**: cada autor hace su propio collage. Se encuentran buscando «big data landscape»."
+          "title": "Para qué sirve esta lección: un mapa de herramientas",
+          "body": "Esta lección te enseña qué es el paisaje de Big Data y para qué sirve cada herramienta que sale en el caso práctico.\nUn viernes, en la cafetería, Irene y Marcos repasan qué herramientas van a usar en su proyecto. Irene pregunta si lo que van a usar para adquirir los datos es Hadoop, y Marcos le corrige: Hadoop es la plataforma, y para traer los datos usarán otras herramientas. Hay muchas piezas y cada una sirve para algo distinto.\nA ese panorama se le llama **paisaje de Big Data** (en inglés, *The Big Data Landscape*): el conjunto de **herramientas y utilidades** que se pueden usar para desarrollar proyectos Big Data. Muchas veces se ordena según la **capa de procesamiento** a la que pertenecen o según el **tipo de actividad** que hacen.\nNo es una arquitectura (eso eran las capas de la sección 5). Es un catálogo de lo que existe."
+        },
+        {
+          "title": "No hay una imagen oficial",
+          "body": "Desde los inicios de Big Data, distintos autores han ido creando **collages** (unos más detallados que otros) para reflejar la riqueza de este panorama. Por eso **no existe una imagen única ni oficial**: cada uno dibuja la suya.\nLos apuntes no incluyen una imagen concreta, sino que te proponen hacer una búsqueda en tu buscador: **\"big data landscape\"**. Verás un montón de interpretaciones distintas, llenas de logotipos de productos.\nNo hace falta aprendérselos todos. Lo que importa es entender **qué categorías** aparecen y **para qué** sirve cada herramienta que vayas a usar."
         },
         {
           "title": "Hadoop y Spark",
-          "body": "- **Hadoop**: la plataforma **pionera**, enfocada a trabajo **por lotes**. Tiene un **ecosistema** de herramientas, cada una para una fase del trabajo con datos.\n- **Spark**: enfocada a **tiempo real y/o streaming**. Interactúa con muchas herramientas de Hadoop y, según se mire, es **una más de su ecosistema**."
+          "body": "En esas imágenes encontrarás, entre otras cosas:\n- **Hadoop**: la **plataforma pionera** para Big Data, enfocada a **trabajo por lotes**.\n- Una gran variedad de herramientas del **ecosistema de Hadoop**, cada una diseñada para una función dentro de las distintas fases del trabajo con datos.\n- **Spark**: plataforma enfocada a **tiempo real y/o streaming**. Puede interactuar con muchas herramientas del ecosistema Hadoop; según el punto de vista, Spark podría considerarse una herramienta más de ese ecosistema.\nPara recordar: **Hadoop = lotes; Spark = tiempo real y/o streaming**. Y los dos conviven: no se excluyen.",
+          "check": "sbd-ud01-q265"
         },
         {
-          "title": "Qué más aparece",
-          "body": "- Bases de datos **NoSQL y NewSQL**, para necesidades y casos específicos.\n- Herramientas de **analítica**, que a su vez se subclasifican.\n- Herramientas de **visualización**.\n- **Aplicaciones específicas** que se nutren de las anteriores o interactúan con ellas."
+          "title": "Más categorías del paisaje",
+          "body": "Además de Hadoop y Spark, el paisaje suele incluir:\n- Bases de datos **NoSQL y NewSQL**, como soluciones de **almacenamiento** para necesidades y casos específicos.\n- Diversas herramientas de **analítica**, que a su vez se pueden subclasificar.\n- Diversas herramientas de **visualización**.\n- **Aplicaciones específicas** que se nutren de alguna de las herramientas anteriores o interactúan con ellas.\nFíjate en que casi todas las categorías coinciden con capas que ya conoces: almacenamiento, analítica, visualización. Por eso el paisaje se ordena a veces según la capa."
         },
         {
-          "title": "Un reparto de ejemplo",
-          "body": "En el caso práctico de los apuntes:\n- Plataforma: **Hadoop**.\n- Adquirir datos desde las fuentes: **Flume** o **Sqoop**.\n- Consultar los datos cargados en **HDFS**: **Pig** y **Hive**.\n- Análisis: **Spark**.\n- Aprendizaje automático: **H2O**.\n- Visualización: **Power BI** o **Tableau**."
+          "title": "Caso práctico: adquirir y consultar",
+          "check": "sbd-ud01-q267",
+          "body": "En la conversación del caso práctico aparece un proyecto con sus herramientas, y cada una cubre un trabajo distinto. La plataforma es **Hadoop**. Después:\n- **Adquirir los datos desde las fuentes**: **Flume** o **Sqoop**, según el caso.\n- **Hacer consultas** cuando los datos ya están cargados en HDFS (el sistema donde quedan guardados, un almacenamiento distribuido): **Pig** y **Hive**.\nPor eso Irene se equivoca: Hadoop no es la herramienta para traer los datos, es la plataforma sobre la que trabajan las demás.\nPara recordarlo: **Flume y Sqoop traen los datos; Pig y Hive los consultan**."
+        },
+        {
+          "title": "Caso práctico: analizar, aprender y visualizar",
+          "check": "sbd-ud01-q266",
+          "body": "Quedan tres trabajos en la conversación:\n- **Análisis de verdad**: **Spark**. Con Pig y Hive algo se puede analizar, pero el verdadero análisis lo hace Spark.\n- **Aprendizaje automático** (que el ordenador aprenda patrones a partir de los datos): **H2O**.\n- **Visualizaciones**: **Power BI** o **Tableau**.\nLa cadena entera, para que la recuerdes: Hadoop como plataforma; Flume o Sqoop traen los datos; Pig y Hive los consultan; Spark los analiza; H2O hace aprendizaje automático; Power BI o Tableau los muestran."
+        },
+        {
+          "title": "Las herramientas en un diccionario",
+          "check": "sbd-ud01-q268",
+          "run": true,
+          "code": "herramientas = {\n    \"Flume\": \"ingestión\",\n    \"Sqoop\": \"ingestión\",\n    \"HDFS\": \"almacenamiento\",\n    \"Pig\": \"consulta\",\n    \"Hive\": \"consulta\",\n    \"Spark\": \"análisis\",\n    \"H2O\": \"aprendizaje automático\",\n    \"Power BI\": \"visualización\",\n    \"Tableau\": \"visualización\",\n}\nfor nombre, uso in herramientas.items():\n    print(nombre, \"->\", uso)",
+          "output": "Flume -> ingestión\nSqoop -> ingestión\nHDFS -> almacenamiento\nPig -> consulta\nHive -> consulta\nSpark -> análisis\nH2O -> aprendizaje automático\nPower BI -> visualización\nTableau -> visualización",
+          "body": "El código guarda lo anterior en un diccionario, como los de antes: cada herramienta (la clave) con su uso (el valor). Línea a línea:\n- `herramientas = {...}` crea el diccionario con nueve pares, uno por línea.\n- `for nombre, uso in herramientas.items():` recorre los pares de uno en uno; en cada vuelta `nombre` es la clave y `uso`, el valor.\n- `print(nombre, \"->\", uso)` escribe el par.\nPrueba a añadir `\"Excel\": \"visualización\"` y ejecútalo."
+        },
+        {
+          "title": "Cómo se usa el paisaje",
+          "body": "El paisaje sirve para **elegir herramientas** cuando se diseña un proyecto: primero piensas qué capa necesitas cubrir y luego buscas qué herramientas hay para ella.\nLa conversación del caso práctico lo hace así. Primero la plataforma (Hadoop), luego cómo traer los datos, cómo consultarlos, cómo analizarlos y cómo mostrarlos.\nDos advertencias de los apuntes. **Hadoop no es lo mismo que las herramientas de su ecosistema**: es la plataforma, y las demás hacen cada una una función. Y **Spark puede considerarse parte del ecosistema Hadoop** según el punto de vista, aunque se enfoque a otro tipo de trabajo.",
+          "check": "sbd-ud01-q269"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El **paisaje de Big Data** (*Big Data Landscape*) es el panorama de **herramientas y utilidades**, muchas veces clasificadas por capa o tipo de actividad. No hay una imagen oficial única.\n- **Hadoop**: plataforma pionera, para trabajo **por lotes**, con un gran **ecosistema** de herramientas. **Spark**: tiempo real y/o streaming.\n- También: bases de datos **NoSQL y NewSQL**, herramientas de **analítica**, de **visualización** y aplicaciones específicas.\n- Caso práctico: Flume o Sqoop para adquirir, Pig y Hive para consultar, Spark para analizar, H2O para aprendizaje automático, Power BI o Tableau para visualizar."
         }
       ]
     },
@@ -1797,6 +2270,759 @@
       "explanation": "Las bases multidimensionales de OLAP a veces se guardan en la memoria RAM de la máquina, y en ese caso la RAM marca el máximo de datos que se pueden tratar a la vez.",
       "source": "SBD UD1, apartado 4.5",
       "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q200",
+      "type": "choice",
+      "prompt": "Compras un disco de 1 TB y tu sistema operativo te muestra unos 931 GiB. ¿Qué ha pasado?",
+      "options": [
+        "El disco es defectuoso y le faltan unos 69 GB de capacidad útil para guardar datos",
+        "El sistema operativo se reserva el 7 % del disco sin avisar al usuario nunca",
+        "Uno cuenta en base 10 y el otro en base 2: son los mismos bytes",
+        "El fabricante anuncia 1 TB, pero en realidad vende discos de 931 GB de capacidad"
+      ],
+      "answer": 2,
+      "explanation": "El fabricante cuenta en base 10 (1 TB son 10¹² bytes) y el sistema muestra gibibytes de base 2 (1 GiB son 2³⁰ bytes). 10¹² dividido entre 2³⁰ da 931,3. Son los mismos bytes con otra unidad, y no falta nada.",
+      "source": "SBD UD1, apartado 1.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q201",
+      "type": "fill",
+      "prompt": "Completa con la cifra, en zettabytes, que los apuntes prevén para 2025.",
+      "code": "zb_2013 = 4.4\nzb_2025 = ___\nprint(round(zb_2025 / zb_2013, 1))   # sale 37.0",
+      "answer": [
+        "163"
+      ],
+      "explanation": "Los apuntes dicen que en 2013 había unos 4,4 ZB y que para 2025 se esperaban 163 ZB, con crecimiento exponencial. Dividiendo da unas 37 veces más.",
+      "source": "SBD UD1, apartado 1.1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q202",
+      "type": "choice",
+      "prompt": "Guardas 4 bytes al día por cada una de 1.000.000 de personas durante 10 días. ¿Cuánto ocupa?",
+      "options": [
+        "4 MB",
+        "40 MB",
+        "400 MB",
+        "40 GB"
+      ],
+      "answer": 1,
+      "explanation": "Se multiplica: 4 bytes × 1.000.000 de personas × 10 días = 40.000.000 de bytes, es decir, 40 MB (1 MB son 10⁶ bytes). Es el mismo cálculo que hacen los apuntes con la población mundial y 365 días.",
+      "source": "SBD UD1, apartado 1.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q203",
+      "type": "choice",
+      "prompt": "El fichero de un vídeo guarda también su resolución, su duración y el tipo de compresión. ¿Qué son esos datos?",
+      "options": [
+        "Metadatos",
+        "Datos semiestructurados",
+        "Ruido",
+        "Datos estructurados"
+      ],
+      "answer": 0,
+      "explanation": "Son metadatos: datos extra sobre los propios datos que ayudan a interpretarlos después. No son el vídeo en sí, sino información sobre el vídeo.",
+      "source": "SBD UD1, apartado 1.1.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q204",
+      "type": "truefalse",
+      "prompt": "Los datos no estructurados, como vídeos, imágenes y audios, son una pequeña parte (menos del 20 %) de los datos del mundo.",
+      "answer": false,
+      "explanation": "Es falso. Se estima que más del 80 % de los datos del mundo son no estructurados. Un vídeo ocupa varios megabytes y un registro de una tabla, varios bytes.",
+      "source": "SBD UD1, apartado 1.1.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q205",
+      "type": "match",
+      "prompt": "Relaciona cada V de Big Data con la pregunta que responde.",
+      "pairs": [
+        [
+          "Volumen",
+          "Cuántos bytes hay"
+        ],
+        [
+          "Velocidad",
+          "Lo rápido que llegan y hay que integrarlos"
+        ],
+        [
+          "Variedad",
+          "En cuántas formas distintas vienen"
+        ],
+        [
+          "Veracidad",
+          "Su calidad y su fidelidad a la realidad"
+        ],
+        [
+          "Valor",
+          "Lo útiles que son para quien decide"
+        ]
+      ],
+      "explanation": "Volumen es cuánto, velocidad es lo rápido, variedad son las formas, veracidad es la calidad y valor es la utilidad para quien decide. Con esas cinco palabras puedes resumir el apartado.",
+      "source": "SBD UD1, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q206",
+      "type": "choice",
+      "prompt": "Una cadena de ropa decide su colección de este otoño con datos de ventas correctos pero de hace cinco años. ¿Qué V se resiente más?",
+      "options": [
+        "La veracidad, porque los datos del pasado ya no son correctos",
+        "El valor, porque el dato pierde utilidad con el tiempo",
+        "La variedad, porque hay pocos tipos de dato en una tienda",
+        "El volumen, porque son demasiados datos para una tienda"
+      ],
+      "answer": 1,
+      "explanation": "El valor. Los datos son veraces, pero el valor depende también del tiempo transcurrido: para predecir lo que querrán los clientes, que cambian de gustos, interesan datos recientes.",
+      "source": "SBD UD1, apartado 1.1.5",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q207",
+      "type": "choice",
+      "prompt": "¿Qué diferencia hay entre minería de datos y ciencia de datos según los apuntes?",
+      "options": [
+        "La ciencia de datos es minería de datos en entornos Big Data",
+        "La minería es una rama de la estadística y la ciencia es una rama de la IA",
+        "La minería usa aprendizaje automático y la ciencia de datos no lo usa",
+        "La minería captura los datos y la ciencia de datos los almacena"
+      ],
+      "answer": 0,
+      "explanation": "La ciencia de datos es en el fondo la misma minería de datos, pero haciendo énfasis en que se hace en entornos Big Data. Los apuntes avisan de que en la práctica los dos términos a veces se usan como equivalentes.",
+      "source": "SBD UD1, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q208",
+      "type": "choice",
+      "prompt": "Un banco usa miles de pagos pasados para crear un modelo que predice qué pagos son fraude. En la escalera de eventos a valor, ¿qué es ese modelo?",
+      "options": [
+        "Un evento del mundo real",
+        "Información ordenada",
+        "Conocimiento",
+        "Sabiduría aplicada"
+      ],
+      "answer": 2,
+      "explanation": "Es conocimiento: la información tratada con significado, en forma de modelo que representa la realidad y sirve para predecir. La sabiduría llega al saber cómo usarlo, y el valor, al actuar.",
+      "source": "SBD UD1, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q209",
+      "type": "choice",
+      "prompt": "Una tarea que se puede paralelizar tiene 1200 unidades de trabajo y cada nodo hace 100 unidades por hora. En el caso ideal, ¿cuánto tarda con 4 nodos?",
+      "options": [
+        "12 horas",
+        "6 horas",
+        "4 horas",
+        "3 horas"
+      ],
+      "answer": 3,
+      "explanation": "Con 4 nodos se hacen 400 unidades por hora, así que 1200 / 400 = 3 horas. Es el alto rendimiento: dividir en subtareas y repartirlas entre nodos. Solo funciona en el caso ideal y con trabajo paralelizable.",
+      "source": "SBD UD1, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q210",
+      "type": "choice",
+      "prompt": "Un nodo recibe casi todos los trabajos, mientras otros apenas trabajan, y los trabajos tardan cada vez más en terminar. ¿Qué problema es y qué lo evita?",
+      "options": [
+        "Un cuello de botella, evitable con el equilibrado de carga",
+        "Un fallo de disponibilidad, que se evita con la Ley de Moore",
+        "Un problema de escalado vertical, que se evita con más memoria",
+        "Un particionamiento, que se evita con réplicas de los datos"
+      ],
+      "answer": 0,
+      "explanation": "Es un cuello de botella, que aumenta la latencia media. Lo evita el equilibrado de carga, que reparte según el tamaño del trabajo, la carga de cada nodo y su potencia de procesamiento.",
+      "source": "SBD UD1, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q211",
+      "type": "choice",
+      "prompt": "FL Logistics ya tiene el mejor servidor del mercado y se queda corto. ¿Por qué mejorar un servidor (escalado vertical) no consigue escalabilidad?",
+      "options": [
+        "Porque los servidores mejores no admiten más memoria que los demás",
+        "Porque un clúster solo admite computadoras iguales entre sí",
+        "Porque tiene tope: el mejor hardware del mercado",
+        "Porque el escalado vertical reduce la disponibilidad del servicio"
+      ],
+      "answer": 2,
+      "explanation": "Porque el escalado vertical está limitado por el mejor hardware que haya en el mercado. La escalabilidad se consigue con el escalado horizontal: añadir más nodos al clúster.",
+      "source": "SBD UD1, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q212",
+      "type": "fill",
+      "prompt": "Completa la instrucción SQL que crea un índice sobre la columna destino de la tabla envios.",
+      "code": "CREATE ___ idx_destino ON envios (destino)",
+      "answer": [
+        "INDEX",
+        "index"
+      ],
+      "explanation": "CREATE INDEX crea un índice sobre una columna. Gracias a él, la base busca directamente en vez de recorrer toda la tabla.",
+      "source": "SBD UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q213",
+      "type": "truefalse",
+      "prompt": "Un almacén de datos está pensado sobre todo para procesar transacciones, como cobros o altas de clientes, en tiempo real.",
+      "answer": false,
+      "explanation": "Es falso. Un almacén de datos se carga periódicamente con ETL y guarda una instantánea de los datos a cierta fecha, por lo que no se usa para transacciones, sino para inteligencia de negocio y analítica.",
+      "source": "SBD UD1, apartado 3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q214",
+      "type": "truefalse",
+      "prompt": "Un dataset puede contener imágenes, pero no puede mezclarlas con texto, audio o vídeo.",
+      "answer": false,
+      "explanation": "Es falso. Muchos datasets tienen un solo tipo de información, pero pueden contener cualquier combinación si es interesante para la tarea que se va a hacer.",
+      "source": "SBD UD1, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q215",
+      "type": "choice",
+      "prompt": "El terminal confirma un pago y, un segundo después, el servidor del banco se apaga. ¿Qué propiedad ACID garantiza que el pago siga registrado?",
+      "options": [
+        "Atomicidad",
+        "Consistencia",
+        "Aislamiento",
+        "Durabilidad"
+      ],
+      "answer": 3,
+      "explanation": "La durabilidad: lo escrito se guarda en almacenamiento no volátil y no se pierde aunque la máquina se apague. Por eso se descarta una base de datos que tenga la información solo en memoria.",
+      "source": "SBD UD1, apartado 3.4",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q216",
+      "type": "truefalse",
+      "prompt": "La C de ACID y la C del teorema CAP significan lo mismo.",
+      "answer": false,
+      "explanation": "Es falso. En ACID, consistencia es comprobar esquemas y restricciones antes de escribir. En el teorema CAP, es que cualquier lectura en cualquier nodo muestre la última escritura (o dé un error).",
+      "source": "SBD UD1, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q217",
+      "type": "fill",
+      "prompt": "Completa el código para que, si falla una de las operaciones, se deshaga toda la transacción.",
+      "code": "try:\n    bd.execute(\"UPDATE cuentas SET saldo = saldo - 150 WHERE nombre = 'Ana'\")\n    bd.commit()\nexcept sqlite3.IntegrityError:\n    bd.___()   # deshace todo lo de la transacción",
+      "answer": [
+        "rollback"
+      ],
+      "explanation": "rollback deshace todo lo hecho en la transacción desde el último commit, también las operaciones que habían salido bien. Es la atomicidad: todo o nada.",
+      "source": "SBD UD1, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q218",
+      "type": "truefalse",
+      "prompt": "Si una base de datos relacional se usa para operaciones transaccionales, entonces es ACID.",
+      "answer": false,
+      "explanation": "Es falso. Que se use para transacciones no implica que cumpla ACID. La pregunta correcta es si, al usar una base para transacciones, hay que asegurarse de que cumple ACID, y la respuesta es sí.",
+      "source": "SBD UD1, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q219",
+      "type": "choice",
+      "prompt": "Un sistema de reservas prefiere devolver un error antes que mostrar libre una plaza que otro nodo ya ha reservado. ¿Qué combinación del teorema CAP elige?",
+      "options": [
+        "A+P",
+        "C+A",
+        "C+P",
+        "C+A+P"
+      ],
+      "answer": 2,
+      "explanation": "Elige C+P: prefiere un error a un dato desfasado (consistencia) y sigue funcionando cuando hay particionamiento. Renuncia a la disponibilidad.",
+      "source": "SBD UD1, apartado 3.5",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q220",
+      "type": "order",
+      "prompt": "Ordena lo que ocurre con la consistencia eventual tras una escritura.",
+      "steps": [
+        "Se escribe un valor nuevo en un nodo",
+        "Otros nodos aún devuelven el valor antiguo (estado blando)",
+        "El cambio se va propagando al resto de nodos",
+        "Todos los nodos devuelven el valor nuevo (consistencia eventual)"
+      ],
+      "explanation": "Primero se escribe en un nodo, luego los demás siguen con el valor antiguo (estado blando) mientras el cambio se propaga, y al final todos devuelven el valor nuevo.",
+      "source": "SBD UD1, apartado 3.6",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q221",
+      "type": "match",
+      "prompt": "Relaciona cada concepto de BASE con su significado.",
+      "pairs": [
+        [
+          "Básicamente disponible",
+          "Siempre responde, con resultado o con error"
+        ],
+        [
+          "Estado blando",
+          "Dos lecturas iguales pueden dar resultados distintos"
+        ],
+        [
+          "Consistencia eventual",
+          "Llega cuando el cambio está en todos los nodos"
+        ],
+        [
+          "BASE según el teorema CAP",
+          "Elige A+P"
+        ]
+      ],
+      "explanation": "BASE equivale a A+P. Básicamente disponible responde siempre, estado blando permite lecturas distintas sin escrituras de por medio y la consistencia eventual llega cuando el cambio está en todos los nodos.",
+      "source": "SBD UD1, apartado 3.6",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q222",
+      "type": "choice",
+      "prompt": "¿En cuál de estos casos aceptarías mejor una base de datos con consistencia eventual?",
+      "options": [
+        "Descontar el saldo al hacer una transferencia",
+        "Confirmar el cobro de un pedido",
+        "Reservar el último asiento de un vuelo",
+        "Contar los «me gusta» de una publicación"
+      ],
+      "answer": 3,
+      "explanation": "En el contador de «me gusta»: ver durante un momento 1.203 en lugar de 1.204 no hace daño. En transferencias, cobros o reservas la consistencia es obligatoria, y para eso hace falta ACID.",
+      "source": "SBD UD1, apartado 3.6",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q223",
+      "type": "fill",
+      "prompt": "Completa el modo en el que el nodo devuelve un error porque no puede asegurar que su dato sea el último.",
+      "code": "if modo == \"___\" and red_cortada:\n    return \"ERROR: no puedo asegurar que sea lo último\"",
+      "answer": [
+        "C+P"
+      ],
+      "explanation": "Con consistencia y tolerancia al particionamiento (C+P), un nodo que no puede asegurar que tiene lo último prefiere fallar a devolver un dato desfasado.",
+      "source": "SBD UD1, apartado 3.5",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q240",
+      "type": "choice",
+      "prompt": "La Sega Saturn llevaba dos procesadores, pero no rendía como uno el doble de rápido. ¿Cuál era una de las causas?",
+      "options": [
+        "Los dos procesadores eran siempre más lentos que el único de la PlayStation, tuvieran el trabajo que tuvieran",
+        "Los juegos solo podían usar la mitad de la memoria de la consola",
+        "Era imposible tenerlos siempre a pleno rendimiento: uno esperaba al otro y comunicarse costaba tiempo",
+        "Hitachi limitaba la velocidad de uno de ellos por contrato"
+      ],
+      "answer": 2,
+      "explanation": "Sobre el papel 28,6 × 2 = 57,2 MHz, pero no hay balanceo de carga perfecto, un procesador espera a menudo los resultados del otro y comunicarlos cuesta tiempo. Además, repartir el trabajo complicaba la programación.",
+      "source": "SBD UD1, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q241",
+      "type": "truefalse",
+      "prompt": "Un ordenador con un solo procesador (no multihilo) cuyo sistema operativo reparte el tiempo en ventanas de milisegundos está haciendo realmente varias tareas al mismo tiempo.",
+      "answer": false,
+      "explanation": "Es multitarea simulada: como las ventanas son de milisegundos, el usuario cree que se hacen varias cosas a la vez, pero en cada instante el procesador solo atiende una.",
+      "source": "SBD UD1, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q242",
+      "type": "fill",
+      "prompt": "Completa la regla de la tarea no paralelizable: si el resultado actual es par, se le suma el número.",
+      "code": "def procesar(lista, resultado=0):\n    for n in lista:\n        if resultado % 2 == 0:\n            resultado = resultado ___ n\n        else:\n            resultado = resultado - n\n    return resultado",
+      "answer": [
+        "+"
+      ],
+      "explanation": "Si el resultado es par se suma (+) y si es impar se resta (-). Cada paso depende del resultado del anterior, y por eso no se puede repartir bien entre núcleos.",
+      "source": "SBD UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q244",
+      "type": "choice",
+      "prompt": "Un clúster de 10 máquinas, cada una con un procesador de 8 núcleos, reparte un análisis entre los nodos y, dentro de cada nodo, entre los núcleos. ¿Cómo se llama esa situación?",
+      "options": [
+        "Multitarea simulada",
+        "Balanceo de carga perfecto",
+        "Transacción distribuida",
+        "Doble nivel de paralelismo"
+      ],
+      "answer": 3,
+      "explanation": "Se reparte en dos niveles: entre nodos del clúster y, dentro de cada nodo, entre sus núcleos. Los frameworks de Big Data se encargan de esa gestión de forma transparente.",
+      "source": "SBD UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q245",
+      "type": "truefalse",
+      "prompt": "Dos procesos que están en la misma máquina necesitan enviarse los datos por el interfaz de red para intercambiarlos.",
+      "answer": false,
+      "explanation": "Dentro de la misma máquina se intercambian datos por RAM, ficheros o una base de datos, sin pasar por la red. Por eso es la comunicación más rápida.",
+      "source": "SBD UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q246",
+      "type": "choice",
+      "prompt": "Dos nodos de racks distintos tienen que pasar por varios switches de la jerarquía para hablar. Comparado con dos nodos del mismo switch, la comunicación será...",
+      "options": [
+        "Más lenta, porque tiene que dar más saltos entre switches",
+        "Igual, porque la red es la misma",
+        "Más rápida, porque hay más caminos posibles entre los nodos",
+        "Igual, siempre que los dos nodos estén en el mismo CPD"
+      ],
+      "answer": 0,
+      "explanation": "Cuantos más saltos entre switches, más lenta la comunicación. Por eso en un rack los servidores comparten switch y el software del clúster intenta colocar datos y procesado cerca.",
+      "source": "SBD UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q247",
+      "type": "match",
+      "prompt": "Relaciona cada situación con el tipo de comunicación.",
+      "pairs": [
+        [
+          "Un proceso escribe un fichero que lee otro en la misma máquina",
+          "Misma máquina"
+        ],
+        [
+          "Dos nodos del mismo rack, conectados al mismo switch",
+          "Mismo switch"
+        ],
+        [
+          "Dos nodos de racks distintos que cruzan varios switches",
+          "Fuera del switch"
+        ],
+        [
+          "Los datos llegan al clúster desde fuera del centro de datos",
+          "Fuera del CPD"
+        ]
+      ],
+      "explanation": "De más rápido a más lento: misma máquina, mismo switch, fuera del switch y fuera del CPD, que es la más lenta de todas.",
+      "source": "SBD UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q248",
+      "type": "choice",
+      "prompt": "Una directora filtra un panel de ventas por tienda y la pantalla se actualiza en dos segundos. ¿Qué es correcto?",
+      "options": [
+        "Es procesamiento por lotes, porque trabaja con muchas ventas de varias tiendas distintas",
+        "Es tiempo real, pero no transaccional: no hay transacción",
+        "Es transaccional, porque la respuesta llega en pocos segundos",
+        "Es streaming, porque los datos cambian"
+      ],
+      "answer": 1,
+      "explanation": "Es una analítica interactiva en tiempo real. Transaccional exige que haya una transacción (pagar, reservar), y aquí solo se están consultando datos.",
+      "source": "SBD UD1, apartado 4.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q249",
+      "type": "truefalse",
+      "prompt": "Un procesamiento por lotes que tarda varias horas en terminar es un fallo del sistema.",
+      "answer": false,
+      "explanation": "El procesamiento por lotes (offline) no necesita respuestas en poco tiempo: puede tardar horas o incluso días porque se hace sobre mucho volumen de datos y no hay nadie esperando.",
+      "source": "SBD UD1, apartado 4.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q250",
+      "type": "choice",
+      "prompt": "Un sistema analiza las lecturas de miles de sensores a la misma velocidad a la que llegan, actualizando en memoria sus cálculos. ¿Qué estrategia es?",
+      "options": [
+        "Streaming",
+        "Por lotes",
+        "Transaccional",
+        "Offline"
+      ],
+      "answer": 0,
+      "explanation": "El streaming procesa a la velocidad del flujo de entrada y mantiene sus estructuras en memoria, lo que limita cuántos datos puede tratar a la vez.",
+      "source": "SBD UD1, apartado 4.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q251",
+      "type": "fill",
+      "prompt": "Completa la acción de OLTP que borra un registro:",
+      "code": "___ FROM reservas WHERE id = 1",
+      "answer": [
+        "DELETE"
+      ],
+      "explanation": "Las acciones sencillas de OLTP son INSERT (insertar), SELECT (seleccionar), UPDATE (actualizar) y DELETE (eliminar). Esta última borra registros.",
+      "source": "SBD UD1, apartado 4.4",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q252",
+      "type": "truefalse",
+      "prompt": "Guardar los datos denormalizados significa que cada dato aparece en una sola tabla y nunca se repite.",
+      "answer": false,
+      "explanation": "Eso es la normalización. Denormalizar es juntar los datos de varias tablas en una más ancha, repitiendo valores, para que las consultas no tengan que cruzar tablas y respondan más rápido.",
+      "source": "SBD UD1, apartado 4.5",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q253",
+      "type": "choice",
+      "prompt": "¿Cuál de estas consultas es típica de un sistema OLAP?",
+      "options": [
+        "Registrar el pago de un pedido nuevo en la tienda",
+        "Cambiar la dirección de entrega de un cliente concreto",
+        "Las ventas totales por ciudad y por mes",
+        "Borrar una reserva cancelada"
+      ],
+      "answer": 2,
+      "explanation": "Las otras tres son operaciones sencillas de OLTP: insertar, actualizar y eliminar un registro. OLAP responde consultas analíticas que combinan muchos datos.",
+      "source": "SBD UD1, apartado 4.5",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q254",
+      "type": "match",
+      "prompt": "Relaciona cada sistema o estrategia con su rasgo principal.",
+      "pairs": [
+        [
+          "OLTP",
+          "Acciones sencillas sobre una base relacional, en menos de un segundo"
+        ],
+        [
+          "OLAP",
+          "Cubos multidimensionales con datos denormalizados"
+        ],
+        [
+          "Por lotes",
+          "Puede tardar horas o días con gran cantidad de datos"
+        ],
+        [
+          "Streaming",
+          "Procesa al ritmo del flujo y guarda sus estructuras en memoria"
+        ]
+      ],
+      "explanation": "OLTP registra transacciones, OLAP responde consultas analíticas, por lotes no tiene prisa y streaming sigue el flujo de entrada.",
+      "source": "SBD UD1, apartado 4.5",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q255",
+      "type": "choice",
+      "prompt": "Según el cubo del ejemplo, ¿cuánto vendió Cádiz en febrero?",
+      "options": [
+        "30",
+        "40",
+        "60",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "En la fila de Cádiz y la columna de febrero está el 40. El 30 es Cádiz en enero, el 60 es Sevilla en enero y el 20, Sevilla en febrero.",
+      "source": "SBD UD1, apartado 4.5",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q256",
+      "type": "choice",
+      "prompt": "Necesitas resultados exactos usando todos los datos y no te importa esperar a que terminen. ¿Qué combinación del principio SCV eliges?",
+      "options": [
+        "Velocidad y consistencia",
+        "Velocidad y volumen",
+        "Las tres a la vez",
+        "Consistencia y volumen"
+      ],
+      "answer": 3,
+      "explanation": "Consistencia (precisión) y volumen (todos los datos) con renuncia a la velocidad: es el caso típico del procesamiento por lotes. Las tres a la vez no se pueden.",
+      "source": "SBD UD1, apartado 4.6",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q257",
+      "type": "truefalse",
+      "prompt": "La C del principio SCV significa lo mismo que la C del teorema CAP: que todos los nodos vean el mismo dato.",
+      "answer": false,
+      "explanation": "En SCV la consistencia es la precisión de los resultados del análisis, que baja si se usa muestreo. En CAP significa que todos los nodos ven el mismo dato.",
+      "source": "SBD UD1, apartado 4.6",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q258",
+      "type": "choice",
+      "prompt": "En un proyecto de Big Data, ¿qué característica del principio SCV está siempre presente?",
+      "options": [
+        "El volumen",
+        "La velocidad",
+        "La consistencia",
+        "Ninguna, depende del proyecto"
+      ],
+      "answer": 0,
+      "explanation": "El alto volumen es una característica siempre presente en Big Data (una de las 5 Vs). Lo que se decide es si se sacrifica la velocidad o la consistencia.",
+      "source": "SBD UD1, apartado 4.6",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q259",
+      "type": "fill",
+      "prompt": "Completa el código para quedarte solo con uno de cada 100 datos (una muestra):",
+      "code": "muestra = ventas[___]",
+      "answer": [
+        "::100"
+      ],
+      "explanation": "La rebanada [::100] recorre la lista de principio a fin saltando de 100 en 100, así que se queda con uno de cada 100. Se gana velocidad a cambio de precisión.",
+      "source": "SBD UD1, apartado 4.6",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q260",
+      "type": "truefalse",
+      "prompt": "Si no hace falta velocidad, se puede analizar un conjunto enorme de datos por lotes, usando todos los datos y sin muestreo.",
+      "answer": true,
+      "explanation": "Por lotes la velocidad deja de ser necesaria, así que estamos en C+V: se procesa todo el volumen y el resultado es consistente (preciso).",
+      "source": "SBD UD1, apartado 4.6",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q261",
+      "type": "choice",
+      "prompt": "¿Qué diferencia hay entre la capa de procesamiento y la de consulta y analítica?",
+      "options": [
+        "Procesamiento obtiene el valor del dato y consulta y analítica solo lo guarda en disco",
+        "Procesamiento da la infraestructura; el valor empieza en consulta y analítica",
+        "Son la misma capa con dos nombres",
+        "Procesamiento es la capa que ve el usuario final en pantalla"
+      ],
+      "answer": 1,
+      "explanation": "La capa de procesamiento facilita tratar muchos datos (lotes, tiempo real, streaming o híbrido) pero solo hace lo que pide la capa superior. La consulta y analítica es donde se aplica estadística o algoritmos y se obtiene valor.",
+      "source": "SBD UD1, apartado 5",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q262",
+      "type": "fill",
+      "prompt": "Completa el comentario: en esta parte del código se unifican datos de formatos distintos en un único conjunto, así que es la capa de ___.",
+      "code": "# Capa de ___: todo al mismo formato\ndatos = []\nfor p in json.loads(fuente_tienda):\n    datos.append({\"producto\": p[\"producto\"], \"importe\": p[\"importe\"]})",
+      "answer": [
+        "colección",
+        "coleccion"
+      ],
+      "explanation": "La capa de colección integra los datos obtenidos de fuentes de formatos muy distintos y los representa como un único conjunto con sentido propio.",
+      "source": "SBD UD1, apartado 5",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q263",
+      "type": "truefalse",
+      "prompt": "La monitorización de datos incluye auditoría, testeo, gestión y control, para que los datos sean correctos y frescos, y es parte de la gobernanza de datos.",
+      "answer": true,
+      "explanation": "Esa es la función de la capa de monitorización: vigilar los datos y el propio sistema. Es una capa transversal y un pilar de la gobernanza de datos.",
+      "source": "SBD UD1, apartado 5",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q264",
+      "type": "choice",
+      "prompt": "Una empresa quiere que solo ciertos empleados accedan a los datos de clientes y estar protegida también de un uso malintencionado desde dentro. ¿Qué capa lo cubre?",
+      "options": [
+        "Ingestión",
+        "Visualización",
+        "Colección",
+        "Seguridad"
+      ],
+      "answer": 3,
+      "explanation": "La capa de seguridad es transversal: protege los datos con métodos físicos y de software frente a ataques o usos malintencionados, tanto desde dentro como desde fuera de la organización.",
+      "source": "SBD UD1, apartado 5",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q265",
+      "type": "choice",
+      "prompt": "Un proyecto necesita analizar datos en tiempo real y/o en streaming. Según los apuntes, ¿qué plataforma está enfocada a eso?",
+      "options": [
+        "Hadoop",
+        "Tableau",
+        "Spark",
+        "Sqoop"
+      ],
+      "answer": 2,
+      "explanation": "Spark está enfocada a tiempo real y/o streaming. Hadoop es la pionera, enfocada a trabajo por lotes.",
+      "source": "SBD UD1, apartado 6",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q266",
+      "type": "choice",
+      "prompt": "En el caso práctico, ¿qué herramienta se usa para el aprendizaje automático?",
+      "options": [
+        "H2O",
+        "Power BI",
+        "Hive",
+        "Flume"
+      ],
+      "answer": 0,
+      "explanation": "H2O se usa para el aprendizaje automático. Power BI y Tableau son para visualizar, Hive y Pig para consultar y Flume y Sqoop para traer los datos.",
+      "source": "SBD UD1, apartado 6",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q267",
+      "type": "truefalse",
+      "prompt": "Hive y Pig se usan en el caso práctico para hacer consultas una vez que los datos están cargados en HDFS.",
+      "answer": true,
+      "explanation": "Marcos lo dice así: Pig y Hive son para consultas sobre los datos ya cargados en HDFS. El análisis de verdad lo haría Spark.",
+      "source": "SBD UD1, apartado 6",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud01-q268",
+      "type": "match",
+      "prompt": "Relaciona cada herramienta con su papel en el caso práctico.",
+      "pairs": [
+        [
+          "Sqoop",
+          "Adquirir los datos desde las fuentes"
+        ],
+        [
+          "Hive",
+          "Consultar los datos cargados en HDFS"
+        ],
+        [
+          "H2O",
+          "Aprendizaje automático"
+        ],
+        [
+          "Tableau",
+          "Visualización"
+        ]
+      ],
+      "explanation": "Sqoop (como Flume) trae los datos, Hive (como Pig) los consulta, H2O hace aprendizaje automático y Tableau (como Power BI) los visualiza.",
+      "source": "SBD UD1, apartado 6",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud01-q269",
+      "type": "choice",
+      "prompt": "Irene pregunta si lo que van a usar para adquirir los datos es Hadoop. ¿Qué le responde Marcos?",
+      "options": [
+        "Que Hadoop solo sirve para visualizar los datos en cuadros de mando",
+        "Que los datos se adquieren con Tableau",
+        "Que Hadoop es la plataforma y que se adquiere con Flume o Sqoop",
+        "Que Hadoop es una base de datos NewSQL y no una plataforma"
+      ],
+      "answer": 2,
+      "explanation": "Hadoop es la plataforma. Para adquirir los datos desde las fuentes se usan Flume o Sqoop según el caso; para consultar, Pig y Hive; para analizar, Spark.",
+      "source": "SBD UD1, apartado 6",
+      "difficulty": 2
     }
   ],
   "explain": [
@@ -2038,6 +3264,459 @@
         },
         {
           "say": "Por atomicidad se deshace todo: la primera inserción tampoco queda. No hay pedidos a medias."
+        }
+      ]
+    },
+    {
+      "term": "índice",
+      "what": "Una lista aparte, ordenada, que apunta a la posición de cada valor para no tener que revisar todos los registros de la tabla.",
+      "example": "envios = [\"Madrid\", \"Sevilla\", \"Cádiz\", \"Sevilla\"]\nindice = {}\nfor pos, destino in enumerate(envios):\n    indice.setdefault(destino, []).append(pos)\nprint(indice[\"Sevilla\"])",
+      "steps": [
+        {
+          "say": "Sin índice, para buscar Sevilla hay que mirar los registros uno a uno, de principio a fin.",
+          "boxes": [
+            "Madrid",
+            "Sevilla",
+            "Cádiz",
+            "Sevilla"
+          ],
+          "mark": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "Con índice, la base mantiene aparte una lista ordenada que dice en qué posiciones está cada valor.",
+          "boxes": [
+            "Cádiz → 2",
+            "Madrid → 0",
+            "Sevilla → 1 y 3"
+          ]
+        },
+        {
+          "say": "Buscar Sevilla es mirar solo su entrada: salen las posiciones 1 y 3 sin recorrer el resto.",
+          "boxes": [
+            "Cádiz → 2",
+            "Madrid → 0",
+            "Sevilla → 1 y 3"
+          ],
+          "mark": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "term": "Aislamiento",
+      "what": "Lo que hace una transacción no lo ve nadie más hasta que termina. Quien consulta ve el estado de antes o el de después, nunca a medias.",
+      "steps": [
+        {
+          "say": "Una transacción tiene que insertar dos registros en una tabla vacía.",
+          "boxes": [
+            "(vacía)"
+          ]
+        },
+        {
+          "say": "Ha insertado el primero, pero aún no ha terminado. Otro usuario consulta la tabla en ese momento.",
+          "boxes": [
+            "(vacía)"
+          ]
+        },
+        {
+          "say": "Por aislamiento, el otro usuario sigue viendo la tabla como estaba: ve cero registros, no uno.",
+          "boxes": [
+            "(vacía)"
+          ]
+        },
+        {
+          "say": "La transacción termina. A partir de ahora quien consulte verá los dos registros a la vez.",
+          "boxes": [
+            "registro 1",
+            "registro 2"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "equilibrado de carga",
+      "what": "Reparte cada trabajo al nodo que lo acabaría antes, mirando el tamaño del trabajo, la carga que ya lleva cada nodo y su potencia.",
+      "example": "nodos = {\"A\": [2, 0], \"B\": [1, 0]}   # [potencia, carga]\nfor tam in (8, 6, 4):\n    n = min(nodos, key=lambda x: (nodos[x][1] + tam) / nodos[x][0])\n    nodos[n][1] += tam\n    print(tam, \"->\", n)",
+      "steps": [
+        {
+          "say": "A tiene el doble de potencia que B. Los dos están vacíos.",
+          "boxes": [
+            "A: carga 0",
+            "B: carga 0"
+          ]
+        },
+        {
+          "say": "Llega un trabajo de 8. A lo terminaría en 8/2 = 4 y B en 8/1 = 8, así que va a A.",
+          "boxes": [
+            "A: carga 8",
+            "B: carga 0"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Llega un trabajo de 6. A terminaría en (8+6)/2 = 7 y B en 6/1 = 6, así que va a B.",
+          "boxes": [
+            "A: carga 8",
+            "B: carga 6"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Llega un trabajo de 4. A terminaría en 12/2 = 6 y B en 10/1 = 10, así que vuelve a A. Nadie se ha quedado esperando.",
+          "boxes": [
+            "A: carga 12",
+            "B: carga 6"
+          ],
+          "mark": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "term": "escalado vertical",
+      "what": "Conseguir más potencia mejorando una sola máquina (más procesador, memoria o disco). Tiene un tope: el mejor hardware que exista.",
+      "steps": [
+        {
+          "say": "Un servidor con 16 GB de memoria se queda corto.",
+          "boxes": [
+            "Servidor 16 GB"
+          ]
+        },
+        {
+          "say": "Escalado vertical: lo sustituyes por uno mejor, de 64 GB. Sigue siendo una sola máquina.",
+          "boxes": [
+            "Servidor 64 GB"
+          ]
+        },
+        {
+          "say": "Cuando ya tienes el mejor servidor del mercado, no hay un escalón más. Por eso no da escalabilidad real.",
+          "boxes": [
+            "Servidor máximo"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "escalado horizontal",
+      "what": "Conseguir más potencia añadiendo nodos al clúster, sin cambiar los que ya hay. Es el que da escalabilidad real.",
+      "steps": [
+        {
+          "say": "Empiezas con un clúster de dos nodos.",
+          "boxes": [
+            "Nodo 1",
+            "Nodo 2"
+          ]
+        },
+        {
+          "say": "El trabajo crece. Escalado horizontal: añades un nodo más, sin tocar los anteriores.",
+          "boxes": [
+            "Nodo 1",
+            "Nodo 2",
+            "Nodo 3"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Si sigue creciendo, añades otro. No hace falta adivinar de antemano la potencia necesaria.",
+          "boxes": [
+            "Nodo 1",
+            "Nodo 2",
+            "Nodo 3",
+            "Nodo 4"
+          ],
+          "mark": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "term": "particionamiento",
+      "what": "Se pierde la comunicación entre algunos nodos de la base de datos, y los nodos quedan separados en grupos que no se hablan.",
+      "steps": [
+        {
+          "say": "Cuatro nodos de una base distribuida, todos comunicados.",
+          "boxes": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ]
+        },
+        {
+          "say": "Se corta la red entre N2 y N3. Ahora hay dos grupos que no se ven: N1 y N2 por un lado, N3 y N4 por otro.",
+          "boxes": [
+            "N1",
+            "N2",
+            "N3",
+            "N4"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Una escritura en N1 no llega a N3 ni a N4. Hay que elegir: responder igualmente con lo que hay (A+P) o dar error (C+P)."
+        }
+      ]
+    },
+    {
+      "term": "Estado blando",
+      "what": "Con consistencia eventual, el resultado de leer depende de si el cambio ya ha llegado al nodo: dos lecturas iguales seguidas pueden dar valores distintos.",
+      "steps": [
+        {
+          "say": "Los nodos N1 y N2 tienen x = 1.",
+          "boxes": [
+            "N1: x=1",
+            "N2: x=1"
+          ]
+        },
+        {
+          "say": "Se escribe x = 2 en N1. El cambio aún no ha llegado a N2.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=1"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Primera lectura en N2: sale 1.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=1"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "El cambio llega a N2. Nadie ha escrito nada nuevo.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=2"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Segunda lectura en N2, la misma de antes: sale 2. Esa es la gracia del estado blando.",
+          "boxes": [
+            "N1: x=2",
+            "N2: x=2"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "balanceo de carga",
+      "what": "Repartir el trabajo entre procesadores de forma que todos estén ocupados el mismo tiempo. Si uno recibe mucho más que otro, el segundo se queda parado esperando.",
+      "example": "trabajo = 8\nprocesador_a = 6\nprocesador_b = trabajo - procesador_a\nprint(procesador_a, procesador_b)",
+      "steps": [
+        {
+          "say": "Hay 8 trozos de trabajo que repartir entre dos procesadores, A y B.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        {
+          "say": "Mal repartido: A se queda con 6 trozos y B solo con 2. B termina pronto y se queda parado esperando.",
+          "boxes": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "B",
+            "B"
+          ],
+          "mark": [
+            6,
+            7
+          ]
+        },
+        {
+          "say": "Bien repartido: 4 y 4. Los dos acaban a la vez y nadie espera.",
+          "boxes": [
+            "A",
+            "B",
+            "A",
+            "B",
+            "A",
+            "B",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "say": "Un reparto perfecto es casi imposible. Por eso dos procesadores no rinden como uno el doble de rápido."
+        }
+      ]
+    },
+    {
+      "term": "multitarea simulada",
+      "what": "Un solo procesador que salta de un proceso a otro cada pocos milisegundos. Parece que hace varias cosas a la vez, pero en cada instante solo hace una.",
+      "example": "procesos = [\"música\", \"navegador\", \"editor\"]\nfor ventana in range(6):\n    print(\"ms\", ventana * 5, \"->\", procesos[ventana % 3])",
+      "steps": [
+        {
+          "say": "Tres programas abiertos y un solo procesador.",
+          "boxes": [
+            "música",
+            "navegador",
+            "editor"
+          ]
+        },
+        {
+          "say": "El gestor de procesos le da unos milisegundos a la música.",
+          "boxes": [
+            "música",
+            "navegador",
+            "editor"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Pasa al navegador, y luego al editor. En cada ventana solo trabaja uno.",
+          "boxes": [
+            "música",
+            "navegador",
+            "editor"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Vuelve a empezar tan rápido que tú ves las tres cosas funcionando a la vez, aunque no sea verdad."
+        }
+      ]
+    },
+    {
+      "term": "saltos entre switches",
+      "what": "Cada vez que los datos pasan de un switch a otro por el camino, pierden tiempo. Un switch es el aparato que conecta los equipos de una red; en un CPD están en jerarquía.",
+      "example": "mismo_switch = [\"nodo 1\", \"switch\", \"nodo 2\"]\notro_rack = [\"nodo 1\", \"switch rack 1\", \"switch central\", \"switch rack 2\", \"nodo 3\"]\nprint(len(mismo_switch) - 1, len(otro_rack) - 1)",
+      "steps": [
+        {
+          "say": "Dos nodos conectados al mismo switch: el dato hace un camino corto.",
+          "boxes": [
+            "nodo 1",
+            "switch",
+            "nodo 2"
+          ]
+        },
+        {
+          "say": "Si están en racks distintos, el dato sube por el switch de su rack, cruza el central y baja por el del otro rack.",
+          "boxes": [
+            "nodo 1",
+            "switch rack 1",
+            "switch central",
+            "switch rack 2",
+            "nodo 3"
+          ],
+          "mark": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "Cada salto de más suma tiempo. Por eso el software del clúster conoce la jerarquía y procura que los nodos que más se comunican cuelguen del mismo switch."
+        }
+      ]
+    },
+    {
+      "term": "cubo OLAP",
+      "what": "Una tabla con varias dimensiones (ciudad, mes, producto...) pensada para consultar sumas por cada combinación. Se llama cubo porque, con tres dimensiones, tiene forma de cubo de casillas.",
+      "example": "import pandas as pd\nv = pd.DataFrame({\"ciudad\": [\"Sevilla\", \"Cádiz\"], \"mes\": [\"enero\", \"enero\"], \"importe\": [60, 30]})\nprint(v.pivot_table(index=\"ciudad\", columns=\"mes\", values=\"importe\", aggfunc=\"sum\"))",
+      "steps": [
+        {
+          "say": "Las dimensiones son las formas de mirar los datos: ciudad, mes, producto. La medida es lo que se suma: el importe."
+        },
+        {
+          "say": "Con dos dimensiones el cubo es una tabla: filas por ciudad y columnas por mes.",
+          "boxes": [
+            "enero",
+            "febrero"
+          ]
+        },
+        {
+          "say": "Cada casilla recoge la suma de una combinación. Preguntar por Cádiz en febrero es mirar una casilla."
+        },
+        {
+          "say": "Con una tercera dimensión (producto) sería un cubo de verdad: cada casilla, una combinación de ciudad, mes y producto."
+        }
+      ]
+    },
+    {
+      "term": "muestreo",
+      "what": "Quedarse solo con una parte de los datos (una muestra) para sacar el resultado antes. Se gana velocidad y se pierde precisión.",
+      "example": "datos = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]\nmuestra = datos[::5]\nprint(muestra, sum(datos) / 10, sum(muestra) / 2)",
+      "steps": [
+        {
+          "say": "Tienes diez datos. La media exacta es 55.",
+          "boxes": [
+            "10",
+            "20",
+            "30",
+            "40",
+            "50",
+            "60",
+            "70",
+            "80",
+            "90",
+            "100"
+          ]
+        },
+        {
+          "say": "Una muestra de uno de cada 5 se queda con el primero y el sexto.",
+          "boxes": [
+            "10",
+            "20",
+            "30",
+            "40",
+            "50",
+            "60",
+            "70",
+            "80",
+            "90",
+            "100"
+          ],
+          "mark": [
+            0,
+            5
+          ]
+        },
+        {
+          "say": "La media de la muestra es 35: mucho más rápida de calcular, pero ya no es exacta. Eso es perder consistencia."
         }
       ]
     }
