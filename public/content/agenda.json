@@ -488,13 +488,8 @@
             "go": "/quiz/exam/pia-ud01"
           },
           {
-            "t": "App, PIA UD2: parte 1 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 84,
-            "go": "/unidad/pia-ud02"
-          },
-          {
-            "t": "App, PIA UD2: parte 2 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 84,
+            "t": "App, PIA UD2: de «R y los lenguajes de IA» a «Variables, tipos y comentarios» (8 lecciones)",
+            "min": 175,
             "go": "/unidad/pia-ud02"
           }
         ],
@@ -504,13 +499,8 @@
         "date": "2027-01-17",
         "items": [
           {
-            "t": "App, PIA UD2: parte 3 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 84,
-            "go": "/unidad/pia-ud02"
-          },
-          {
-            "t": "App, PIA UD2: parte 4 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 84,
+            "t": "App, PIA UD2: de «Operaciones y conversión de tipos» a «Mensajes por consola» (9 lecciones)",
+            "min": 185,
             "go": "/unidad/pia-ud02"
           }
         ],
@@ -520,8 +510,8 @@
         "date": "2027-01-18",
         "items": [
           {
-            "t": "App, PIA UD2: parte 5 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 84,
+            "t": "App, PIA UD2: de «Estructuras, secuencias y c()» a «Vectores y which()» (3 lecciones)",
+            "min": 120,
             "go": "/unidad/pia-ud02"
           }
         ]
@@ -530,8 +520,8 @@
         "date": "2027-01-19",
         "items": [
           {
-            "t": "App, PIA UD2: parte 6 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 84,
+            "t": "App, PIA UD2: de «En RStudio: vectores y which()» a «Matrices» (5 lecciones)",
+            "min": 90,
             "go": "/unidad/pia-ud02"
           }
         ]
@@ -540,8 +530,8 @@
         "date": "2027-01-20",
         "items": [
           {
-            "t": "App, PIA UD2: parte 7 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 84,
+            "t": "App, PIA UD2: de «Data frames» a «Control de flujo» (4 lecciones)",
+            "min": 110,
             "go": "/unidad/pia-ud02"
           }
         ]
@@ -550,8 +540,8 @@
         "date": "2027-01-21",
         "items": [
           {
-            "t": "App, PIA UD2: parte 8 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 84,
+            "t": "App, PIA UD2: de «Funciones» a «Funciones» (4 lecciones)",
+            "min": 60,
             "go": "/unidad/pia-ud02"
           },
           {
