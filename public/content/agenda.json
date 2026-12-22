@@ -333,6 +333,11 @@
           {
             "t": "PIA T4: ejecuta todo de arriba abajo y entrégala con el enlace del cuaderno. Mejor antes del 11 (fecha óptima)",
             "min": 30
+          },
+          {
+            "t": "App, SAA UD3: «Supervisado frente a no supervisado» (1 lección)",
+            "min": 35,
+            "go": "/unidad/saa-ud03"
           }
         ],
         "free": true
@@ -341,8 +346,8 @@
         "date": "2027-01-04",
         "items": [
           {
-            "t": "App, SAA UD3: parte 1 de 3. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 81,
+            "t": "App, SAA UD3: de «Supervisado y no supervisado» a «Algoritmo de las k-medias» (7 lecciones)",
+            "min": 115,
             "go": "/unidad/saa-ud03"
           }
         ]
@@ -351,8 +356,8 @@
         "date": "2027-01-05",
         "items": [
           {
-            "t": "App, SAA UD3: parte 2 de 3. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 81,
+            "t": "App, SAA UD3: de «Algoritmos jerárquicos» a «k-means en Python: crear los datos» (4 lecciones)",
+            "min": 85,
             "go": "/unidad/saa-ud03"
           }
         ]
@@ -361,8 +366,19 @@
         "date": "2027-01-06",
         "items": [
           {
-            "t": "App, SAA UD3: parte 3 de 3. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 81,
+            "t": "App, SAA UD3: de «KMeans con scikit-learn, línea a línea» a «Clustering jerárquico: linkage, dendrograma y fcluster» (8 lecciones)",
+            "min": 205,
+            "go": "/unidad/saa-ud03"
+          }
+        ],
+        "free": true
+      },
+      {
+        "date": "2027-01-07",
+        "items": [
+          {
+            "t": "App, SAA UD3: de «Clustering jerárquico y dendograma» a «Algoritmos jerárquicos en Python» (2 lecciones)",
+            "min": 15,
             "go": "/unidad/saa-ud03"
           },
           {
@@ -374,11 +390,10 @@
             "t": "SAA T3: lee el enunciado y monta el cuaderno de Colab",
             "min": 60
           }
-        ],
-        "free": true
+        ]
       },
       {
-        "date": "2027-01-07",
+        "date": "2027-01-08",
         "items": [
           {
             "t": "SAA T3: hazla y entrégala con el enlace de Colab en el comentario",
@@ -387,16 +402,17 @@
         ]
       },
       {
-        "date": "2027-01-08",
+        "date": "2027-01-09",
         "items": [
           {
             "t": "MIA UD3: léela en Moodle (aún no está en la app), lo justo para la tarea",
             "min": 90
           }
-        ]
+        ],
+        "free": true
       },
       {
-        "date": "2027-01-09",
+        "date": "2027-01-10",
         "items": [
           {
             "t": "MIA T3: lee el enunciado y hazla",
@@ -410,26 +426,10 @@
         "free": true
       },
       {
-        "date": "2027-01-10",
-        "items": [
-          {
-            "t": "App, PIA UD1: parte 1 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 88,
-            "go": "/unidad/pia-ud01"
-          },
-          {
-            "t": "App, PIA UD1: parte 2 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 88,
-            "go": "/unidad/pia-ud01"
-          }
-        ],
-        "free": true
-      },
-      {
         "date": "2027-01-11",
         "items": [
           {
-            "t": "App, PIA UD1: parte 3 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "t": "App, PIA UD1: parte 1 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
             "min": 88,
             "go": "/unidad/pia-ud01"
           }
@@ -439,7 +439,7 @@
         "date": "2027-01-12",
         "items": [
           {
-            "t": "App, PIA UD1: parte 4 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "t": "App, PIA UD1: parte 2 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
             "min": 88,
             "go": "/unidad/pia-ud01"
           }
@@ -448,6 +448,30 @@
       {
         "date": "2027-01-13",
         "items": [
+          {
+            "t": "App, PIA UD1: parte 3 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 88,
+            "go": "/unidad/pia-ud01"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-14",
+        "items": [
+          {
+            "t": "App, PIA UD1: parte 4 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
+            "min": 88,
+            "go": "/unidad/pia-ud01"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-15",
+        "items": [
+          {
+            "t": "Moodle: elige sede en los módulos a los que vas (hoy cierra, a las 23:59). En el resto, «No asisto»",
+            "min": 10
+          },
           {
             "t": "App, PIA UD1: parte 5 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
             "min": 88,
@@ -461,31 +485,23 @@
         ]
       },
       {
-        "date": "2027-01-14",
+        "date": "2027-01-16",
         "items": [
           {
             "t": "App, PIA UD2: parte 1 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
             "min": 84,
             "go": "/unidad/pia-ud02"
-          }
-        ]
-      },
-      {
-        "date": "2027-01-15",
-        "items": [
-          {
-            "t": "Moodle: elige sede en los módulos a los que vas (hoy cierra, a las 23:59). En el resto, «No asisto»",
-            "min": 10
           },
           {
             "t": "App, PIA UD2: parte 2 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
             "min": 84,
             "go": "/unidad/pia-ud02"
           }
-        ]
+        ],
+        "free": true
       },
       {
-        "date": "2027-01-16",
+        "date": "2027-01-17",
         "items": [
           {
             "t": "App, PIA UD2: parte 3 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
@@ -501,23 +517,27 @@
         "free": true
       },
       {
-        "date": "2027-01-17",
+        "date": "2027-01-18",
         "items": [
           {
             "t": "App, PIA UD2: parte 5 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
             "min": 84,
             "go": "/unidad/pia-ud02"
-          },
+          }
+        ]
+      },
+      {
+        "date": "2027-01-19",
+        "items": [
           {
             "t": "App, PIA UD2: parte 6 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
             "min": 84,
             "go": "/unidad/pia-ud02"
           }
-        ],
-        "free": true
+        ]
       },
       {
-        "date": "2027-01-18",
+        "date": "2027-01-20",
         "items": [
           {
             "t": "App, PIA UD2: parte 7 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
@@ -527,7 +547,7 @@
         ]
       },
       {
-        "date": "2027-01-19",
+        "date": "2027-01-21",
         "items": [
           {
             "t": "App, PIA UD2: parte 8 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
@@ -542,7 +562,7 @@
         ]
       },
       {
-        "date": "2027-01-20",
+        "date": "2027-01-22",
         "items": [
           {
             "t": "Examen de Pandas de 2024 (carpeta PIA-practica-examen-pandas del escritorio): 90 minutos, sin mirar soluciones ni usar IA",
@@ -551,27 +571,23 @@
         ]
       },
       {
-        "date": "2027-01-21",
+        "date": "2027-01-23",
         "items": [
           {
             "t": "App, BDA UD1: parte 1 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
             "min": 90,
             "go": "/unidad/bda-ud01"
-          }
-        ]
-      },
-      {
-        "date": "2027-01-22",
-        "items": [
+          },
           {
             "t": "App, BDA UD1: parte 2 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
             "min": 90,
             "go": "/unidad/bda-ud01"
           }
-        ]
+        ],
+        "free": true
       },
       {
-        "date": "2027-01-23",
+        "date": "2027-01-24",
         "items": [
           {
             "t": "App, BDA UD1: parte 3 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
@@ -587,7 +603,7 @@
         "free": true
       },
       {
-        "date": "2027-01-24",
+        "date": "2027-01-25",
         "items": [
           {
             "t": "App, BDA UD1: parte 5 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
@@ -600,19 +616,8 @@
             "go": "/quiz/exam/bda-ud01"
           },
           {
-            "t": "App, BDA UD2: de «Qué es HDFS» a «Ficheros, permisos y bloques» (4 lecciones)",
-            "min": 95,
-            "go": "/unidad/bda-ud02"
-          }
-        ],
-        "free": true
-      },
-      {
-        "date": "2027-01-25",
-        "items": [
-          {
-            "t": "App, BDA UD2: de «Arquitectura de HDFS» a «Lectura, escritura y replicación» (5 lecciones)",
-            "min": 115,
+            "t": "App, BDA UD2: «Qué es HDFS» (1 lección)",
+            "min": 40,
             "go": "/unidad/bda-ud02"
           }
         ]
@@ -621,8 +626,8 @@
         "date": "2027-01-26",
         "items": [
           {
-            "t": "App, BDA UD2: de «Uso de HDFS» a «YARN: introducción» (6 lecciones)",
-            "min": 115,
+            "t": "App, BDA UD2: de «Qué es HDFS» a «Arquitectura de HDFS» (5 lecciones)",
+            "min": 105,
             "go": "/unidad/bda-ud02"
           }
         ]
@@ -631,8 +636,8 @@
         "date": "2027-01-27",
         "items": [
           {
-            "t": "App, BDA UD2: de «Contenedores de YARN» a «MapReduce: introducción» (6 lecciones)",
-            "min": 115,
+            "t": "App, BDA UD2: de «Lectura y escritura en HDFS» a «Uso de HDFS» (4 lecciones)",
+            "min": 85,
             "go": "/unidad/bda-ud02"
           }
         ]
@@ -641,7 +646,7 @@
         "date": "2027-01-28",
         "items": [
           {
-            "t": "App, BDA UD2: de «MapReduce: introducción» a «Uso de MapReduce» (4 lecciones)",
+            "t": "App, BDA UD2: de «Comandos de hadoop fs» a «Contenedores de YARN» (6 lecciones)",
             "min": 115,
             "go": "/unidad/bda-ud02"
           }

@@ -11,28 +11,48 @@
       "section": "1.1. Aprendizaje no supervisado",
       "cards": [
         {
-          "title": "Con etiquetas o sin ellas",
-          "body": "La diferencia fundamental: el **supervisado** usa datos **con etiquetas** (la salida esperada de cada instancia) y el **no supervisado** trabaja **sin etiquetas**, solo con las características."
+          "title": "Dos formas de aprender",
+          "body": "El **aprendizaje automático** (machine learning) consiste en que un programa saque conclusiones de los datos en vez de que alguien le escriba las reglas. Se usa en recomendaciones, diagnóstico médico o reconocimiento de patrones. Hay dos tipos bien diferenciados, y lo que los separa es una sola cosa: si los datos llevan **etiqueta** (la respuesta correcta de cada ejemplo) o no.\n\nEn el **aprendizaje supervisado** cada ejemplo trae sus características y también la etiqueta. El modelo aprende a predecir esa respuesta en casos nuevos. Se usa para clasificar (¿este correo es spam?) o para predecir un número, que se llama regresión (el precio de una casa).\n\nEn el **aprendizaje no supervisado** los datos vienen sin respuesta. El modelo tiene que descubrir por sí solo patrones, grupos o relaciones. De este segundo tipo trata toda la unidad.\n\n**Errata de los apuntes:** la introducción del apartado 1 dice que desarrollará el aprendizaje «supervisado» para resolver el clustering. Debería decir «no supervisado» (lo confirmó un alumno en el foro).",
+          "check": "saa-ud03-q200"
         },
         {
-          "title": "Qué busca",
-          "body": "Sin salida que predecir, el objetivo es **reconocer patrones ocultos** y **agrupar instancias parecidas**. A ese agrupamiento se le llama **clustering**."
+          "title": "Qué es una etiqueta",
+          "body": "Una **etiqueta** es el resultado objetivo que quieres predecir, la solución de cada ejemplo. Lo demás son las **características**: lo que sabes de cada ejemplo.\n\nAquí cada fila es un coche. El año y los kilómetros son características; el precio es la etiqueta. Si los datos incluyen esa columna, son datos etiquetados (supervisado). Si no la tuvieran, serían datos sin etiquetar.\n\nEl código usa pandas, una librería para trabajar con tablas. `pd.DataFrame({...})` crea la tabla a partir de columnas. `print(coches)` la dibuja. `coches.precio` coge solo la columna del precio, y `.tolist()` la convierte en una lista normal de Python.\n\nPrueba a cambiar el 9000 por otro precio y ejecútalo: la etiqueta de ese coche cambia.",
+          "code": "import pandas as pd\ncoches = pd.DataFrame({\n    \"año\": [2015, 2019, 2012],\n    \"km\": [90000, 30000, 150000],\n    \"precio\": [9000, 15000, 4500],\n})\nprint(coches)\netiqueta = coches.precio\nprint(etiqueta.tolist())",
+          "output": "    año      km  precio\n0  2015   90000    9000\n1  2019   30000   15000\n2  2012  150000    4500\n[9000, 15000, 4500]",
+          "run": true,
+          "check": "saa-ud03-q201"
         },
         {
-          "title": "Ejemplo supervisado",
-          "body": "Predecir el **precio de un coche** a partir de marca, año o kilómetros. Es supervisado porque cada coche tiene su **etiqueta**, el precio."
+          "title": "Supervisado: el precio de un coche",
+          "body": "Ejemplo de los apuntes. Quieres predecir el precio de un coche. Tienes muchas **instancias** (cada coche es una instancia) con marca, modelo, año de fabricación, combustible y kilómetros, y de cada una conoces su precio, que es la etiqueta.\n\nCon esos datos el modelo aprende la relación entre las características y el precio. Por ejemplo, que más años y más kilómetros suelen significar menos precio. Después, ante un coche que no estaba en los datos, estima cuánto vale.\n\nSe llama supervisado porque durante el entrenamiento alguien ya conoce la solución y se la da al modelo, como cuando haces ejercicios con las soluciones al final del libro. Dicho en corto: el supervisado resuelve problemas de **predicción** y sus datos llevan las salidas esperadas."
         },
         {
-          "title": "Problemas que resuelve",
-          "body": "- **Clustering**: dividir los datos en grupos o clusters.\n- **Detección de anomalías**: buscar objetos que no concuerdan en grupos.\n- **Reducción de la dimensionalidad**: simplificar agregando atributos similares."
+          "title": "No supervisado: clientes sin etiqueta",
+          "body": "Ahora una base de datos de clientes de una tienda: edad, cada cuánto vienen, cuánto compran, qué gustos tienen. Ninguna columna dice «tipo de cliente». No hay etiqueta objetivo, solo características.\n\nAquí el objetivo no es predecir una salida, sino **reconocer patrones ocultos**: juntar los clientes que se parecen. Ese agrupamiento es el **clustering** y cada grupo es un **clúster**.\n\nPara qué sirve: si descubres que hay un grupo de jóvenes que compran poco pero a menudo y otro de mayores que compran poco y caro, puedes hacer campañas de marketing distintas para cada perfil.\n\nLo que hay que recordar: en el no supervisado los datos son solo las características de cada observación y su objetivo principal es **dividir los datos en grupos**.",
+          "check": "saa-ud03-q004"
         },
         {
-          "title": "Homogéneos y heterogéneos",
-          "body": "Un buen clustering deja los datos de un mismo grupo **lo más homogéneos posible** y los de grupos distintos **lo más heterogéneos posible**. El de mayor importancia es el **clustering**."
+          "title": "Homogéneos dentro, heterogéneos fuera",
+          "body": "La idea central del clustering: los datos de un mismo grupo deben ser **lo más homogéneos posible** (parecidos entre sí) y los de grupos distintos **lo más heterogéneos posible** (diferentes). Así la separación es clara.\n\nEjemplo con las edades de seis clientes: tres jóvenes y tres mayores. Dentro del primer grupo la diferencia entre el mayor y el menor es de 4 años, y dentro del segundo de 5. Entre un grupo y otro hay un salto de 38 años (de 22 a 60). Poca diferencia dentro y mucha entre grupos: una buena partición.\n\nEn el código, `edades[:3]` es «los tres primeros» y `edades[3:]` «del cuarto en adelante». `max` da el valor mayor y `min` el menor.\n\nPrueba a cambiar el 60 por un 25: el salto entre grupos se encoge y el reparto deja de estar tan claro.",
+          "code": "edades = [18, 20, 22, 60, 62, 65]\ngrupo1 = edades[:3]\ngrupo2 = edades[3:]\nprint(\"dentro del grupo 1:\", max(grupo1) - min(grupo1))\nprint(\"dentro del grupo 2:\", max(grupo2) - min(grupo2))\nprint(\"entre grupos:\", min(grupo2) - max(grupo1))",
+          "output": "dentro del grupo 1: 4\ndentro del grupo 2: 5\nentre grupos: 38",
+          "run": true,
+          "check": "saa-ud03-q202"
+        },
+        {
+          "title": "Qué problemas resuelve",
+          "body": "El aprendizaje no supervisado resuelve tres tipos de problemas:\n\n- **Clustering o análisis clúster**: dividir los datos en grupos con elementos lo más homogéneos posible entre sí y lo más heterogéneos respecto a otros grupos.\n- **Detección de anomalías**: buscar objetos que no encajan en ningún grupo, como un pago raro entre los de un cliente.\n- **Reducción de la dimensionalidad**: simplificar una base de datos agregando atributos parecidos, es decir, quedándose con menos columnas.\n\nEl más importante es el clustering, por sus muchas aplicaciones (minería de datos, estadística, análisis de imágenes, bioinformática) y porque da más flexibilidad. Pedro Domingos dice que la mayor promesa del no supervisado es descubrir la estructura oculta de los datos sin etiquetas humanas, con patrones que ni sabíamos que buscábamos.",
+          "check": "saa-ud03-q009"
         },
         {
           "title": "Segmentar clientes",
-          "body": "Con clientes sin etiquetar, el clustering los divide **de forma automática**. El significado de cada grupo (buenos, malos…) lo decidimos **nosotros**. Es muy útil en **estudios de mercado**."
+          "body": "El ejemplo estrella de los apuntes es la **segmentación de clientes**. Tienes las características de cada cliente sin etiquetar, y el análisis clúster los divide en grupos automáticamente. Es muy útil en estudios de mercado.\n\nOjo con una cosa: el algoritmo agrupa, pero **no sabe qué significa cada grupo**. Eso lo decides tú mirando los datos de cada uno: este grupo son clientes buenos, este otro de un sector distinto, este compra solo en rebajas. El algoritmo pone los números 0, 1 y 2; el significado lo pones tú.\n\nPor eso el trabajo no acaba cuando el algoritmo termina: falta mirar cada grupo e interpretarlo. Más adelante verás cómo lo hace el algoritmo de las k-medias.",
+          "check": "saa-ud03-q203"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Supervisado: datos con **etiqueta** (la salida esperada) y objetivo de **predecir**. No supervisado: datos **sin etiqueta** y objetivo de **agrupar**.\n- Una etiqueta es el resultado objetivo; las demás columnas son características.\n- El no supervisado resuelve clustering, detección de anomalías y reducción de la dimensionalidad. El más importante es el **clustering**.\n- Un buen clustering: **homogéneos dentro** de cada grupo y **heterogéneos entre** grupos.\n- El algoritmo agrupa, pero el significado de cada grupo lo pones tú.\n- Errata: en la intro del apartado 1 donde dice «supervisado» debe decir «no supervisado»."
         }
       ]
     },
@@ -62,24 +82,45 @@
       "section": "1.2. El problema del clustering",
       "cards": [
         {
+          "title": "Qué hay que resolver",
+          "body": "El **problema del clustering** (también análisis clúster o agrupamiento) es la tarea fundamental del aprendizaje no supervisado: dividir un conjunto de datos en grupos, o **clústeres**, de modo que los datos de un grupo se parezcan lo más posible entre sí y se diferencien lo más posible de los de otros grupos.\n\nPiensa en repartir a 30 alumnos en 3 clases de modo que en cada clase se parezcan en nivel. Hay muchísimas formas de repartirlos, y la cuestión es cuál es la mejor y cómo se mide eso.\n\nVamos por partes: primero qué es un reparto válido (una partición), luego cómo se plantea como problema matemático y por último el centroide, el punto con el que se mide cada grupo."
+        },
+        {
           "title": "Qué es una partición",
-          "body": "Si partes un conjunto en trozos de modo que **cada elemento esté en un solo trozo** y **ninguno quede sin asignar**, tienes una **partición**."
+          "body": "Si tienes un conjunto de objetos y lo partes en trozos de forma que **cada elemento está en un solo trozo** y **no queda ningún elemento sin asignar**, eso es una **partición**.\n\nEl código comprueba tres repartos de las letras a-f. La función `es_particion` junta todos los elementos en la lista `todos`. Luego mira dos cosas: que no haya repetidos (`len(todos)` igual a `len(set(todos))`, porque un `set` borra los repetidos) y que estén todos (`set(todos) == puntos`). Devuelve `True` solo si se cumplen las dos.\n\nEl reparto `buena` lo cumple. En `repetido`, la c está en dos grupos. En `incompleta`, falta la c, que se ha quedado sin grupo. Prueba a quitar la c de un grupo en `repetido` y verás que sale `True`.",
+          "code": "puntos = {\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"}\nbuena = [{\"a\", \"b\", \"c\"}, {\"d\", \"e\", \"f\"}]\nrepetido = [{\"a\", \"b\", \"c\"}, {\"c\", \"d\", \"e\", \"f\"}]\nincompleta = [{\"a\", \"b\"}, {\"d\", \"e\", \"f\"}]\n\ndef es_particion(grupos):\n    todos = []\n    for g in grupos:\n        todos = todos + list(g)\n    sin_repetir = len(todos) == len(set(todos))\n    sin_dejar_ninguno = set(todos) == puntos\n    return sin_repetir and sin_dejar_ninguno\n\nprint(es_particion(buena), es_particion(repetido), es_particion(incompleta))",
+          "output": "True False False",
+          "run": true,
+          "check": "saa-ud03-q204"
         },
         {
-          "title": "Buscar la mejor partición",
-          "body": "Dado un conjunto hay muchas particiones. El clustering consiste en encontrar la que **maximice un índice de calidad**. Es un **problema de optimización**."
+          "title": "Muchas particiones, una mejor",
+          "body": "Dado un conjunto C, existen muchas particiones posibles. Con solo 6 puntos y 2 grupos ya hay 31 formas distintas de repartirlos (cuenta mía, no de los apuntes): cada punto puede ir al grupo 1 o al 2, lo que da 64 repartos; quitas los 2 en que un grupo queda vacío y divides entre 2 porque llamar «grupo 1» a uno u otro da el mismo reparto. Con cientos de puntos, probarlas todas es imposible.\n\nEl **problema del clustering** es, de todas las particiones posibles de C, encontrar la que **maximiza un índice de calidad**: la mejor partición. Más abajo verás el índice que usan los apuntes.\n\nPor eso se plantea como un **problema de optimización**: hay que elegir entre muchas opciones la mejor según un criterio. De ahí viene también que el algoritmo de las k-medias, que verás en el apartado 2, no pruebe todas las particiones: usa un atajo."
         },
         {
-          "title": "Variables y restricciones",
-          "body": "Con n objetos y k grupos, las **variables de decisión** dicen si un objeto pertenece o no a un grupo. Restricciones: un objeto **solo en un grupo** y cada grupo con **al menos un objeto**."
+          "title": "Variables, restricciones y objetivo",
+          "body": "Un problema de optimización tiene tres piezas. Con n objetos y k grupos:\n\n- **Variables de decisión**: lo que hay que decidir. Aquí, para cada objeto y cada grupo, si el objeto pertenece o no a ese grupo.\n- **Restricciones**: reglas que no se pueden romper. Un objeto solo puede estar en un grupo, y cada grupo tiene que tener al menos un objeto.\n- **Función objetivo**: la forma de saber lo buena o mala que es una partición concreta. Sin ella no se pueden comparar dos repartos.\n\nLa primera restricción es la de la partición (cada elemento en un solo grupo); la segunda evita grupos vacíos.\n\nTruco para recordarlo: variables = «qué decido», restricciones = «qué no puedo hacer», función objetivo = «con qué nota me califican».",
+          "check": "saa-ud03-q013"
         },
         {
           "title": "Centroide",
-          "body": "Un **centroide** es un punto que resume a otros, como un **centro de masa**. Se calcula con la **media aritmética** de los puntos, que son vectores."
+          "body": "Para medir lo bueno que es un grupo hace falta un punto que lo represente. Ese punto es el **centroide**: un punto que resume a otros, como un **centro de masa**. Se calcula con la **media aritmética** de los puntos, que son vectores (listas de coordenadas).\n\n`np.array` crea una tabla de números. Cada fila de `grupo` es un punto con dos coordenadas. `mean(axis=0)` hace la media de cada columna: la de las primeras coordenadas (2, 4 y 6, que da 4) y la de las segundas (1, 3 y 2, que da 2). El centroide es el punto (4, 2); los puntos del resultado indican decimales (4.0 y 2.0). No tiene por qué ser ninguno de los puntos del grupo.\n\n**Errata de los apuntes:** dicen «la media aritmética de cada punto». Lo correcto es la media de los puntos del grupo, coordenada a coordenada, que es lo que hace el código.\n\nPrueba a cambiar el 6 por un 12 y mira cómo se mueve el centroide.",
+          "code": "import numpy as np\ngrupo = np.array([[2, 1], [4, 3], [6, 2]])\nprint(grupo.mean(axis=0))",
+          "output": "[4. 2.]",
+          "run": true,
+          "check": "saa-ud03-q205"
         },
         {
-          "title": "Función objetivo",
-          "body": "La mejor partición es aquella con la **menor suma de distancias** de cada elemento al **centroide de su grupo**."
+          "title": "Cuál es la mejor partición",
+          "body": "Los apuntes usan esta **función objetivo**: se elige la partición en la que **la suma de las distancias de cada elemento al centroide de su grupo sea la menor**.\n\nEn el código, `suma_distancias` hace lo siguiente para cada grupo: calcula su centroide con `mean` y, con `np.linalg.norm`, la distancia en línea recta de cada punto a ese centroide (`g - centroide` resta el centroide a cada fila y `axis=1` mide fila a fila). Después suma todas. `round(total, 2)` redondea a 2 decimales.\n\nLos puntos son inventados por mí, porque los apuntes solo traen un dibujo con dos particiones A y B. En A cada grupo junta puntos pegados; en B mezcla puntos lejanos. Sale un número mucho menor en A, así que gana A, igual que en el dibujo de los apuntes (suma menor = mejor).\n\nPrueba a cambiar (8, 8) por (2, 2) dentro de B y mira cómo baja su suma.",
+          "code": "import numpy as np\n\ndef suma_distancias(grupos):\n    total = 0\n    for g in grupos:\n        g = np.array(g)\n        centroide = g.mean(axis=0)\n        total += np.linalg.norm(g - centroide, axis=1).sum()\n    return round(total, 2)\n\nA = [[(1, 1), (2, 1), (1, 2)], [(8, 8), (9, 8), (8, 9)]]\nB = [[(1, 1), (2, 1), (8, 8)], [(1, 2), (9, 8), (8, 9)]]\nprint(\"A:\", suma_distancias(A))\nprint(\"B:\", suma_distancias(B))",
+          "output": "A: 3.92\nB: 26.16",
+          "run": true,
+          "check": "saa-ud03-q206"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Clustering: dividir los datos en **clústeres** parecidos dentro y distintos entre sí.\n- Una **partición** reparte los objetos de modo que cada uno está en un solo grupo y ninguno queda sin asignar.\n- El problema es de **optimización**: elegir, entre todas las particiones, la que maximiza un índice de calidad.\n- Variables de decisión (pertenece o no a un grupo), restricciones (un solo grupo, grupos no vacíos) y función objetivo (cómo de buena es la partición).\n- **Centroide**: punto que resume un grupo, la media de sus puntos coordenada a coordenada.\n- La mejor partición es la que tiene la **menor suma de distancias** de cada elemento al centroide de su grupo."
         }
       ]
     },
@@ -107,24 +148,31 @@
       "section": "2. Algoritmos de aprendizaje no supervisado",
       "cards": [
         {
-          "title": "Tres algoritmos",
-          "body": "Los más importantes son **k-means (k-medias)**, los **algoritmos jerárquicos** y **PCA**."
+          "title": "Para qué sirven",
+          "body": "El aprendizaje no supervisado es útil cuando tienes **grandes cantidades de datos sin etiquetar**. En el supervisado el objetivo era predecir una etiqueta a partir de ejemplos ya etiquetados. En el no supervisado buscas **patrones ocultos**, y casi siempre eso significa agrupar instancias o ejemplos.\n\nLa tarea más importante es agrupar los datos para extraer conocimiento, por ejemplo para ver qué características comunes tienen los miembros de cada grupo. Eso es resolver el problema del clustering que viste en el apartado 1.2.\n\nLos tres algoritmos que importan son k-medias, los jerárquicos y PCA. Primero se explica cómo funcionan por dentro y más adelante se llevan a Python con la librería scikit-learn."
         },
         {
           "title": "k-means",
-          "body": "Divide los datos en **k grupos**, con elementos parecidos dentro y distintos entre grupos. Hay que **fijar k antes**, y su valor depende del problema."
+          "body": "El **algoritmo de las k-medias** o **k-means (k-medias)** es de los más populares para el clustering. Divide los datos en **k grupos** con componentes lo más parecidos posible dentro de cada grupo y lo más distintos con el resto.\n\nLa letra k es el número de grupos que quieres. Tienes que **elegirlo tú antes de ejecutar** el algoritmo, y depende del problema. Si segmentas clientes en «pocos, medios y muchos compradores», tu k es 3. Si lo dejas en 2, el algoritmo tendrá que meter a todos en dos cajones.\n\nEl nombre viene de ahí: **k** grupos y **medias**, porque cada grupo se resume con la media de sus puntos (el centroide). El apartado 2.1 explica el funcionamiento paso a paso.",
+          "check": "saa-ud03-q021"
         },
         {
-          "title": "Jerárquicos",
-          "body": "Construyen un árbol llamado **dendograma** que muestra cómo se agrupan las instancias. **No hace falta decidir k de antemano** y sirven para ver la estructura interna."
+          "title": "Algoritmos jerárquicos",
+          "body": "Los **algoritmos jerárquicos** construyen una estructura de árbol que muestra cómo se van agrupando las instancias. Ese árbol se llama **dendrograma**.\n\nSu gran ventaja frente a k-means: **no hace falta decidir de antemano cuántos grupos queremos**. Construyes el árbol entero y luego decides dónde cortar.\n\nSirven mucho para ver la estructura interna de los datos: qué elementos son muy parecidos (se unen pronto) y cuáles tardan en juntarse. El apartado 2.2 los explica con un ejemplo de números.\n\n**Aviso de ortografía:** los apuntes escriben «dendograma» sin la r, y el foro ya señaló que la forma correcta es dendrograma (del griego dendron, árbol). Aquí se escribe la correcta, pero en los apuntes y en el examen puede aparecer «dendograma»: es lo mismo."
         },
         {
           "title": "PCA",
-          "body": "**No es de agrupamiento.** Reduce la dimensionalidad. Símil: **k-means agrupa filas** (instancias) y **PCA agrupa columnas** (características)."
+          "body": "**PCA** (Análisis de Componentes Principales) **no es un algoritmo de agrupamiento**. Es un algoritmo de **reducción de la dimensionalidad**: agrupa características de los datos y simplifica el problema.\n\nPiensa en una tabla de clientes con 100 filas (clientes) y 20 columnas (características). Si muchas columnas dicen casi lo mismo (ingresos mensuales e ingresos anuales, por ejemplo), PCA las combina y te deja, digamos, 3 columnas que conservan casi toda la información.\n\nEl símil de los apuntes para no confundirlos: **k-means agrupa instancias, que son las filas** de la base de datos, y **PCA agrupa características, que son las columnas**.\n\nLos apuntes recomiendan como ampliación mirar cómo se combinan kmeans y PCA: primero se reducen las columnas y luego se agrupan las filas.",
+          "check": "saa-ud03-q207"
         },
         {
           "title": "Ojo con kNN",
-          "body": "**k-Nearest Neighbors (kNN)** es un algoritmo **supervisado**, aunque se parezca en el nombre a k-means."
+          "body": "Una trampa típica de examen: **k-Nearest Neighbors (kNN)**, en español «los k vecinos más cercanos», **no es de aprendizaje no supervisado**. Es un algoritmo **supervisado**.\n\nLo confunden por el nombre, que se parece a k-means: los dos llevan una k. Pero kNN necesita datos con etiqueta. Para clasificar un punto nuevo, mira a sus k vecinos más cercanos y se queda con la etiqueta que más se repite entre ellos. Sin etiquetas no puede funcionar.\n\nK-means, en cambio, no necesita etiquetas: agrupa solo con las características.\n\nSi la pregunta es «cuál de estos algoritmos no es de aprendizaje no supervisado» con kmeans, k-Nearest Neighbors y Hierarchical Clustering, la respuesta es **k-Nearest Neighbors**.",
+          "check": "saa-ud03-q032"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Los tres algoritmos importantes del no supervisado: **k-means**, **jerárquicos** y **PCA**.\n- k-means divide en **k grupos** y el número k lo eliges tú antes.\n- Los jerárquicos construyen un árbol (**dendrograma**) y **no necesitan decidir k** de antemano.\n- PCA **no agrupa**: reduce la dimensionalidad. K-means agrupa filas y PCA agrupa columnas.\n- **kNN** parece de este grupo por el nombre, pero es **supervisado**.\n- Los apuntes escriben «dendograma»; la forma correcta es «dendrograma»."
         }
       ]
     },
@@ -150,20 +198,37 @@
       "section": "2.1. Algoritmo de las k-medias",
       "cards": [
         {
-          "title": "Voraz",
-          "body": "k-means es un algoritmo **voraz**: **eficiente**, pero **no siempre da la solución óptima**. Por eso se suele ejecutar **varias veces** con distintos centroides iniciales y se queda la mejor."
+          "title": "Qué hace y por qué es voraz",
+          "body": "El **algoritmo de las k-medias** resuelve el problema del clustering: encontrar k grupos buenos. Probar todas las particiones posibles es imposible cuando hay muchos datos, así que usa un atajo.\n\nEs un algoritmo **voraz**: en cada paso hace lo que mejor le parece en ese momento, sin mirar el panorama completo. Por eso es **eficiente** (rápido), pero **no siempre da la solución óptima**. Es como elegir siempre la cola más corta del supermercado: casi siempre va bien, pero a veces era mejor otra.\n\nEl resultado depende de dónde se pongan los centroides al principio. Por eso lo normal es **ejecutarlo varias veces con distintos centroides iniciales y quedarse con la mejor solución**.\n\nFrase para el examen: voraz = eficiente, pero sin garantía de solución óptima.",
+          "check": "saa-ud03-q025"
         },
         {
-          "title": "Pasos 1 y 2",
-          "body": "1. Elegir **k puntos** como centroides iniciales (normalmente **al azar**).\n2. Asignar cada instancia al centroide de **menor distancia**."
+          "title": "Pasos 1 y 2: centroides y asignar",
+          "body": "El algoritmo tiene cinco pasos. Estos son los dos primeros.\n\n**Paso 1.** Eliges k puntos que serán los **centroides** iniciales, normalmente **al azar**. Un centroide es el punto que resume un grupo (lo viste en 1.2). Al principio los grupos no existen aún, así que simplemente plantas k banderas en el mapa.\n\n**Paso 2.** Asignas cada instancia al **centroide con menor distancia**, es decir, al más cercano. Cada punto mira todas las banderas y se va con la que tiene más cerca.\n\nAl terminar el paso 2 ya hay k grupos, aunque todavía no son buenos: los centroides están donde cayeron al azar.",
+          "check": "saa-ud03-q029"
         },
         {
-          "title": "Pasos 3 y 4",
-          "body": "3. **Actualizar** cada centroide: la **media** de su grupo.\n4. Como los centroides se han movido, **repetir** la asignación."
+          "title": "Pasos 3, 4 y 5: mover y repetir",
+          "body": "**Paso 3.** Para cada grupo se **actualiza el centroide**: se calcula la media de sus elementos. Como el grupo se ha formado con puntos que pueden estar lejos de la bandera, esta se coloca ahora en el centro de su grupo.\n\n**Paso 4.** Como los centroides han cambiado de lugar, algún punto puede estar ahora más cerca de otro centroide. Se **repite** la asignación (paso 2) y la actualización (paso 3).\n\n**Paso 5.** El algoritmo **termina si ningún centroide se ha movido**. Si al recalcular las medias todos los centroides quedan donde estaban, las asignaciones ya no cambiarán nunca más.\n\nResumen en dos movimientos que se repiten: **asignar** al más cercano y **mover** el centroide a la media. Para cuando no hay movimiento.",
+          "check": "saa-ud03-q028"
         },
         {
-          "title": "Cuándo para",
-          "body": "El algoritmo termina cuando **ningún centroide se ha movido**. En el ejemplo gráfico, con k = 3, acaba separando los tres grupos esperados."
+          "title": "Una iteración con números",
+          "body": "Ahora con números pequeños. Seis puntos en el plano, k = 2 y centroides iniciales (1, 1) y (2, 1), puestos a mano.\n\n`distancia(p, q)` calcula la distancia en línea recta entre dos puntos (Pitágoras). El bucle `for vuelta` repite el proceso. Dentro: `grupos` empieza con dos listas vacías; cada punto se añade a la lista del centroide más cercano (`append` añade al final). Luego, para cada grupo, se hace la media de las x y de las y (`sum(...) / len(g)`) y salen los centroides nuevos. Si `nuevos == centroides`, ningún centroide se ha movido y se acaba.\n\nSalida: en la vuelta 1 solo el punto (1, 1) queda con su centroide, y los centroides saltan a (1, 1) y (4,8; 3,6). En la vuelta 2 el reparto cambia y salen (1,5; 1) y (5,5; 4,25). La vuelta 3 no cambia nada y para.\n\nPrueba a cambiar el centroide inicial (2, 1) por (7, 5) y mira cuántas vueltas hace.",
+          "code": "puntos = [(1, 1), (2, 1), (4, 3), (5, 4), (6, 5), (7, 5)]\ncentroides = [(1, 1), (2, 1)]\n\ndef distancia(p, q):\n    return ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** 0.5\n\nfor vuelta in range(1, 6):\n    grupos = [[], []]\n    for p in puntos:\n        if distancia(p, centroides[0]) <= distancia(p, centroides[1]):\n            grupos[0].append(p)\n        else:\n            grupos[1].append(p)\n    nuevos = []\n    for g in grupos:\n        x = sum(p[0] for p in g) / len(g)\n        y = sum(p[1] for p in g) / len(g)\n        nuevos.append((round(x, 2), round(y, 2)))\n    print(\"vuelta\", vuelta, grupos, nuevos)\n    if nuevos == centroides:\n        print(\"ningún centroide se ha movido: fin\")\n        break\n    centroides = nuevos",
+          "output": "vuelta 1 [[(1, 1)], [(2, 1), (4, 3), (5, 4), (6, 5), (7, 5)]] [(1.0, 1.0), (4.8, 3.6)]\nvuelta 2 [[(1, 1), (2, 1)], [(4, 3), (5, 4), (6, 5), (7, 5)]] [(1.5, 1.0), (5.5, 4.25)]\nvuelta 3 [[(1, 1), (2, 1)], [(4, 3), (5, 4), (6, 5), (7, 5)]] [(1.5, 1.0), (5.5, 4.25)]\nningún centroide se ha movido: fin",
+          "run": true,
+          "check": "saa-ud03-q210"
+        },
+        {
+          "title": "El ejemplo gráfico de los apuntes",
+          "body": "Los apuntes lo ilustran con dibujos (de la web de naftaliharris.com, que aquí no se ven). El orden es el que acabas de ver con números:\n\n1. Hay unos datos en el plano que queremos separar en **tres grupos**. A simple vista se ven tres nubes de puntos.\n2. Se colocan tres centroides al azar: uno en la nube de arriba y dos en la nube de abajo a la izquierda, una mala elección a propósito.\n3. Se asigna cada punto al centroide más cercano.\n4. Se recalculan los centroides y se mueven.\n5. Se reasignan los puntos, y se repite.\n\nCuando los centroides ya no cambian, el algoritmo acaba. Aunque empezó con una mala colocación, ha dividido los puntos en los **tres grupos esperados**.\n\nEso no siempre pasa, y por eso se ejecuta varias veces.",
+          "check": "saa-ud03-q211"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- k-means es un algoritmo **voraz**: eficiente, pero **no asegura la solución óptima**. Se ejecuta varias veces con centroides iniciales distintos y se queda la mejor.\n- Pasos: **1)** elegir k centroides al azar, **2)** asignar cada instancia al centroide más cercano, **3)** actualizar cada centroide a la media de su grupo, **4)** repetir, **5)** parar cuando ningún centroide se mueve.\n- **Centroide**: punto que resume al grupo, como centro de masa o promedio.\n- Dos movimientos que se repiten: asignar y mover.",
+          "check": "saa-ud03-q027"
         }
       ]
     },
@@ -189,20 +254,76 @@
       "section": "2.2. Algoritmos jerárquicos",
       "cards": [
         {
-          "title": "La idea",
-          "body": "Agrupa cosas parecidas en una especie de árbol. Cada dato es su **propio grupo**; en cada paso se **unen los dos grupos más parecidos**, hasta que queda **uno solo**."
+          "title": "La idea del clustering jerárquico",
+          "body": "Una de las aplicaciones más importantes del aprendizaje no supervisado es el **clustering jerárquico**. Tiene un objetivo parecido a k-medias, agrupar cosas similares, pero lo hace construyendo una especie de **árbol**. Funciona como un árbol genealógico leído de abajo arriba: primero se juntan los más parecidos y luego esos grupos se van juntando entre sí.\n\nLa versión que se explica es la **aglomerativa**, que va de abajo arriba:\n\n1. Cada punto o dato es su **propio grupo**.\n2. En cada paso se **unen los dos grupos más parecidos**.\n3. Se sigue hasta que todos los datos están en **un solo grupo**.\n\nSi empiezas con 5 datos, tendrás 5 grupos, luego 4, 3, 2 y por último 1. No eliges k: por el camino pasas por un reparto en 5 grupos, otro en 4, y así hasta 1, y escoges cuál te interesa.",
+          "check": "saa-ud03-q040"
         },
         {
-          "title": "Medir entre grupos",
-          "body": "Con grupos de varios elementos hay varias formas de medir la distancia:\n- **Single linkage**: mínima.\n- **Complete linkage**: máxima.\n- **Average linkage**: promedio.\n- **Ward**: minimiza la **varianza** dentro de los grupos."
+          "title": "Los 5 clientes",
+          "body": "El ejemplo de los apuntes: 5 clientes y su número de compras. **A** compró 2 veces, **B** 4, **C** 5, **D** 8 y **E** 10. Con un solo número por cliente, la distancia entre dos de ellos es la diferencia entre sus números, sin signo (el valor absoluto).\n\nEl código recorre todas las parejas y escribe su distancia. `list(compras)` saca los nombres A-E. Los dos `for` anidados recorren cada pareja una sola vez (`range(i + 1, ...)` evita repetir A-B y B-A). En cada vuelta, `x, y` son los nombres de la pareja y `compras[x]` busca el número de ese cliente. `abs` quita el signo.\n\nLos apuntes solo dan algunas: A-B 2, B-C 1, C-D 3, D-E 2. Aquí salen todas. La más pequeña es 1, entre B y C, y por eso B y C son los primeros en unirse.\n\nPrueba a cambiar el 5 de C por un 7 y mira qué pareja pasa a ser la más cercana.",
+          "code": "compras = {\"A\": 2, \"B\": 4, \"C\": 5, \"D\": 8, \"E\": 10}\nnombres = list(compras)\nfor i in range(len(nombres)):\n    for j in range(i + 1, len(nombres)):\n        x, y = nombres[i], nombres[j]\n        print(x + \"-\" + y, abs(compras[x] - compras[y]))",
+          "output": "A-B 2\nA-C 3\nA-D 6\nA-E 8\nB-C 1\nB-D 4\nB-E 6\nC-D 3\nC-E 5\nD-E 2",
+          "run": true
         },
         {
-          "title": "Ejemplo con 5 clientes",
-          "body": "Compras: A 2, B 4, C 5, D 8, E 10. La distancia menor es **B-C = 1**, así que se unen primero. Con promedio, [B-C] vale **4,5** y su distancia a D es |4,5 − 8| = **3,5**."
+          "title": "Primera unión: B y C",
+          "body": "Al principio cada cliente es su grupo: [A] [B] [C] [D] [E]. Se unen los dos grupos más parecidos, que son B y C, con distancia `B-C = 1`. Queda:\n\n[A] [B-C] [D] [E]\n\nAhora viene lo difícil: ¿a qué distancia está el grupo [B-C] de D? [B-C] tiene dos elementos, así que no hay una única respuesta obvia. Hay que decidir **cómo medir la distancia entre grupos**. Los apuntes dan cuatro maneras y las verás en la siguiente tarjeta.\n\nCuando los grupos tienen un solo elemento no hay dudas: es la distancia entre ellos. El problema aparece en cuanto un grupo tiene dos o más."
         },
         {
-          "title": "Dendograma",
-          "body": "Es un **diagrama en árbol** que muestra cómo se agrupan los elementos según su similitud. Cada unión es una rama y la **altura** de la unión indica la **distancia entre grupos**."
+          "title": "Cuatro formas de medir entre grupos",
+          "body": "Para medir la distancia entre dos grupos con varios elementos hay cuatro criterios, llamados **linkage** (enlace):\n\n- **Single linkage**: la distancia **mínima** entre un punto de cada grupo (los dos más cercanos).\n- **Complete linkage**: la distancia **máxima** (los dos más lejanos).\n- **Average linkage**: el **promedio** de todas las distancias entre puntos de un grupo y del otro.\n- **Ward**: elige la unión que **minimiza la varianza dentro de los grupos**, es decir, la que menos ensancha los grupos.\n\nLa **varianza** mide cuánto se dispersan los valores alrededor de su media. El código mide [B-C] (valores 4 y 5) contra [D] (8); la línea de `distancias` hace una distancia por cada pareja con un punto de cada grupo. Hay dos distancias, 4 (de B a D) y 3 (de C a D). Single coge la menor, 3; complete la mayor, 4; average el promedio, 3,5.\n\nPrueba a cambiar el 8 por un 12 y mira cómo se separan las tres.",
+          "code": "grupo1 = [4, 5]\ngrupo2 = [8]\ndistancias = [abs(a - b) for a in grupo1 for b in grupo2]\nprint(distancias)\nprint(\"single:\", min(distancias))\nprint(\"complete:\", max(distancias))\nprint(\"average:\", sum(distancias) / len(distancias))",
+          "output": "[4, 3]\nsingle: 3\ncomplete: 4\naverage: 3.5",
+          "run": true,
+          "check": "saa-ud03-q036"
+        },
+        {
+          "title": "Distancia con el promedio",
+          "body": "Los apuntes calculan la distancia entre [B-C] y [D] con un atajo: tratan al grupo [B-C] como si fuera un solo valor, la media de 4 y 5, que es **4,5**. La distancia a D es |4,5 − 8| = **3,5**.\n\nOjo, que no es lo mismo que el average linkage de la tarjeta anterior, que promedia **todas las distancias** entre un punto y otro: (|4 − 8| + |5 − 8|) / 2 = (4 + 3) / 2 = 3,5. Aquí los dos métodos dan el mismo número, y en el código de la tarjeta anterior también sale 3,5.\n\nEn el resto del ejemplo se usa el average linkage de verdad. La idea se repite: calculas las distancias entre los grupos que hay, unes los dos más cercanos y vuelta a empezar.",
+          "check": "saa-ud03-q038"
+        },
+        {
+          "title": "Dendrograma",
+          "body": "Cuando el algoritmo termina se dibuja el **dendrograma**: un diagrama en forma de árbol que muestra cómo se agrupan los elementos según su similitud. Cada unión de grupos es una **rama** del árbol y la **altura** a la que se unen indica la **distancia entre los grupos**: unión baja = muy parecidos, unión alta = muy distintos.\n\nLeerlo es sencillo. Abajo están los datos sueltos (A, B, C, D, E). Se sube y las ramas de los más parecidos se juntan primero, a poca altura. Las últimas uniones se hacen arriba, a mucha altura. Si cortas el árbol con una línea horizontal, cada rama que la cruza es uno de tus grupos.\n\nEn la lección siguiente se completa el ejemplo y se ve qué altura tiene cada rama.\n\nRecuerda que en el examen puede salir escrito «dendograma»: es lo mismo.",
+          "check": "saa-ud03-q034"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El clustering jerárquico (aglomerativo) empieza con **cada dato como su propio grupo** y en cada paso **une los dos grupos más parecidos**, hasta que queda uno solo.\n- No hace falta decidir cuántos grupos queremos de antemano.\n- La distancia entre grupos de varios elementos se mide con **single** (mínima), **complete** (máxima), **average** (promedio) o **Ward** (minimiza la varianza dentro de los grupos).\n- El resultado se dibuja como **dendrograma**: una rama por cada unión y una altura igual a la distancia entre grupos.\n- Los apuntes no terminan el ejemplo de los 5 clientes: se termina en la lección siguiente.",
+          "check": "saa-ud03-q035"
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l30",
+      "kind": "read",
+      "title": "Los 5 clientes hasta el final",
+      "section": "2.2. Algoritmos jerárquicos",
+      "cards": [
+        {
+          "title": "Aviso: esta parte la completo yo",
+          "body": "Los apuntes paran después de la primera unión (B con C) y dicen «se repite hasta tener un grupo con todos». **El resto del ejemplo no está en los apuntes: lo he calculado yo** y lo he comprobado ejecutando código. Sirve para ver el proceso entero; lo que tienes que saber es el método, no estas cifras.\n\nCriterio de distancia que he usado: **average linkage**, el promedio de todas las distancias entre un punto de un grupo y uno del otro. Es el que los apuntes definen, y en este ejemplo coincide con medir entre las medias de los grupos.\n\nPunto de partida, tras la primera unión: [A] [B-C] [D] [E], con A = 2, B = 4, C = 5, D = 8 y E = 10. Distancias entre los grupos de ahora:\n- A a [B-C]: (2 + 3) / 2 = 2,5\n- [B-C] a D: 3,5\n- D a E: 2\n- A a D: 6\n- [B-C] a E: 5,5\n- A a E: 8"
+        },
+        {
+          "title": "Segunda y tercera unión",
+          "body": "**Segunda unión.** De todas las distancias de la tarjeta anterior, la más pequeña es D-E = 2. Se unen D y E y queda: [A] [B-C] [D-E].\n\nDistancias nuevas:\n- A a [B-C]: 2,5 (no cambia, esos grupos siguen igual)\n- [B-C] a [D-E]: promedio de 4, 6, 3 y 5 (B-D, B-E, C-D, C-E) = 18 / 4 = 4,5\n- A a [D-E]: (6 + 8) / 2 = 7\n\n**Tercera unión.** La menor es A con [B-C], a **2,5**. Se unen y queda: [A-B-C] [D-E].\n\nLa distancia entre ambos grupos es el promedio de las seis distancias entre un punto de cada uno: 6, 8, 4, 6, 3 y 5. Suman 32 y 32 / 6 = **5,33**."
+        },
+        {
+          "title": "Cuarta unión y resumen",
+          "body": "**Cuarta unión.** Solo quedan dos grupos, [A-B-C] y [D-E], a distancia 5,33. Se unen y ya hay un grupo único con los cinco clientes: **[A-B-C-D-E]**. El algoritmo termina.\n\nResumen, de abajo arriba:\n\n- B y C se unen a distancia **1**.\n- D y E se unen a distancia **2**.\n- A se une a [B-C] a distancia **2,5**.\n- [A-B-C] y [D-E] se unen a distancia **5,33**.\n\nEn el dendrograma, las alturas de las uniones son 1, 2, 2,5 y 5,33. Si cortas el árbol a una altura de 3, quedan dos ramas por debajo: [A-B-C] y [D-E], los clientes que compran poco y los que compran mucho. Cortando a 2,2 quedan tres: [A] [B-C] [D-E].\n\nNo has tenido que decidir los grupos antes: elegir dónde cortar lo haces al final."
+        },
+        {
+          "title": "Lo mismo, en código",
+          "body": "Aquí el mismo cálculo hecho por un programa. No tienes que escribirlo tú: sirve para comprobar las cifras.\n\n`grupos` empieza como lista de listas, una por cliente. `distancia_media` calcula el promedio de las distancias entre los puntos de dos grupos. `[[nombre] for nombre in compras]` crea una lista de un cliente por grupo. El `while` se repite mientras haya más de un grupo: busca la pareja con menor distancia (`mejor` guarda la distancia y las posiciones i y j), escribe la unión y sustituye esos dos (con `enumerate` se quitan por su posición) por uno nuevo.\n\nLa salida coincide con la tarjeta anterior: B-C a 1, D-E a 2, A con [B-C] a 2,5 y, por último, los dos grupos a 5,33. También lo he contrastado con la función `linkage` de la librería SciPy, que da las mismas alturas.\n\nPrueba a cambiar el 10 de E por un 20 y verás que E tarda mucho más en juntarse.",
+          "code": "compras = {\"A\": 2, \"B\": 4, \"C\": 5, \"D\": 8, \"E\": 10}\ngrupos = [[nombre] for nombre in compras]\n\ndef distancia_media(g1, g2):\n    todas = [abs(compras[a] - compras[b]) for a in g1 for b in g2]\n    return sum(todas) / len(todas)\n\nwhile len(grupos) > 1:\n    mejor = None\n    for i in range(len(grupos)):\n        for j in range(i + 1, len(grupos)):\n            d = distancia_media(grupos[i], grupos[j])\n            if mejor is None or d < mejor[0]:\n                mejor = (d, i, j)\n    d, i, j = mejor\n    print(\"une\", grupos[i], \"y\", grupos[j], \"a distancia\", round(d, 2))\n    union = grupos[i] + grupos[j]\n    grupos = [g for k, g in enumerate(grupos) if k not in (i, j)] + [union]",
+          "output": "une ['B'] y ['C'] a distancia 1.0\nune ['D'] y ['E'] a distancia 2.0\nune ['A'] y ['B', 'C'] a distancia 2.5\nune ['D', 'E'] y ['A', 'B', 'C'] a distancia 5.33",
+          "run": true,
+          "check": "saa-ud03-q217"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Con A 2, B 4, C 5, D 8, E 10 y average linkage, las uniones son: **B-C (1)**, **D-E (2)**, **A con [B-C] (2,5)** y **[A-B-C] con [D-E] (5,33)**.\n- Esta parte la completé yo: los apuntes solo llegan hasta la primera unión.\n- Cada paso: calcular las distancias entre los grupos actuales, unir los dos más cercanos, repetir.\n- Las alturas del dendrograma son esas distancias: cada unión sube más que la anterior.\n- Cortar el dendrograma a una altura te da el número de grupos que prefieras.",
+          "check": "saa-ud03-q220"
         }
       ]
     },
@@ -221,6 +342,98 @@
         "saa-ud03-q039",
         "saa-ud03-q040",
         "saa-ud03-q041"
+      ]
+    },
+    {
+      "id": "saa-ud03-l20",
+      "kind": "read",
+      "title": "k-means en Python: crear los datos",
+      "section": "3. Kmeans",
+      "cards": [
+        {
+          "title": "Qué vamos a hacer",
+          "body": "Ya sabes cómo funciona **k-means**: reparte los datos en k grupos moviendo centroides. Ahora lo llevas a Python con un ejemplo de laboratorio: no hay datos reales, los **fabricamos** nosotros para saber de antemano cuáles son los grupos y ver si el algoritmo los encuentra.\n\nEl plan:\n1. Crear 40 puntos en el plano (cada punto son dos números, x e y), repartidos en **4 grupos** de 10, desde la esquina inferior izquierda hasta la superior derecha.\n2. Juntarlos en un solo conjunto, como si no supiéramos de qué grupo es cada uno.\n3. Pedirle a k-means que los separe en 4.\n4. Dibujar dos gráficas: los datos originales y el resultado.\n\nEn esta lección haces los pasos 1 y 2, que se pueden hacer con NumPy y corren en la app. El resto va en la siguiente."
+        },
+        {
+          "title": "Números al azar, pero repetibles",
+          "body": "Para fabricar puntos usamos NumPy, la librería de Python para trabajar con tablas de números. `import numpy as np` la trae y le pone el apodo `np` para escribir menos.\n\n`np.random.standard_normal((10, 2))` crea una tabla de **10 filas y 2 columnas** con números al azar de una distribución normal: casi todos caen entre -2 y 2 y rara vez se alejan más. Cada fila es un punto (x, y).\n\n`np.random.seed(1)` fija la **semilla**: el punto de partida del azar. Con la misma semilla salen siempre los mismos números, y por eso tu resultado coincide con el de los apuntes. Sin ella, cada ejecución daría datos distintos.\n\nEn el código pedimos solo 3 filas para que quepan en pantalla. `.round(2)` deja cada número con dos decimales y `print` lo enseña.\n\nPrueba a cambiar el 1 de la semilla por un 2: salen otros números. Vuelve al 1 y vuelven los de antes.",
+          "code": "import numpy as np\nnp.random.seed(1)\nprint(np.random.standard_normal((3, 2)).round(2))",
+          "output": "[[ 1.62 -0.61]\n [-0.53 -1.07]\n [ 0.87 -2.3 ]]",
+          "run": true,
+          "check": "saa-ud03-q240"
+        },
+        {
+          "title": "Mover cada grupo a su sitio",
+          "body": "Si los cuatro grupos salieran de la misma fórmula, estarían todos amontonados en el centro. Para separarlos, a cada uno le **sumamos o restamos** una cantidad fija.\n\n`np.ones((10, 2))` es una tabla de 10 filas y 2 columnas llena de unos. Multiplicada por 3 es una tabla de treses. Al restarla a los puntos, **cada coordenada baja 3**: el grupo entero se desplaza 3 unidades hacia abajo y 3 hacia la izquierda.\n\nAsí quedan los cuatro: grupo1 con -3, grupo2 con -1, grupo3 con +1 y grupo4 con +3. De abajo a la izquierda hasta arriba a la derecha.\n\nEn el código, tras crear `grupo1`:\n- `grupo1.shape` dice la forma de la tabla: (10, 2), es decir, 10 filas y 2 columnas.\n- `.mean(axis=0)` calcula la media de cada columna, o sea, el centro del grupo.\n\nEl centro que habíamos querido era (-3, -3), pero salen (-2,38; -3,88): con solo 10 puntos al azar, el centro se desvía.\n\nCambia el `3` por un `10` y ejecútalo: el centro se va a unos (-9,4; -10,9).",
+          "code": "import numpy as np\nnp.random.seed(1)\ngrupo1 = np.random.standard_normal((10, 2)) - 3 * np.ones((10, 2))\nprint(grupo1.shape)\nprint(grupo1.mean(axis=0).round(2))",
+          "run": true,
+          "check": "saa-ud03-q241",
+          "output": "(10, 2)\n[-2.38 -3.88]"
+        },
+        {
+          "title": "Juntar los cuatro grupos",
+          "body": "Ahora los cuatro grupos se pegan uno debajo de otro con `np.concatenate((grupo1, grupo2, grupo3, grupo4), axis=0)`. El `axis=0` significa «apila por filas»: el resultado tiene 10 + 10 + 10 + 10 = **40 filas** y sigue teniendo 2 columnas.\n\nEl orden importa: las filas 0 a 9 son del grupo 1, las 10 a 19 del grupo 2, y así. k-means no va a ver ese orden; lo usaremos nosotros después para comparar y saber si acertó.\n\nEl código crea los cuatro grupos (las líneas que ya conoces), los junta en `datos` y saca su forma. Luego un `for` recorre los cuatro grupos y escribe el centro de cada uno. Guarda esos cuatro centros: más adelante k-means calculará los suyos y verás lo cerca que quedan.\n\nPrueba a cambiar `3 * np.ones` por `5 * np.ones` en el grupo 4 y mira cómo se aleja su centro.",
+          "code": "import numpy as np\nnp.random.seed(1)\ngrupo1 = np.random.standard_normal((10, 2)) - 3 * np.ones((10, 2))\ngrupo2 = np.random.standard_normal((10, 2)) - np.ones((10, 2))\ngrupo3 = np.random.standard_normal((10, 2)) + np.ones((10, 2))\ngrupo4 = np.random.standard_normal((10, 2)) + 3 * np.ones((10, 2))\ndatos = np.concatenate((grupo1, grupo2, grupo3, grupo4), axis=0)\nprint(datos.shape)\nfor g in (grupo1, grupo2, grupo3, grupo4):\n    print(g.mean(axis=0).round(2))",
+          "output": "(40, 2)\n[-2.38 -3.88]\n[-1.12 -0.97]\n[0.95 1.46]\n[3.25 3.09]",
+          "run": true,
+          "check": "saa-ud03-q242"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Los datos de este ejemplo **no son reales**: los fabricamos para conocer la respuesta y comprobar que k-means la encuentra.\n- `np.random.seed(1)` hace que el azar sea repetible: mismos números cada vez.\n- `np.random.standard_normal((10, 2))` da 10 puntos con dos coordenadas; sumarles o restarles un número los desplaza.\n- `np.concatenate(..., axis=0)` apila los grupos en una sola tabla de 40 filas y 2 columnas.\n- k-means recibirá esa tabla sin saber de qué grupo es cada fila, que es lo normal en aprendizaje **no supervisado**: no hay etiquetas."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l21",
+      "kind": "read",
+      "title": "KMeans con scikit-learn, línea a línea",
+      "section": "3. Kmeans",
+      "cards": [
+        {
+          "title": "Crear el modelo",
+          "body": "En esta lección usas el algoritmo sobre los datos de la lección anterior: crear el modelo, entrenarlo, mirar qué grupos y qué centroides ha encontrado y dibujarlos. Viene en **scikit-learn**, la librería de Python para aprendizaje automático. No está en la app, así que aquí verás el código y su salida real, ejecutada en un ordenador.\n\n`from sklearn.cluster import KMeans` trae la clase `KMeans`. Una **clase** es un molde del que sacas objetos; `KMeans(...)` fabrica uno, que llamamos `kmeans`.\n\nSe le pasan dos datos:\n- `n_clusters=4`: el número de grupos (la **k**). Lo decides tú antes de empezar.\n- `random_state=1`: otra semilla. k-means empieza eligiendo centroides al azar; con una semilla fija, el resultado se repite.\n\nEn este momento el modelo está **vacío**: no ha visto ningún dato.",
+          "code": "from sklearn.cluster import KMeans\nkmeans = KMeans(n_clusters=4, random_state=1)\nprint(kmeans)",
+          "output": "KMeans(n_clusters=4, random_state=1)"
+        },
+        {
+          "title": "fit y predict: aprender y asignar",
+          "body": "`kmeans.fit(datos)` es la orden de **entrenar**: el modelo mira los 40 puntos y busca los 4 grupos. Por dentro hace lo que viste en la lección de k-medias: asignar al centroide más cercano, mover el centroide y repetir hasta que no se mueva.\n\n`fit` significa «ajustar». No devuelve nada visible: lo aprendido queda dentro de `kmeans`. Una de esas cosas es `kmeans.labels_`: la lista de **etiquetas**, un número de grupo (0 a 3) por cada punto y en el mismo orden que `datos`. El guion bajo final es parte del nombre y marca lo que se calcula al entrenar.\n\n`kmeans.predict(datos)` pregunta: «¿a qué grupo pertenece cada uno de estos puntos?». Con los datos del entrenamiento sale lo mismo que `labels_`, y la última línea lo comprueba: `==` compara las dos listas y `.all()` dice si todas coinciden. La gracia de `predict` es que también vale para puntos **nuevos**.\n\nLas siete primeras líneas del código son las de antes: crean `datos`.",
+          "code": "import numpy as np\nnp.random.seed(1)\ngrupo1 = np.random.standard_normal((10, 2)) - 3 * np.ones((10, 2))\ngrupo2 = np.random.standard_normal((10, 2)) - np.ones((10, 2))\ngrupo3 = np.random.standard_normal((10, 2)) + np.ones((10, 2))\ngrupo4 = np.random.standard_normal((10, 2)) + 3 * np.ones((10, 2))\ndatos = np.concatenate((grupo1, grupo2, grupo3, grupo4), axis=0)\nfrom sklearn.cluster import KMeans\nkmeans = KMeans(n_clusters=4, random_state=1)\nkmeans.fit(datos)\nprint(kmeans.labels_)\nprint((kmeans.predict(datos) == kmeans.labels_).all())",
+          "output": "[2 2 2 2 2 2 2 2 2 2 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 3 3 3 3 3 1 3\n 1 3 3]\nTrue",
+          "check": "saa-ud03-q245"
+        },
+        {
+          "title": "La numeración es arbitraria",
+          "body": "Ahora comparamos lo que ha hecho k-means con lo que sabemos, porque fabricamos los datos en cuatro bloques de 10: el bloque 1 son las filas 0 a 9, el 2 las filas 10 a 19, y así.\n\nEn el código, `prediccion = kmeans.predict(datos)` guarda los grupos y el `for` recorre los cuatro bloques con `prediccion[i * 10:(i + 1) * 10]`, que corta los 10 números de cada bloque. `.tolist()` los pasa a una lista normal para imprimirlos.\n\nFíjate: los 10 primeros (bloque 1) son todos el **2**. No es que el bloque 1 se llame 2 por nada especial: k-means numera los grupos **como le sale**. Podría haber salido cualquier reparto de esos cuatro números.\n\nLa numeración es **arbitraria**: cambia con la semilla o con la versión de la librería. Lo que importa es qué puntos van juntos, no el número.",
+          "code": "import numpy as np\nnp.random.seed(1)\ngrupo1 = np.random.standard_normal((10, 2)) - 3 * np.ones((10, 2))\ngrupo2 = np.random.standard_normal((10, 2)) - np.ones((10, 2))\ngrupo3 = np.random.standard_normal((10, 2)) + np.ones((10, 2))\ngrupo4 = np.random.standard_normal((10, 2)) + 3 * np.ones((10, 2))\ndatos = np.concatenate((grupo1, grupo2, grupo3, grupo4), axis=0)\nfrom sklearn.cluster import KMeans\nkmeans = KMeans(n_clusters=4, random_state=1)\nkmeans.fit(datos)\nprediccion = kmeans.predict(datos)\nfor i in range(4):\n    print('grupo', i + 1, prediccion[i * 10:(i + 1) * 10].tolist())",
+          "output": "grupo 1 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]\ngrupo 2 [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]\ngrupo 3 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]\ngrupo 4 [3, 3, 3, 3, 3, 1, 3, 1, 3, 3]",
+          "check": "saa-ud03-q244"
+        },
+        {
+          "title": "Centroides y puntos mal asignados",
+          "body": "`kmeans.cluster_centers_` guarda los **centroides**: una fila por grupo y una columna por coordenada. Están en el mismo orden que los números de grupo: la fila 0 es el centro del grupo 0. En el código, `.round(2)` los deja con dos decimales.\n\nCompara con los centros que fabricamos. El grupo con etiqueta 2 está en (-2,38; -3,88): es **exactamente** el centro de nuestro bloque 1, porque k-means acertó con sus 10 puntos. En cambio, la etiqueta 3 está en (3,46; 3,43) y el centro real del bloque 4 era (3,25; 3,09): algo más desplazado.\n\nLa razón es que k-means **no es perfecto**. En la tarjeta anterior, el bloque 1 acabó entero en la etiqueta 2, pero un punto del bloque 2 y dos del bloque 4 quedaron en la etiqueta 1, la de los puntos del bloque 3. Son puntos de frontera, entre dos nubes: a ojo también serían discutibles.",
+          "code": "import numpy as np\nnp.random.seed(1)\ngrupo1 = np.random.standard_normal((10, 2)) - 3 * np.ones((10, 2))\ngrupo2 = np.random.standard_normal((10, 2)) - np.ones((10, 2))\ngrupo3 = np.random.standard_normal((10, 2)) + np.ones((10, 2))\ngrupo4 = np.random.standard_normal((10, 2)) + 3 * np.ones((10, 2))\ndatos = np.concatenate((grupo1, grupo2, grupo3, grupo4), axis=0)\nfrom sklearn.cluster import KMeans\nkmeans = KMeans(n_clusters=4, random_state=1)\nkmeans.fit(datos)\nprint(kmeans.cluster_centers_.round(2))",
+          "output": "[[-1.32 -1.05]\n [ 1.16  1.37]\n [-2.38 -3.88]\n [ 3.46  3.43]]",
+          "check": "saa-ud03-q243"
+        },
+        {
+          "title": "Filtrar puntos por grupo",
+          "body": "Para dibujar cada grupo con su color hay que **elegir los puntos de un grupo**. Se hace con una condición: `prediccion==0` compara cada etiqueta con 0 y da una lista de verdadero/falso, uno por punto. Esa lista se usa como filtro de filas.\n\nEn `datos[prediccion==0, 0]`:\n- antes de la coma van las **filas** que quieres: las que cumplen la condición;\n- después de la coma va la **columna**: 0 es la x y 1 es la y.\n\nAsí sacas la x de todos los puntos del grupo 0, y con `datos[prediccion==0, 1]` sus y.\n\nTe lo enseño con 5 etiquetas y 5 puntos inventados. Prueba a cambiar el `== 0` por `== 2` y mira qué puntos quedan.",
+          "code": "import numpy as np\netiquetas = np.array([2, 0, 2, 1, 0])\npuntos = np.array([[1, 5], [2, 6], [3, 7], [4, 8], [5, 9]])\nprint(etiquetas == 0)\nprint(puntos[etiquetas == 0, 0])\nprint(puntos[etiquetas == 0, 1])",
+          "output": "[False  True False False  True]\n[2 5]\n[6 9]",
+          "run": true,
+          "check": "saa-ud03-q246"
+        },
+        {
+          "title": "Las dos gráficas",
+          "body": "El final del ejemplo dibuja con **matplotlib**, la librería de gráficas. No verás el dibujo en la app, así que te lo cuento:\n- `import matplotlib.pyplot as mpl` la trae con el apodo `mpl`.\n- `fig, (g1, g2) = mpl.subplots(1, 2)` crea una figura con **dos gráficas** lado a lado y reparte lo que devuelve en `fig`, `g1` y `g2`. `fig.set_size_inches(15, 6)` la hace grande.\n- `g1` («Datos») pinta los 40 puntos **según su bloque original**: `datos[:10, 0]` es la x de las 10 primeras filas y `datos[:10, 1]` su y. `'bo'` es «b» de blue y «o» de círculo. Los otros bloques van en rojo, amarillo y verde.\n- `g2` («Resultado») pinta según `prediccion`, un `plot` por grupo. El `label` no se ve nunca, porque no se llama a `legend()`.\n- Los centroides son `'k+'`: cruces negras.\n\nLos colores están elegidos para que coincidan: azul, rojo, amarillo y verde son los bloques 1 a 4 en `g1`, y las etiquetas 2, 0, 1 y 3 en `g2`. Si comparas las dos, solo cambian los 3 puntos de frontera.",
+          "code": "import numpy as np\nimport matplotlib.pyplot as mpl\nnp.random.seed(1)\ngrupo1 = np.random.standard_normal((10, 2)) - 3 * np.ones((10, 2))\ngrupo2 = np.random.standard_normal((10, 2)) - np.ones((10, 2))\ngrupo3 = np.random.standard_normal((10, 2)) + np.ones((10, 2))\ngrupo4 = np.random.standard_normal((10, 2)) + 3 * np.ones((10, 2))\ndatos = np.concatenate((grupo1, grupo2, grupo3, grupo4), axis=0)\nfrom sklearn.cluster import KMeans\nkmeans = KMeans(n_clusters=4, random_state=1)\nkmeans.fit(datos)\nprediccion = kmeans.predict(datos)\nfig, (g1, g2) = mpl.subplots(1, 2)\nfig.set_size_inches(15, 6)\ng1.set_title(\"Datos\", fontsize=14)\ng1.plot(datos[:10, 0], datos[:10, 1], 'bo')\ng1.plot(datos[10:20, 0], datos[10:20, 1], 'ro')\ng1.plot(datos[20:30, 0], datos[20:30, 1], 'yo')\ng1.plot(datos[30:, 0], datos[30:, 1], 'go')\ng2.set_title(\"Resultado\", fontsize=14)\ng2.plot(datos[prediccion==0, 0], datos[prediccion==0, 1], 'ro', label=\"grupo 1\")\ng2.plot(datos[prediccion==1, 0], datos[prediccion==1, 1], 'yo', label=\"grupo 2\")\ng2.plot(datos[prediccion==2, 0], datos[prediccion==2, 1], 'bo', label=\"grupo 3\")\ng2.plot(datos[prediccion==3, 0], datos[prediccion==3, 1], 'go', label=\"grupo 4\")\ncentroides = kmeans.cluster_centers_\ng2.plot(centroides[:, 0], centroides[:, 1], 'k+')\nfig.show()"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- `KMeans(n_clusters=4, random_state=1)` crea el modelo: **n_clusters** es el número de grupos (k) y **random_state** la semilla de los centroides iniciales.\n- `fit(datos)` entrena; `predict(datos)` dice el grupo de cada punto; `labels_` guarda los grupos del entrenamiento.\n- `cluster_centers_` contiene los centroides, uno por grupo.\n- La numeración de los grupos es arbitraria: lo que cuenta es qué puntos quedan juntos.\n- k-means acierta casi todo en este ejemplo, pero no es perfecto: 3 puntos de frontera quedaron en otro grupo.\n- Con `datos[prediccion==0, 0]` se filtran los puntos de un grupo para pintarlos."
+        }
       ]
     },
     {
@@ -266,6 +479,113 @@
         "saa-ud03-q044",
         "saa-ud03-q045",
         "saa-ud03-q053"
+      ]
+    },
+    {
+      "id": "saa-ud03-l22",
+      "kind": "read",
+      "title": "Segmentación de clientes: datos y escalado",
+      "section": "3.1. Segmentación de clientes",
+      "cards": [
+        {
+          "title": "Para qué sirve",
+          "body": "En esta lección preparas los datos de una tienda para agruparlos: los pones en una tabla y los **escalas**. Los grupos salen en la siguiente.\n\nLa tienda tiene clientes y quiere tratarlos distinto según cómo son: unos recibirán una oferta de ropa cara, otros un cupón de descuento. Pero no sabe de antemano qué tipos de cliente tiene. **Segmentar** es dejar que los datos lo digan: se agrupan los clientes parecidos con k-means. Por eso la segmentación de clientes es el ejemplo típico de problema **no supervisado**: no hay etiquetas del tipo «cliente bueno».\n\nSe usan cuatro datos por cliente:\n- **Edad**.\n- **Ingresos** mensuales (en euros).\n- **Frecuencia** de compras al mes.\n- **Gasto medio** por compra (en euros).\n\nA diferencia del ejemplo anterior, aquí los datos vienen en una tabla con nombres de columna y hay que prepararlos antes.",
+          "check": "saa-ud03-q266"
+        },
+        {
+          "title": "Las librerías",
+          "body": "Se importan cuatro cosas, cada una con su trabajo:\n- `pandas` (se abrevia `pd`): maneja **tablas** con nombres de columna. Una tabla de pandas se llama **DataFrame**.\n- `matplotlib.pyplot` (`plt`): dibuja las gráficas.\n- `KMeans`, de `sklearn.cluster`: el algoritmo.\n- `StandardScaler`, de `sklearn.preprocessing`: pone todas las columnas en una escala comparable. Lo verás más abajo.\n\nLa palabra `as` pone un apodo: `import pandas as pd` te deja escribir `pd` en vez de `pandas` todo el rato. `from X import Y` trae solo una pieza de la librería.\n\nDe estas cuatro, pandas funciona en la app y por eso la tabla de la siguiente tarjeta sí la puedes ejecutar. Las otras tres no están, así que el código con scikit-learn y matplotlib solo se ve.",
+          "code": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler"
+        },
+        {
+          "title": "La tabla de clientes",
+          "body": "Los datos se escriben como un **diccionario** de Python: entre llaves, cada **clave** (el nombre de la columna) con su lista de valores. Aquí hay 4 claves y cada lista tiene 10 números, uno por cliente.\n\n`pd.DataFrame(datos)` convierte el diccionario en una tabla: cada clave es una columna y cada posición de la lista, una fila. El cliente 0 es el primer valor de cada lista: 25 años, 1200 euros de ingresos, 6 compras al mes y 20 euros de gasto.\n\n`df.head(3)` enseña las 3 primeras filas y `df.shape` dice cuántas filas y columnas hay: (10, 4). La columna sin nombre de la izquierda es el **índice**: el número de fila, que empieza en 0.\n\nPrueba a cambiar el 3 de `head(3)` por 5. Y busca en los datos al cliente de 60 años: tiene los ingresos más bajos (1000) y compra solo una vez al mes.",
+          "code": "import pandas as pd\ndatos = {\n    'Edad': [25, 45, 33, 28, 60, 40, 35, 50, 23, 38],\n    'Ingresos': [1200, 2800, 1500, 3000, 1000, 2200, 1800, 2500, 1100, 2400],\n    'Frecuencia': [6, 2, 4, 7, 1, 3, 5, 2, 6, 3],\n    'Gasto_medio': [20, 80, 35, 50, 15, 60, 40, 70, 25, 55]\n}\ndf = pd.DataFrame(datos)\nprint(df.head(3))\nprint(df.shape)",
+          "output": "   Edad  Ingresos  Frecuencia  Gasto_medio\n0    25      1200           6           20\n1    45      2800           2           80\n2    33      1500           4           35\n(10, 4)",
+          "run": true
+        },
+        {
+          "title": "Por qué hay que escalar",
+          "body": "k-means decide a qué grupo va un cliente midiendo **distancias**. Y las distancias se rompen si las columnas tienen escalas muy distintas: los ingresos van de 1000 a 3000, y la frecuencia, de 1 a 7. Una diferencia de 200 euros de ingresos pesa muchísimo más que una de 5 compras al mes, aunque para la tienda 5 compras al mes sea una diferencia enorme.\n\nEl cálculo compara el cliente 0 y el cliente 4, cada uno como lista de sus cuatro datos:\n- `cliente0 - cliente4` resta columna a columna y `** 2` eleva al cuadrado. Eso es lo que aporta cada columna a la distancia.\n- La última línea da el porcentaje de cada aporte sobre el total: `aportes.sum()` es la suma y `.round(1)` deja un decimal.\n\nLa columna de ingresos aporta casi el 97 % de la distancia: Edad, Frecuencia y Gasto casi no cuentan.\n\nLa solución es **escalar**: dejar todas las columnas en una escala parecida para que cada una pese lo mismo. Los apuntes lo llaman «muy recomendable»; aquí es casi obligatorio.\n\nCambia el 1000 de `cliente4` por 1190 y ejecútalo: los ingresos dejan de mandar y pasa a mandar la edad.",
+          "code": "import numpy as np\ncliente0 = np.array([25, 1200, 6, 20])\ncliente4 = np.array([60, 1000, 1, 15])\naportes = (cliente0 - cliente4) ** 2\nprint(aportes)\nprint((aportes / aportes.sum() * 100).round(1))",
+          "output": "[ 1225 40000    25    25]\n[ 3.  96.9  0.1  0.1]",
+          "run": true,
+          "check": "saa-ud03-q247"
+        },
+        {
+          "title": "La fórmula de estandarizar",
+          "check": "saa-ud03-q250",
+          "run": true,
+          "body": "La forma de escalar que usa `StandardScaler` se llama **estandarizar**. A cada valor se le resta la **media** de su columna y se divide entre la **desviación típica** (lo que se alejan, de media, los valores de la media):\n\n`z = (valor - media) / desviación`\n\nEl resultado, la **puntuación z**, dice cuántas desviaciones se aleja un valor de la media de su columna. Positivo es por encima de la media; negativo, por debajo.\n\nEl código lo hace para los ingresos del cliente 0, con Python normal:\n- `media`: suma de los ingresos entre cuántos son (10).\n- `desv`: se resta la media a cada valor, se eleva al cuadrado, se hace la media de eso y se saca la raíz (`** 0.5`).\n- `z`: la fórmula con el valor 1200.\n\nSale (1200 - 1950) / 693,18 = -1,08: unos ingresos algo por debajo de lo normal.\n\nCambia el 1200 de `z` por 1950 (la media) y verás que la puntuación pasa a 0.",
+          "code": "ingresos = [1200, 2800, 1500, 3000, 1000, 2200, 1800, 2500, 1100, 2400]\nmedia = sum(ingresos) / len(ingresos)\ndesv = (sum((x - media) ** 2 for x in ingresos) / len(ingresos)) ** 0.5\nz = (1200 - media) / desv\nprint(media, round(desv, 2), round(z, 2))",
+          "output": "1950.0 693.18 -1.08"
+        },
+        {
+          "title": "Estandarizar las cuatro columnas",
+          "check": "saa-ud03-q248",
+          "run": true,
+          "body": "Con pandas, la misma fórmula se aplica a las 4 columnas a la vez: `(df - df.mean()) / df.std(ddof=0)`. `df.mean()` es la media de cada columna y `df.std(ddof=0)` su desviación; pandas resta y divide columna por columna.\n\nEl `ddof=0` hace que la desviación divida entre 10 (todos los clientes) y no entre 9. Es la que usa `StandardScaler`, y por eso los números coinciden.\n\nPrimero se imprimen cinco clientes: el 0 tiene -1,16 de edad, -1,08 de ingresos... Ahora todos los valores quedan entre -2 y 2 más o menos, sean euros, años o compras.\n\nDespués se comprueba la promesa de estandarizar: la media de cada columna da 0 y la desviación 1. `.abs()` quita el signo para que no salga un «-0.0» raro, y `.tolist()` pasa cada resultado a lista normal.\n\nCambia `head(5)` por `head(10)` y verás a los diez clientes ya estandarizados.",
+          "code": "import pandas as pd\ndatos = {\n    'Edad': [25, 45, 33, 28, 60, 40, 35, 50, 23, 38],\n    'Ingresos': [1200, 2800, 1500, 3000, 1000, 2200, 1800, 2500, 1100, 2400],\n    'Frecuencia': [6, 2, 4, 7, 1, 3, 5, 2, 6, 3],\n    'Gasto_medio': [20, 80, 35, 50, 15, 60, 40, 70, 25, 55]\n}\ndf = pd.DataFrame(datos)\nz = (df - df.mean()) / df.std(ddof=0)\nprint(z.round(2).head(5))\nprint(z.mean().abs().round(2).tolist())\nprint(z.std(ddof=0).round(2).tolist())",
+          "output": "   Edad  Ingresos  Frecuencia  Gasto_medio\n0 -1.16     -1.08        1.09        -1.21\n1  0.66      1.23       -0.99         1.70\n2 -0.43     -0.65        0.05        -0.49\n3 -0.88      1.51        1.61         0.24\n4  2.03     -1.37       -1.51        -1.46\n[0.0, 0.0, 0.0, 0.0]\n[1.0, 1.0, 1.0, 1.0]"
+        },
+        {
+          "title": "StandardScaler hace lo mismo",
+          "body": "Hacerlo a mano sirve para entenderlo; en la práctica se usa `StandardScaler`, que lo hace por ti:\n- `scaler = StandardScaler()` crea el escalador.\n- `scaler.fit_transform(df)` hace dos cosas seguidas: **fit** calcula la media y la desviación de cada columna y **transform** aplica la fórmula. Devuelve una tabla de NumPy sin nombres de columna, la que llamamos `X_scaled`.\n- `X_scaled[:3]` son las tres primeras filas.\n\nLas primeras filas son iguales que las de la tarjeta anterior: -1,16, -1,08, 1,09, -1,21 para el cliente 0. El escalador guarda lo que calculó en `scaler.mean_` y `scaler.scale_`: son las medias y las desviaciones de la tabla original (37,7 años de media, 1950 euros de ingresos, y así).\n\nA partir de aquí, k-means no usa `df` sino `X_scaled`. La tabla `df` sigue con sus valores originales, útil para interpretar los grupos al final.",
+          "code": "import pandas as pd\ndatos = {\n    'Edad': [25, 45, 33, 28, 60, 40, 35, 50, 23, 38],\n    'Ingresos': [1200, 2800, 1500, 3000, 1000, 2200, 1800, 2500, 1100, 2400],\n    'Frecuencia': [6, 2, 4, 7, 1, 3, 5, 2, 6, 3],\n    'Gasto_medio': [20, 80, 35, 50, 15, 60, 40, 70, 25, 55]\n}\ndf = pd.DataFrame(datos)\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(df)\nprint(X_scaled[:3].round(2))\nprint(scaler.mean_)\nprint(scaler.scale_.round(2))",
+          "output": "[[-1.16 -1.08  1.09 -1.21]\n [ 0.66  1.23 -0.99  1.7 ]\n [-0.43 -0.65  0.05 -0.49]]\n[  37.7 1950.     3.9   45. ]\n[ 10.99 693.18   1.92  20.62]",
+          "check": "saa-ud03-q249"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Segmentar clientes** es agrupar clientes parecidos sin etiquetas previas, con k-means.\n- Los datos son una tabla de pandas (un `DataFrame`) con 10 clientes y 4 columnas: Edad, Ingresos, Frecuencia y Gasto_medio.\n- k-means mide distancias, así que **escalar** es casi obligatorio: sin escalar, los ingresos (en miles) mandan sobre una frecuencia de 1 a 7.\n- Estandarizar es restar la media y dividir entre la desviación: cada columna queda con media 0 y desviación 1.\n- `StandardScaler().fit_transform(df)` lo hace por ti y devuelve la tabla escalada, que es la que se le pasa a k-means."
+        }
+      ]
+    },
+    {
+      "id": "saa-ud03-l23",
+      "kind": "read",
+      "title": "Segmentación: k-means, grupos y gráfica",
+      "section": "3.1. Segmentación de clientes",
+      "cards": [
+        {
+          "title": "Crear y entrenar el modelo",
+          "check": "saa-ud03-q251",
+          "body": "En esta lección agrupas los clientes ya escalados, miras qué grupos salen, los interpretas y los dibujas. El algoritmo es el mismo de la lección de k-medias; aquí **k es 3**. Los apuntes lo cuentan con otras palabras: parten de un cliente al azar en cada grupo, que hace de primer centroide, y el resto es igual (asignar, recalcular y repetir hasta que no se mueva nada).\n\nEn el código, tras preparar `df` y `X_scaled` como en la lección anterior:\n- `KMeans(n_clusters=3, random_state=10)` crea el modelo con k = 3 y la semilla 10.\n- `kmeans.fit(X_scaled)` lo entrena **con la tabla escalada**, no con `df`.\n\nNo sale ningún resultado: `fit` solo aprende.",
+          "code": "import pandas as pd\ndatos = {\n    'Edad': [25, 45, 33, 28, 60, 40, 35, 50, 23, 38],\n    'Ingresos': [1200, 2800, 1500, 3000, 1000, 2200, 1800, 2500, 1100, 2400],\n    'Frecuencia': [6, 2, 4, 7, 1, 3, 5, 2, 6, 3],\n    'Gasto_medio': [20, 80, 35, 50, 15, 60, 40, 70, 25, 55]\n}\ndf = pd.DataFrame(datos)\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(df)\nkmeans = KMeans(n_clusters=3, random_state=10)\nkmeans.fit(X_scaled)\nprint(kmeans)",
+          "output": "KMeans(n_clusters=3, random_state=10)"
+        },
+        {
+          "title": "Guardar el grupo de cada cliente",
+          "check": "saa-ud03-q252",
+          "body": "Lo que k-means ha aprendido está en `kmeans.labels_`: una lista con el número de grupo de cada cliente, en el mismo orden que las filas de `df`.\n\n`df['Cluster'] = kmeans.labels_` crea en `df` una columna nueva llamada `Cluster` con esa lista. Para ver solo esa columna, `df['Cluster'].tolist()` la pasa a una lista normal.\n\nSale una lista con 10 números, uno por cliente: el cliente 0 está en el grupo 1, el cliente 1 en el 0, el cliente 2 en el 1, y así. Los clientes 1, 5, 7 y 9 comparten el 0: son los de ingresos altos. Esos números son etiquetas: no significan «mejor» ni «peor».\n\nFíjate en que `df` guarda ahora los valores originales y el grupo de cada cliente, y `X_scaled` solo sirvió para calcular.",
+          "code": "import pandas as pd\ndatos = {\n    'Edad': [25, 45, 33, 28, 60, 40, 35, 50, 23, 38],\n    'Ingresos': [1200, 2800, 1500, 3000, 1000, 2200, 1800, 2500, 1100, 2400],\n    'Frecuencia': [6, 2, 4, 7, 1, 3, 5, 2, 6, 3],\n    'Gasto_medio': [20, 80, 35, 50, 15, 60, 40, 70, 25, 55]\n}\ndf = pd.DataFrame(datos)\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(df)\nkmeans = KMeans(n_clusters=3, random_state=10)\nkmeans.fit(X_scaled)\ndf['Cluster'] = kmeans.labels_\nprint(df['Cluster'].tolist())",
+          "output": "[1, 0, 1, 1, 2, 0, 1, 0, 1, 0]"
+        },
+        {
+          "title": "Ver los grupos",
+          "body": "`df.sort_values(by='Cluster')` ordena las filas por la columna `Cluster`, para ver juntos los clientes de cada grupo. Es la última línea del código, y como es una expresión, la app (y un cuaderno) enseña su resultado.\n\nLa columna de la izquierda, sin nombre, es el **índice**: el número de fila original. Por eso aparece 1, 5, 7, 9... Ordenar no los renumera, y así sabes qué cliente es cada uno.\n\nLa salida es **idéntica** a la de los apuntes: grupo 0 con los clientes 1, 5, 7 y 9; grupo 1 con 3, 2, 6, 0 y 8; grupo 2 con el cliente 4.\n\nSi tu salida no coincide letra a letra (con otra versión de scikit-learn, los números 0, 1 y 2 podrían cambiar de sitio), mira si los **mismos clientes** van juntos.",
+          "code": "import pandas as pd\ndatos = {\n    'Edad': [25, 45, 33, 28, 60, 40, 35, 50, 23, 38],\n    'Ingresos': [1200, 2800, 1500, 3000, 1000, 2200, 1800, 2500, 1100, 2400],\n    'Frecuencia': [6, 2, 4, 7, 1, 3, 5, 2, 6, 3],\n    'Gasto_medio': [20, 80, 35, 50, 15, 60, 40, 70, 25, 55]\n}\ndf = pd.DataFrame(datos)\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(df)\nkmeans = KMeans(n_clusters=3, random_state=10)\nkmeans.fit(X_scaled)\ndf['Cluster'] = kmeans.labels_\ndf.sort_values(by='Cluster')",
+          "output": "   Edad  Ingresos  Frecuencia  Gasto_medio  Cluster\n1    45      2800           2           80        0\n5    40      2200           3           60        0\n7    50      2500           2           70        0\n9    38      2400           3           55        0\n3    28      3000           7           50        1\n2    33      1500           4           35        1\n6    35      1800           5           40        1\n0    25      1200           6           20        1\n8    23      1100           6           25        1\n4    60      1000           1           15        2",
+          "check": "saa-ud03-q253"
+        },
+        {
+          "title": "Interpretar los grupos",
+          "body": "Agrupar no es el final: hay que **leer** qué tienen en común los clientes de cada grupo y ponerles un nombre. Para eso se miran las **medias por grupo**: `df.groupby('Cluster').mean()` agrupa las filas por la columna Cluster y calcula la media de cada columna.\n\nEn el código, la columna `Cluster` se escribe a mano con los grupos de antes, para que la tabla se pueda ejecutar aquí sin scikit-learn. Cambia el último 0 de esa lista por un 2 y mira cómo cambian las medias. Los apuntes interpretan así los grupos:\n- **Grupo 0**: mediana edad (43), ingresos altos (2475), compran poco (2,5 al mes) pero gastan mucho (66 euros).\n- **Grupo 1**: jóvenes (29), ingresos medios (1720), compran mucho (5,6 al mes) pero gastan poco por compra (34 euros). Ojo: en este grupo está el cliente 3, que tiene los ingresos más altos de todos (3000).\n- **Grupo 2**: un único cliente, el de 60 años: ingresos bajos (1000), compra una vez al mes y gasta 15 euros.",
+          "code": "import pandas as pd\ndatos = {\n    'Edad': [25, 45, 33, 28, 60, 40, 35, 50, 23, 38],\n    'Ingresos': [1200, 2800, 1500, 3000, 1000, 2200, 1800, 2500, 1100, 2400],\n    'Frecuencia': [6, 2, 4, 7, 1, 3, 5, 2, 6, 3],\n    'Gasto_medio': [20, 80, 35, 50, 15, 60, 40, 70, 25, 55]\n}\ndf = pd.DataFrame(datos)\ndf['Cluster'] = [1, 0, 1, 1, 2, 0, 1, 0, 1, 0]\nprint(df.groupby('Cluster').mean())",
+          "output": "          Edad  Ingresos  Frecuencia  Gasto_medio\nCluster                                          \n0        43.25    2475.0         2.5        66.25\n1        28.80    1720.0         5.6        34.00\n2        60.00    1000.0         1.0        15.00",
+          "run": true,
+          "check": "saa-ud03-q254"
+        },
+        {
+          "title": "La gráfica de clientes",
+          "body": "La gráfica representa **solo dos** variables, Ingresos y Gasto medio, para que quepa en un plano. Edad y Frecuencia también cuentan en el agrupado, pero no se ven. En el código, las primeras líneas arman una tabla mínima con las tres columnas que hacen falta.\n\nLínea a línea:\n- `plt.figure(figsize=(8, 5))` crea una figura de 8 por 5 pulgadas.\n- `plt.scatter(...)` pinta un **diagrama de dispersión**: un punto por cliente, con Ingresos en el eje horizontal y Gasto_medio en el vertical.\n- `c=df['Cluster']` colorea cada punto según su grupo; `cmap='viridis'` es la paleta (de morado a amarillo, pasando por verde) y `s=100` es el tamaño del punto.\n- `xlabel`, `ylabel` y `title` ponen los textos; `grid(True)` dibuja la cuadrícula; `show()` la enseña.\n\nSalen 10 puntos en tres colores. El grupo 2 es un solo punto, abajo a la izquierda (1000 euros de ingresos, 15 de gasto).",
+          "code": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'Ingresos': [1200, 2800, 1500, 3000, 1000, 2200, 1800, 2500, 1100, 2400],\n                   'Gasto_medio': [20, 80, 35, 50, 15, 60, 40, 70, 25, 55],\n                   'Cluster': [1, 0, 1, 1, 2, 0, 1, 0, 1, 0]})\nplt.figure(figsize=(8, 5))\nplt.scatter(df['Ingresos'], df['Gasto_medio'], c=df['Cluster'], cmap='viridis', s=100)\nplt.xlabel('Ingresos (€)')\nplt.ylabel('Gasto medio por compra (€)')\nplt.title('Segmentación de clientes con K-means')\nplt.grid(True)\nplt.show()",
+          "check": "saa-ud03-q255"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Se entrena con la tabla **escalada**: `kmeans.fit(X_scaled)`; los grupos se guardan en `df['Cluster'] = kmeans.labels_`.\n- `df.sort_values(by='Cluster')` ordena la tabla para ver cada grupo junto. La salida coincide con los apuntes.\n- Los números de grupo son arbitrarios: lo que importa es qué clientes van juntos.\n- Para interpretar, se miran las medias por grupo (`groupby('Cluster').mean()`): grupo 0, ingresos altos y gasto alto; grupo 1, jóvenes que compran mucho y gastan poco; grupo 2, un cliente mayor con ingresos y gasto bajos.\n- La gráfica enseña solo Ingresos y Gasto medio, coloreados por grupo."
+        }
       ]
     },
     {
@@ -323,6 +643,70 @@
         "saa-ud03-q051",
         "saa-ud03-q052",
         "saa-ud03-q061"
+      ]
+    },
+    {
+      "id": "saa-ud03-l24",
+      "kind": "read",
+      "title": "Clustering jerárquico: linkage, dendrograma y fcluster",
+      "section": "4. Algoritmos jerárquicos",
+      "cards": [
+        {
+          "title": "Qué vamos a hacer",
+          "body": "Con k-means tienes que decir cuántos grupos quieres **antes** de empezar. El **clustering jerárquico** es al revés: construye primero el árbol completo de uniones (cada cliente empieza solo y se va juntando con el más parecido) y **tú decides después** cuántos grupos quieres, mirando ese árbol.\n\nEl árbol se dibuja en un **dendrograma** (los apuntes lo escriben «dendograma»: es lo mismo).\n\nEl ejemplo: 10 clientes de una empresa con dos datos cada uno, número de compras y gasto total. Los pasos:\n1. Calcular el árbol con `linkage`.\n2. Dibujar el dendrograma y decidir cuántos grupos (aquí 3).\n3. Crear los grupos con `fcluster` y ver qué cliente cae en cuál.\n\nLas funciones vienen de scipy, que no está en la app: verás código y salida real.",
+          "check": "saa-ud03-q256"
+        },
+        {
+          "title": "Los datos",
+          "body": "Los clientes se guardan en un `np.array`, una tabla de NumPy: una lista de listas, donde cada lista interior es un cliente.\n\nCada fila es `[compras, gasto total]`: la primera, [5, 500], es un cliente con 5 compras y 500 euros gastados. Hay 10 filas, así que `clientes.shape` es (10, 2). La última línea, `clientes[:3]`, enseña las tres primeras filas.\n\nLos apuntes numeran a los clientes de 1 a 10, pero Python cuenta desde 0: la primera fila es el **cliente 1**, la segunda el 2, y así. Usaremos siempre la numeración de los apuntes.\n\nA ojo ya se ven tres tipos: los clientes 7 y 9 con muchas compras y un gasto de 800 y 850 euros; los clientes 1, 3 y 5 intermedios; y los clientes 2, 4, 6, 8 y 10, que compran poco y gastan poco.\n\nPrueba a cambiar el `[5, 500]` de la primera fila por `[5, 50]` y ejecuta: la primera fila cambia.",
+          "code": "import numpy as np\nclientes = np.array([\n    [5, 500], [1, 100], [4, 450], [2, 200], [6, 520],\n    [1, 120], [7, 800], [3, 250], [8, 850], [2, 150]\n])\nprint(clientes.shape)\nclientes[:3]",
+          "output": "(10, 2)\narray([[  5, 500],\n       [  1, 100],\n       [  4, 450]])",
+          "run": true
+        },
+        {
+          "title": "linkage: construir el árbol",
+          "body": "`linkage(clientes, method='ward')` calcula todas las uniones. Cada cliente es primero un grupo de uno; en cada paso se juntan los **dos grupos más parecidos**, hasta que queda uno solo. Con 10 clientes son 9 uniones, por eso el resultado tiene 9 filas.\n\n`method='ward'` es la forma de medir lo parecidos que son dos grupos: elige la unión que **aumenta menos la varianza** dentro de los grupos. Ward es el que usan los apuntes.\n\nCada fila de la tabla, de izquierda a derecha, dice:\n1. Un grupo que se une.\n2. El otro grupo.\n3. La **distancia** a la que se unen.\n4. Cuántos clientes tiene el grupo nuevo.\n\nLos números 0 a 9 son los clientes originales (las filas de `clientes`) y los de 10 en adelante son uniones previas: el 10 es el grupo creado en la fila 0 de la tabla, el 11 el de la fila 1, y así.\n\nEn el código, `np.set_printoptions(suppress=True)` evita que NumPy escriba los números con potencias de 10, y `linked.round(2)` los deja con dos decimales.",
+          "code": "import numpy as np\nnp.set_printoptions(suppress=True)\nclientes = np.array([\n    [5, 500], [1, 100], [4, 450], [2, 200], [6, 520],\n    [1, 120], [7, 800], [3, 250], [8, 850], [2, 150]\n])\nfrom scipy.cluster.hierarchy import linkage\nlinked = linkage(clientes, method='ward')\nprint(linked.round(2))",
+          "output": "[[   1.      5.     20.      2.  ]\n [   0.      4.     20.02    2.  ]\n [   9.     10.     46.2     3.  ]\n [   3.      7.     50.01    2.  ]\n [   6.      8.     50.01    2.  ]\n [   2.     11.     69.3     3.  ]\n [  12.     13.    157.51    5.  ]\n [  14.     15.    518.99    5.  ]\n [  16.     17.   1028.63   10.  ]]",
+          "check": "saa-ud03-q257"
+        },
+        {
+          "title": "Leer la tabla de uniones",
+          "body": "Mira las primeras filas de la tabla anterior.\n\n**Fila 0**: `[1, 5, 20, 2]`. Se unen los grupos 1 y 5, es decir, las filas 1 y 5 de `clientes`: [1, 100] y [1, 120] (los clientes 2 y 6). Son los más parecidos: distancia 20, grupo de 2. Con dos clientes sueltos, la distancia es la de siempre: la raíz de la suma de diferencias al cuadrado. Aquí (1 - 1)² + (100 - 120)² = 400, y la raíz de 400 es 20.\n\n**Fila 1**: `[0, 4, 20.02, 2]`. Se unen las filas 0 y 4 ([5, 500] y [6, 520], los clientes 1 y 5), algo más lejos.\n\n**Fila 2**: `[9, 10, 46.2, 3]`. Se une la fila 9 (el cliente 10) con el grupo 10, el de la fila 0 de la tabla: ya son 3 clientes.\n\nLa **última fila**, `[16, 17, 1028.63, 10]`, junta todo en un grupo de 10 a una distancia enorme porque los dos bloques finales son muy distintos.\n\nEl código comprueba las filas 0 y 1: resta, eleva al cuadrado, suma y saca la raíz (`np.sqrt`).",
+          "code": "import numpy as np\na = np.array([[1, 100], [1, 120]])\nprint(np.sqrt(((a[0] - a[1]) ** 2).sum()))\nb = np.array([[5, 500], [6, 520]])\nprint(np.sqrt(((b[0] - b[1]) ** 2).sum()).round(2))",
+          "output": "20.0\n20.02",
+          "run": true
+        },
+        {
+          "title": "El dendrograma",
+          "body": "El **dendrograma** dibuja esa tabla como el árbol que viste en 2.2: los clientes abajo y cada unión a la altura de su distancia. Cuanto más alta, más distintos eran los grupos que se juntaron.\n\nEl código, línea a línea:\n- `plt.figure(figsize=(10, 5))`: figura de 10 por 5 pulgadas.\n- `dendrogram(linked, ...)` dibuja el árbol a partir de la tabla `linked`.\n- `labels=np.arange(1, len(clientes)+1)`: pone en las hojas los números 1 a 10 en vez de 0 a 9. `np.arange(1, 11)` es la lista 1, 2, ..., 10.\n- `distance_sort='descending'`: en cada unión, la rama que tiene la unión interna más alta se dibuja primero, es decir, a la izquierda.\n- `show_leaf_counts=True`: sirve para árboles recortados, que no es el caso; aquí no cambia nada.\n- `title`, `xlabel`, `ylabel`, `grid`, `show`: textos, cuadrícula y mostrar.\n\nLas hojas salen de izquierda a derecha así: 5, 1, 3, 9, 7, 8, 4, 6, 2, 10.",
+          "code": "import numpy as np\nclientes = np.array([\n    [5, 500], [1, 100], [4, 450], [2, 200], [6, 520],\n    [1, 120], [7, 800], [3, 250], [8, 850], [2, 150]\n])\nimport matplotlib.pyplot as plt\nfrom scipy.cluster.hierarchy import linkage, dendrogram\nlinked = linkage(clientes, method='ward')\nplt.figure(figsize=(10, 5))\ndendrogram(linked,\n           labels=np.arange(1, len(clientes)+1),\n           distance_sort='descending',\n           show_leaf_counts=True)\nplt.title(\"Dendrograma - Segmentación de Clientes\")\nplt.xlabel(\"Cliente\")\nplt.ylabel(\"Distancia\")\nplt.grid(True)\nplt.show()",
+          "check": "saa-ud03-q260"
+        },
+        {
+          "title": "Elegir el número de grupos",
+          "body": "Viendo el dendrograma se decide dónde **cortar**: una línea horizontal imaginaria. Cada rama que cruza la línea es un grupo.\n\nLas tres últimas uniones son las más altas: a 157, a 519 y a 1028. Si cortas entre la de 157 y la de 519, quedan **3 grupos**. Los que se juntan por encima de ese corte son muy distintos entre sí. Por eso los apuntes eligen 3.\n\n`fcluster(linked, 3, criterion='maxclust')` hace el corte por ti:\n- `linked` es la tabla del árbol;\n- `3` es el número de grupos que quieres;\n- `criterion='maxclust'` significa «como máximo 3 grupos»: el 3 cuenta grupos, no es una distancia.\n\nDevuelve un número de grupo por cliente, en el mismo orden que las filas. En el código, el `for` repite el corte con 2, 3 y 4 grupos y escribe cada resultado.",
+          "code": "import numpy as np\nclientes = np.array([\n    [5, 500], [1, 100], [4, 450], [2, 200], [6, 520],\n    [1, 120], [7, 800], [3, 250], [8, 850], [2, 150]\n])\nfrom scipy.cluster.hierarchy import linkage, fcluster\nlinked = linkage(clientes, method='ward')\nfor n in (2, 3, 4):\n    print(n, fcluster(linked, n, criterion='maxclust'))",
+          "output": "2 [2 1 2 1 2 1 2 1 2 1]\n3 [3 1 3 1 3 1 2 1 2 1]\n4 [4 1 4 2 4 1 3 2 3 1]",
+          "check": "saa-ud03-q258"
+        },
+        {
+          "title": "Qué cliente va a qué grupo",
+          "body": "Con 3 grupos, `clusters = fcluster(linked, 3, criterion='maxclust')` da lo que viste: `[3, 1, 3, 1, 3, 1, 2, 1, 2, 1]`, igual que en los apuntes (allí sale además `dtype=int32`, que solo dice que son enteros y no importa). La posición dentro del array es el cliente y el valor, su grupo:\n- el primer valor es 3: el cliente 1 va al grupo 3;\n- el segundo valor es 1: el cliente 2 va al grupo 1;\n- y así hasta el cliente 10.\n\nEl código recorre los grupos 1, 2 y 3. `np.where(clusters == g)[0]` da las posiciones donde está ese grupo (contando desde 0), el `+ 1` las convierte en número de cliente y `.tolist()` las pasa a lista. Después `clientes[clusters == g].mean(axis=0)` saca la media de compras y de gasto de esos clientes.\n\nComo pasaba con k-means, los números 1, 2, 3 son **arbitrarios**: lo que cuenta es quién va con quién.\n\nCambia `(1, 2, 3)` por `(2,)` y verás solo el grupo de los buenos clientes.",
+          "code": "import numpy as np\nclientes = np.array([[5, 500], [1, 100], [4, 450], [2, 200], [6, 520],\n                     [1, 120], [7, 800], [3, 250], [8, 850], [2, 150]])\nclusters = np.array([3, 1, 3, 1, 3, 1, 2, 1, 2, 1])\nfor g in (1, 2, 3):\n    print(g, (np.where(clusters == g)[0] + 1).tolist(), clientes[clusters == g].mean(axis=0).tolist())",
+          "output": "1 [2, 4, 6, 8, 10] [1.8, 164.0]\n2 [7, 9] [7.5, 825.0]\n3 [1, 3, 5] [5.0, 490.0]",
+          "run": true,
+          "check": "saa-ud03-q259"
+        },
+        {
+          "title": "Dar significado a los grupos",
+          "body": "Los grupos solo son números hasta que miras los clientes de cada uno. Con las medias de la tarjeta anterior:\n- **Grupo 2** (clientes 7 y 9): unas 7,5 compras y 825 euros de gasto. Los **buenos clientes**.\n- **Grupo 3** (clientes 1, 3 y 5): unas 5 compras y 490 euros. Clientes **promedio**.\n- **Grupo 1** (clientes 2, 4, 6, 8 y 10): unas 1,8 compras y 164 euros. Clientes de **bajo gasto**.\n\nEsos nombres son los que sugieren los apuntes. Es lo que se hace con cualquier agrupación: primero la máquina forma los grupos y después tú los **interpretas** y les pones nombre. Para la empresa, cada grupo recibe un trato distinto: a los buenos se les cuida, a los de bajo gasto se les intenta animar.\n\nDiferencia con k-means que conviene recordar: aquí el número de grupos se decide al final, a la vista del dendrograma.",
+          "check": "saa-ud03-q267"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El clustering **jerárquico** construye todas las uniones y tú eliges después cuántos grupos quieres; k-means exige elegir k antes.\n- Se escribe **dendrograma**, no «dendograma» como en los apuntes: es el árbol que muestra las uniones entre grupos.\n- `linkage(clientes, method='ward')` calcula el árbol: 9 filas para 10 clientes, con grupos unidos, distancia y tamaño. Ward minimiza la varianza dentro de los grupos.\n- Cuanto más alta la unión en el dendrograma, más distintos los grupos que se juntan.\n- `fcluster(linked, 3, criterion='maxclust')` corta el árbol en 3 grupos como máximo y da el grupo de cada cliente.\n- Los números de grupo son arbitrarios: interpreta los grupos mirando sus medias."
+        }
       ]
     },
     {
@@ -1299,6 +1683,660 @@
       "explanation": "Supervisado y no supervisado se distinguen por las etiquetas. El clustering es la tarea de agrupar y el dendograma es el árbol que usan los algoritmos jerárquicos.",
       "source": "SAA UD3, apartado 1",
       "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q200",
+      "type": "choice",
+      "prompt": "La introducción del apartado 1 de los apuntes dice que va a desarrollar el aprendizaje «supervisado» para resolver el problema del clustering. ¿Qué es lo correcto?",
+      "options": [
+        "Es correcto tal cual: el clustering es aprendizaje supervisado porque agrupa datos",
+        "Debería decir «no supervisado»: el clustering no usa etiquetas",
+        "Debería decir «por refuerzo», porque el modelo aprende con premios y castigos",
+        "Debería decir «regresión», porque el clustering predice un número"
+      ],
+      "answer": 1,
+      "explanation": "El clustering trabaja con datos sin etiquetas, así que es aprendizaje no supervisado. La palabra «supervisado» de esa frase es una errata de los apuntes, confirmada en el foro de la unidad.",
+      "source": "SAA UD3, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q201",
+      "type": "fill",
+      "prompt": "Una tabla de coches tiene las columnas año, km y precio, y el precio es la etiqueta. Completa para quedarte solo con la etiqueta.",
+      "code": "etiqueta = coches.___",
+      "answer": [
+        "precio"
+      ],
+      "explanation": "La etiqueta es el resultado que se quiere predecir; aquí, la columna precio. Año y km son las características.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q202",
+      "type": "choice",
+      "prompt": "Con las edades [18, 20, 22, 60, 62, 65] separadas en dos grupos (las tres primeras y las tres últimas), el código da: dentro del grupo 1: 4, dentro del grupo 2: 5, entre grupos: 38. ¿Qué indica?",
+      "options": [
+        "Que los grupos son iguales entre sí y no se pueden separar",
+        "Que el reparto es bueno: homogéneos dentro y heterogéneos entre grupos",
+        "Que hay que hacer más grupos porque el 38 es un número demasiado pequeño",
+        "Que el algoritmo ha fallado porque dentro de los grupos hay diferencias"
+      ],
+      "answer": 1,
+      "explanation": "Poca diferencia dentro de cada grupo (4 y 5) y mucha entre grupos (38): grupos homogéneos por dentro y heterogéneos entre sí, que es lo que busca un buen clustering.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q203",
+      "type": "truefalse",
+      "prompt": "Cuando un algoritmo de clustering termina, el programa nos dice qué significa cada grupo (por ejemplo, «clientes buenos»).",
+      "answer": false,
+      "explanation": "Falso. El algoritmo solo numera los grupos; el significado de cada uno lo decidimos nosotros mirando los datos.",
+      "source": "SAA UD3, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q204",
+      "type": "choice",
+      "prompt": "Tienes los puntos a, b, c y d. ¿Cuál de estos repartos es una partición?",
+      "options": [
+        "[{a, b}, {b, c}, {d}]",
+        "[{a, b}, {d}]",
+        "[{a, b}, {c, d}]",
+        "[{a, b, c}, {c, d}]"
+      ],
+      "answer": 2,
+      "explanation": "Una partición exige que cada elemento esté en un solo grupo y que no quede ninguno sin asignar. [{a, b}, {c, d}] cumple las dos cosas. En los demás hay repetidos (b o c en dos grupos) o falta algún punto.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q205",
+      "type": "choice",
+      "prompt": "¿Qué sale por pantalla?",
+      "code": "import numpy as np\ngrupo = np.array([[2, 0], [4, 4]])\nprint(grupo.mean(axis=0))",
+      "options": [
+        "[6. 4.]",
+        "[2. 4.]",
+        "[3. 3.]",
+        "[3. 2.]"
+      ],
+      "answer": 3,
+      "explanation": "mean(axis=0) hace la media de cada columna: (2 + 4) / 2 = 3 para la primera coordenada y (0 + 4) / 2 = 2 para la segunda. El centroide es el punto (3, 2).",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q206",
+      "type": "choice",
+      "prompt": "Dos particiones de los mismos puntos dan una suma de distancias al centroide de 4,8 (partición A) y de 21,3 (partición B). ¿Cuál es mejor según los apuntes?",
+      "options": [
+        "La B, porque su suma es mayor",
+        "La A, porque su suma es menor",
+        "Ninguna: hay que calcular antes la media de las dos",
+        "Las dos son igual de buenas"
+      ],
+      "answer": 1,
+      "explanation": "El criterio de los apuntes es que la mejor partición es la que tiene la menor suma de distancias de cada elemento al centroide de su grupo. Gana la A.",
+      "source": "SAA UD3, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q207",
+      "type": "choice",
+      "prompt": "Tienes una tabla con 1.000 clientes (filas) y 20 características (columnas). Quieres quedarte con solo 3 columnas que resuman la información. ¿Qué algoritmo usas?",
+      "options": [
+        "k-means",
+        "Clustering jerárquico",
+        "kNN",
+        "PCA"
+      ],
+      "answer": 3,
+      "explanation": "Reducir columnas es reducción de la dimensionalidad, que es lo que hace PCA. K-means y los jerárquicos agrupan filas (clientes), y kNN es supervisado.",
+      "source": "SAA UD3, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q208",
+      "type": "truefalse",
+      "prompt": "En los apuntes aparece «dendograma», pero la forma correcta del término es «dendrograma».",
+      "answer": true,
+      "explanation": "Verdadero. Es una errata de ortografía señalada en el foro; el término correcto es dendrograma. En el examen puede aparecer escrito de cualquiera de las dos maneras y se refiere a lo mismo.",
+      "source": "SAA UD3, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q210",
+      "type": "choice",
+      "prompt": "En la vuelta 1 del ejemplo con 6 puntos, los centroides iniciales son (1, 1) y (2, 1) y el grupo del primero queda solo con el punto (1, 1). ¿Por qué?",
+      "options": [
+        "Porque el algoritmo elige siempre un grupo pequeño primero y luego va creciendo",
+        "Porque el resto están más cerca de (2, 1)",
+        "Porque (1, 1) queda fuera de los datos y se ignora",
+        "Porque los centroides iniciales se eligen mal a propósito para que el grupo salga pequeño"
+      ],
+      "answer": 1,
+      "explanation": "El punto (2, 1) coincide con el segundo centroide, y el resto de puntos está más cerca de (2, 1) que de (1, 1). Solo el (1, 1) está más cerca del primero. Luego los centroides se mueven y en la vuelta 2 el reparto cambia.",
+      "source": "SAA UD3, apartado 2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud03-q211",
+      "type": "truefalse",
+      "prompt": "Si ejecutas k-means dos veces con distintos centroides iniciales, siempre sale exactamente el mismo reparto.",
+      "answer": false,
+      "explanation": "Falso. Al ser un algoritmo voraz, el resultado puede depender de los centroides iniciales y no siempre es el óptimo. Por eso se ejecuta varias veces y se queda la mejor solución.",
+      "source": "SAA UD3, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q212",
+      "type": "fill",
+      "prompt": "Completa para calcular la media de las x de los puntos del grupo g.",
+      "code": "x = sum(p[0] for p in g) / len(___)",
+      "answer": [
+        "g"
+      ],
+      "explanation": "La media es la suma dividida por el número de elementos, que se obtiene con len(g).",
+      "source": "SAA UD3, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q214",
+      "type": "choice",
+      "prompt": "En el ejemplo de los 5 clientes (A 2, B 4, C 5, D 8, E 10), tras unir B y C, ¿qué dos grupos se unen después?",
+      "options": [
+        "A y [B-C]",
+        "[B-C] y D",
+        "D y E",
+        "A y E"
+      ],
+      "answer": 2,
+      "explanation": "Las distancias entre grupos son A a [B-C] 2,5; [B-C] a D 3,5; D a E 2. La menor es D-E, así que se unen D y E.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q215",
+      "type": "choice",
+      "prompt": "En el ejemplo de los 5 clientes, ¿cuál es la distancia con average linkage entre [A] (2) y el grupo [B-C] (4 y 5)?",
+      "options": [
+        "2",
+        "2,5",
+        "3",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Se promedian |2 − 4| = 2 y |2 − 5| = 3: (2 + 3) / 2 = 2,5.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q216",
+      "type": "choice",
+      "prompt": "Con average linkage, ¿a qué distancia se unen los dos últimos grupos, [A-B-C] y [D-E]?",
+      "options": [
+        "3,5",
+        "4,5",
+        "5,33",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "Se promedian las seis distancias entre un punto de cada grupo: 6, 8, 4, 6, 3 y 5. Suman 32 y 32 / 6 ≈ 5,33. Ese cálculo no está en los apuntes: lo completa esta lección.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 3
+    },
+    {
+      "id": "saa-ud03-q217",
+      "type": "order",
+      "prompt": "Ordena las uniones del ejemplo de los 5 clientes con average linkage.",
+      "steps": [
+        "B con C",
+        "D con E",
+        "A con [B-C]",
+        "[A-B-C] con [D-E]"
+      ],
+      "explanation": "Siempre se unen los dos grupos más cercanos: B-C a 1, D-E a 2, A con [B-C] a 2,5 y al final los dos grupos grandes a 5,33.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q218",
+      "type": "fill",
+      "prompt": "Completa para que el bucle siga uniendo grupos hasta que quede uno solo.",
+      "code": "while len(grupos) > ___:\n    pass  # unir los dos grupos más cercanos",
+      "answer": [
+        "1"
+      ],
+      "explanation": "Se repite mientras quede más de un grupo. Cuando solo queda uno, el algoritmo ha terminado.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q219",
+      "type": "choice",
+      "prompt": "Con [B-C] (valores 4 y 5) y [D] (8), ¿qué sale con complete linkage?",
+      "options": [
+        "3",
+        "3,5",
+        "4",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "Complete linkage coge la distancia máxima entre un punto de cada grupo: |4 − 8| = 4 (y |5 − 8| = 3). Single daría 3 y average 3,5.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q220",
+      "type": "truefalse",
+      "prompt": "En el dendrograma del ejemplo con average linkage, la última unión está a más altura que la primera.",
+      "answer": true,
+      "explanation": "Verdadero. La primera unión (B-C) es a distancia 1 y la última ([A-B-C] con [D-E]) a 5,33. La altura de cada rama es la distancia entre los grupos que se unen.",
+      "source": "SAA UD3, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q240",
+      "type": "choice",
+      "prompt": "¿Para qué sirve `np.random.seed(1)` antes de generar los datos?",
+      "options": [
+        "Para que los números al azar salgan siempre los mismos",
+        "Para que el ordenador genere los números al azar mucho más rápido",
+        "Para que se cree un único grupo de datos",
+        "Para que todos los números sean enteros"
+      ],
+      "answer": 0,
+      "explanation": "La semilla fija el punto de partida del generador al azar. Con la misma semilla, cada ejecución da los mismos números, y por eso tu resultado coincide con el de los apuntes.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q241",
+      "type": "fill",
+      "prompt": "Completa para que el grupo 1 se desplace 3 unidades hacia abajo y a la izquierda.",
+      "code": "grupo1 = np.random.standard_normal((10, 2)) - ___ * np.ones((10, 2))",
+      "answer": [
+        "3"
+      ],
+      "explanation": "`np.ones((10, 2))` es una tabla de unos; multiplicada por 3 y restada, baja cada coordenada 3 unidades. El grupo 1 es el de la esquina inferior izquierda.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q242",
+      "type": "choice",
+      "prompt": "Tras `np.concatenate((grupo1, grupo2, grupo3, grupo4), axis=0)`, ¿qué forma tiene `datos`?",
+      "options": [
+        "(4, 10, 2)",
+        "(10, 8)",
+        "(40, 2)",
+        "(2, 40)"
+      ],
+      "answer": 2,
+      "explanation": "Cada grupo tiene 10 filas y 2 columnas. Con `axis=0` se apilan por filas: 40 filas y 2 columnas, es decir, (40, 2).",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q243",
+      "type": "match",
+      "prompt": "Une cada elemento de scikit-learn con lo que hace.",
+      "pairs": [
+        [
+          "n_clusters",
+          "Número de grupos (k)"
+        ],
+        [
+          "random_state",
+          "Semilla de los centroides iniciales"
+        ],
+        [
+          "fit",
+          "Entrena el modelo con los datos"
+        ],
+        [
+          "labels_",
+          "Grupo de cada punto del entrenamiento"
+        ],
+        [
+          "cluster_centers_",
+          "Centroides de los grupos"
+        ]
+      ],
+      "explanation": "n_clusters es la k, random_state hace repetible el azar, fit entrena y deja guardados labels_ (el grupo de cada punto) y cluster_centers_ (los centroides).",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q244",
+      "type": "truefalse",
+      "prompt": "El número de grupo que da k-means (0, 1, 2, 3) tiene un significado fijo: el 0 es siempre el de la esquina inferior izquierda.",
+      "answer": false,
+      "explanation": "Los números de grupo son etiquetas arbitrarias. Con otra semilla o versión de la librería el mismo grupo puede llamarse 0, 1, 2 o 3. Lo que importa es qué puntos quedan juntos.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q245",
+      "type": "order",
+      "prompt": "Ordena los pasos para agrupar `datos` con k-means.",
+      "steps": [
+        "Importar KMeans de sklearn.cluster",
+        "Crear kmeans = KMeans(n_clusters=4, random_state=1)",
+        "Entrenar con kmeans.fit(datos)",
+        "Obtener los grupos con kmeans.predict(datos)"
+      ],
+      "explanation": "Primero se importa la clase, luego se crea el modelo con su k, después se entrena con fit y al final se pide a qué grupo va cada punto con predict.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q246",
+      "type": "choice",
+      "prompt": "¿Qué devuelve `prediccion==0` si `prediccion` tiene 40 etiquetas?",
+      "options": [
+        "Cuántos puntos hay en el grupo 0",
+        "Los puntos del grupo 0",
+        "Una lista de 40 valores verdadero o falso",
+        "Las coordenadas x e y del centroide del grupo 0"
+      ],
+      "answer": 2,
+      "explanation": "Compara cada etiqueta con 0 y da True o False por punto. Esa lista se usa después como filtro de filas en `datos[prediccion==0, 0]`.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q247",
+      "type": "choice",
+      "prompt": "Sin escalar, ¿qué columna manda en la distancia entre dos clientes?",
+      "options": [
+        "Ingresos, porque sus números son los más grandes",
+        "Edad, porque es la primera columna de la tabla y se lee antes",
+        "Frecuencia, porque varía muy poco entre clientes",
+        "Todas pesan igual"
+      ],
+      "answer": 0,
+      "explanation": "La distancia suma diferencias al cuadrado. Los ingresos se miden en miles de euros, así que su diferencia domina frente a una frecuencia de 1 a 7. Por eso se escala.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q248",
+      "type": "truefalse",
+      "prompt": "Después de estandarizar con `StandardScaler`, cada columna tiene media 0 y desviación típica 1.",
+      "answer": true,
+      "explanation": "Estandarizar es restar la media y dividir entre la desviación. Así todas las columnas quedan en una escala comparable y ninguna manda sobre las demás.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q249",
+      "type": "fill",
+      "prompt": "Completa para calcular la media y la desviación y aplicar la escala de una vez.",
+      "code": "scaler = StandardScaler()\nX_scaled = scaler.___(df)",
+      "answer": [
+        "fit_transform"
+      ],
+      "explanation": "`fit_transform` junta fit (calcular media y desviación de cada columna) y transform (aplicar la fórmula).",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q250",
+      "type": "choice",
+      "prompt": "Una columna tiene media 4 y desviación típica 2. ¿Cuánto vale la puntuación z del valor 8?",
+      "options": [
+        "4",
+        "0",
+        "2",
+        "-2"
+      ],
+      "answer": 2,
+      "explanation": "z = (valor - media) / desviación = (8 - 4) / 2 = 2. Está dos desviaciones por encima de la media.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q251",
+      "type": "choice",
+      "prompt": "¿Con qué datos se entrena el modelo en `kmeans.fit(X_scaled)`?",
+      "options": [
+        "Con la tabla original sin escalar",
+        "Con la tabla escalada",
+        "Solo con la columna Cluster",
+        "Con los centroides"
+      ],
+      "answer": 1,
+      "explanation": "Se entrena con `X_scaled`, la tabla ya estandarizada, para que ninguna columna domine la distancia. `df` se conserva sin escalar para interpretar los grupos.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q252",
+      "type": "fill",
+      "prompt": "Completa para guardar el grupo de cada cliente en una columna nueva.",
+      "code": "df['Cluster'] = kmeans.___",
+      "answer": [
+        "labels_"
+      ],
+      "explanation": "`labels_` contiene el grupo asignado a cada fila de los datos con los que se entrenó, en el mismo orden.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q253",
+      "type": "choice",
+      "prompt": "¿Qué hace `df.sort_values(by='Cluster')`?",
+      "options": [
+        "Calcula la media de cada grupo y la guarda aparte",
+        "Ordena las filas según la columna Cluster",
+        "Borra los clientes que no tienen grupo",
+        "Crea la columna Cluster"
+      ],
+      "answer": 1,
+      "explanation": "Solo reordena las filas para que los clientes del mismo grupo salgan juntos. No cambia ningún valor, y el índice de la izquierda conserva el número de fila original.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q254",
+      "type": "choice",
+      "prompt": "Según los apuntes, ¿cómo es el grupo 0?",
+      "options": [
+        "Jóvenes con ingresos medios, compran mucho y gastan poco",
+        "Mayores con ingresos bajos, compran y gastan poco",
+        "Jóvenes con ingresos bajos que gastan mucho",
+        "Edad media, ingresos altos y mucho gasto"
+      ],
+      "answer": 3,
+      "explanation": "El grupo 0 tiene unos 43 años, ingresos altos (2475 de media), 2,5 compras al mes y 66 euros por compra. Los jóvenes que compran mucho son el grupo 1 y el cliente mayor es el grupo 2.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q255",
+      "type": "truefalse",
+      "prompt": "En la segmentación de los apuntes, el grupo 2 solo contiene a un cliente.",
+      "answer": true,
+      "explanation": "Es el cliente de 60 años con ingresos de 1000, una compra al mes y gasto de 15 euros. Queda tan lejos de los demás que k-means lo deja solo.",
+      "source": "SAA UD3, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q256",
+      "type": "choice",
+      "prompt": "¿Cuál es la diferencia de partida entre k-means y el clustering jerárquico?",
+      "options": [
+        "K-means necesita etiquetas y el jerárquico no",
+        "El jerárquico solo vale con dos variables",
+        "K-means exige fijar k antes, el jerárquico lo decides después",
+        "K-means da un árbol y el jerárquico no"
+      ],
+      "answer": 2,
+      "explanation": "K-means necesita el número de grupos desde el principio. El jerárquico construye todo el árbol y tú eliges dónde cortarlo al verlo.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q257",
+      "type": "choice",
+      "prompt": "`linkage` devuelve 9 filas para 10 clientes. ¿Qué representa cada fila?",
+      "options": [
+        "Un cliente con sus datos",
+        "Una unión de dos grupos",
+        "Un grupo final con sus clientes",
+        "La distancia entre dos clientes cualesquiera"
+      ],
+      "answer": 1,
+      "explanation": "Con 10 clientes hacen falta 9 uniones para llegar a un único grupo. Cada fila dice qué dos grupos se unen, a qué distancia y cuántos clientes tiene el grupo nuevo.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q258",
+      "type": "fill",
+      "prompt": "Completa para cortar el árbol en 3 grupos como máximo.",
+      "code": "clusters = fcluster(linked, 3, criterion='___')",
+      "answer": [
+        "maxclust"
+      ],
+      "explanation": "`maxclust` hace que el número que pasas sea el máximo de grupos que quieres, no una distancia.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q259",
+      "type": "choice",
+      "prompt": "Si `clusters` es `[3, 1, 3, 1, 3, 1, 2, 1, 2, 1]`, ¿qué clientes (numerados desde 1) forman el grupo 2?",
+      "options": [
+        "El 7 y el 9",
+        "El 2, el 4 y el 6",
+        "El 1, el 3 y el 5",
+        "El 2 y el 10"
+      ],
+      "answer": 0,
+      "explanation": "El valor 2 está en las posiciones 7 y 9 (contando desde 1). El grupo 3 son los clientes 1, 3 y 5; el grupo 1, el 2, 4, 6, 8 y 10.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q260",
+      "type": "truefalse",
+      "prompt": "En un dendrograma, una unión más alta significa que los grupos que se juntan son más distintos.",
+      "answer": true,
+      "explanation": "La altura de la unión es la distancia entre los grupos que se unen. Las últimas uniones, arriba, juntan grupos muy diferentes.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q261",
+      "type": "truefalse",
+      "prompt": "La forma correcta de escribirlo es «dendograma», como pone en los apuntes.",
+      "answer": false,
+      "explanation": "Lo correcto es «dendrograma». Los apuntes lo escriben sin la r y un alumno lo avisó en el foro.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q262",
+      "type": "match",
+      "prompt": "Une cada función de scipy y NumPy con lo que hace en el ejemplo.",
+      "pairs": [
+        [
+          "linkage",
+          "Calcula las uniones del árbol"
+        ],
+        [
+          "dendrogram",
+          "Dibuja el árbol de uniones"
+        ],
+        [
+          "fcluster",
+          "Asigna cada cliente a un grupo"
+        ],
+        [
+          "np.arange(1, 11)",
+          "Crea los números del 1 al 10"
+        ]
+      ],
+      "explanation": "linkage construye el árbol, dendrogram lo dibuja, fcluster lo corta y asigna un grupo a cada cliente, y np.arange sirve aquí para poner las etiquetas 1 a 10.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q263",
+      "type": "order",
+      "prompt": "Ordena los pasos del ejemplo de clustering jerárquico.",
+      "steps": [
+        "Crear el array con los 10 clientes",
+        "Calcular el árbol con linkage(clientes, method='ward')",
+        "Dibujar el dendrograma y decidir cuántos grupos",
+        "Crear los grupos con fcluster(linked, 3, criterion='maxclust')"
+      ],
+      "explanation": "Primero los datos, luego el árbol, después se mira el dendrograma para elegir el número de grupos y al final se corta con fcluster.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q264",
+      "type": "choice",
+      "prompt": "¿Qué hace `method='ward'` en `linkage`?",
+      "options": [
+        "Escalar las columnas antes de agrupar",
+        "Decidir cuántos grupos habrá mirando la altura de las uniones del árbol",
+        "Ordenar los clientes por gasto",
+        "Elegir las uniones que aumentan menos la varianza dentro de los grupos"
+      ],
+      "answer": 3,
+      "explanation": "Ward es la forma de medir la distancia entre grupos: junta primero los que menos aumentan la varianza interna. Es una forma de medir, no elige el número de grupos.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q265",
+      "type": "choice",
+      "prompt": "En el ejemplo, ¿qué grupo de clientes tiene más compras y más gasto, según las medias?",
+      "options": [
+        "El grupo 1",
+        "El grupo 3",
+        "Los tres igual",
+        "El grupo 2"
+      ],
+      "answer": 3,
+      "explanation": "El grupo 2, con los clientes 7 y 9, tiene de media 7,5 compras y 825 euros. Son los buenos clientes. El grupo 3 es el promedio y el grupo 1, el de bajo gasto.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "saa-ud03-q266",
+      "type": "choice",
+      "prompt": "¿Cuál es un ejemplo típico de problema de aprendizaje no supervisado?",
+      "options": [
+        "Predecir el precio de una casa",
+        "Diagnosticar una enfermedad a partir del historial",
+        "Clasificar correos como spam o no spam",
+        "Segmentar a los clientes de una tienda"
+      ],
+      "answer": 3,
+      "explanation": "Segmentar clientes es agrupar sin etiquetas previas: nadie ha dicho de antemano qué tipo de cliente es cada uno. Predecir un precio, diagnosticar y clasificar spam necesitan ejemplos ya etiquetados, es decir, son supervisados.",
+      "source": "SAA UD3, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "saa-ud03-q267",
+      "type": "choice",
+      "prompt": "¿Qué representa un dendrograma?",
+      "options": [
+        "Un histograma de clases",
+        "Un árbol que muestra las uniones entre grupos",
+        "Un gráfico de barras con el tamaño de cada grupo",
+        "Una red neuronal"
+      ],
+      "answer": 1,
+      "explanation": "Un dendrograma es el árbol del clustering jerárquico: cada rama une dos grupos a una altura que es la distancia entre ellos.",
+      "source": "SAA UD3, apartado 4",
+      "difficulty": 1
     }
   ],
   "explain": [
@@ -1493,6 +2531,363 @@
         },
         {
           "say": "Average linkage: el promedio, (6 + 8 + 4 + 6) / 4 = 6."
+        }
+      ]
+    },
+    {
+      "term": "partición",
+      "what": "Un reparto de los objetos en grupos en el que cada objeto está en un solo grupo y no queda ninguno sin asignar.",
+      "example": "puntos = {'a', 'b', 'c', 'd'}\nreparto = [{'a', 'b'}, {'c', 'd'}]\nprint(sum(len(g) for g in reparto) == len(puntos))",
+      "steps": [
+        {
+          "say": "Cuatro puntos: a, b, c y d.",
+          "boxes": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "say": "Reparto válido: {a, b} y {c, d}. Cada punto está en un grupo y no falta ninguno.",
+          "boxes": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Reparto no válido: {a, b} y {b, c, d}. La b está repetida.",
+          "boxes": [
+            "a",
+            "b",
+            "b",
+            "c",
+            "d"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Reparto no válido: {a, b} y {d}. La c se ha quedado sin grupo.",
+          "boxes": [
+            "a",
+            "b",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "función objetivo",
+      "what": "La fórmula que dice lo buena que es una partición. En clustering, la suma de las distancias de cada punto al centroide de su grupo: cuanto menor, mejor.",
+      "example": "grupo = [1, 2, 3]\ncentroide = sum(grupo) / len(grupo)\nprint(sum(abs(x - centroide) for x in grupo))",
+      "steps": [
+        {
+          "say": "Un grupo de tres puntos en una recta: 1, 2 y 3.",
+          "boxes": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "say": "Su centroide es la media: (1 + 2 + 3) / 3 = 2.",
+          "boxes": [
+            "1",
+            "2",
+            "3"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Distancias al centroide: 1, 0 y 1. Suma: 2."
+        },
+        {
+          "say": "Si el grupo fuera 1, 2 y 9, el centroide sería 4 y la suma 3 + 2 + 5 = 10: un grupo peor, con la suma mayor."
+        }
+      ]
+    },
+    {
+      "term": "voraz",
+      "what": "Un algoritmo voraz decide en cada paso lo que parece mejor en ese momento. Es rápido, pero no garantiza la mejor solución global.",
+      "example": "monedas = [25, 10, 1]\nresto = 30\nfor m in monedas:\n    while resto >= m:\n        print(m)\n        resto = resto - m",
+      "steps": [
+        {
+          "say": "Quieres dar 30 céntimos con monedas de 25, 10 y 1. El voraz coge siempre la moneda más grande que cabe."
+        },
+        {
+          "say": "Coge una de 25: faltan 5."
+        },
+        {
+          "say": "Ya no caben ni la de 25 ni la de 10; da 5 monedas de 1. Total: 6 monedas."
+        },
+        {
+          "say": "Lo óptimo eran 3 monedas de 10. El voraz fue rápido pero no dio la mejor solución, como pasa con k-means."
+        }
+      ]
+    },
+    {
+      "term": "dendrograma",
+      "what": "El árbol que dibuja el clustering jerárquico. Cada rama es una unión de grupos y su altura es la distancia a la que se unen.",
+      "example": "uniones = [('B', 'C', 1), ('D', 'E', 2), ('A', 'BC', 2.5), ('ABC', 'DE', 5.33)]\nfor a, b, altura in uniones:\n    print(a, '+', b, 'a altura', altura)",
+      "steps": [
+        {
+          "say": "Abajo, los cinco datos sueltos.",
+          "boxes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "say": "Altura 1: se unen B y C.",
+          "boxes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Altura 2: se unen D y E.",
+          "boxes": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "mark": [
+            3,
+            4
+          ]
+        },
+        {
+          "say": "Altura 2,5: A se une a [B-C]."
+        },
+        {
+          "say": "Altura 5,33: [A-B-C] se une a [D-E] y ya hay un solo grupo. Cortando a una altura de 3 quedan dos ramas."
+        }
+      ]
+    },
+    {
+      "term": "np.random.standard_normal((10, 2))",
+      "what": "Crea una tabla de 10 filas y 2 columnas con números al azar: casi todos entre -2 y 2. Cada fila es un punto (x, y).",
+      "example": "import numpy as np\nnp.random.seed(1)\nprint(np.random.standard_normal((3, 2)).round(2))"
+    },
+    {
+      "term": "kmeans.fit(datos)",
+      "what": "Entrena k-means repitiendo dos pasos: asignar cada punto al centroide más cercano y recalcular los centroides, hasta que no cambian.",
+      "example": "# k = 2, puntos en una línea\npuntos = [1, 2, 3, 10, 11, 12]\ncentroides = [1, 12]",
+      "steps": [
+        {
+          "say": "Seis puntos en una línea y k = 2. Se eligen dos como centroides iniciales: el 1 y el 12.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "10",
+            "11",
+            "12"
+          ],
+          "mark": [
+            0,
+            5
+          ]
+        },
+        {
+          "say": "Cada punto va al centroide más cercano: el 1, el 2 y el 3 al centroide 1; el 10, el 11 y el 12 al centroide 12.",
+          "boxes": [
+            "A",
+            "A",
+            "A",
+            "B",
+            "B",
+            "B"
+          ]
+        },
+        {
+          "say": "Se recalculan los centroides como la media de sus puntos: el grupo A pasa a 2 y el B a 11.",
+          "boxes": [
+            "2",
+            "11"
+          ]
+        },
+        {
+          "say": "Se reasigna: los mismos puntos quedan con los mismos grupos. Nada cambia, así que se para.",
+          "boxes": [
+            "A",
+            "A",
+            "A",
+            "B",
+            "B",
+            "B"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "prediccion==0",
+      "what": "Compara cada etiqueta con 0 y da verdadero o falso por punto. Usada como filtro, deja solo las filas del grupo 0.",
+      "example": "import numpy as np\netiquetas = np.array([2, 0, 2, 1, 0])\nprint(etiquetas == 0)",
+      "steps": [
+        {
+          "say": "Cinco etiquetas, una por punto.",
+          "boxes": [
+            "2",
+            "0",
+            "2",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "say": "`== 0` da verdadero donde la etiqueta es 0: los puntos 1 y 4.",
+          "boxes": [
+            "F",
+            "T",
+            "F",
+            "F",
+            "T"
+          ],
+          "mark": [
+            1,
+            4
+          ]
+        },
+        {
+          "say": "Como filtro, `puntos[etiquetas == 0]` se queda solo con esas dos filas."
+        }
+      ]
+    },
+    {
+      "term": "StandardScaler",
+      "what": "Pone cada columna con media 0 y desviación típica 1: resta la media y divide entre la desviación. Así ninguna columna pesa más por tener números grandes.",
+      "example": "import numpy as np\nx = np.array([2, 4, 6])\nprint(((x - x.mean()) / x.std()).round(2))",
+      "steps": [
+        {
+          "say": "Una columna con tres valores. La media es 4 y la desviación, unos 1,63.",
+          "boxes": [
+            "2",
+            "4",
+            "6"
+          ]
+        },
+        {
+          "say": "Se resta la media: cada valor queda como su distancia a 4.",
+          "boxes": [
+            "-2",
+            "0",
+            "2"
+          ]
+        },
+        {
+          "say": "Se divide entre la desviación 1,63: -1,22, 0 y 1,22. Ahora la columna tiene media 0 y desviación 1.",
+          "boxes": [
+            "-1.22",
+            "0",
+            "1.22"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "linkage(clientes, method='ward')",
+      "what": "Construye el árbol de uniones: empieza con cada cliente solo y en cada paso junta los dos grupos más parecidos. Con 10 clientes hace 9 uniones.",
+      "example": "# primeras uniones del ejemplo (clientes numerados de 1 a 10)\n# 2 y 6 -> distancia 20\n# 1 y 5 -> distancia 20,02",
+      "steps": [
+        {
+          "say": "Al principio, cada cliente es un grupo.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "say": "Primera unión: los clientes 2 y 6, a distancia 20. Quedan 9 grupos.",
+          "boxes": [
+            "1",
+            "2+6",
+            "3",
+            "4",
+            "5",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Segunda: los clientes 1 y 5, a distancia 20,02. Quedan 8 grupos.",
+          "boxes": [
+            "1+5",
+            "2+6",
+            "3",
+            "4",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Así hasta la novena unión, que junta todo en un solo grupo."
+        }
+      ]
+    },
+    {
+      "term": "fcluster(linked, 3, criterion='maxclust')",
+      "what": "Corta el árbol para que queden como máximo 3 grupos y da el número de grupo de cada cliente.",
+      "example": "# resultado del ejemplo con 3 grupos\n# [3, 1, 3, 1, 3, 1, 2, 1, 2, 1]",
+      "steps": [
+        {
+          "say": "Con 2 grupos: los clientes pares por un lado y los impares por otro.",
+          "boxes": [
+            "2 4 6 8 10",
+            "1 3 5 7 9"
+          ]
+        },
+        {
+          "say": "Con 3 grupos se deshace la siguiente unión más alta (la de 519): los impares se separan en {7, 9} y {1, 3, 5}.",
+          "boxes": [
+            "2 4 6 8 10",
+            "7 9",
+            "1 3 5"
+          ]
+        },
+        {
+          "say": "El número que sale es el grupo de cada cliente: 3 para 1, 3 y 5; 2 para 7 y 9; 1 para el resto."
         }
       ]
     }
