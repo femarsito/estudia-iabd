@@ -11,32 +11,138 @@
     {
       "id": "mia-ud01-l01",
       "kind": "read",
-      "title": "Qué es la IA y sus cuatro enfoques",
+      "title": "Qué es la IA y de qué se compone",
       "section": "1 y 1.1. Fundamentos y características principales",
       "cards": [
         {
-          "title": "Fundamentos",
-          "body": "La IA se basa en que las máquinas hagan **tareas que normalmente requieren inteligencia humana**. Sus fundamentos son los **algoritmos y modelos**, el **aprendizaje automático** (supervisado, no supervisado y por refuerzo), las **redes neuronales**, el **PLN**, la **visión por computadora** y la **robótica**."
+          "title": "De qué va esta unidad",
+          "body": "Piensa en Esther. Acaba de terminar Desarrollo Web y trabaja en una empresa de aplicaciones y páginas web. En la oficina solo se habla de cómo la inteligencia artificial está cambiando el sector. Ella ya ha probado herramientas y le han llegado mil aplicaciones nuevas por redes sociales, pero quiere entender cómo hemos llegado hasta aquí.\n\nLa investigación en **inteligencia artificial (IA)** tiene más de 50 años y su objetivo principal es crear inteligencia, en particular **sistemas inteligentes**. Todavía estamos lejos de la IA de las películas, aunque cada vez menos. Mientras tanto ya está en tu día a día: un chatbot de tu app de mensajería al que le preguntas lo que sea, o una alarma que cuida tu casa.\n\nAntes las ideas iban por delante de la tecnología; hoy la tecnología ha explotado y ha llegado a todo el mundo.\n\nEsta lección te da la base: qué es la IA, de qué piezas se compone y con qué cuatro enfoques se define. Después la unidad cuenta el desarrollo histórico, las áreas de aplicación más comunes y cómo afecta a los sectores productivos."
         },
         {
-          "title": "Definición",
-          "body": "La IA es la ciencia que construye sistemas que:\n- **piensan como humanos**;\n- **actúan como humanos**;\n- **piensan racionalmente**;\n- **actúan racionalmente**."
+          "title": "La idea base",
+          "body": "La IA se basa en que las máquinas hagan **tareas que normalmente requieren inteligencia humana**. Para ello usa **algoritmos** (listas de pasos que la máquina sigue) y **modelos matemáticos** (la forma de representar un problema con números) para procesar datos, reconocer patrones y tomar decisiones.\n\nEjemplo pequeño: un filtro de correo basura recibe un mensaje, lo compara con los patrones que ha visto en otros mensajes y decide si va a la carpeta de spam. Procesa datos, reconoce un patrón y toma una decisión. Eso son los tres verbos de la definición.\n\nEstos fundamentos permiten a la IA resolver problemas complejos, mejorar con la experiencia y trabajar en muchos ámbitos, desde la salud hasta la industria. Las siguientes tarjetas repasan las piezas con las que se construye.",
+          "check": "mia-ud01-q200"
         },
         {
-          "title": "Pensar como humanos",
-          "body": "Primero hay que saber cómo pensamos: de forma **introspectiva** (analizando tus propios pensamientos), con **experimentación psicológica** (observando a una persona en acción) o **fotografiando el cerebro**. Si las entradas y salidas del programa coinciden con las humanas, algunos de sus mecanismos podrían estar en nosotros. Sus límites dieron origen a la **ciencia cognitiva**."
+          "title": "Aprendizaje automático",
+          "body": "El **aprendizaje automático** (en inglés, machine learning) es una subdisciplina clave de la IA en la que los sistemas **aprenden de los datos** en lugar de que alguien programe cada regla a mano. Los apuntes distinguen tres tipos:\n- **Supervisado**: los datos vienen con **etiquetas conocidas**. Por ejemplo, miles de fotos marcadas como «gato» o «perro» para que el sistema aprenda a distinguirlas.\n- **No supervisado**: los datos van **sin etiquetas** y el sistema busca por su cuenta cómo agruparlos.\n- **Por refuerzo**: el sistema aprende **por recompensas**, como un perro al que premias cuando hace lo que quieres.\n\nEn el curso verás cada uno con calma. De momento quédate con la pista de cada nombre: etiquetas, sin etiquetas y recompensas.",
+          "check": "mia-ud01-q201"
         },
         {
-          "title": "Actuar como humanos",
-          "body": "Se comprobaba con el **test de Turing** o «juego de la imitación»: una persona pregunta por escrito, a través de dos pantallas, a un humano y a una máquina. Si **no distingue** quién es quién, la máquina pasa. Hoy superarlo **ya no es un objetivo** de la industria: preferimos saber si hablamos con una máquina."
+          "title": "Redes neuronales y lenguaje",
+          "body": "Las **redes neuronales** son modelos inspirados en el cerebro humano. Brillan sobre todo en el **aprendizaje profundo** (deep learning), donde la red tiene **varias capas de nodos**, las llamadas neuronas, que procesan la información una capa tras otra. Para imaginarlo: cada capa recibe lo que le pasa la anterior, lo transforma un poco y se lo pasa a la siguiente.\n\nEl **procesamiento de lenguaje natural** (PLN o NLP, en inglés) permite a las máquinas **entender y generar lenguaje humano**. Es lo que hay detrás de un chatbot al que le escribes una pregunta normal y te contesta con frases normales.\n\nCómo funciona cada pieza se ve más adelante en el curso; ahora solo hace falta saber para qué sirve.",
+          "check": "mia-ud01-q202"
+        },
+        {
+          "title": "Visión y robótica",
+          "body": "La **percepción y visión por computadora** es la habilidad de **interpretar imágenes y vídeos**. Es clave en aplicaciones como el reconocimiento facial: la máquina ve una cara y la compara con otras.\n\nLa **robótica** es la integración de la IA en **sistemas físicos** para que realicen tareas de forma autónoma. Si la IA es el cerebro, el robot es el cuerpo que actúa en el mundo real.\n\nCon esto tienes la lista completa de fundamentos que dan los apuntes:\n- algoritmos y modelos;\n- aprendizaje automático;\n- redes neuronales;\n- procesamiento de lenguaje natural;\n- percepción y visión por computadora;\n- robótica.\n\nCada una de las seis es un ingrediente. Casi cualquier sistema de IA real mezcla varios: un coche autónomo necesita ver, decidir y moverse."
+        },
+        {
+          "title": "La definición, en cuatro enfoques",
+          "body": "El término «IA» se ha usado para muchas cosas, algunas bastante alejadas de la realidad. Si nos quedamos con los avances reales, los apuntes la definen así: la **inteligencia artificial** es la ciencia encargada de construir sistemas que:\n- **piensan como humanos**;\n- **actúan como humanos**;\n- **piensan racionalmente**;\n- **actúan racionalmente**.\n\nSon dos preguntas combinadas. La primera es qué miras: cómo **piensa** el sistema por dentro o cómo **actúa** por fuera. La segunda es con qué lo comparas: con una **persona** o con lo **racional**, es decir, con lo que sería lo más lógico y adecuado hacer.\n\nAsí salen cuatro casillas. Las dos lecciones siguientes cuentan cada una: primero las dos humanas y luego las dos racionales.",
+          "check": "mia-ud01-q203"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- La IA es que una máquina haga tareas que normalmente requieren inteligencia humana, usando algoritmos y modelos matemáticos para procesar datos, reconocer patrones y tomar decisiones.\n- Los fundamentos son: algoritmos y modelos, aprendizaje automático, redes neuronales, PLN, visión por computadora y robótica.\n- El aprendizaje automático puede ser supervisado (con etiquetas), no supervisado (sin etiquetas) o por refuerzo (con recompensas).\n- Las redes neuronales profundas tienen varias capas de nodos o neuronas.\n- La IA es la ciencia de construir sistemas que piensan como humanos, actúan como humanos, piensan racionalmente y actúan racionalmente."
+        }
+      ]
+    },
+    {
+      "id": "mia-ud01-l30",
+      "kind": "read",
+      "title": "Pensar y actuar como humanos",
+      "section": "1.1.1 y 1.1.2. Pensar como humanos y actuar como humanos",
+      "cards": [
+        {
+          "title": "Pensar como humanos: primero hay que saber cómo pensamos",
+          "body": "Para decir que un programa **piensa como una persona**, antes tenemos que saber cómo pensamos nosotros. Los apuntes dan tres formas de averiguarlo:\n- **Introspectiva**: intentar analizar nuestros propios pensamientos. Es como pararte a explicar en voz alta cómo has resuelto un acertijo.\n- **Experimentación psicológica**: observar a una persona en acción, por ejemplo mirar qué hace mientras resuelve un puzle.\n- **Fotografiar el cerebro**: observar el cerebro mientras trabaja.\n\nLas tres sirven para recoger información sobre cómo funciona la mente.",
+          "check": "mia-ud01-q003"
+        },
+        {
+          "title": "De la mente humana a un programa",
+          "body": "Con suficiente información sobre la mente humana, sería posible escribir esa información y las reglas que la gobiernan **como un programa informático**.\n\nLuego se compara. Si las entradas y las salidas del programa se comportan como las humanas correspondientes, eso es una prueba de que **algunos de los mecanismos del programa podrían estar también en las personas**. Ejemplo: le damos al programa y a una persona el mismo puzle. Si dan la misma respuesta, quizá el programa resuelve el puzle de forma parecida.\n\nLa palabra importante es «podrían». No se demuestra que pensemos así, solo que es posible. Los límites de este planteamiento hicieron nacer la **ciencia cognitiva**, que ves en la tarjeta siguiente.",
+          "check": "mia-ud01-q204"
+        },
+        {
+          "title": "Ciencia cognitiva",
+          "body": "La **ciencia cognitiva** une los modelos informáticos de la IA con las técnicas experimentales de la psicología para construir **teorías sobre la mente humana que sean precisas y comprobables**.\n\nHay una advertencia que cae fácil en examen: que un programa haga bien una tarea **no significa** que sea un buen modelo de cognición humana. Una calculadora suma mejor que tú y nadie piensa que tu cabeza funcione como una calculadora.\n\nComo curiosidad, los apuntes citan la **teoría triárquica de la inteligencia** de Robert Sternberg. Según él, la inteligencia no se puede medir solo con las pruebas de coeficiente intelectual (CI) de siempre, sino que abarca una variedad de habilidades y procesos cognitivos.",
+          "check": "mia-ud01-q205"
+        },
+        {
+          "title": "Actuar como humanos: el test de Turing",
+          "body": "Antes del boom reciente de la IA, la forma conocida de comprobar que una máquina **actúa como un humano** era el **test de Turing**. Turing lo llamó «el juego de la imitación». Funciona así:\n1. Una persona tiene delante dos pantallas y se comunica **por escrito** con dos entidades: una humana y otra artificial.\n2. Les hace una serie de preguntas por escrito y la máquina responde también por escrito.\n3. Si la persona **no es capaz de identificar** qué respuestas vienen de la máquina y cuáles del humano, la máquina **ha pasado el test**.\n\nFíjate en que el test mira solo cómo actúa la máquina por fuera (lo que contesta), no cómo piensa por dentro."
         },
         {
           "title": "Las seis disciplinas",
-          "body": "Para pasar el test, una máquina necesitaría **procesamiento del lenguaje natural**, **representación del conocimiento**, **razonamiento automático**, **aprendizaje automático**, **visión por computador y reconocimiento del habla** y **robótica**. Son las disciplinas principales de una IA, aunque a los investigadores les interesa más estudiar los principios de la inteligencia."
+          "body": "Para pasar el test de Turing, la máquina tendría que reunir seis capacidades:\n- **Procesamiento del lenguaje natural**: comunicarse con el humano en su mismo idioma.\n- **Representación del conocimiento**: almacenar lo que sabe o escucha.\n- **Razonamiento automático**: responder preguntas y sacar conclusiones nuevas.\n- **Aprendizaje automático**: adaptarse a circunstancias nuevas y detectar y extrapolar patrones.\n- **Visión por computador y reconocimiento del habla**: percibir el mundo que le rodea.\n- **Robótica**: manipular objetos y mantenerse activa.\n\nLos apuntes dicen que estas seis son las disciplinas principales que debe tener una IA. Un truco para recordarlas: hablar, guardar, razonar, aprender, percibir y moverse.",
+          "check": "mia-ud01-q208"
         },
         {
-          "title": "Pensar y actuar racionalmente",
-          "body": "**Pensar racionalmente** parte de los **silogismos de Aristóteles**, base de la lógica; el problema es que exige un conocimiento certero del mundo. **Actuar racionalmente** es elegir **la acción más adecuada** con la información disponible para un objetivo, y se replica con **agentes autónomos**. La racionalidad absoluta es **impracticable** por falta de tiempo."
+          "title": "Pocos investigadores van por ahí",
+          "body": "Aunque las seis disciplinas son las principales de la IA, la mayoría de investigadores ha mostrado **poco interés** en lograr que una máquina las cumpla todas y, por tanto, en que pase el test de Turing. Creen que es **más importante estudiar los principios subyacentes de la inteligencia**.\n\nLos apuntes lo resumen con una cita: «El ser humano no consiguió hacer que los aviones volaran hasta que dejó de imitar a los pájaros». Un avión no bate las alas y vuela de sobra. Con la IA pasaría igual: tal vez no hace falta copiar a las personas para conseguir inteligencia.",
+          "check": "mia-ud01-q206"
+        },
+        {
+          "title": "Por qué ya no es un objetivo",
+          "body": "Hoy los sistemas de lenguaje natural dan respuestas cada vez menos distinguibles de las de una persona, y aun así **superar el test de Turing ya no es objetivo de quienes trabajan en la industria**. Los apuntes dan dos razones:\n- Nuestras expectativas apuntan a una IA **útil y práctica**. Le pedimos a Siri, Alexa, Google o a chatbots como ChatGPT, Copilot o Monica que hagan algo por nosotros. Solo esperamos que lo hagan, no que inicien una conversación.\n- Aunque hablemos más con estos asistentes, por ejemplo en un call center, **queremos saber si hablamos con un humano o con una máquina**. Que nos engañe un ordenador que pasa el test ya es contraproducente.\n\nPreferimos saber con quién o con qué estamos tratando.",
+          "check": "mia-ud01-q207"
+        },
+        {
+          "title": "Lo que Turing había previsto",
+          "body": "Turing pensó que, por la lógica de la imitación, el ordenador estaría programado para **ocultar sus cualidades más destacadas**. Ejemplo de los apuntes: si el examinador preguntara cuánto es 45634 por 23987, la máquina tendría que **hacer una pausa larga** antes de contestar, y a veces **fallar**, para simular las limitaciones humanas.\n\nSegún Prasad, el autor que citan los apuntes aquí, esto es justo lo contrario de hacia donde va la investigación. Hoy se busca que la IA sea **la puerta por la que cualquier persona accede a las capacidades extraordinarias de la tecnología digital**, de forma sencilla y natural. Es decir, no se quiere una IA que disimule lo que sabe hacer."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Pensar como humanos: se estudia cómo pensamos por introspección, experimentación psicológica o fotografiando el cerebro, y se pasa a programa.\n- Si entradas y salidas del programa coinciden con las humanas, algunos de sus mecanismos podrían estar en las personas.\n- La ciencia cognitiva une IA y psicología; hacer bien una tarea no basta para ser un buen modelo de cognición humana.\n- Actuar como humanos: el test de Turing, donde la máquina pasa si el interrogador no distingue sus respuestas escritas de las de una persona.\n- Para pasarlo necesitaría seis disciplinas, pero hoy ya no es un objetivo: queremos saber si hablamos con una máquina."
+        }
+      ]
+    },
+    {
+      "id": "mia-ud01-l31",
+      "kind": "read",
+      "title": "Pensar y actuar racionalmente",
+      "section": "1.1.3 y 1.1.4. Pensar racionalmente y actuar racionalmente",
+      "cards": [
+        {
+          "title": "Pensar racionalmente: la lógica de Aristóteles",
+          "body": "Aristóteles fue uno de los primeros en intentar escribir con reglas los **pasos correctos del razonamiento**. Sus **silogismos** son patrones para armar argumentos que **siempre dan una conclusión correcta si las premisas son las adecuadas**.\n\nEl ejemplo de los apuntes es el clásico: «Sócrates es un hombre y todos los hombres son mortales, entonces Sócrates es mortal». Las dos primeras frases son las premisas y la tercera, la conclusión.\n\nDesde el siglo XIX eso se fue desarrollando hasta la **lógica** que conocemos hoy, con una notación común para describir los objetos del mundo y las relaciones entre ellos. De ahí sale este enfoque de la IA: pensar racionalmente es razonar con esas reglas.",
+          "check": "mia-ud01-q209"
+        },
+        {
+          "title": "El problema de la lógica",
+          "body": "La idea era buena. Con esa notación lógica, los programas podrían resolver **cualquier problema** descrito con ella.\n\nPero hay un obstáculo. Usar la lógica tal como la conocemos exige un **conocimiento del mundo certero**, y eso en la práctica es imposible: no conocemos todas las reglas que gobiernan el mundo.\n\nPiensa en explicarle a un programa, con reglas exactas y sin excepciones, cómo reconocer a un amigo entre la multitud. Cuesta mucho. De ahí la conclusión de los apuntes: **no todo comportamiento inteligente es fácil de modelar con la lógica**.\n\nEn IA, pensar racionalmente significa tomar decisiones basadas en lógica y evidencia, optimizando el uso de la información para alcanzar objetivos concretos."
+        },
+        {
+          "title": "Actuar racionalmente",
+          "body": "Ahora no miramos cómo se razona, sino cómo se **actúa**. Un **comportamiento racional** es el que **selecciona la acción más adecuada** con la información disponible para alcanzar un objetivo concreto.\n\nEso implica tomar decisiones óptimas **incluso con incertidumbre**, buscando siempre el mejor resultado posible. Ejemplo: tu navegador no sabe si habrá un atasco dentro de diez minutos, pero con lo que sabe te propone la ruta que mejor encaja con tu objetivo, llegar rápido.\n\nFíjate en la diferencia con pensar racionalmente: aquí lo que se juzga es la acción elegida frente al objetivo, aunque no se pueda estar seguro de todo."
+        },
+        {
+          "title": "Los agentes autónomos",
+          "body": "En IA, el comportamiento racional se replica con modelos de agentes. Un **agente autónomo** es un sistema que:\n- **interactúa con su entorno**;\n- se **mantiene activo durante periodos extensos**;\n- se **adapta a los cambios**;\n- **establece y logra objetivos**.\n\nPor ejemplo, un robot aspirador que explora la casa, recuerda dónde ha limpiado, se adapta cuando mueves una silla y vuelve solo a su base. Cuatro características, cuatro ejemplos.\n\nLos apuntes dicen que este modo de desarrollar la IA con agentes racionales ha demostrado ser **duradero**. Un par de tarjetas más abajo lo verás aplicado a una tarea real: gestionar el correo.",
+          "check": "mia-ud01-q210"
+        },
+        {
+          "title": "Cómo ha evolucionado el enfoque",
+          "body": "En sus primeras etapas, estos agentes se diseñaban con **principios lógicos** para fijar estrategias claras hacia metas concretas. Con el tiempo se añadieron técnicas inspiradas en la **teoría de la probabilidad** y en el **aprendizaje automático**. Eso permitió a los agentes manejar situaciones de **incertidumbre** y elegir las mejores acciones disponibles.\n\nEl enfoque se ha centrado en crear agentes que operen de forma **eficiente**. Qué acciones son las correctas depende directamente del **objetivo asignado**: si el objetivo de un agente de tráfico es llegar rápido y el de otro es gastar poco combustible, lo racional para cada uno es distinto.",
+          "check": "mia-ud01-q211"
+        },
+        {
+          "title": "Los retos del enfoque",
+          "body": "Este enfoque tiene dos retos importantes:\n- Manejar la **incertidumbre en situaciones reales**.\n- La **complejidad de las metas** que hay que representar.\n\nAdemás, la **racionalidad absoluta es impracticable**. Para tomar una decisión perfecta, el agente tendría que hacer todos los cálculos necesarios, y **no hay tiempo** para completarlos. Es como un jugador de ajedrez que quiere revisar todas las jugadas posibles antes de mover: se le acaba la partida antes de decidir."
+        },
+        {
+          "title": "Ejercicio resuelto: un agente para el correo (1)",
+          "body": "El profesor de Esther le pide una tarea que haga una persona y que pueda simular un agente. Elige **gestionar una cuenta de correo electrónico**.\n\nLo que hace una persona al abrir el gestor suele ser:\n1. **Priorizar** los correos.\n2. **Responder** a los urgentes.\n3. **Organizar** el resto.\n4. **Eliminar** los irrelevantes o el spam.\n\nUn agente autónomo puede hacer cada paso con una técnica de IA. Son las cuatro piezas de la tarjeta siguiente.\n\nLa idea de fondo es la del tema: el agente elige la acción más adecuada con la información que tiene para cumplir su objetivo, que es dejar el buzón en orden."
+        },
+        {
+          "title": "Ejercicio resuelto: un agente para el correo (2)",
+          "body": "Así sustituye el agente cada paso:\n- **Priorizar**: se entrena un modelo de aprendizaje automático (una red neuronal) que clasifica los correos en prioridad alta, media o baja según el remitente, el asunto y palabras clave del cuerpo. Se entrena con correos ya etiquetados.\n- **Responder a los urgentes**: un modelo de procesamiento de lenguaje natural genera las respuestas, apoyándose en los que la clasificación ha marcado como urgentes.\n- **Organizar**: algoritmos de **clustering** (agrupan datos parecidos sin etiquetas; K-means es uno) juntan los correos por temas o proyectos, y se crean filtros y etiquetas.\n- **Eliminar irrelevantes**: un modelo de **clasificación binaria** (decide entre dos opciones), entrenado con correos marcados como spam y no spam, detecta el spam.\n\nBeneficios: eficiencia, porque gestiona mucho volumen en poco tiempo, y menos errores humanos, como las distracciones.",
+          "check": "mia-ud01-q212"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Pensar racionalmente parte de los silogismos de Aristóteles y de la lógica: si las premisas son correctas, la conclusión también.\n- Su problema es que la lógica exige un conocimiento certero del mundo, imposible en la práctica.\n- Un comportamiento racional elige la acción más adecuada con la información disponible para un objetivo, incluso con incertidumbre.\n- Se replica con agentes autónomos: interactúan con el entorno, siguen activos, se adaptan y logran objetivos.\n- La racionalidad absoluta es impracticable por falta de tiempo para hacer todos los cálculos."
         }
       ]
     },
@@ -77,24 +183,49 @@
       "section": "1.2. Tipos de inteligencia",
       "cards": [
         {
-          "title": "El objetivo final",
-          "body": "El propósito final de la IA es dar a una máquina una **inteligencia general equivalente a la humana**, un reto al nivel de descifrar el origen de la vida o del universo. Según su uso y posibilidades, la IA se clasifica en **débil** y **fuerte**."
+          "title": "El objetivo final y los tipos",
+          "body": "El propósito final de la IA es dotar a una máquina de una **inteligencia general equivalente a la humana**. Los apuntes lo comparan con otros retos científicos enormes: descifrar el origen de la vida, entender el nacimiento del universo o revelar la composición interna de la materia.\n\nDurante siglos hemos inventado modelos y analogías para capturar la complejidad del cerebro. Hoy la IA se basa en algoritmos más o menos complejos y, según su uso y sus posibilidades, se ha clasificado en **débil** y **fuerte**. Más abajo verás que entre las dos cabe una tercera, la **general**.\n\nOjo con una trampa: el propósito final **no es** simplemente desarrollar algoritmos complejos para problemas concretos. Eso lo hace la IA débil. La meta de largo plazo es la inteligencia general.\n\nEntender la diferencia entre las dos sirve para saber dónde estamos hoy y hacia dónde podríamos ir."
         },
         {
-          "title": "IA débil",
-          "body": "También llamada **IA estrecha**. Hace **tareas específicas y limitadas** muy bien (reconocer voces, jugar al ajedrez, recomendar productos), pero **sin comprensión ni conciencia** y sin razonar más allá de su programación. **Todos los desarrollos prácticos hasta hoy** son IA débil, como los asistentes de voz Siri, Alexa o Google."
+          "title": "IA débil, o estrecha",
+          "body": "La **IA débil**, también llamada **IA estrecha**, son sistemas diseñados para **tareas específicas y limitadas**. Dentro de su terreno son muy eficaces: reconocer voces, jugar al ajedrez o recomendar productos.\n\nLo que no tienen es **comprensión ni conciencia general**. Su capacidad está confinada a algoritmos predefinidos y a conjuntos de datos concretos, y no pueden razonar más allá de su programación.\n\nUna analogía: un especialista que domina una sola cosa a la perfección y fuera de ella no sabe qué hacer. Los apuntes dicen que fuera de esos límites hay un «enorme vacío».",
+          "check": "mia-ud01-q217"
+        },
+        {
+          "title": "Estamos rodeados de IA débil",
+          "body": "Las IA débiles son los desarrollos que más popularidad han ganado, porque han demostrado que se puede **programar y entrenar una máquina para resolver todo tipo de tareas**. Los asistentes de voz modernos, como **Siri, Alexa o Google**, son un buen ejemplo.\n\nLa clave de examen: **todos los desarrollos prácticos completados hasta la fecha** podrían englobarse dentro de la IA débil. Están bien delimitados y resuelven ciertos problemas de forma ejemplar, pero no se adaptan a su entorno, y mucho menos logran que el entorno se adapte a ellos, como decía Sternberg, el de la teoría triárquica que viste antes.\n\nLa prueba de los apuntes: pídele a Siri que juegue una partida de ajedrez contigo. No está programada para eso. Aunque se podría adaptar, lo importante es que la IA débil resuelve problemas muy concretos.",
+          "check": "mia-ud01-q213"
         },
         {
           "title": "IA generativa",
-          "body": "Crea **contenido nuevo a partir de datos existentes**: texto, imágenes o música. Se apoya en redes neuronales generativas, **GANs** y **transformadores**. Ejemplo: **GPT-4 de OpenAI**. Aunque imita la creatividad humana, es **IA débil**: funciona con patrones y correlaciones estadísticas, sin comprender el significado."
+          "body": "La **IA generativa** es un campo de la IA centrado en **crear contenido nuevo a partir de datos existentes**: texto, imágenes, música y otros tipos de contenido que pueden parecer hechos por personas.\n\nEso es posible gracias a técnicas como las **redes neuronales generativas** y los modelos de aprendizaje profundo, entre ellos las **redes generativas adversariales (GANs)** y los **transformadores**.\n\nNo hace falta saber cómo funcionan esas técnicas ahora; basta con reconocer los nombres. El ejemplo de los apuntes es el modelo **GPT-4 de OpenAI**: a partir de unas pocas instrucciones iniciales escribe textos coherentes y adecuados al contexto sobre una gran variedad de temas.\n\nCuidado con el nombre: **generativa** no es lo mismo que **general**. La generativa crea contenido; la general sería una máquina capaz de resolver cualquier tarea como una persona."
+        },
+        {
+          "title": "La generativa sigue siendo débil",
+          "body": "Aunque la IA generativa produzca contenido que imita la creatividad y el estilo humanos, los apuntes la consideran una forma de **IA débil**. El motivo es que **no posee comprensión ni conciencia real**.\n\nSu funcionamiento se basa en **patrones aprendidos de grandes conjuntos de datos**, sin una verdadera comprensión del significado o del contexto más allá de las **correlaciones estadísticas**. Por decirlo de forma sencilla: sabe qué suele ir con qué, pero no sabe de qué está hablando.\n\nPuede escribir un poema bonito sin haber sentido nada. Eso es lo que la separa de una inteligencia que entiende.",
+          "check": "mia-ud01-q214"
         },
         {
           "title": "IA general",
-          "body": "La **IA general** (que no generativa) sería una máquina capaz de **entender, aprender y aplicar conocimientos** de forma generalizada, como una persona, y de resolver problemas variados y no previstos. **Hoy no existe**. La computación cuántica, el procesamiento de datos y los algoritmos podrían hacerla posible en el futuro."
+          "body": "La **IA general** (que no generativa) sería una máquina con la capacidad de **entender, aprender y aplicar conocimientos de manera generalizada**, como una persona. Podría realizar cualquier tarea cognitiva humana y adaptarse a situaciones nuevas con flexibilidad y creatividad.\n\nLa inteligencia general abarca la memoria, el razonamiento espacial a través de medios visuales, el uso del conocimiento y mucho más. Significaría resolver problemas **variados, no previstos y de muchos tipos**.\n\n**A día de hoy no existe.** Lograrla parece improbable a corto plazo, pero los avances en computación cuántica, procesamiento de datos y algoritmos de IA podrían hacerla realidad en el futuro.\n\nUn ejemplo de generalizar: si de niño te quemaste con algo caliente, extrapolas que otras cosas calientes también pueden hacerte daño. La IA general haría eso con cualquier tema."
         },
         {
           "title": "IA fuerte",
-          "body": "A la general le añade los **estados mentales** y la **conciencia de sí misma**: podría tener experiencia subjetiva o sentir emociones. Toda IA fuerte es general, pero **no toda IA general es fuerte**. Conseguirla supondría llegar a la **singularidad**."
+          "body": "Aquí está el matiz que más cae. La IA general no es la que vende Hollywood. Le falta un elemento esencial, y es lo que define a la **IA fuerte**: poseer **estados mentales** y ser **consciente de sí misma**.\n\nUna IA fuerte iría más allá de imitar y superar a las personas en cualquier tarea. Teóricamente podría resolver cualquier problema, tener una **experiencia subjetiva propia** (vivir las cosas desde dentro, como las vives tú) o incluso sentir emociones.\n\nLa regla para recordarlo:\n- **IA general** = entiende, aprende y aplica conocimientos de forma generalizada.\n- **IA fuerte** = IA general + estados mentales + conciencia de sí misma.\n\nToda IA fuerte es general, pero **no toda IA general es fuerte**.",
+          "check": "mia-ud01-q215"
+        },
+        {
+          "title": "La singularidad",
+          "body": "Si lográramos una IA fuerte habríamos alcanzado un punto de inflexión en la historia de la humanidad. Los problemas técnico-científicos, sociales o económicos no serían un reto para esa **superinteligencia artificial**. Los apuntes lo llaman alcanzar la **singularidad**, y plantearía cambios **impredecibles** para nuestro mundo.\n\nTambién abre un terreno escabroso: habría que hablar de los desafíos éticos y filosóficos que traería una IA así.\n\nSobre la realidad actual, los apuntes insisten en que una IA fuerte o general **no existe todavía**, aunque las IA generativas ya empiezan a analizar sentimientos y a simularlos en sus respuestas. Simular una emoción no es sentirla.",
+          "check": "mia-ud01-q216"
+        },
+        {
+          "title": "Ojo con otras unidades",
+          "body": "En otros módulos del curso, como SAA UD1, la IA se reparte en dos bloques: **IA fuerte o general**, parecida a la mente humana, e **IA débil o estrecha**. SAA las distingue por el ámbito: la débil hace tareas en **un único ámbito**; la fuerte haría tareas **muy diferentes** en entorno y resultados. Y dice que nada garantiza que una IA fuerte traiga conciencia.\n\nLos apuntes de MIA son más finos: separan la **general**, que se define por capacidad, de la **fuerte**, que además tiene estados mentales y conciencia.\n\nSi te preguntan por MIA, responde con tres tipos: débil, general y fuerte, con la fuerte como caso especial de la general. Si te preguntan por SAA, «fuerte o general» es un solo bloque: la IA que todavía no existe. En los dos módulos, la única que existe hoy es la débil."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El objetivo final de la IA es una inteligencia general equivalente a la humana, más allá de resolver tareas concretas con algoritmos.\n- La IA débil (o estrecha) hace tareas específicas y limitadas, sin comprensión ni conciencia. Todos los desarrollos prácticos de hoy son IA débil, como Siri, Alexa o Google.\n- La IA generativa crea contenido nuevo (texto, imágenes, música) con GANs y transformadores, como GPT-4, pero es IA débil: usa patrones y correlaciones, no comprensión.\n- La IA general entendería, aprendería y aplicaría conocimientos como una persona; hoy no existe.\n- La IA fuerte añade estados mentales y conciencia de sí misma. Toda IA fuerte es general, pero no al revés. Alcanzarla sería la singularidad."
         }
       ]
     },
@@ -122,24 +253,50 @@
       "section": "2 a 2.5. Campos de aplicación de la IA (I)",
       "cards": [
         {
-          "title": "Agricultura",
-          "body": "Se pasa de una agricultura intensiva en fitosanitarios, agua y fertilizantes a una **intensiva en conocimiento**. Tres categorías:\n- **Robots**: siembra, cosecha, malezas y pulverización.\n- **Monitoreo de cultivos y suelos**: datos de **drones** y algoritmos de aprendizaje.\n- **Análisis predictivo**: efecto del ambiente en el rendimiento."
+          "title": "Dónde se usa la IA",
+          "body": "Esther ya sabe qué tipos de IA existen. Ahora quiere ver qué hace la sociedad con ella en los distintos sectores productivos, y su profesor le manda un trabajo sobre eso.\n\nLos apuntes dicen que la IA es un campo joven y en constante evolución, y que continuamente aparecen **nuevos campos de aplicación**. La regla de fondo: **donde haya datos y problemas que resolver, habrá aplicaciones potenciales de la IA**. Se aplica de forma innovadora para resolver problemas del mundo real.\n\nEn esta lección ves cinco sectores: agricultura y medioambiente, banca, ciberseguridad, salud y medicina, y transporte y logística. Los apuntes dan listas largas de ejemplos en cada uno, así que aquí van agrupados y con una idea central que recordar por sector."
         },
         {
-          "title": "Banca",
-          "body": "Uno de sus mayores problemas es el **fraude**. Con los datos de las transacciones, la IA identifica **en tiempo real** patrones de gasto que se salen de lo normal en una persona. Así ahorra dinero a las entidades y protege a los clientes de robos."
+          "title": "Agricultura: por qué y en qué se usa",
+          "check": "mia-ud01-q218",
+          "body": "La IA ya es una realidad en el sector agropecuario mundial. La agricultura es un pilar de la economía de muchos países, entre ellos España, y el **cambio climático**, el **crecimiento de la población** y la **seguridad alimentaria** empujan a buscar formas nuevas de mejorar el rendimiento de los cultivos.\n\nLas aplicaciones son muy variadas, como detectar enfermedades a tiempo, vigilar el ganado o analizar imágenes de satélite. Los apuntes las agrupan en tres categorías:\n- **Robots**: robots autónomos que hacen labores básicas como la siembra, la cosecha, el control de malezas y la pulverización.\n- **Monitoreo de cultivos y suelos**: dispositivos y algoritmos de aprendizaje procesan los datos que capturan los **drones** y el software para vigilar la salud de los cultivos y del suelo.\n- **Análisis predictivo**: modelos de aprendizaje automático predicen **cómo afectan las condiciones ambientales** al rendimiento de los cultivos.\n\nPara recordarlas: robots que hacen, drones y datos que miran, modelos que predicen."
         },
         {
-          "title": "Ciberseguridad",
-          "body": "- **Anticipación y detección de amenazas**: patrones anómalos y malware desconocido.\n- **Automatización de respuestas**: aislar sistemas, bloquear IP maliciosas o desplegar parches.\n- **Prevención del fraude**: transacciones en tiempo real y datos históricos.\n- **Simulación y entrenamiento**: entornos que simulan ataques para probar las defensas."
+          "title": "Agricultura: de más producto a más conocimiento",
+          "body": "Hemos pasado de una agricultura **intensiva en insumos** (muchos fitosanitarios, que son productos contra plagas y enfermedades, mucha agua y muchos fertilizantes) a una **intensiva en conocimiento**. Se manejan muchísimos datos que se convierten en información valiosa. La clave es transformarlos en información de calidad e integrarlos con otros modelos y plataformas, para tomar decisiones eficientes y estratégicas y **reducir la incertidumbre** de agricultores y empresas.\n\nEl objetivo es convertir millones de datos en **datos inteligentes** para anticipar, predecir y aplicar según objetivos concretos. Los apuntes dicen que la IA permitirá **duplicar la producción de forma sostenible**, y que no lo hace sola: hace falta unir biotecnología, robótica, IA, Big Data, simulación y geoestadística.\n\nPrever el futuro con algoritmos es solo una parte: el objetivo es una agricultura más precisa e inteligente.",
+          "check": "mia-ud01-q219"
         },
         {
-          "title": "Salud",
-          "body": "- **Diagnóstico más preciso**: diabetes, Alzheimer o cáncer, a menudo antes de los síntomas.\n- **Tratamientos personalizados** y dosis según historial y genética.\n- **Cirugía**: robots precisos y planificación con simulaciones y modelos 3D.\n- **Descubrimiento de medicamentos**, **ensayos clínicos** y **consultas virtuales** con chatbots."
+          "title": "Banca: la lucha contra el fraude",
+          "body": "Uno de los mayores problemas de la banca, y de otras instituciones financieras como las aseguradoras, es el **fraude**: hacer algo ilegal o con malas intenciones para conseguir algo, normalmente aprovechando fallos de un proceso o engañando a alguien para sacarle información.\n\nHoy se hacen más transacciones electrónicas por red que en persona con dinero físico, y el sector está muy conectado por internet y por los dispositivos personales. De ahí salen muchísimos datos de transacciones. Con ellos, la IA puede identificar **en tiempo real** patrones de gasto **fuera de lo normal en el comportamiento de una persona**.\n\nEjemplo: si siempre pagas en tu ciudad y de golpe aparecen varios cargos grandes en otro país, el patrón se sale de lo habitual y salta la alerta. Así se ahorran enormes cantidades de dinero y se protege a los clientes desprevenidos de los robos.",
+          "check": "mia-ud01-q220"
+        },
+        {
+          "title": "Ciberseguridad: anticipar y responder",
+          "body": "La IA transforma cómo se manejan las amenazas cibernéticas, tanto en defensa como en ataque. Dos ventajas:\n- **Anticipación y detección de amenazas**: herramientas de IA analizan un gran volumen de datos con más eficiencia y precisión, y detectan pronto patrones de **comportamiento anómalo** que pueden indicar un código malicioso, incluso en usuarios y dispositivos. Los algoritmos de aprendizaje automático analizan archivos y programas para identificar características de **malware desconocido** (programas dañinos nuevos), y así se detectan amenazas nuevas y variantes antes de que causen daño.\n- **Automatización y agilización de respuestas**: la IA automatiza la respuesta a incidentes y libera a los profesionales de tareas repetitivas. Ante una amenaza firme puede **aislar sistemas comprometidos, bloquear direcciones IP maliciosas y desplegar parches de seguridad**. Se reduce el tiempo de respuesta y el daño.",
+          "check": "mia-ud01-q221"
+        },
+        {
+          "title": "Ciberseguridad: fraude y simulación",
+          "body": "Las otras dos ventajas son:\n- **Prevención del fraude**: igual que en la banca, modelos de IA analizan transacciones y actividades **en tiempo real** para frenar fraudes, algo crucial también en el comercio electrónico. Además usan **datos históricos** para prevenirlos antes de que ocurran, una postura más proactiva.\n- **Simulación y entrenamiento**: existen herramientas que crean **entornos de IA que simulan ataques cibernéticos**. Sirven para probar la eficacia de las defensas, identificar vulnerabilidades y mejorar la preparación ante incidentes, con escenarios de ataque y defensa realistas y variados.\n\nOjo: en los apuntes el párrafo de simulación copia por error las frases del fraude. La idea del apartado es simular ataques."
+        },
+        {
+          "title": "Salud: diagnóstico y tratamientos",
+          "body": "Los apuntes dicen que la IA se aplica hoy en todos los ámbitos de la salud: diagnóstico, tratamiento, investigación y administración de la atención médica. Dos mejoras:\n- **Diagnóstico más preciso**: los algoritmos procesan grandes volúmenes de datos de pacientes y reconocen patrones que indican enfermedades como **diabetes, Alzheimer, enfermedades infecciosas o cáncer**, a menudo **antes de que los síntomas sean evidentes**, lo que aumenta la tasa de supervivencia.\n- **Tratamientos personalizados**: ayudan al médico a elegir el tratamiento más eficaz según el historial clínico, los síntomas y las **características genómicas** del paciente (lo que dice su ADN). En cáncer, las terapias se adaptan a las **mutaciones genéticas del tumor**. También **optimizan las dosis** según el historial, la respuesta a tratamientos anteriores y la genética, con menos efectos secundarios y más eficacia."
+        },
+        {
+          "title": "Salud: cirugía, fármacos y consultas",
+          "body": "Otras aplicaciones del sector:\n- **Cirugía**: los robots quirúrgicos asistidos por IA operan, según los apuntes, con una precisión y un control que superan la capacidad humana, con menos riesgo de errores y mejor postoperatorio. Antes de operar, la IA ayuda a **planificar con simulaciones y modelos 3D**, para que el cirujano visualice y ensaye.\n- **Descubrimiento de medicamentos**: analiza grandes conjuntos de datos biológicos y químicos, identifica posibles candidatos a fármacos y prevé sus efectos.\n- **Ensayos clínicos**: optimiza la selección de participantes, con grupos más diversos y estudios más eficientes.\n- **Consultas virtuales**: chatbots y asistentes ofrecen consultas médicas iniciales, ayudan con las enfermedades crónicas y apoyan la administración de medicamentos.\n\nTrampa de examen: la gestión administrativa del hospital (facturación, expedientes) no cuenta como aplicación específica de la salud, porque esa tarea existe igual en cualquier empresa.",
+          "check": "mia-ud01-q222"
         },
         {
           "title": "Transporte y logística",
-          "body": "En lo más simple, la IA respalda tareas administrativas **detectando anomalías y excepciones** antes de que crezcan. A operadores **3PL** (logística tercerizada) y transportistas les analiza la cadena de suministro. Es la base de la **optimización de rutas inteligente (IRO)**: coordina recursos y viajes, a menudo en tiempo real."
+          "check": "mia-ud01-q223",
+          "body": "La IA está en boca de todos en logística porque cada vez es más **accesible y asequible** para quien gestiona cadenas de suministro. Permite **aprovechar datos infrautilizados**, **automatizar procesos** y hacer **análisis predictivo** para reducir imprevistos.\n\nEn su forma más simple detecta **anomalías y excepciones** para que los problemas se vean antes de crecer: un pedido parado dos días sin motivo se marca antes de que el cliente reclame. En aplicaciones más complejas da a los operadores **3PL** (servicios de logística tercerizada), a expedidores y a transportistas información basada en los datos de la cadena de suministro; los apuntes dicen que esto importa más que nunca tras el COVID-19.\n\nEn términos operativos, la IA es la base de la **optimización de rutas inteligente (IRO)**: coordina recursos y viajes de forma más rentable, a menudo **en tiempo real** y con más eficiencia que las personas. Mejor gestión significa predicciones más fiables y menos sorpresas, y además mejora la comunicación con el cliente."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Donde haya datos y problemas que resolver, hay aplicaciones potenciales de la IA.\n- Agricultura: tres categorías (robots, monitoreo de cultivos y suelos con drones, análisis predictivo) y paso de una agricultura intensiva en insumos a una intensiva en conocimiento.\n- Banca: la IA detecta en tiempo real gastos fuera de lo normal para frenar el fraude.\n- Ciberseguridad: anticipar amenazas, automatizar respuestas, prevenir fraude y simular ataques.\n- Salud: diagnóstico preciso, tratamientos personalizados, cirugía, fármacos, ensayos clínicos y consultas virtuales.\n- Logística: detecta anomalías y es la base de la optimización de rutas inteligente (IRO)."
         }
       ]
     },
@@ -167,24 +324,56 @@
       "section": "2.6 a 2.10. Campos de aplicación de la IA (II)",
       "cards": [
         {
-          "title": "Telecomunicaciones",
-          "body": "Las redes son caras, así que **optimizarlas** permite más conexiones. La IA sirve para **supervisar** la red y **optimizar el enrutamiento** según variables como el tráfico de ciertas personas, zonas o redes locales. Los datos de red también ayudan a la **planificación urbana**."
+          "title": "Telecomunicaciones: redes más baratas",
+          "body": "Las empresas de telecomunicaciones instalan infraestructuras caras, con cables, torres y satélites, para crear una red que consumidores y organizaciones usan para comunicarse por internet o por redes privadas. Hacer funcionar esos equipos cuesta mucho, así que **optimizar la red permite más conexiones** y que más gente acceda a conexiones de alta velocidad.\n\nLa IA se usa para **supervisar el comportamiento de la red** y **optimizar el enrutamiento**, es decir, decidir por dónde viajan los datos, según variables como el tráfico asociado a determinadas personas, zonas o redes locales. Ejemplo: si una zona se satura a cierta hora, el sistema reparte el tráfico por otros caminos.\n\nLos datos de red también pueden servir para saber dónde está la gente y quiénes son, algo útil para la **planificación urbana**.",
+          "check": "mia-ud01-q230"
         },
         {
-          "title": "Juegos",
-          "body": "El objetivo **no es un rival imbatible**, sino **maximizar la participación y el disfrute**: la IA **más agradable**, no la mejor. Un juego más inteligente hace que los personajes jueguen de forma **más humana**. **City Conquest** usa un algoritmo genético. Los personajes también **aprenden** del jugador y cambian su comportamiento."
+          "title": "Juegos: el objetivo no es ganar al jugador",
+          "body": "Mucha gente imagina que los juegos recientes llevan una IA sofisticada en cada personaje o criatura que no controla el jugador. Pero muchos desarrolladores dudan en incluirla por **miedo a perder el control de la experiencia** del jugador.\n\nEl objetivo de la IA en los videojuegos **no es crear un rival imbatible**, sino **maximizar la participación y el disfrute de los jugadores durante largos periodos**. Los apuntes lo dicen así: no queremos crear la mejor IA posible, queremos crear la **IA más agradable** con la que interactuar.\n\nPiensa en un juego en el que el enemigo te gana siempre sin fallar: dejarías de jugar a los cinco minutos. Un buen enemigo te pone a prueba, pero se puede vencer.",
+          "check": "mia-ud01-q224"
         },
         {
-          "title": "Arte",
-          "body": "El ordenador puede verse como una **entidad creativa** en sí misma. De ahí nace la **creatividad computacional**: desarrollar **software** con un comportamiento que se consideraría **creativo** en humanos (teorías matemáticas, poesía, pintura, música). El software actúa como **colaborador** creativo, no como mera herramienta."
+          "title": "Juegos: personajes que juegan como personas",
+          "body": "Hacer un juego más inteligente significa que los personajes reaccionen de forma inteligente y jueguen **de la forma más humana posible**. Los apuntes ponen el ejemplo de conducir: un humano no conduce como lo haría un robot, así que para simularlo se añaden **variables que replican el comportamiento humano**.\n\nHay muchos algoritmos de IA para **buscar caminos**. Uno de los casos citados es **City Conquest**, que usa un algoritmo genético (un tipo de algoritmo que verás en esta unidad), entre otros, para que el juego sea más inteligente.\n\nLo especial es que los personajes también **aprenden las acciones del jugador y cambian su comportamiento** en consecuencia. Con IA y aprendizaje automático, los desarrolladores podrán crear en el futuro juegos con mejores personajes y manejar mejor sus comportamientos. Los apuntes llaman **NPC** a esos personajes que no controla el jugador.",
+          "check": "mia-ud01-q231"
         },
         {
-          "title": "Seguridad y vigilancia",
-          "body": "Parte de la **detección de movimiento**: cámaras con IA que analizan imágenes en tiempo real. A partir de ahí mejoran:\n- **anomalías y comportamientos sospechosos**, con alertas automáticas;\n- **reconocimiento facial** contra bases de datos;\n- **vídeo forense**: buscar eventos en grabaciones a partir de descripciones;\n- **monitoreo de redes**."
+          "title": "Arte: el ordenador como creador",
+          "body": "Las nuevas tecnologías, y la IA en particular, están cambiando la naturaleza de los procesos creativos. Los ordenadores ya tienen un papel importante en la música, la arquitectura, las bellas artes y la ciencia: son un lienzo, un pincel, un instrumento musical.\n\nLos apuntes proponen ir más lejos. En lugar de ver el ordenador como **herramienta de ayuda** al creador humano, podemos verlo como una **entidad creativa en sí misma**. Ese punto de vista dio lugar a un subcampo de la IA llamado **creatividad computacional**.\n\nLa creatividad computacional es el desarrollo de **software que presenta un comportamiento que se consideraría creativo en las personas**. Una cosa es el pincel que usa el pintor; otra, que el programa también tenga ideas."
         },
         {
-          "title": "Robótica",
-          "body": "Un robot combina **sensores** (perciben el entorno), **actuadores** (mueven y manipulan: motores, brazos, ruedas) y **sistemas de procesamiento y toma de decisiones**. Se programan para **tareas específicas** y actúan de forma autónoma o remota. Con aprendizaje automático se convierten en **sistemas autónomos** que aprenden de la experiencia."
+          "title": "Arte: qué hace el software creativo",
+          "body": "Este software creativo puede dedicarse a tareas como **inventar teorías matemáticas, escribir poesía, pintar cuadros y componer música**. En los apuntes dice «tareas anónimas», casi seguro una errata de «autónomas»; lo que cuentan los ejemplos es que el software hace la tarea por su cuenta.\n\nLa creatividad computacional sirve además para **entender cómo funciona la creatividad humana** y para reproducir programas que usen los creadores. Ahí el software actúa como **colaborador creativo**, no como una mera herramienta.\n\nDesarrollarlo es un desafío técnico y social. Para seguir avanzando hay que aceptar que **los ordenadores no son humanos**.",
+          "check": "mia-ud01-q225"
+        },
+        {
+          "title": "Seguridad y vigilancia: detectar movimiento",
+          "body": "La IA ha mejorado mucho la eficiencia, la precisión y la capacidad de respuesta de los sistemas de seguridad y vigilancia, que ahora son más inteligentes y proactivos.\n\nUna de las aplicaciones más comunes es la **detección de movimiento**. Las cámaras con IA analizan imágenes **en tiempo real** para identificar cambios sutiles que indican actividad no autorizada. Pueden reconocer patrones de movimiento de **personas, vehículos o animales**, algo muy útil en áreas grandes o abiertas, donde a un humano le costaría ver cada movimiento.\n\nA partir de ese análisis, los algoritmos mejoran cuatro funciones. Las dos primeras están en la tarjeta siguiente y las otras dos en la que viene detrás."
+        },
+        {
+          "title": "Vigilancia: anomalías y reconocimiento facial",
+          "body": "Las dos primeras funciones:\n- **Detección de anomalías y comportamientos sospechosos**: los sistemas analizan los flujos de vídeo en tiempo real con algoritmos de visión por computadora para encontrar movimientos, objetos o patrones que no encajan con lo normal en una zona. Entonces generan **alertas automáticas** para que los operadores de seguridad respondan rápido.\n- **Reconocimiento facial**: identifica y verifica la identidad de las personas que capta cotejando las imágenes con **bases de datos de personas conocidas o listas de vigilancia**. Resulta útil en espacios muy concurridos que hay que mantener seguros y para **controlar el acceso a zonas restringidas**.\n\nEjemplo: una cámara en un aeropuerto que compara las caras con una lista de vigilancia.",
+          "check": "mia-ud01-q226"
+        },
+        {
+          "title": "Vigilancia: vídeo forense y redes",
+          "body": "Las otras dos funciones:\n- **Análisis de vídeo forense**: la IA analiza grandes volúmenes de grabaciones para encontrar eventos concretos, lo que reduce el tiempo de revisar el material. Es útil en investigaciones posteriores a un incidente, **solo con describir lo que se quiere buscar** en el vídeo.\n- **Monitoreo de redes y ciberseguridad**: como en el apartado de ciberseguridad, hay sistemas con modelos de IA que vigilan el sistema y detectan actividades sospechosas. Para ello monitorizan el **tráfico de red en tiempo real**, buscando patrones que alerten de un posible ciberataque.\n\nEn resumen, las cuatro funciones salen del mismo punto de partida: una IA que analiza lo que ve y avisa cuando algo no cuadra.",
+          "check": "mia-ud01-q227"
+        },
+        {
+          "title": "Robótica: qué es un robot",
+          "body": "Un **robot** es, en esencia, la combinación de tres cosas que trabajan juntas para hacer tareas de forma automática o semiautomática:\n- **Sensores**: elementos electrónicos que permiten percibir el entorno de la máquina.\n- Los **actuadores**: elementos que permiten el movimiento de la máquina y manipular objetos; pueden ser motores, brazos articulados, ruedas...\n- **Sistemas de procesamiento y toma de decisiones**: los procesadores, que reciben lo que perciben los sensores y deciden qué hacer.\n\nEs como una persona: los sensores son los sentidos, el procesamiento es el cerebro y los actuadores son los músculos. Los sensores perciben, el procesador decide y los actuadores ejecutan.",
+          "check": "mia-ud01-q228"
+        },
+        {
+          "title": "Robótica: robots con IA",
+          "body": "Los robots se programan para **tareas específicas**. Eso puede ser ejecutar secuencias de acciones predefinidas o **adaptarse en tiempo real** a circunstancias distintas. Pueden actuar de forma **autónoma o remota**.\n\nCuando estas máquinas se combinan con la IA, hay una **simbiosis** (se potencian mutuamente): surgen **sistemas autónomos o avanzados**, capaces de adaptarse a diferentes situaciones. Los algoritmos de aprendizaje automático permiten que los robots **aprendan de la experiencia y mejoren con el tiempo**, y eso es crucial en tareas complejas y entornos cambiantes.\n\nEn resumen, la IA le da al robot percepción, aprendizaje, toma de decisiones y autonomía.",
+          "check": "mia-ud01-q229"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Telecomunicaciones: la IA supervisa la red y optimiza el enrutamiento; además, los datos ayudan a la planificación urbana.\n- Juegos: el objetivo no es un rival imbatible, sino la IA más agradable que maximice la participación y el disfrute. Los personajes aprenden del jugador.\n- Arte: la creatividad computacional es software con comportamiento que sería creativo en humanos, y actúa como colaborador, no como mera herramienta.\n- Seguridad y vigilancia: parte de la detección de movimiento y mejora anomalías, reconocimiento facial, vídeo forense y monitoreo de redes.\n- Robótica: sensores, actuadores y procesamiento y toma de decisiones; con IA aprenden de la experiencia."
         }
       ]
     },
@@ -207,32 +396,139 @@
     {
       "id": "mia-ud01-l09",
       "kind": "read",
-      "title": "Algoritmos de búsqueda",
+      "title": "Técnicas de IA y búsqueda no informada",
       "section": "3 y 3.1. Técnicas de la IA y algoritmos de búsqueda",
       "cards": [
         {
-          "title": "IA antigua y moderna",
-          "body": "**No existe un algoritmo maestro** para cualquier problema. En la **IA antigua** las personas codifican las reglas a mano, como un árbol de decisiones hecho por alguien. La **IA moderna** **aprende de los datos**, crea sus propias reglas y encuentra patrones que una persona no vería. La búsqueda se considera IA antigua."
+          "title": "Para qué sirve esta lección",
+          "body": "Aquí aprendes con qué técnicas se hace una IA y, sobre todo, cómo busca un ordenador el camino hasta un objetivo. Al terminar sabrás qué son la **IA antigua** y la **IA moderna**, y podrás explicar cómo recorren un problema la búsqueda en anchura y la búsqueda en profundidad: en qué orden visitan los nodos y cuándo fallan.\n\nLa IA se usa en campos muy distintos y **no existe un algoritmo maestro** que sirva para todo. Piensa en una caja de herramientas: con un martillo no atornillas. Francisco, un compañero del curso, trabaja en una empresa que invierte en bolsa y no tiene claro en qué se diferencian los algoritmos de los que oye hablar. El apartado 3 los presenta por encima: **búsqueda**, **algoritmos evolutivos**, **aprendizaje automático** y **redes neuronales**.\n\nLos trozos de código de las tarjetas son ejemplos propios para ver los algoritmos funcionando. Los apuntes no traen ninguno."
+        },
+        {
+          "title": "IA antigua e IA moderna",
+          "body": "Las técnicas se han clasificado históricamente en dos grupos.\n\n- La **IA antigua** son los sistemas en los que las personas codifican a mano las reglas, bien porque conocen muy bien el problema, bien a base de prueba y error. Ejemplo: un árbol de decisiones, con sus reglas y opciones, hecho por alguien.\n- La **IA moderna** crea algoritmos y modelos que aprenden de los datos y fabrican sus propias reglas, con la misma precisión que las humanas o mejor.\n\nLa diferencia que cae en examen: la IA moderna puede encontrar patrones relevantes en los datos que una persona nunca encontraría, o que tardaría mucho más en encontrar.\n\nLos algoritmos de búsqueda se consideran a menudo IA antigua, pero hay que entenderlos para aprender técnicas más complejas.",
+          "check": "mia-ud01-q240"
         },
         {
           "title": "Para qué sirve buscar",
-          "body": "Resuelve problemas que piden **varias acciones** para llegar a un objetivo: salir de un laberinto o elegir la mejor jugada. Evalúa estados futuros buscando el **camino óptimo**. El espacio de búsqueda se representa con **grafos** (matrices de adyacencia o listas de aristas) y, sobre todo, con **árboles**."
+          "body": "Los **algoritmos de búsqueda** resuelven problemas en los que hacen falta varias acciones seguidas para llegar a un objetivo: encontrar el camino de un laberinto o decidir el mejor movimiento en un juego.\n\nEvalúan los **estados futuros** (un estado es una situación concreta del problema, por ejemplo en qué casilla del laberinto estás) e intentan hallar el **camino óptimo** hasta el objetivo más valioso.\n\nNormalmente hay demasiadas soluciones posibles para probarlas todas una a una. Incluso un espacio de búsqueda pequeño puede costar miles de horas de cálculo. Los algoritmos de búsqueda son formas inteligentes de recorrer ese **espacio de búsqueda** (el conjunto de estados a los que puedes llegar).\n\nSe usan en motores de búsqueda, aplicaciones de mapas y videojuegos."
+        },
+        {
+          "title": "Grafos y árboles",
+          "body": "Para que el ordenador recorra el espacio de búsqueda hay que escribirlo como datos. Se usan **grafos** (puntos unidos por líneas) y **árboles**, sobre todo estos últimos. Cada punto es un **nodo** (un estado) y cada línea, una **arista**.\n\nUn grafo se guarda como **lista de aristas** (las parejas de nodos unidos, por ejemplo A-B, A-C y B-D) o como **matriz de adyacencia**: una tabla con un 1 si dos nodos están unidos y un 0 si no. La fila de A sería 0, 1, 1, 0 (unido a B y a C, no a sí mismo ni a D).\n\nUn **árbol** es un grafo con un nodo de arranque arriba, la **raíz**, del que cuelgan **hijos**. Los hijos de un mismo nodo son **hermanos** y los nodos sin hijos son **hojas**. La **profundidad** es cuántos pasos hay desde la raíz: la raíz tiene 0, sus hijos 1, sus nietos 2.\n\nEjemplo propio: el código escribe un árbol como diccionario (llaves `{ }`), donde cada nodo apunta a la lista de sus hijos. `arbol[\"A\"]` pregunta por los hijos de A.",
+          "code": "arbol = {\"A\": [\"B\", \"C\"], \"B\": [\"D\", \"E\"], \"C\": [\"F\"], \"D\": [], \"E\": [], \"F\": []}\nprint(arbol[\"A\"])\nprint(arbol[\"B\"])\nprint(arbol[\"F\"])",
+          "output": "['B', 'C']\n['D', 'E']\n[]",
+          "run": true,
+          "check": "mia-ud01-q241"
         },
         {
           "title": "Búsqueda no informada",
-          "body": "También llamada **ciega**. **No usa información del problema**: sigue una estrategia fija para recorrer el árbol, así que vale para cualquier caso. Es **exhaustiva**: en el peor caso recorre todos los nodos, por lo que solo es útil en **problemas pequeños**. Hay dos estrategias: **anchura** y **profundidad**."
+          "body": "La búsqueda **no informada** (también **ciega**) no usa nada propio del problema para resolverlo. Da métodos generales para recorrer el árbol de búsqueda y por eso se puede aplicar siempre. Sigue una **estrategia fija** al visitar los nodos y es **exhaustiva**: en el peor caso recorre todos.\n\nEsa es su ventaja y su problema. No necesita ningún conocimiento adicional, pero al ser sistemática y exhaustiva su coste suele ser prohibitivo, así que solo sirve en problemas pequeños.\n\nHay básicamente dos estrategias de recorrido: **en anchura** y **en profundidad**. Los algoritmos que siguen se basan en una de ellas, o en las dos. La diferencia está en qué nodo se visita después de visitar uno."
         },
         {
-          "title": "Anchura y profundidad",
-          "body": "- **Anchura (BFS)**: visita todos los nodos de profundidad i antes que los de i+1 (hermanos antes que hijos). Usa una **cola FIFO**. Es **completa y óptima**.\n- **Profundidad (DFS)**: hijos antes que hermanos. Usa una **pila LIFO**. **Ni óptima ni completa**; la **profundidad limitada** fija un nivel máximo."
+          "title": "Búsqueda en anchura (BFS): por niveles",
+          "body": "La **Anchura (BFS)** visita todos los nodos de profundidad i antes de pasar a los de profundidad i+1. Tras visitar un nodo va a sus **hermanos** antes que a sus hijos: avanza por niveles, como una mancha de aceite.\n\nGuarda los **nodos abiertos** (descubiertos pero aún sin visitar) en una **cola FIFO**: el primero que entra es el primero que sale, como la fila del súper. Ejemplo propio, línea a línea:\n\n- `cola = [\"A\"]`: la cola empieza con la raíz.\n- `while cola:` repite mientras quede algo en la cola.\n- `cola.pop(0)` saca el primero (posición 0) y lo guarda en `nodo`.\n- `print(\"visito\", nodo)` lo enseña.\n- `cola = cola + arbol[nodo]` junta dos listas con `+`: pone los hijos al final, detrás de los hermanos que esperaban.\n\nSale A y entran B y C; sale B y entran D y E detrás de C. El orden es por niveles: A, B, C, D, E, F. Prueba a cambiar los hijos de C por `[\"F\", \"G\"]` y añade `\"G\": []`.",
+          "code": "arbol = {\"A\": [\"B\", \"C\"], \"B\": [\"D\", \"E\"], \"C\": [\"F\"], \"D\": [], \"E\": [], \"F\": []}\ncola = [\"A\"]\nwhile cola:\n    nodo = cola.pop(0)\n    print(\"visito\", nodo)\n    cola = cola + arbol[nodo]",
+          "output": "visito A\nvisito B\nvisito C\nvisito D\nvisito E\nvisito F",
+          "run": true,
+          "check": "mia-ud01-q242"
         },
         {
-          "title": "Búsqueda informada",
-          "body": "Usa contexto del problema mediante una **heurística**: una función que da una **estimación o «pista»** para ir antes por las rutas más prometedoras. Se pierde generalidad y se gana **eficiencia temporal**. El **algoritmo voraz** (greedy best first) minimiza el **coste inmediato** y guarda los nodos en una **cola con prioridad**."
+          "title": "BFS es completa y óptima",
+          "body": "BFS es **completa**: si existe solución, la encuentra. Y es **óptima**: encuentra una de las soluciones a distancia mínima de la raíz, es decir, con menos pasos.\n\nTambién trata bien los **nodos repetidos**. Si llegas a un nodo que ya habías generado, el camino nuevo hasta él no puede ser más corto que el anterior: o es igual (mismo nivel) o más largo (el anterior estaba más cerca de la raíz). Así que se descarta sin perder nada.\n\nFrase para recordar: BFS siempre encuentra el camino con menos pasos. En la tarjeta de DFS lo verás comparado con un caso donde la otra búsqueda falla.",
+          "check": "mia-ud01-q243"
         },
         {
-          "title": "Algoritmo A*",
-          "body": "Busca el camino de **menor coste total** con **f(n) = g(n) + h(n)**: **g(n)** es el coste real desde el inicio y **h(n)**, la estimación hasta el destino. Explora antes el nodo de **menor f** (su mérito). Si h(n) **nunca sobreestima** la distancia real, es **admisible** y la solución óptima está garantizada."
+          "title": "Búsqueda en profundidad (DFS): por ramas",
+          "body": "La **Profundidad (DFS)** hace lo contrario: tras visitar un nodo visita sus **hijos antes que sus hermanos**. Baja por una rama hasta las hojas antes de probar las demás.\n\nCon programación clásica usa una **pila LIFO**: el último en entrar es el primero en salir, como una pila de platos. Ejemplo propio, línea a línea (es el código de BFS con dos cambios):\n\n- `pila = [\"A\"]` empieza con la raíz.\n- `pila.pop()` saca el **último** de la lista (BFS sacaba el primero).\n- `list(reversed(arbol[nodo]))` da los hijos al revés: se meten C y luego B, para que B quede arriba y salga antes.\n- `pila = pila + ...` los pone al final.\n\nEl orden es A, B, D, E, C, F: baja por B hasta el fondo y después vuelve a por C. Con el mismo árbol, BFS daba A, B, C, D, E, F.",
+          "code": "arbol = {\"A\": [\"B\", \"C\"], \"B\": [\"D\", \"E\"], \"C\": [\"F\"], \"D\": [], \"E\": [], \"F\": []}\npila = [\"A\"]\nwhile pila:\n    nodo = pila.pop()\n    print(\"visito\", nodo)\n    pila = pila + list(reversed(arbol[nodo]))",
+          "output": "visito A\nvisito B\nvisito D\nvisito E\nvisito C\nvisito F",
+          "run": true,
+          "check": "mia-ud01-q244"
+        },
+        {
+          "title": "DFS no es óptima",
+          "body": "DFS **no es óptima**: si hay varias soluciones, puede devolver primero una que esté a más profundidad.\n\nEjemplo propio. En el mapa hay dos caminos de S a G: S-B-G (2 pasos) y S-A-C-G (3 pasos). Cada elemento de la lista es un camino entero, no un nodo.\n\n- `for sacar in (0, -1):` hace dos recorridos. Con 0 se saca por delante (cola, BFS). Con -1 se saca por detrás (pila, DFS).\n- `camino = cola.pop(sacar)` saca un camino y `nodo = camino[-1]` mira su último nodo (-1 cuenta desde el final).\n- Si el nodo es G, se imprime el camino y `break` sale del bucle.\n- Si no, `cola.append(camino + [vecino])` guarda, por cada vecino, el camino alargado con él.\n\nBFS da el corto. DFS se mete por A, porque B está más al fondo de la pila, y se queda con el largo.",
+          "code": "grafo = {\"S\": [\"B\", \"A\"], \"A\": [\"C\"], \"C\": [\"G\"], \"B\": [\"G\"], \"G\": []}\nfor sacar in (0, -1):\n    cola = [[\"S\"]]\n    while cola:\n        camino = cola.pop(sacar)\n        nodo = camino[-1]\n        if nodo == \"G\":\n            print(camino)\n            break\n        for vecino in grafo[nodo]:\n            cola.append(camino + [vecino])",
+          "output": "['S', 'B', 'G']\n['S', 'A', 'C', 'G']",
+          "run": true,
+          "check": "mia-ud01-q245"
+        },
+        {
+          "title": "DFS tampoco es completa",
+          "body": "Para ver que DFS **no es completa** hay que irse a espacios de búsqueda infinitos. Un robot se mueve a la izquierda o a la derecha en cada paso y busca un objeto. Si DFS elige siempre la derecha, baja por esa rama sin fin, y el objeto podría estar a **un solo paso** a la izquierda del origen. Nunca lo encontraría.\n\nPara evitarlo se usa una variante, la **profundidad limitada**, que pone un tope al nivel al que se puede llegar. Con límite 3, el robot llegaría a 3 pasos a la derecha, daría marcha atrás y acabaría probando la izquierda.\n\nResumen para el examen: BFS es completa y óptima; DFS no es ni lo uno ni lo otro.",
+          "check": "mia-ud01-q047"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- No hay algoritmo maestro: cada problema pide su técnica. **IA antigua** = reglas hechas a mano; **IA moderna** = aprende de los datos.\n- Los algoritmos de búsqueda recorren un espacio de estados guardado como **grafo o árbol**.\n- La búsqueda **no informada** (ciega) no usa información del problema, es exhaustiva y solo vale para problemas pequeños.\n- **BFS**: por niveles, cola FIFO, completa y óptima.\n- **DFS**: hijos antes que hermanos, pila LIFO, ni completa ni óptima. La variante de **profundidad limitada** evita irse por una rama infinita."
+        }
+      ]
+    },
+    {
+      "id": "mia-ud01-l40",
+      "kind": "read",
+      "title": "Búsqueda informada: voraz y A*",
+      "section": "3.1.2. Búsqueda informada",
+      "cards": [
+        {
+          "title": "Heurísticas: una pista",
+          "body": "Esta lección te enseña a buscar con ayuda: cómo una pista sobre el problema acelera la búsqueda y cómo la usan el algoritmo voraz y A*. Al acabar sabrás calcular la f de un nodo (su puntuación), qué es una heurística admisible y por qué importa.\n\nLa búsqueda **informada** sí dispone de contexto del problema que resuelve. Ese contexto se expresa con **heurísticas**: una regla o conjunto de reglas para evaluar un estado. Sirven para definir lo que debe cumplir un estado o para medir lo bien que va uno concreto.\n\nUna **heurística** es una función que da una estimación, una «pista», de lo cerca que está una solución parcial del objetivo final. Ayuda a ir primero por los caminos que más prometen. En un mapa, la distancia en línea recta hasta el destino es una pista razonable, aunque la carretera dé rodeos. Se usan cuando **no existe un método para hallar la solución óptima**."
+        },
+        {
+          "title": "Por qué no basta la búsqueda ciega",
+          "body": "Las búsquedas ciegas fallan cuando el espacio de búsqueda es grande: su coste en tiempo es **exponencial**: se multiplica en cada nivel en vez de sumarse. En problemas reales, el tiempo para hallar la mejor solución no es asumible.\n\nEjemplo propio con números: si cada nodo tiene 10 hijos, el nivel 1 tiene 10 nodos, el 2 tiene 100, el 3 tiene 1000... `range(1, 8)` da los números del 1 al 7 (el 8 no entra), `nivel` vale uno distinto en cada vuelta y `10 ** nivel` es 10 elevado a `nivel`. Con solo 7 niveles hay diez millones de nodos en el último.\n\nLa salida es meter **conocimiento adicional** del problema en el algoritmo. El precio: se pierde **generalidad** (ya no vale para todo) y se gana **eficiencia en tiempo**. Es la diferencia entre tardar un tiempo imposible y hallar la solución en un tiempo razonable.",
+          "code": "for nivel in range(1, 8):\n    print(nivel, 10 ** nivel)",
+          "output": "1 10\n2 100\n3 1000\n4 10000\n5 100000\n6 1000000\n7 10000000",
+          "run": true
+        },
+        {
+          "title": "Algoritmo voraz",
+          "body": "El **algoritmo voraz** (greedy best first) usa la heurística más simple y más extendida: estimar el futuro con el **coste del siguiente paso**, que se calcula fácil desde donde estás. Supone que el mejor camino sale de minimizar el coste inmediato. Se diferencia de los algoritmos ciegos solo en que guarda los nodos abiertos en una estructura ordenada, como una **cola con prioridad** (sale primero el de menor valor, no el que llegó antes), para que salgan primero los de menor coste inmediato.\n\nEjemplo propio. El mapa: S→A cuesta 1, S→B cuesta 4, A→G cuesta 6 y B→G cuesta 2. Cada nodo apunta a parejas (coste, destino).\n\n- `min(vec[nodo])` da la pareja de menor coste, la arista más barata (aquí `min` hace de cola con prioridad).\n- `coste, nodo = ...` reparte la pareja en dos variables.\n- `while nodo != \"G\"` repite hasta llegar a G (`!=` es «distinto de»).\n- `camino.append(nodo)` añade el nodo al final de la lista.\n\nVa de S a A (1) y de A a G (6): total 7. Por B habría costado 4 + 2 = 6. El voraz cayó en la trampa.",
+          "code": "vec = {\"S\": [(1, \"A\"), (4, \"B\")], \"A\": [(6, \"G\")], \"B\": [(2, \"G\")], \"G\": []}\nnodo = \"S\"\ncamino = [\"S\"]\ntotal = 0\nwhile nodo != \"G\":\n    coste, nodo = min(vec[nodo])\n    total = total + coste\n    camino.append(nodo)\nprint(camino, total)",
+          "output": "['S', 'A', 'G'] 7",
+          "run": true,
+          "check": "mia-ud01-q246"
+        },
+        {
+          "title": "A*: g más h",
+          "body": "Lo que queremos es llegar con el **menor coste total**, así que hay que mirar el camino ya recorrido y el que falta. Eso hace el algoritmo A*, un algoritmo heurístico para calcular caminos mínimos en una red.\n\nImagina que estás en un laberinto y quieres la salida cuanto antes. A cada nodo n le calculas un valor f con dos partes:\n\n- g(n): el coste **real** desde el inicio hasta n.\n- h(n): una **estimación** del coste desde n hasta la salida (la heurística).\n\nLa fórmula es `f(n) = g(n) + h(n)`.\n\nCuanto **menor** sea f, más probable es que el camino más corto pase por ese nodo. Por eso f se llama también «mérito» o «valor» del nodo, y A* expande siempre el nodo con la f más baja.",
+          "check": "mia-ud01-q247"
+        },
+        {
+          "title": "A* con los números del mapa",
+          "body": "Mismo mapa de antes. Las estimaciones h hasta G son: S=5, A=4, B=2, G=0 (ninguna supera la distancia real).\n\n1. Se analiza S: g=0, h=5, **f=5**. Sus sucesores: A con g=1, h=4, **f=5**; B con g=4, h=2, **f=6**.\n2. Gana el de menor f: A (5). Su sucesor G tiene g=1+6=7, h=0, **f=7**.\n3. Ahora los abiertos son B (6) y G (7). Gana B. Su sucesor G tiene g=4+2=6, **f=6**.\n4. Se elige G con f=6, mejor que el G anterior (7). Es el destino: fin. Camino S-B-G, coste 6.\n\nEl voraz se quedó con 7; A*, al contar el camino completo, encuentra el 6.",
+          "check": "mia-ud01-q248"
+        },
+        {
+          "title": "heapq: una cola con prioridad",
+          "body": "Para programar A* hace falta una lista en la que **siempre salga primero el menor**. Python la trae en el módulo `heapq`.\n\nEjemplo propio. `import heapq` carga el módulo. `abiertos` es una lista vacía. `heapq.heappush(abiertos, x)` mete x en ella y `heapq.heappop(abiertos)` saca el más pequeño. Cada elemento es una pareja (número, letra) y se compara por el primer valor.\n\nMetemos 6, 5 y 7 en este orden. Al sacar, primero sale el 5 y luego el 6, aunque el 6 entró antes. Así funciona una **cola con prioridad**: no importa el orden de entrada, sale el de menor valor.\n\nEn A*, ese valor será la f del nodo. Prueba a meter otra pareja, `(1, \"Z\")`, y mira quién sale primero.",
+          "code": "import heapq\nabiertos = []\nheapq.heappush(abiertos, (6, \"B\"))\nheapq.heappush(abiertos, (5, \"A\"))\nheapq.heappush(abiertos, (7, \"G\"))\nprint(heapq.heappop(abiertos))\nprint(heapq.heappop(abiertos))",
+          "output": "(5, 'A')\n(6, 'B')",
+          "run": true
+        },
+        {
+          "title": "A* en código",
+          "body": "Ejemplo propio con el mismo mapa. `h` guarda las estimaciones hasta G. Cada abierto es una tupla (un grupo de valores entre paréntesis) `(f, g, nodo, camino)`, con la f primero para que `heappop` saque la menor.\n\n- `heappop` saca el abierto de menor f y lo reparte en cuatro variables.\n- `print(nodo, g, f)` enseña el nodo que se analiza.\n- Si es G, imprime el camino y su coste, y `break` termina.\n- Si no, mira cada sucesor: `g2` es el coste real hasta él (`g + coste`) y mete `(g2 + h[vecino], g2, vecino, camino + [vecino])`: su f, su g, él y el camino alargado.\n\nLee la salida: se analiza S (g=0, f=5), luego A (g=1, f=5), luego B (g=4, f=6) y por fin G con g=6 y f=6. Camino S, B, G con coste 6, mejor que el 7 del voraz. Prueba a cambiar `\"B\": 2` por `\"B\": 10` (lo explica la tarjeta siguiente).",
+          "code": "import heapq\nvec = {\"S\": [(1, \"A\"), (4, \"B\")], \"A\": [(6, \"G\")], \"B\": [(2, \"G\")], \"G\": []}\nh = {\"S\": 5, \"A\": 4, \"B\": 2, \"G\": 0}\nabiertos = [(h[\"S\"], 0, \"S\", [\"S\"])]\nwhile abiertos:\n    f, g, nodo, camino = heapq.heappop(abiertos)\n    print(nodo, g, f)\n    if nodo == \"G\":\n        print(camino, g)\n        break\n    for coste, vecino in vec[nodo]:\n        g2 = g + coste\n        heapq.heappush(abiertos, (g2 + h[vecino], g2, vecino, camino + [vecino]))",
+          "output": "S 0 5\nA 1 5\nB 4 6\nG 6 6\n['S', 'B', 'G'] 6",
+          "run": true
+        },
+        {
+          "title": "Heurística admisible",
+          "body": "La calidad de A* depende de elegir bien h(n). Si h **nunca sobreestima** la distancia real que falta hasta el destino, se dice que es **admisible** y la solución óptima está **garantizada**. Si no es admisible, no se puede garantizar el camino mínimo.\n\nEjemplo propio de heurística no admisible: el mismo código, pero con una h mentirosa. Dice que desde B faltan 10, cuando en realidad faltan 2. B queda con f = 4 + 10 = 14 y A* ni lo mira: en la salida no aparece B. Acepta G por A con f = 7 y devuelve el camino de coste 7, que no es el mejor.\n\nFrase para recordar: heurística admisible = no exagera lo que falta = A* óptimo.",
+          "code": "import heapq\nvec = {\"S\": [(1, \"A\"), (4, \"B\")], \"A\": [(6, \"G\")], \"B\": [(2, \"G\")], \"G\": []}\nh = {\"S\": 5, \"A\": 4, \"B\": 10, \"G\": 0}\nabiertos = [(h[\"S\"], 0, \"S\", [\"S\"])]\nwhile abiertos:\n    f, g, nodo, camino = heapq.heappop(abiertos)\n    print(nodo, g, f)\n    if nodo == \"G\":\n        print(camino, g)\n        break\n    for coste, vecino in vec[nodo]:\n        g2 = g + coste\n        heapq.heappush(abiertos, (g2 + h[vecino], g2, vecino, camino + [vecino]))",
+          "output": "S 0 5\nA 1 5\nG 7 7\n['S', 'A', 'G'] 7",
+          "run": true,
+          "check": "mia-ud01-q249"
+        },
+        {
+          "title": "Cómo trabaja A*, en orden",
+          "body": "Resumen del procedimiento de A*:\n\n1. Parte del **nodo origen** y calcula su valor.\n2. Explora sus **sucesores** (los nodos unidos a él por un enlace) y calcula el valor de cada uno.\n3. Mantiene una **lista ordenada** de menor a mayor valor con los nodos que se pueden explorar, y de ahí selecciona el de **menor valor**.\n4. Explora los vecinos de ese nodo y sigue igual.\n5. Termina cuando el nodo que le toca analizar es el **destino**.\n\nPara funcionar necesita un **registro**: ahí guarda los nodos explorados con su valor, y va quitando los que se seleccionan para analizar.\n\nOjo: en los apuntes este apartado lleva por error el título «Búsqueda en profundidad». Habla de A*.",
+          "check": "mia-ud01-q250"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- La búsqueda **informada** usa **heurísticas**: pistas sobre lo cerca que está el objetivo. Pierde generalidad y gana eficiencia.\n- Las ciegas tienen coste exponencial; por eso no valen en problemas grandes.\n- **Voraz**: elige siempre el menor coste inmediato, con una cola con prioridad. Puede no dar el mejor camino.\n- A*: ordena los nodos por `f(n) = g(n) + h(n)` y expande el de menor f.\n- Si h nunca sobreestima, es **admisible** y A* garantiza el camino óptimo."
         }
       ]
     },
@@ -263,20 +559,64 @@
       "section": "3.2. Algoritmos evolutivos",
       "cards": [
         {
-          "title": "La idea",
-          "body": "Se inspiran en la **teoría de la evolución de Darwin**: una población se reproduce y, con la **mezcla de genes y la mutación**, salen descendientes que rinden más. En informática sirven para buscar **soluciones óptimas** a problemas prácticos: se generan soluciones diversas que convergen en las mejores **a lo largo de muchas generaciones**."
+          "title": "La idea: evolución en el ordenador",
+          "body": "Esta lección te enseña cómo un ordenador puede «evolucionar» soluciones, y se acaba con un algoritmo genético funcionando. Al terminar sabrás los pasos del flujo de trabajo y qué hacen la aptitud, el cruce y la mutación.\n\nLos **algoritmos evolutivos** se inspiran en la teoría de la evolución de Darwin. Una población se reproduce y crea nuevos individuos. Con la mezcla de genes y la mutación salen descendientes que rinden más que sus antepasados. La evolución no es un proceso lineal: al reproducirse salen muchísimas variantes de una especie, con mezclas genéticas distintas.\n\nEn informática se aprovecha esa idea para hallar **soluciones óptimas a problemas prácticos**. Se generan muchas soluciones distintas y, **generación tras generación**, el conjunto se va acercando a las más eficaces. Es como un agricultor que cada año guarda las semillas de las mejores plantas: con los años, las plantas son mucho mejores."
         },
         {
           "title": "Algoritmos genéticos",
-          "body": "Son un tipo de algoritmo evolutivo para evaluar **grandes espacios de búsqueda**. **No garantizan la mejor solución**, pero sí una de las mejores. La **función de aptitud (fitness)** puntúa cada solución, de forma parecida a las heurísticas de la búsqueda."
+          "body": "Los **algoritmos genéticos** son un tipo concreto de algoritmo evolutivo. Se usan para evaluar **espacios de búsqueda muy grandes** e intentar hallar una buena solución.\n\nLo que no prometen: **no garantizan la mejor solución**, pero sí una de las mejores.\n\nSu pieza clave es la **función de aptitud (fitness)**, una función que puntúa cada solución para saber lo buena que es. Se parece a las heurísticas de la búsqueda informada. Según el problema, la mejor solución es la de mayor puntuación o la de menor.\n\nTodo algoritmo genético es evolutivo, pero no todo evolutivo es genético.",
+          "check": "mia-ud01-q251"
         },
         {
           "title": "Flujo de trabajo",
-          "body": "- **Codificar** el espacio de soluciones (por ejemplo, en binario).\n- Establecer los **parámetros**.\n- Crear la **población** de individuos.\n- Medir su **aptitud**.\n- **Seleccionar** progenitores según su aptitud.\n- **Reproducir**: **cruce** y **mutación**.\n- Poblar la **siguiente generación**."
+          "body": "Un algoritmo genético sigue siete pasos:\n\n1. **Codificar** el espacio de soluciones, por ejemplo con una representación binaria (ceros y unos).\n2. Establecer los **parámetros** del algoritmo (los ajustes, como cuántos individuos tendrá la población).\n3. Crear la **población** de soluciones potenciales (individuos), por ejemplo al azar, comprobando que no violan ninguna restricción.\n4. Medir la **aptitud** de cada individuo con la función de aptitud.\n5. **Seleccionar** progenitores según su aptitud: los de mayor puntuación (o menor, según el problema), por ejemplo los N mejores.\n6. **Reproducir**: generar descendencia combinando información genética (**cruce**) y con pequeños cambios (mutaciones).\n7. **Poblar la siguiente generación**: elegir qué individuos y descendientes sobreviven.\n\nY vuelta al paso 4 con la nueva generación. Las tarjetas siguientes hacen estos pasos con números."
+        },
+        {
+          "title": "Codificar y medir la aptitud",
+          "body": "Ejemplo propio de juguete: queremos una cadena de 8 bits con **tantos unos como sea posible**. Cada solución se **codifica** como un texto de ocho caracteres 0 y 1 (un «cromosoma») y su **aptitud** es el número de unos.\n\nLínea a línea:\n\n- `poblacion` es la lista de seis individuos, escritos a mano.\n- `def aptitud(individuo):` define una función, un trozo de código con nombre al que le pasas un individuo. `return` devuelve el resultado: `individuo.count(\"1\")`, cuántas veces aparece el carácter 1 en el texto.\n- `for individuo in poblacion:` recorre la lista y `print` escribe cada individuo con su aptitud.\n\nLos mejores son 11100110 y 10101011, con 5 unos. El peor es 00010000, con 1. Prueba a cambiar un individuo por `\"11111111\"`: su aptitud es 8, la máxima.",
+          "code": "poblacion = [\"10110010\", \"01000001\", \"11100110\", \"00010000\", \"10101011\", \"01100100\"]\ndef aptitud(individuo):\n    return individuo.count(\"1\")\nfor individuo in poblacion:\n    print(individuo, aptitud(individuo))",
+          "output": "10110010 4\n01000001 2\n11100110 5\n00010000 1\n10101011 5\n01100100 3",
+          "run": true
+        },
+        {
+          "title": "Selección de progenitores",
+          "body": "Con las aptitudes medidas, se **seleccionan** los progenitores: los que más puntúan. Por ejemplo, los N mejores; aquí N = 2.\n\n`sorted(poblacion, key=aptitud, reverse=True)` ordena la lista usando la función `aptitud` como criterio, y `reverse=True` pone los mayores primero. `ordenados[:2]` se queda con los dos primeros (se cuenta desde 0 y el 2 no entra).\n\nSalen 11100110 y 10101011. Hay empate a 5 y Python mantiene el orden original entre empatados.\n\nSon los individuos que van a «tener hijos» en la siguiente generación.",
+          "code": "poblacion = [\"10110010\", \"01000001\", \"11100110\", \"00010000\", \"10101011\", \"01100100\"]\ndef aptitud(individuo):\n    return individuo.count(\"1\")\nordenados = sorted(poblacion, key=aptitud, reverse=True)\nprint(ordenados)\nprint(ordenados[:2])",
+          "output": "['11100110', '10101011', '10110010', '01100100', '01000001', '00010000']\n['11100110', '10101011']",
+          "run": true,
+          "check": "mia-ud01-q253"
+        },
+        {
+          "title": "Cruce",
+          "body": "El **cruce** mezcla la información genética de dos progenitores para crear descendientes. La forma más sencilla: elegir un **punto de corte** y que cada hijo coja la primera parte de un padre y la segunda del otro.\n\nCon corte en 4: `p1[:4]` son los 4 primeros caracteres de p1 y `p2[4:]` los que quedan de p2 desde el quinto.\n\n- hijo 1 = 1110 (de p1) + 1011 (de p2) = 11101011, con 6 unos.\n- hijo 2 = 1010 (de p2) + 0110 (de p1) = 10100110, con 4 unos.\n\nEl hijo 1 ya es mejor que sus dos padres, que tenían 5. Así avanza el algoritmo: mezclando lo bueno de cada uno. Prueba a cambiar `corte = 4` por 2.",
+          "code": "p1 = \"11100110\"\np2 = \"10101011\"\ncorte = 4\nhijo1 = p1[:corte] + p2[corte:]\nhijo2 = p2[:corte] + p1[corte:]\nprint(hijo1, hijo1.count(\"1\"))\nprint(hijo2, hijo2.count(\"1\"))",
+          "output": "11101011 6\n10100110 4",
+          "run": true,
+          "check": "mia-ud01-q255"
+        },
+        {
+          "title": "Mutación",
+          "body": "La **mutación** es un cambio pequeño y al azar en la descendencia. Sin ella solo se mezclaría lo que ya existe en la población. Con ella aparecen genes nuevos. Mutar poco es lo normal: son **ligeros cambios**.\n\nLínea a línea:\n\n- `import random` trae el módulo del azar y `random.seed(1)` fija la semilla: siempre sale lo mismo (con otra semilla saldrían otros cambios).\n- `mutar` recorre cada bit `b`. `random.random()` da un número entre 0 y 1; si es menor que 0,15 (un 15 % de las veces), el bit se cambia.\n- `\"1\" if b == \"0\" else \"0\"` significa «pon 1 si b es 0; si no, pon 0».\n- `bits = bits + b` va pegando cada bit al resultado.\n\nCon esta semilla solo muta el primero: 11101011 pasa a 01101011. Pierde un uno, pero otras veces el cambio será para bien.",
+          "code": "import random\nrandom.seed(1)\ndef mutar(individuo):\n    bits = \"\"\n    for b in individuo:\n        if random.random() < 0.15:\n            b = \"1\" if b == \"0\" else \"0\"\n        bits = bits + b\n    return bits\nprint(mutar(\"11101011\"))",
+          "output": "01101011",
+          "run": true,
+          "check": "mia-ud01-q254"
+        },
+        {
+          "title": "Varias generaciones",
+          "body": "Ahora el bucle entero, con las funciones que ya conoces. `cruzar` elige el punto de corte al azar con `random.randint(1, 7)`, un entero entre 1 y 7. Lo nuevo es el `for`:\n\n- `range(1, 9)` repite 8 generaciones.\n- `sorted` ordena la población de mejor a peor y se imprime el mejor, `poblacion[0]`.\n- Se cruza el mejor con el segundo y con el tercero. Cada `cruzar` devuelve dos hijos y `h1, h2 =` los reparte: salen cuatro hijos.\n- La nueva población son los dos mejores más los cuatro hijos mutados.\n\nMira la salida: el mejor **sube** de 5 a 7 unos. Eso es **converger**: acercarse a una buena solución. Pero en 8 generaciones no llega a 8 unos: el algoritmo **no garantiza la mejor**. Cambia `random.seed(2)` por `random.seed(1)` y sí llega.",
+          "code": "import random\nrandom.seed(2)\ndef aptitud(individuo):\n    return individuo.count(\"1\")\ndef cruzar(p1, p2):\n    corte = random.randint(1, 7)\n    return p1[:corte] + p2[corte:], p2[:corte] + p1[corte:]\ndef mutar(individuo):\n    bits = \"\"\n    for b in individuo:\n        if random.random() < 0.15:\n            b = \"1\" if b == \"0\" else \"0\"\n        bits = bits + b\n    return bits\npoblacion = [\"10110010\", \"01000001\", \"11100110\", \"00010000\", \"10101011\", \"01100100\"]\nfor generacion in range(1, 9):\n    poblacion = sorted(poblacion, key=aptitud, reverse=True)\n    print(generacion, poblacion[0], aptitud(poblacion[0]))\n    h1, h2 = cruzar(poblacion[0], poblacion[1])\n    h3, h4 = cruzar(poblacion[0], poblacion[2])\n    poblacion = [poblacion[0], poblacion[1], mutar(h1), mutar(h2), mutar(h3), mutar(h4)]",
+          "output": "1 11100110 5\n2 11100110 5\n3 11100111 6\n4 11110111 7\n5 11110111 7\n6 11110111 7\n7 11110111 7\n8 11110111 7",
+          "run": true
         },
         {
           "title": "Inteligencia de enjambre",
-          "body": "Otro tipo de algoritmo evolutivo (swarm): grupos de individuos **aparentemente tontos** muestran un **comportamiento inteligente**. Dos ejemplos populares: la **optimización por colonias de hormigas** y la **optimización por enjambres de partículas**."
+          "body": "Los apuntes presentan otro tipo de algoritmo evolutivo: la **inteligencia de enjambre** (swarm). Son grupos de individuos **aparentemente tontos** que, juntos, muestran un comportamiento **inteligente**.\n\nPiensa en las hormigas: cada una sigue reglas muy simples y, sin que nadie dirija, la colonia encuentra el camino más corto hasta la comida.\n\nDos algoritmos populares de este tipo:\n\n- La **optimización por colonias de hormigas**.\n- La **optimización por enjambres de partículas**.\n\nPara el examen basta con saber qué son y dar esos dos nombres.",
+          "check": "mia-ud01-q256"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Los algoritmos **evolutivos** se inspiran en Darwin: población, mezcla de genes, mutación y muchas generaciones.\n- Los **genéticos** son un tipo de evolutivo. No garantizan la mejor solución, pero sí una de las mejores.\n- El flujo: **codificar, parámetros, población, aptitud, selección, reproducción (cruce y mutación) y siguiente generación**.\n- La **función de aptitud** puntúa cada solución, como una heurística.\n- La **inteligencia de enjambre** (hormigas y partículas) usa individuos simples que juntos actúan con inteligencia."
         }
       ]
     },
@@ -301,24 +641,62 @@
       "section": "3.3. Aprendizaje automático",
       "cards": [
         {
-          "title": "Qué es",
-          "body": "Rama de la IA que permite a las máquinas **aprender sin ser programadas explícitamente**: identifican **patrones en los datos** y hacen **predicciones**. Está detrás de las recomendaciones de Netflix o Spotify, las respuestas inteligentes de Gmail o el reconocimiento de voz de Siri y Alexa."
+          "title": "Qué es el aprendizaje automático",
+          "body": "Esta lección te enseña cómo aprenden las máquinas. Al terminar sabrás distinguir el aprendizaje supervisado, el no supervisado y el de refuerzo, y los pasos para crear y probar un modelo.\n\nEl **aprendizaje automático** (machine learning) ya salió en la primera lección: las máquinas **aprenden sin ser programadas explícitamente**. Nadie les escribe las reglas: ellas identifican **patrones en los datos** y hacen predicciones.\n\nLo tienes cada día: las recomendaciones de Netflix o Spotify, las respuestas inteligentes de Gmail, el reconocimiento de voz de Siri y Alexa, los coches autónomos que ven la carretera. También mejora los buscadores, la robótica, el diagnóstico médico y la detección de fraude con tarjetas.\n\nDicho de otra forma, convierte una muestra de datos en un programa que **extrae conclusiones de datos nuevos para los que no ha sido entrenado**.\n\nLos dos métodos más adoptados son el **supervisado** y el **no supervisado**. Aquí se añade el **refuerzo**."
         },
         {
-          "title": "Supervisado",
-          "body": "Se entrena con **ejemplos etiquetados**: entradas con su resultado correcto. El algoritmo **compara su salida con la correcta**, encuentra errores y **ajusta el modelo**. Usa clasificación, regresión, predicción y aumento de gradiente. Ejemplo: anticipar **transacciones fraudulentas** con tarjeta o qué cliente de una aseguradora reclamará."
+          "title": "Aprendizaje supervisado",
+          "body": "En el aprendizaje **supervisado** se entrena con **ejemplos etiquetados**: una entrada junto con el resultado correcto que se desea. Es como estudiar con los ejercicios y sus soluciones.\n\nEl algoritmo recibe entradas y resultados correctos, compara su resultado con el correcto, **encuentra errores** y **modifica el modelo** en consecuencia.\n\nCon métodos como la **clasificación** (decidir una categoría, por ejemplo fraude o no fraude), la **regresión** (predecir un número), y otros como la predicción o el aumento de gradiente (de estos solo hace falta el nombre), usa los patrones para predecir la etiqueta en datos nuevos sin etiquetar.\n\nSe usa cuando los **datos históricos predicen eventos futuros**: por ejemplo, anticipar qué transacciones con tarjeta pueden ser fraudulentas o qué cliente de una aseguradora va a iniciar una reclamación.",
+          "check": "mia-ud01-q257"
         },
         {
-          "title": "No supervisado",
-          "body": "Trabaja con datos **sin etiquetas**: no se da la respuesta correcta y el algoritmo debe **descubrir la estructura** de los datos. Ejemplo: **segmentar clientes** parecidos para marketing. Técnicas: mapas de organización automática, vecino más cercano, **k-means** y descomposición en valores singulares."
+          "title": "Supervisado en código",
+          "body": "Ejemplo propio, muy simple. Cada pareja es (importe en euros, etiqueta), con 1 = fraude y 0 = no fraude. Queremos que la máquina «aprenda» **un umbral**: a partir de qué importe se considera fraude.\n\n- El `for umbral` de fuera prueba cuatro umbrales y `errores = 0` es el contador de fallos de cada uno.\n- El `for importe, fraude` de dentro recorre las parejas y las reparte en dos variables.\n- `1 if importe > umbral else 0` significa «si el importe supera el umbral, predice 1; si no, 0».\n- `!=` significa «distinto de»: si la predicción no coincide con la etiqueta correcta, se suma un error.\n\nSale 0 errores con el umbral 80. Ese es el que se queda el modelo. Es muy simple, pero hace lo que dice la definición: comparar con la respuesta correcta, hallar errores y ajustarse.",
+          "code": "datos = [(20, 0), (35, 0), (50, 0), (80, 0), (300, 1), (450, 1), (500, 1), (700, 1)]\nfor umbral in [30, 80, 400, 600]:\n    errores = 0\n    for importe, fraude in datos:\n        prediccion = 1 if importe > umbral else 0\n        if prediccion != fraude:\n            errores = errores + 1\n    print(umbral, errores)",
+          "output": "30 3\n80 0\n400 1\n600 3",
+          "run": true
         },
         {
-          "title": "Por refuerzo",
-          "body": "Se inspira en la **psicología del comportamiento**: se **recompensa** la acción positiva y se **penaliza** la negativa. Es útil con **entornos dinámicos**. Ejemplo: un robot que debe abrir puertas es penalizado si no lo consigue y recompensado si lo logra; tras muchos intentos aprende la secuencia."
+          "title": "Aprendizaje no supervisado",
+          "body": "El **no supervisado** se usa con datos **sin etiquetas históricas**. No se le da la «respuesta correcta»: el algoritmo debe **descubrir** qué hay en los datos. El objetivo es explorar y hallar **alguna estructura** interna.\n\nFunciona bien con datos de transacciones. Por ejemplo, para identificar **segmentos de clientes** con atributos parecidos, a los que luego se les puede tratar de forma semejante en marketing, o para encontrar los atributos principales que separan los segmentos.\n\nTécnicas populares (de momento solo hace falta reconocer los nombres): **mapas de organización automática**, mapping del vecino más cercano, **k-means** clustering y **descomposición de valores singulares**. También se usa para segmentar temas de texto, recomendar elementos e identificar **valores atípicos** (datos raros).\n\nk-means agrupa los datos en k grupos: asigna cada dato al centro más cercano, recalcula cada centro como la media de su grupo y repite hasta que no cambia nada. Se hace paso a paso en SAA UD3.",
+          "check": "mia-ud01-q260"
         },
         {
-          "title": "Los pasos",
-          "body": "- **Recolección** y comprensión de los datos.\n- **Preparación**: formato correcto y pasar valores cualitativos a cuantitativos.\n- **Entrenamiento**: por ejemplo, **regresión lineal** (y = c + mx) con **mínimos cuadrados**.\n- **Prueba** con otros datos: **80 % para entrenar y 20 % para probar**.\n- **Mejora**: volver a pasos anteriores."
+          "title": "Aprendizaje por refuerzo",
+          "body": "Se inspira en la **psicología del comportamiento**: se **recompensa** la acción positiva y se penaliza la negativa. Un niño con buenas notas suele recibir un premio y con malas notas, a veces, un castigo; eso refuerza su comportamiento.\n\nEs útil para ver cómo interactúan programas o robots con **entornos dinámicos**. Un robot debe abrir puertas: se le penaliza cuando falla y se le recompensa cuando lo logra. Tras muchos intentos aprende la secuencia de acciones que abre la puerta.\n\nEjemplo propio, de juguete: `puntos` guarda los puntos de cada acción. `intentos` son las pruebas del robot, cada una con su acción y su resultado: +1 si recibe recompensa, -1 si recibe penalización. El bucle suma el resultado a los puntos de esa acción. Al final, girar el pomo suma 2 y empujar suma -2: el robot se queda con lo que da premio.",
+          "code": "puntos = {\"empujar\": 0, \"girar pomo y empujar\": 0}\nintentos = [(\"empujar\", -1), (\"girar pomo y empujar\", 1), (\"empujar\", -1), (\"girar pomo y empujar\", 1)]\nfor accion, premio in intentos:\n    puntos[accion] = puntos[accion] + premio\nprint(puntos)",
+          "output": "{'empujar': -2, 'girar pomo y empujar': 2}",
+          "run": true,
+          "check": "mia-ud01-q259"
+        },
+        {
+          "title": "Los pasos del aprendizaje automático",
+          "body": "Los apuntes resumen los pasos así (la lista aparece junto al refuerzo, pero vale para todo el aprendizaje automático):\n\n1. **Recolección y comprensión de los datos**.\n2. **Preparación de los datos**: adaptarlos al formato que admiten los algoritmos y corregir, eliminar o cambiar los incompletos o los cualitativos (texto) a valores cuantitativos (números).\n3. **Entrenamiento del modelo**: elegir el algoritmo adecuado según la información que se quiere y los datos disponibles.\n4. **Probar el modelo**: medir su precisión con ejemplos ya conocidos.\n5. **Mejorar la precisión**, si no llega a la deseada.\n\nSuelen hacerse en orden, pero el último puede obligar a volver a cualquiera de los anteriores."
+        },
+        {
+          "title": "Entrenar: regresión lineal",
+          "body": "La **regresión lineal** es uno de los algoritmos más simples. Busca la relación entre dos variables y predice una (la **dependiente**, y) a partir de la otra (la **independiente**, x) con la ecuación de la recta **y = c + mx**: m es la **pendiente** (cuánto sube y cuando x aumenta una unidad) y c el valor donde la recta corta el eje Y (el de y cuando x vale 0).\n\nSe halla la recta con un método de ajuste, por ejemplo los **mínimos cuadrados**: la recta que deja más pequeña la suma de los errores al cuadrado. Tener esa recta es haber **entrenado** el modelo.\n\nEjemplo propio: aquí te doy la recta ya ajustada, con c = 1 y m = 2, y el código predice. `range(1, 6)` da los números del 1 al 5 y `c + m * x` es la ecuación de la recta. Para x = 5, predice 11. Prueba a cambiar `m = 2` por `m = 3`.",
+          "code": "c = 1\nm = 2\nfor x in range(1, 6):\n    print(x, c + m * x)",
+          "output": "1 3\n2 5\n3 7\n4 9\n5 11",
+          "run": true,
+          "check": "mia-ud01-q261"
+        },
+        {
+          "title": "Probar el modelo",
+          "body": "Para probar el modelo se mide su precisión con ejemplos que ya se conocen. **No se puede probar con los mismos datos con los que se entrenó**: sería como examinar a alguien con las preguntas que ya se sabe de memoria.\n\nLo habitual es reservar **80 % para entrenar y 20 % para probar**. La precisión puede medirse con algún método conocido.\n\nEjemplo propio con 10 transacciones. `len(datos)` es cuántas hay (10) y `int(10 * 0.8)` es 8 (`int` lo pasa a número entero). `datos[:n]` coge las 8 primeras y `datos[n:]` las que quedan desde la posición 8: las 2 últimas. Con las 8 primeras se entrenaría el modelo. Con las 2 últimas, que no ha visto, se mediría cuántas acierta. Prueba a cambiar 0.8 por 0.7.",
+          "code": "datos = [(20, 0), (300, 1), (35, 0), (450, 1), (50, 0), (500, 1), (80, 0), (700, 1), (60, 0), (250, 1)]\nn = int(len(datos) * 0.8)\nentreno = datos[:n]\nprueba = datos[n:]\nprint(len(entreno), \"para entrenar y\", len(prueba), \"para probar\")\nprint(prueba)",
+          "output": "8 para entrenar y 2 para probar\n[(60, 0), (250, 1)]",
+          "run": true,
+          "check": "mia-ud01-q068"
+        },
+        {
+          "title": "Mejorar la precisión",
+          "body": "Si al probar el modelo no sale la precisión deseada, hay que **iterar**: volver a alguno de los pasos anteriores. Las recomendaciones habituales:\n\n- **Recopilar más datos**.\n- **Preparar o adaptar los datos** con otras técnicas.\n- **Seleccionar otras características** de los datos, o **usar otro algoritmo**. Por ejemplo, un **árbol de decisión** si el problema es de clasificación y no de regresión.\n\nPor ejemplo, si el modelo de fraude falla con los fraudes de importe pequeño porque en el entrenamiento casi no había ninguno, recopilar más casos de ese tipo le ayudaría. Esa es la primera recomendación en acción.\n\nLos apuntes lo dicen así: el último paso puede implicar volver a cualquiera de los anteriores.",
+          "check": "mia-ud01-q262"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Aprendizaje automático**: las máquinas aprenden de los datos sin que se programen las reglas.\n- **Supervisado**: datos etiquetados; compara con la respuesta correcta y se corrige. Ej.: fraude con tarjeta.\n- **No supervisado**: sin etiquetas; descubre estructura. Ej.: segmentar clientes con k-means.\n- **Por refuerzo**: premio y castigo en un entorno dinámico. Ej.: el robot que abre puertas.\n- Pasos: recoger datos, prepararlos, entrenar, probar y mejorar.\n- Se reparte **80 % para entrenar y 20 % para probar**, y nunca se prueba con los datos de entrenamiento."
         }
       ]
     },
@@ -349,20 +727,48 @@
       "section": "3.4. Redes neuronales",
       "cards": [
         {
-          "title": "Qué son",
-          "body": "Las **redes neuronales artificiales (ANN)** se usan para reconocer imágenes, procesar lenguaje natural o resolver juegos. Se entrenan con datos, como otros algoritmos de aprendizaje automático, pero se adaptan mejor a **datos no estructurados**, donde cuesta ver cómo se relacionan las características."
+          "title": "Qué son las redes neuronales",
+          "body": "Esta lección te explica qué son las redes neuronales y por qué se usan tanto para imágenes, texto y audio. Al terminar sabrás qué es un perceptrón, por qué uno solo no basta para algunos problemas y qué significa aprendizaje profundo.\n\nLas **redes neuronales artificiales (ANN)** son herramientas potentes dentro del aprendizaje automático. Se usan para reconocer imágenes, procesar lenguaje natural y resolver problemas de juegos.\n\nAprenden como otros algoritmos de aprendizaje automático: **con datos de entrenamiento**. Hay que entrenarlas y probarlas bien, igual que cualquier otro modelo.\n\nSu ventaja está en los **datos no estructurados** (imágenes, texto, audio), donde cuesta entender cómo se relacionan las características entre sí. Una tabla ordenada de precios es estructurada; una foto no.\n\nEstán **inspiradas en la biología**: se hacen analogías entre elementos del cerebro y componentes de la red."
         },
         {
           "title": "El perceptrón",
-          "body": "Es el elemento base y representa una **neurona**: recibe **entradas** (como las dendritas), las modifica según ciertos criterios (como la **sinapsis**) y da un **resultado** (como los axones). Resuelve problemas **lineales**, pero no los **no lineales**: para eso se combinan **muchos perceptrones**."
+          "body": "El elemento base de una ANN es el **perceptrón**, que representa una **neurona** del cerebro. Funciona como ella:\n\n- Recibe **entradas** (como las dendritas, que reciben las señales de la neurona).\n- Las modifica según ciertos criterios (como las **sinapsis**, las conexiones que ajustan la señal).\n- Produce un **resultado** (como el axón, por donde sale la señal).\n\nResuelve bien problemas **lineales** (los que se separan con una línea recta), pero no los **no lineales**. Si no puedes separar los datos con una línea recta, el perceptrón solo falla. Por eso las ANN usan **muchos perceptrones trabajando juntos** para problemas no lineales y de varias dimensiones.\n\nUna neurona sola es poca cosa; una red de ellas hace cosas complicadas.",
+          "check": "mia-ud01-q264"
+        },
+        {
+          "title": "Un perceptrón con números",
+          "body": "Ejemplo propio para ver «los criterios» con números. Los pesos y el sesgo se estudian a fondo en MIA UD2. Cada entrada se multiplica por un **peso** (cuánto importa esa entrada), se suman los resultados con un **sesgo** (un empujón fijo) y, si el total es mayor que 0, sale 1. Si no, sale 0.\n\n- `def perceptron(...)` define la función con sus cinco datos de entrada.\n- `suma = ...` multiplica cada entrada por su peso y añade el sesgo.\n- `return 1 if suma > 0 else 0` devuelve 1 si la suma es positiva y 0 si no.\n- Los dos `for` recorren las cuatro combinaciones de a y b, y `print` enseña a, b y la salida.\n\nCon pesos 1 y 1 y sesgo -1,5, la suma solo es positiva si **a y b valen 1**. Es la tabla del «Y» (AND), un problema lineal que el perceptrón resuelve. Cambia -1.5 por -0.5 y responderá 1 si **al menos una** entrada vale 1.",
+          "code": "def perceptron(a, b, peso_a, peso_b, sesgo):\n    suma = a * peso_a + b * peso_b + sesgo\n    return 1 if suma > 0 else 0\n\nfor a in (0, 1):\n    for b in (0, 1):\n        print(a, b, perceptron(a, b, 1, 1, -1.5))",
+          "output": "0 0 0\n0 1 0\n1 0 0\n1 1 1",
+          "run": true,
+          "check": "mia-ud01-q265"
+        },
+        {
+          "title": "Un solo perceptrón no basta",
+          "body": "Hay problemas que no se resuelven con una recta. El clásico es el **«O exclusivo» (XOR)**: da 1 solo cuando las dos entradas son **distintas**. Es decir, (0,1) y (1,0) dan 1, y (0,0) y (1,1) dan 0.\n\nDibuja los cuatro puntos en un cuadrado. Los dos que dan 1 quedan en una diagonal y los dos que dan 0 en la otra. Un perceptrón separa los datos con una línea recta: a un lado responde 1 y al otro 0. Pero no existe ninguna recta que deje los dos unos a un lado y los dos ceros al otro.\n\nPor eso **un perceptrón por sí solo no resuelve problemas no lineales**, y XOR es el caso clásico (ejemplo propio: los apuntes no lo citan). Si no se pueden clasificar los datos con una línea recta, el perceptrón falla.",
+          "check": "mia-ud01-q073"
+        },
+        {
+          "title": "Varios perceptrones juntos",
+          "body": "La salida es juntar perceptrones en **capas**. Para XOR bastan tres:\n\n- Uno detecta «al menos una entrada es 1» (OR).\n- Otro detecta «no son las dos a la vez» (NAND).\n- Uno final comprueba que **se cumplen las dos cosas** (AND).\n\nXOR es 1 justo cuando se cumplen las dos: hay alguna entrada a 1 y no están las dos a 1.\n\nEjemplo propio. `perceptron` es la función de la tarjeta anterior. En `xor`, `o` y `n` son las salidas de los dos primeros perceptrones, que reciben a y b; el tercero recibe `o` y `n`. Salen 0, 1, 1, 0: la tabla del XOR, que un perceptrón solo no podía dar.\n\nEso es una red: **capas de perceptrones, cada una usando la salida de la anterior**.",
+          "code": "def perceptron(a, b, peso_a, peso_b, sesgo):\n    suma = a * peso_a + b * peso_b + sesgo\n    return 1 if suma > 0 else 0\n\ndef xor(a, b):\n    o = perceptron(a, b, 1, 1, -0.5)\n    n = perceptron(a, b, -1, -1, 1.5)\n    return perceptron(o, n, 1, 1, -1.5)\n\nfor a in (0, 1):\n    for b in (0, 1):\n        print(a, b, xor(a, b))",
+          "output": "0 0 0\n0 1 1\n1 0 1\n1 1 0",
+          "run": true,
+          "check": "mia-ud01-q267"
         },
         {
           "title": "Aprendizaje profundo",
-          "body": "El **deep learning** deriva del aprendizaje automático y usa ANNs en distintas arquitecturas, con **muchas capas**. Busca pasar de una IA limitada (débil) a una **general (fuerte)**. Se aplica a problemas que piden generalizar, como la **visión por computador** y el **reconocimiento del habla**."
+          "body": "El **aprendizaje profundo** (deep learning) deriva del aprendizaje automático. Es una familia más amplia de técnicas que buscan alcanzar una inteligencia **limitada (débil)** con el objetivo de llegar a una inteligencia **general (fuerte)**.\n\nSe refiere a los algoritmos que usan **ANN en distintas arquitecturas**. Se aplica a problemas que exigen mayor generalización, como la **visión por computador** y el **reconocimiento del habla**.\n\nSe basa en los tres tipos de aprendizaje que has visto: **supervisado, no supervisado y por refuerzo**.\n\nLos enfoques de deep learning suelen usar **muchas capas** de ANN. De ahí lo de «profundo»: profundo en capas, no en inteligencia.",
+          "check": "mia-ud01-q268"
         },
         {
           "title": "Trabajo por capas",
-          "body": "Cada capa resuelve un problema especializado y juntas cumplen un objetivo mayor. Por ejemplo, identificar un objeto en una imagen se divide en comprender el **color**, reconocer **formas** e identificar las **relaciones entre objetos**. El deep learning se basa en aprendizaje supervisado, no supervisado y por refuerzo."
+          "body": "Cada capa de componentes inteligentes resuelve un problema **especializado**, y juntas abordan un problema complejo para cumplir un objetivo mayor.\n\nEjemplo de los apuntes: identificar cualquier objeto en una imagen es un problema general. Se puede dividir en:\n\n- comprender el **color**,\n- reconocer **formas**,\n- identificar **relaciones entre objetos**.\n\nCada parte la resuelve una capa distinta y, juntas, dan el objetivo final: decir qué hay en la foto.\n\nEs como una cadena de montaje: cada puesto hace una cosa sencilla y el producto final sale de todos ellos.",
+          "check": "mia-ud01-q266"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Las **ANN** aprenden con datos de entrenamiento y se adaptan mejor a **datos no estructurados**.\n- El **perceptrón** es la neurona artificial: entradas, criterios (pesos) y un resultado.\n- Un perceptrón solo resuelve problemas **lineales**; para los **no lineales** se combinan muchos.\n- El **aprendizaje profundo** usa ANN con **muchas capas**, aplicado a visión por computador y reconocimiento del habla.\n- Cada capa se especializa en una parte del problema y todas juntas cumplen el objetivo."
         }
       ]
     },
@@ -387,20 +793,40 @@
       "section": "4. Nuevas formas de interacción",
       "cards": [
         {
-          "title": "Gestionar un proyecto de IA",
-          "body": "Es como cualquier otro proyecto: definir **métricas y procesos** para supervisar la dirección y el éxito. Hay que saber responder qué puede hacer la IA en tu negocio, con qué proyecto empezar, cómo medir su éxito, cómo gestionarlo y qué recursos escasos hay y cómo asignarlos."
+          "title": "Explotar la IA y construirla",
+          "body": "Esta lección te enseña a hablar de IA en un negocio: qué puede aportar, cómo se gestiona un proyecto y qué posibilidades hay que conocer. Al acabar sabrás las cuatro nuevas acciones que permite la IA y la taxonomía de Schmarzo.\n\nLo que cuenta el apartado: es difícil separar lo que hay que saber para **explotar** sistemas de IA de lo que hay que saber para **construirlos**. Francisco, que ha reunido toda la información, tiene que decidir qué IA le convendría a su empresa.\n\nPara **gestionar** un proyecto de IA hace falta lo mismo que para cualquier otro proyecto: definir **métricas y procesos** para entender y supervisar la dirección y el éxito. Además, hay que saber relacionar los conceptos de IA con los del negocio."
         },
         {
-          "title": "Sentir, analizar, reaccionar",
-          "body": "La IA ayuda en un proceso **iterativo** de tres pasos: **sentir** (obtener datos), **analizar** (estudiarlos técnicamente) y **reaccionar** (hacer acciones concretas del dominio). Este último paso permite descubrir nuevas acciones gracias a la IA."
+          "title": "Las cinco preguntas de negocio",
+          "body": "Quien gestiona un proyecto de IA tiene que poder responder a estas preguntas:\n\n1. ¿Qué puede hacer la IA y cómo puedo usarla en mi negocio?\n2. ¿Con qué tipo de proyecto de IA debería empezar?\n3. ¿Cómo voy a medir el éxito de la IA para ayudar a mi empresa?\n4. ¿Cómo debo gestionar un proyecto de IA?\n5. ¿Qué recursos son escasos y cuál es la mejor manera de asignarlos?\n\nSon las preguntas que ayudan a relacionar la IA con el negocio.\n\nEn el contexto de los negocios, la IA sería capaz de **indicar las acciones concretas** que hay que hacer para tener éxito. Para ello hace falta recoger datos y analizarlos."
         },
         {
-          "title": "Nuevas acciones",
-          "body": "- **Apoyo a la toma de decisiones**: ayuda a directivos y empleados a decidir.\n- **Producto mayor**: la IA es solo una parte, como en un robot de limpieza o un termostato inteligente.\n- **Automatización de procesos empresariales**.\n- **IA como producto**: vender la herramienta, por ejemplo un reconocedor de señales de tráfico."
+          "title": "Sentir, analizar y reaccionar",
+          "body": "La IA interviene en un **proceso iterativo** de tres pasos:\n\n- **Sentir**: obtener datos.\n- **Analizar**: estudiar esos datos técnicamente (aquí se usa la IA para obtener información sobre las opciones posibles).\n- **Reaccionar**: llevar a cabo acciones concretas del dominio, es decir, tomar la decisión sobre la próxima acción.\n\nEjemplo propio: una tienda online recoge lo que compran los clientes (sentir), la IA detecta qué productos van a agotarse (analizar) y el equipo hace un pedido al proveedor (reaccionar). Después se vuelve a empezar con los datos nuevos: por eso es iterativo.\n\nEl último paso, reaccionar, es el que lleva a descubrir **nuevas acciones del dominio** gracias a la IA.",
+          "check": "mia-ud01-q272"
         },
         {
-          "title": "Taxonomía de Schmarzo",
-          "body": "Guía la conversación entre el experto en IA y el de negocio:\n- **conocer resultados más rápido** (descartar una pieza defectuosa nada más fabricarla);\n- **predecir eventos futuros** (el precio del oro);\n- usar **datos estructurados**;\n- usar **datos no estructurados** (texto, imagen, vídeo y audio)."
+          "title": "Nuevas acciones: decidir y producto mayor",
+          "body": "Las nuevas acciones que la IA hace posibles son cuatro. Las dos primeras:\n\n- **Sistema de apoyo a la toma de decisiones**: la IA ayuda a un empleado o directivo a decidir mejor. Va desde decisiones que afectan a toda la organización hasta ayudar al empleado en sus tareas diarias.\n- **Producto mayor**: la IA es solo una **parte** de un producto más grande. El producto tiene capacidades que la IA hace posibles, pero que no son propias de la IA. Ejemplos: los robots de limpieza domésticos o los termostatos inteligentes. En un sistema **totalmente autónomo**, la IA guía el sistema y toma sus decisiones sin que intervenga una persona.\n\nLa clave para distinguirlos: en el primero la persona decide con ayuda; en el segundo la IA va dentro de un aparato.",
+          "check": "mia-ud01-q270"
+        },
+        {
+          "title": "Nuevas acciones: automatizar y vender",
+          "body": "Las otras dos:\n\n- **Automatización de procesos empresariales**: la IA automatiza algunos pasos del proceso del negocio. A veces para **sustituir trabajo humano**; otras, para procesar conjuntos de datos tan grandes que las personas no podrían con ellos.\n- **IA como producto**: se empaqueta la herramienta de IA como producto y se **vende a otras organizaciones**. Ejemplo: un producto capaz de reconocer señales de tráfico que se vendería a fabricantes de vehículos autónomos.\n\nPara no liarte: en el **producto mayor** la IA va dentro de otro aparato (el termostato), y en la **IA como producto** la herramienta de IA es lo que se vende.\n\nLos cuatro tipos son: apoyo a la decisión, producto mayor, automatización de procesos e IA como producto.",
+          "check": "mia-ud01-q269"
+        },
+        {
+          "title": "Taxonomía de Schmarzo: rapidez y futuro",
+          "body": "Para saber qué posibilidades ofrece una IA, los apuntes presentan la **taxonomía** de Bill Schmarzo, cuyo objetivo es **guiar la discusión entre el experto en IA y el experto de negocio**. Las cuatro posibilidades, dos primero:\n\n- **Conocer los resultados más rápido**. Ejemplo: en una fábrica de coches, si sabes que una pieza es defectuosa nada más fabricarla, la descartas al momento. Es mejor que enterarte después de instalarla y enviar el coche al cliente.\n- **Predecir un evento futuro** a partir de las tendencias actuales. Ejemplo: estimar el precio del oro o de los diamantes a largo plazo.\n\nLa palabra «taxonomía» solo significa clasificación: aquí, las cosas que una IA puede aportar a un negocio."
+        },
+        {
+          "title": "Taxonomía de Schmarzo: tipos de datos",
+          "body": "Las otras dos posibilidades tienen que ver con los datos:\n\n- **Utilizar datos estructurados**. A veces la respuesta a una pregunta ya está en las bases de datos relacionales (las de tablas) que tienes, sobre todo con mucho volumen. Hay métodos de IA que funcionan bien con datos ya tabulados.\n- **Utilizar datos no estructurados**. La IA también ayuda a procesar y comprender grandes cantidades de datos que no están en tablas: **texto, imágenes, vídeo y audio**. Por ejemplo, reconocer el contexto de una imagen, un vídeo o una grabación.\n\nTruco: si cabe en una tabla de Excel, es estructurado; si es una foto, un vídeo o una grabación, es no estructurado. Es la misma distinción que viste en las redes neuronales.",
+          "check": "mia-ud01-q271"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Gestionar un proyecto de IA es como gestionar otro: **métricas y procesos** para medir el éxito.\n- El proceso es iterativo: **sentir** (datos), **analizar** y **reaccionar** (acciones).\n- La IA aporta cuatro tipos de acciones: **apoyo a la decisión, producto mayor, automatización de procesos e IA como producto**.\n- La **taxonomía de Schmarzo** guía a expertos de IA y de negocio: resultados más rápidos, predecir, datos estructurados y datos no estructurados."
         }
       ]
     },
@@ -426,24 +852,39 @@
       "section": "5. Principios legales y éticos sobre sistemas de IA",
       "cards": [
         {
-          "title": "Para qué sirven",
-          "body": "La ética y los principios legales buscan que la IA **promueva el bienestar social**, **respete y proteja los derechos humanos** y **minimice los riesgos** de su uso. Van desde la responsabilidad y la transparencia hasta la privacidad y la no discriminación."
+          "title": "Por qué importan la ética y la ley",
+          "body": "Esta lección te enseña los principios éticos y legales que debe cumplir una IA. Al terminar sabrás explicar los cuatro principios y reconocer cuándo falla uno.\n\nEsther, al repasar la unidad, se hace las preguntas de este apartado: ¿quién enseña a los algoritmos qué está bien y qué está mal?, ¿de dónde salen los datos con los que se entrenan?, ¿hay alguna ley que regule esto?\n\nLa ética y los principios legales de la IA abordan desde la **responsabilidad y la transparencia** de los datos hasta la **privacidad** y la **justicia y no discriminación** de los resultados. Son necesarios para que la IA se desarrolle y se aplique de modo que **promueva el bienestar social**, **respete y proteja los derechos humanos** y **minimice los riesgos**.\n\nLos cuatro principios: responsabilidad algorítmica, transparencia, privacidad y justicia y no discriminación."
         },
         {
           "title": "Responsabilidad algorítmica",
-          "body": "Los **desarrolladores** deben hacerse responsables de las decisiones y acciones de sus sistemas: controlar los riesgos y minimizarlos ante un posible **mal uso, abuso o diseño defectuoso** o mal intencionado."
+          "body": "La **responsabilidad algorítmica** se centra en los **desarrolladores** de los sistemas de IA: tienen que responder de sus decisiones y acciones.\n\nAl diseñar y desarrollar el sistema deben **controlar los riesgos** de su uso y minimizarlos todo lo posible ante un **mal uso, un abuso o un diseño defectuoso o malintencionado**.\n\nImagina un coche con un fallo de diseño en el freno: quien lo diseñó debe responder. Con la IA pasa igual. Un sistema de IA que se equivoca sin que nadie sea responsable deja a la víctima sin nadie a quien reclamar.\n\nPor eso, sin responsabilidad algorítmica clara, es **difícil determinar quién responde cuando la IA causa un daño**.",
+          "check": "mia-ud01-q273"
         },
         {
           "title": "Transparencia",
-          "body": "Fomenta la confianza y permite **supervisar y evaluar** las decisiones de la IA. Los procesos y algoritmos deben ser **accesibles y comprensibles**: hay que poder **explicar cómo se toman las decisiones**, y la información sobre el diseño debe estar a disposición de **auditores y reguladores**."
+          "body": "La **transparencia** es esencial para fomentar la **confianza** y permitir **supervisar y evaluar** las decisiones y los resultados de la IA.\n\nSignifica que los procesos y algoritmos detrás de las decisiones sean **accesibles y comprensibles** para los usuarios y otras partes interesadas. Hay que poder **explicar cómo funcionan** los algoritmos y **cómo se toman las decisiones**.\n\nAdemás, la información sobre el **diseño, el desarrollo y el funcionamiento** de los sistemas debe estar a disposición de **auditores y reguladores** de las autoridades competentes.\n\nEjemplo: si un sistema te niega un servicio, deberías poder saber por qué. «Lo ha decidido el ordenador» no es una explicación."
         },
         {
           "title": "Privacidad",
-          "body": "Los sistemas deben **proteger la información personal y sensible** con medidas de seguridad robustas y cumplir la normativa: el **Reglamento General de Protección de Datos** y, en España, la **Ley Orgánica de Protección de Datos y garantía de los derechos digitales**."
+          "body": "La **privacidad** de los datos es un componente central de la ética en la IA. Los sistemas se tienen que diseñar para **proteger la información personal y sensible** de los usuarios, con **medidas de seguridad robustas**, y cumpliendo las leyes sobre protección de datos.\n\nLos apuntes citan dos normas:\n\n- El **Reglamento General de Protección de Datos** (la norma europea).\n- En España, la **Ley Orgánica de Protección de Datos y garantía de los derechos digitales**.\n\nPiensa en cuántos datos tuyos hay en una app de salud o de banca. Si el sistema que los usa para entrenar un modelo no los protege, el problema no es técnico: es un problema de privacidad.",
+          "check": "mia-ud01-q277"
         },
         {
           "title": "Justicia y no discriminación",
-          "body": "Los sistemas que deciden sobre condenas, probabilidad de reincidencia o la concesión de un **préstamo o hipoteca** deben basarse en **datos justos** y ser transparentes. Además, deben pasar **auditorías rigurosas** para detectar y corregir **sesgos** y no excluir a grupos vulnerables."
+          "body": "Aquí la ética sirve para preservar principios como la **equidad** y la transparencia. Los sistemas que deciden **condenas, probabilidad de reincidencia, un préstamo o una hipoteca** deben basarse en **datos justos** y ser transparentes en sus procesos.\n\nAdemás, deben someterse a **auditorías rigurosas** para **detectar y corregir cualquier sesgo** que pueda **perpetuar discriminaciones existentes**, evitando la **exclusión de grupos vulnerables**.\n\nUn **sesgo** es una inclinación injusta del sistema hacia un lado. Suele venir de los datos de entrenamiento: si los datos históricos ya eran injustos con un grupo, el algoritmo aprende esa injusticia y la repite.",
+          "check": "mia-ud01-q274"
+        },
+        {
+          "title": "Detectar un sesgo con números",
+          "body": "Una auditoría empieza por mirar los resultados por grupos. Ejemplo propio: ocho solicitudes de crédito, cada una con (grupo, aprobada), donde 1 = aprobada y 0 = rechazada.\n\n- `for grupo in (\"A\", \"B\")` repite el cálculo para cada grupo.\n- `total` y `aprobadas` empiezan en 0 y son los contadores.\n- `for g, aprobada in solicitudes` recorre las parejas y las reparte en dos variables.\n- `if g == grupo` se queda solo con las del grupo que toca. Suma 1 al total y suma `aprobada` a las aprobadas (un 1 cuenta, un 0 no).\n- `aprobadas / total` es la tasa de aprobación: la fracción de solicitudes aprobadas.\n\nSalen 0,75 para el grupo A y 0,25 para el B. Una diferencia así **no demuestra por sí sola** que haya discriminación, pero es una señal clara para **investigar** el sistema y los datos con los que se entrenó. Prueba a cambiar un 0 del grupo B por un 1.",
+          "code": "solicitudes = [(\"A\", 1), (\"A\", 1), (\"A\", 0), (\"A\", 1), (\"B\", 0), (\"B\", 0), (\"B\", 1), (\"B\", 0)]\nfor grupo in (\"A\", \"B\"):\n    total = 0\n    aprobadas = 0\n    for g, aprobada in solicitudes:\n        if g == grupo:\n            total = total + 1\n            aprobadas = aprobadas + aprobada\n    print(grupo, aprobadas / total)",
+          "output": "A 0.75\nB 0.25",
+          "run": true,
+          "check": "mia-ud01-q275"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Los principios buscan que la IA **promueva el bienestar social, proteja los derechos humanos y minimice riesgos**.\n- **Responsabilidad algorítmica**: los desarrolladores responden de las decisiones y acciones del sistema.\n- **Transparencia**: poder explicar cómo funciona y cómo decide, con la información disponible para auditores y reguladores.\n- **Privacidad**: proteger datos personales y sensibles y cumplir el Reglamento General de Protección de Datos y la ley orgánica española.\n- **Justicia y no discriminación**: datos justos y auditorías para detectar y corregir sesgos.\n- Hay más sobre la regulación de la IA en MIA UD2."
         }
       ]
     },
@@ -1777,6 +2218,1019 @@
       "explanation": "Es seleccionar la acción más adecuada con la información que se tiene para alcanzar un objetivo, incluso en situaciones de incertidumbre. Por eso no hay que esperar a saberlo todo para decidir.",
       "source": "MIA UD1, apartado 1.1.4",
       "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q200",
+      "type": "choice",
+      "prompt": "Un filtro de correo mira cada mensaje, lo compara con los patrones de los correos basura que ya conoce y decide si lo manda a spam. ¿Qué fundamentos de la IA está usando?",
+      "options": [
+        "Una red de sensores físicos que mueve brazos articulados para ordenar el correo",
+        "Algoritmos y modelos para procesar datos, reconocer patrones y decidir",
+        "Solo la robótica, porque el filtro actúa sobre el mundo real",
+        "Ninguno, porque una persona tuvo que escribir antes el programa del filtro"
+      ],
+      "answer": 1,
+      "explanation": "Los fundamentos de la IA empiezan por los algoritmos y modelos matemáticos: con ellos la máquina procesa los datos, reconoce patrones (los del correo basura) y toma una decisión (mandar a spam o no).",
+      "source": "MIA UD1, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q201",
+      "type": "match",
+      "prompt": "Relaciona cada concepto de los fundamentos de la IA con lo que significa.",
+      "pairs": [
+        [
+          "Aprendizaje supervisado",
+          "Datos con etiquetas conocidas"
+        ],
+        [
+          "Aprendizaje no supervisado",
+          "Datos sin etiquetas"
+        ],
+        [
+          "Aprendizaje por refuerzo",
+          "Se aprende con recompensas"
+        ],
+        [
+          "Aprendizaje automático",
+          "Los sistemas aprenden de los datos"
+        ]
+      ],
+      "explanation": "Supervisado es con etiquetas, no supervisado sin ellas y por refuerzo con recompensas. Los tres son tipos de aprendizaje automático, la subdisciplina en la que los sistemas aprenden de los datos.",
+      "source": "MIA UD1, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q202",
+      "type": "fill",
+      "prompt": "Completa la definición de los apuntes.",
+      "code": "Las redes neuronales del deep learning se inspiran en el cerebro y tienen varias ___ de nodos (neuronas) que procesan información.",
+      "answer": [
+        "capas"
+      ],
+      "explanation": "En el aprendizaje profundo la red tiene varias capas de nodos o neuronas, y cada capa procesa la información y se la pasa a la siguiente.",
+      "source": "MIA UD1, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q203",
+      "type": "choice",
+      "prompt": "¿Cuál de estos NO es uno de los cuatro enfoques con los que los apuntes definen la IA?",
+      "options": [
+        "Pensar como humanos",
+        "Actuar como humanos",
+        "Pensar racionalmente",
+        "Sentir como humanos"
+      ],
+      "answer": 3,
+      "explanation": "Los cuatro enfoques son pensar como humanos, actuar como humanos, pensar racionalmente y actuar racionalmente. Sentir no está entre ellos.",
+      "source": "MIA UD1, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q204",
+      "type": "choice",
+      "prompt": "Un programa y una persona reciben las mismas preguntas y dan siempre las mismas respuestas. ¿Qué indica eso, según los apuntes?",
+      "options": [
+        "Que algunos mecanismos del programa podrían estar en los humanos",
+        "Que el programa ya es un modelo perfecto de cómo piensa una persona",
+        "Que el programa tiene conciencia de sí mismo y de lo que responde",
+        "Que el programa ha superado el test de Turing sin ninguna duda"
+      ],
+      "answer": 0,
+      "explanation": "Si entradas y salidas coinciden con las humanas, es prueba de que algunos mecanismos del programa podrían estar presentes en nosotros. Los apuntes dicen «podrían»: no se demuestra que pensemos igual.",
+      "source": "MIA UD1, apartado 1.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q205",
+      "type": "truefalse",
+      "prompt": "La ciencia cognitiva une los modelos informáticos de la IA con las técnicas experimentales de la psicología para construir teorías precisas y comprobables sobre la mente humana.",
+      "answer": true,
+      "explanation": "Es justo su definición. Además, que un programa haga bien una tarea no significa que sea un buen modelo de la cognición humana.",
+      "source": "MIA UD1, apartado 1.1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q206",
+      "type": "choice",
+      "prompt": "¿Por qué la mayoría de investigadores de IA muestra poco interés en que una máquina pase el test de Turing?",
+      "options": [
+        "Porque ninguna máquina conseguirá hablar por escrito como una persona",
+        "Porque el test solo se puede hacer con personas que hablen inglés",
+        "Creen más importante estudiar los principios de la inteligencia",
+        "Porque ya se ha demostrado que todas las máquinas lo superan"
+      ],
+      "answer": 2,
+      "explanation": "La cita de los apuntes lo resume: el ser humano no hizo volar los aviones hasta que dejó de imitar a los pájaros. Lo que interesa son los principios de la inteligencia, no copiar a las personas.",
+      "source": "MIA UD1, apartado 1.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q207",
+      "type": "choice",
+      "prompt": "¿Qué razón dan los apuntes para que superar el test de Turing ya no sea un objetivo de la industria?",
+      "options": [
+        "Es imposible que un chatbot escriba frases coherentes como una persona",
+        "Los usuarios prefieren que la IA no responda y solo escuche órdenes",
+        "Queremos saber si hablamos con una persona o con una máquina",
+        "El test solo vale para robots con cuerpo y no para programas"
+      ],
+      "answer": 2,
+      "explanation": "Hay dos razones: esperamos una IA útil y práctica (que haga cosas, no que charle) y queremos saber con quién tratamos. Ser engañados por una máquina que pasa el test ya es contraproducente.",
+      "source": "MIA UD1, apartado 1.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q208",
+      "type": "fill",
+      "prompt": "Completa la disciplina que necesita la máquina para manipular objetos y mantenerse activa.",
+      "code": "Para pasar el test de Turing, la ___ le permite manipular objetos y mantenerse activa.",
+      "answer": [
+        "robótica"
+      ],
+      "explanation": "De las seis disciplinas, la robótica es la que permite manipular objetos y mantenerse activo. El lenguaje, el conocimiento, el razonamiento, el aprendizaje y la visión cubren el resto.",
+      "source": "MIA UD1, apartado 1.1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q209",
+      "type": "choice",
+      "prompt": "«Todos los hombres son mortales, Sócrates es un hombre, entonces Sócrates es mortal». ¿Cómo se llama este tipo de razonamiento en los apuntes?",
+      "options": [
+        "Un silogismo de Aristóteles",
+        "Una prueba de Turing",
+        "Un agente autónomo",
+        "Un experimento de psicología"
+      ],
+      "answer": 0,
+      "explanation": "Los silogismos de Aristóteles son patrones de argumento que dan siempre una conclusión correcta si las premisas son adecuadas, y son la base de la lógica.",
+      "source": "MIA UD1, apartado 1.1.3",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q210",
+      "type": "truefalse",
+      "prompt": "Un agente autónomo se queda quieto hasta que alguien le da una orden y no se adapta a los cambios de su entorno.",
+      "answer": false,
+      "explanation": "Es lo contrario: un agente autónomo interactúa con su entorno, se mantiene activo durante periodos extensos, se adapta a los cambios y establece y logra objetivos.",
+      "source": "MIA UD1, apartado 1.1.4",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q211",
+      "type": "fill",
+      "prompt": "Completa la definición de comportamiento racional.",
+      "code": "Un comportamiento racional selecciona la acción más ___ según la información disponible para alcanzar un objetivo.",
+      "answer": [
+        "adecuada"
+      ],
+      "explanation": "Racional es elegir la acción más adecuada con lo que se sabe para lograr el objetivo, aunque haya incertidumbre.",
+      "source": "MIA UD1, apartado 1.1.4",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q212",
+      "type": "match",
+      "prompt": "En el ejercicio del agente de correo, relaciona cada tarea con la técnica de IA que la hace.",
+      "pairs": [
+        [
+          "Priorizar correos",
+          "Red neuronal entrenada con correos etiquetados"
+        ],
+        [
+          "Responder a los urgentes",
+          "Procesamiento de lenguaje natural"
+        ],
+        [
+          "Agrupar en carpetas por tema",
+          "Clustering (como K-means)"
+        ],
+        [
+          "Detectar spam",
+          "Clasificación binaria"
+        ]
+      ],
+      "explanation": "Priorizar usa una red neuronal con datos etiquetados; responder usa lenguaje natural; agrupar usa clustering y detectar spam, un modelo de clasificación binaria entrenado con spam y no spam.",
+      "source": "MIA UD1, apartado 1.1.4",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q213",
+      "type": "choice",
+      "prompt": "¿Cuál de estos sistemas es un ejemplo de IA débil según los apuntes?",
+      "options": [
+        "Una máquina consciente de sí misma y con emociones propias",
+        "Un sistema capaz de resolver cualquier problema no previsto igual que una persona",
+        "Una superinteligencia que ha provocado la singularidad",
+        "Un asistente de voz como Siri, Alexa o Google"
+      ],
+      "answer": 3,
+      "explanation": "Los asistentes de voz son IA débil: hacen tareas concretas sin comprensión ni conciencia. Lo que describen las otras opciones sería IA general, fuerte o la singularidad, y nada de eso existe hoy.",
+      "source": "MIA UD1, apartado 1.2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q214",
+      "type": "choice",
+      "prompt": "GPT-4 escribe textos coherentes sobre muchos temas, pero los apuntes lo consideran IA débil. ¿Por qué?",
+      "options": [
+        "Porque solo puede escribir textos sobre un único tema cerrado",
+        "Porque se basa en patrones y correlaciones estadísticas, sin comprender",
+        "Porque no ha sido entrenado con ningún dato existente de partida",
+        "Porque todavía no puede producir texto que parezca escrito por una persona"
+      ],
+      "answer": 1,
+      "explanation": "La IA generativa imita la creatividad y el estilo humanos, pero se basa en patrones aprendidos de muchos datos. No hay comprensión del significado ni conciencia real, y por eso es débil.",
+      "source": "MIA UD1, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q215",
+      "type": "match",
+      "prompt": "Relaciona cada tipo de IA con lo que la define en los apuntes.",
+      "pairs": [
+        [
+          "IA débil",
+          "Tareas específicas y limitadas, sin comprensión ni conciencia"
+        ],
+        [
+          "IA generativa",
+          "Crea contenido nuevo a partir de datos existentes"
+        ],
+        [
+          "IA general",
+          "Entiende, aprende y aplica conocimientos de forma generalizada"
+        ],
+        [
+          "IA fuerte",
+          "General, con estados mentales y conciencia de sí misma"
+        ]
+      ],
+      "explanation": "Débil: tareas concretas. Generativa: contenido nuevo y sigue siendo débil. General: capacidad generalizada como una persona. Fuerte: la general más estados mentales y conciencia.",
+      "source": "MIA UD1, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q216",
+      "type": "truefalse",
+      "prompt": "Hoy ya existe una IA fuerte o general, aunque todavía no sea consciente.",
+      "answer": false,
+      "explanation": "No existe como tal. Lo que hay son IA débiles, entre ellas las generativas, que como mucho empiezan a analizar sentimientos y a simularlos en sus respuestas.",
+      "source": "MIA UD1, apartado 1.2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q217",
+      "type": "fill",
+      "prompt": "Completa el otro nombre de la IA débil.",
+      "code": "La IA débil también se llama IA ___.",
+      "answer": [
+        "estrecha"
+      ],
+      "explanation": "IA débil e IA estrecha son lo mismo: sistemas diseñados para tareas específicas y limitadas.",
+      "source": "MIA UD1, apartado 1.2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q218",
+      "type": "choice",
+      "prompt": "Una cooperativa usa aprendizaje automático para predecir cómo influirán la sequía y las temperaturas en el rendimiento de sus cultivos. ¿Qué categoría de aplicación de la IA en agricultura es?",
+      "options": [
+        "Análisis predictivo",
+        "Robots agrícolas",
+        "Monitoreo de cultivos con drones",
+        "Atención al cliente de la cooperativa"
+      ],
+      "answer": 0,
+      "explanation": "El análisis predictivo usa modelos de aprendizaje automático para predecir el impacto de las condiciones ambientales en el rendimiento. Los robots hacen labores y el monitoreo vigila la salud de cultivos y suelo.",
+      "source": "MIA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q219",
+      "type": "truefalse",
+      "prompt": "En agricultura, la IA se usa sobre todo para aumentar la cantidad de fitosanitarios y fertilizantes que se aplican a los cultivos.",
+      "answer": false,
+      "explanation": "Es al revés: se pasa de una agricultura intensiva en fitosanitarios, agua y fertilizantes a una intensiva en conocimiento. La IA aporta datos para decidir mejor y con menos incertidumbre.",
+      "source": "MIA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q220",
+      "type": "choice",
+      "prompt": "En el sector bancario, ¿qué hace la IA con los datos de las transacciones para combatir el fraude?",
+      "options": [
+        "Espera a que el cliente denuncie el cargo para analizarlo después",
+        "Bloquea todas las compras hechas en el extranjero por norma",
+        "Detecta en tiempo real gastos raros para esa persona",
+        "Sustituye a los empleados de la sucursal en la atención al público"
+      ],
+      "answer": 2,
+      "explanation": "Con la gran cantidad de datos de transacciones, la IA detecta en tiempo real patrones específicos de cada persona que se salen de lo habitual. Eso ahorra dinero a las entidades y protege a los clientes.",
+      "source": "MIA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q221",
+      "type": "choice",
+      "prompt": "Un sistema detecta un equipo comprometido y, sin esperar a una persona, lo aísla de la red y bloquea la IP atacante. ¿Qué ventaja de la IA en ciberseguridad es?",
+      "options": [
+        "Simulación y entrenamiento de las defensas",
+        "Automatización y agilización de respuestas",
+        "Prevención del fraude en transacciones en línea",
+        "Anticipación de malware todavía desconocido"
+      ],
+      "answer": 1,
+      "explanation": "Aislar sistemas, bloquear IP maliciosas y desplegar parches son ejemplos de automatizar la respuesta a incidentes. Así se reduce el tiempo de respuesta y el daño, y los profesionales dejan las tareas repetitivas.",
+      "source": "MIA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q222",
+      "type": "match",
+      "prompt": "Relaciona cada aplicación de la IA en salud con lo que hace.",
+      "pairs": [
+        [
+          "Cirugía",
+          "Planificar con simulaciones y modelos 3D"
+        ],
+        [
+          "Descubrimiento de medicamentos",
+          "Analizar datos biológicos y químicos para hallar candidatos"
+        ],
+        [
+          "Ensayos clínicos",
+          "Optimizar la selección de participantes"
+        ],
+        [
+          "Consultas virtuales",
+          "Chatbots para consultas médicas iniciales"
+        ]
+      ],
+      "explanation": "En cirugía la IA ayuda a planificar con simulaciones y modelos 3D; en medicamentos analiza datos biológicos y químicos; en ensayos mejora la selección de participantes, y en consultas virtuales los chatbots hacen la atención inicial.",
+      "source": "MIA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q223",
+      "type": "choice",
+      "prompt": "En logística, ¿qué significa 3PL?",
+      "options": [
+        "Planificación de rutas en tres pasos",
+        "Servicios de logística tercerizada",
+        "Un sistema de tres robots de reparto",
+        "Predicción de pedidos con tres meses de margen"
+      ],
+      "answer": 1,
+      "explanation": "3PL son los operadores de logística tercerizada, es decir, que se encargan de la logística por encargo de otras empresas. La IA les da información basada en el análisis de los datos de la cadena de suministro.",
+      "source": "MIA UD1, apartado 2.5",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q224",
+      "type": "truefalse",
+      "prompt": "Según los apuntes, la mejor IA para un videojuego es la que resulta más difícil de vencer.",
+      "answer": false,
+      "explanation": "El objetivo no es un rival imbatible, sino maximizar la participación y el disfrute del jugador durante largos periodos: la IA más agradable, no la mejor.",
+      "source": "MIA UD1, apartado 2.7",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q225",
+      "type": "choice",
+      "prompt": "En la creatividad computacional, ¿cómo se considera el software creativo?",
+      "options": [
+        "Un simple pincel que solo obedece al artista",
+        "Un sustituto que debe copiar a los artistas humanos",
+        "Un programa que solo sirve para archivar obras",
+        "Un colaborador creativo, no una mera herramienta"
+      ],
+      "answer": 3,
+      "explanation": "Los apuntes dicen que el software creativo puede actuar como colaborador, no como mera herramienta. Y para avanzar hay que aceptar que los ordenadores no son humanos.",
+      "source": "MIA UD1, apartado 2.8",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q226",
+      "type": "choice",
+      "prompt": "Una cámara de un aeropuerto compara las caras que capta con las de una lista de vigilancia. ¿Qué función de la IA en vigilancia es?",
+      "options": [
+        "Reconocimiento facial",
+        "Análisis de vídeo forense",
+        "Monitoreo de redes",
+        "Detección de movimiento sin más"
+      ],
+      "answer": 0,
+      "explanation": "El reconocimiento facial identifica y verifica personas cotejando imágenes con bases de datos o listas de vigilancia, y sirve también para controlar el acceso a zonas restringidas.",
+      "source": "MIA UD1, apartado 2.9",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q227",
+      "type": "match",
+      "prompt": "Relaciona cada función de la IA en vigilancia con lo que hace.",
+      "pairs": [
+        [
+          "Detección de movimiento",
+          "Analiza imágenes en tiempo real y ve actividad no autorizada"
+        ],
+        [
+          "Detección de anomalías",
+          "Genera alertas automáticas ante algo inusual"
+        ],
+        [
+          "Vídeo forense",
+          "Busca eventos en grabaciones a partir de una descripción"
+        ],
+        [
+          "Monitoreo de redes",
+          "Vigila el tráfico de red en tiempo real"
+        ]
+      ],
+      "explanation": "Detección de movimiento es el punto de partida; las anomalías lanzan alertas; el vídeo forense encuentra eventos en grabaciones, y el monitoreo de redes busca patrones de posibles ciberataques.",
+      "source": "MIA UD1, apartado 2.9",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q228",
+      "type": "fill",
+      "prompt": "Completa los tres elementos de un robot.",
+      "code": "Un robot combina sensores, ___ y sistemas de procesamiento y toma de decisiones.",
+      "answer": [
+        "actuadores"
+      ],
+      "explanation": "Los sensores perciben el entorno, los actuadores (motores, brazos, ruedas) mueven y manipulan, y el procesamiento decide.",
+      "source": "MIA UD1, apartado 2.10",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q229",
+      "type": "truefalse",
+      "prompt": "Con aprendizaje automático, los robots pueden aprender de la experiencia y mejorar su desempeño con el tiempo.",
+      "answer": true,
+      "explanation": "Es lo que aporta combinar robótica e IA: sistemas autónomos y avanzados que se adaptan, algo crucial en tareas complejas y entornos dinámicos.",
+      "source": "MIA UD1, apartado 2.10",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q230",
+      "type": "choice",
+      "prompt": "¿Por qué interesa optimizar una red de telecomunicaciones con IA, según los apuntes?",
+      "options": [
+        "Porque así se pueden retirar los cables, las torres y los satélites",
+        "Porque la IA sustituye a los usuarios en las comunicaciones",
+        "Operar la red es caro; optimizarla da más conexiones rápidas",
+        "Porque una red optimizada no necesita supervisión de ningún tipo"
+      ],
+      "answer": 2,
+      "explanation": "Las redes son caras de mantener. Optimizarlas, por ejemplo con el enrutamiento, permite más conexiones y que más gente acceda a alta velocidad.",
+      "source": "MIA UD1, apartado 2.6",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q231",
+      "type": "truefalse",
+      "prompt": "En un videojuego, los personajes que no controla el jugador (NPC) pueden aprender de lo que hace el jugador y cambiar su comportamiento en consecuencia.",
+      "answer": true,
+      "explanation": "Es lo especial de la IA en los juegos: los NPC toman decisiones según el entorno y las acciones del jugador, lo que da más realismo y hace el juego más disfrutable.",
+      "source": "MIA UD1, apartado 2.7",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q240",
+      "type": "choice",
+      "prompt": "Un equipo programa a mano la regla «si el importe supera 500 euros y es de madrugada, avisar al banco». ¿Qué tipo de IA es?",
+      "options": [
+        "Aprendizaje por refuerzo",
+        "Un algoritmo evolutivo",
+        "IA moderna: el sistema creó la regla solo",
+        "IA antigua: una persona escribió la regla"
+      ],
+      "answer": 3,
+      "explanation": "En la IA antigua las personas codifican las reglas a mano. En la moderna el sistema aprende de los datos y crea sus propias reglas.",
+      "source": "MIA UD1, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q241",
+      "type": "choice",
+      "prompt": "En el árbol A tiene hijos B y C, B tiene hijos D y E, y C tiene el hijo F. ¿A qué profundidad está F?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "La raíz A tiene profundidad 0, sus hijos B y C tienen 1 y los hijos de estos (D, E y F) tienen 2.",
+      "source": "MIA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q242",
+      "type": "choice",
+      "prompt": "Un árbol tiene la raíz R con dos hijos, X e Y, y X tiene un hijo, Z. ¿En qué orden los visita la búsqueda en anchura?",
+      "options": [
+        "R, X, Y, Z",
+        "R, X, Z, Y",
+        "R, Y, X, Z",
+        "Z, X, Y, R"
+      ],
+      "answer": 0,
+      "explanation": "BFS va por niveles y visita los hermanos antes que los hijos: primero R, luego X e Y (nivel 1) y por último Z (nivel 2).",
+      "source": "MIA UD1, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q243",
+      "type": "truefalse",
+      "prompt": "En la búsqueda en anchura, un nodo que ya apareció antes se puede descartar, porque su camino actual no será mejor que el anterior.",
+      "answer": true,
+      "explanation": "Es verdad: si el nodo apareció en un nivel superior, el camino actual es más largo, y si está en el mismo nivel, igual. Por eso BFS trata bien los nodos repetidos.",
+      "source": "MIA UD1, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q244",
+      "type": "fill",
+      "prompt": "Completa el código para sacar de la pila el último nodo que entró (LIFO), como hace DFS.",
+      "code": "pila = [\"A\", \"B\", \"C\"]\nnodo = pila.___()\nprint(nodo)",
+      "answer": [
+        "pop"
+      ],
+      "explanation": "pop() sin número saca el último elemento de la lista, y eso es lo que hace una pila LIFO. pop(0) sacaría el primero y sería una cola FIFO.",
+      "source": "MIA UD1, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q245",
+      "type": "choice",
+      "prompt": "Un mapa tiene dos caminos de S a G: S-A-C-G (3 pasos) y S-B-G (2 pasos). Si DFS entra primero por A, ¿qué devuelve?",
+      "options": [
+        "S-A-C-G, aunque haya uno más corto",
+        "S-B-G, porque DFS siempre encuentra el más corto",
+        "Ninguno, porque DFS no encuentra soluciones",
+        "S-A-C-G y S-B-G a la vez"
+      ],
+      "answer": 0,
+      "explanation": "DFS no es óptima: devuelve la primera solución que encuentra, aunque haya otra más corta. BFS sí habría dado S-B-G.",
+      "source": "MIA UD1, apartado 3.1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q246",
+      "type": "choice",
+      "prompt": "El algoritmo voraz tiene que elegir entre dos aristas que salen del nodo actual, una de coste 1 y otra de coste 4. ¿Cuál elige?",
+      "options": [
+        "La de coste 4, porque mira el coste total del camino",
+        "Las dos a la vez",
+        "La de coste 1, la más barata ahora",
+        "Ninguna: necesita antes una pila"
+      ],
+      "answer": 2,
+      "explanation": "El voraz minimiza el coste inmediato, así que toma la de coste 1 aunque después el camino completo pueda salir peor.",
+      "source": "MIA UD1, apartado 3.1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q247",
+      "type": "choice",
+      "prompt": "En A*, el nodo P tiene g = 3 y h = 4, y el nodo Q tiene g = 6 y h = 0. ¿Cuál se expande primero?",
+      "options": [
+        "P, porque su g es menor, así que va primero",
+        "Q, porque tiene la f más baja",
+        "Los dos a la vez",
+        "P, porque su h es mayor y eso lo hace más prometedor"
+      ],
+      "answer": 1,
+      "explanation": "f(P) = 3 + 4 = 7 y f(Q) = 6 + 0 = 6. A* expande el nodo con la f más baja, así que elige Q.",
+      "source": "MIA UD1, apartado 3.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q248",
+      "type": "match",
+      "prompt": "Relaciona cada elemento de A* con su significado.",
+      "pairs": [
+        [
+          "g(n)",
+          "Coste real desde el inicio hasta n"
+        ],
+        [
+          "h(n)",
+          "Estimación del coste desde n hasta el destino"
+        ],
+        [
+          "f(n)",
+          "La suma g(n) + h(n)"
+        ],
+        [
+          "Heurística admisible",
+          "La que nunca sobreestima la distancia real"
+        ]
+      ],
+      "explanation": "g mira atrás (lo recorrido), h mira adelante (lo estimado) y f los suma. Una heurística es admisible si no sobreestima la distancia real.",
+      "source": "MIA UD1, apartado 3.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q249",
+      "type": "choice",
+      "prompt": "En un mapa la heurística dice que desde el nodo B faltan 10 unidades, pero en realidad faltan 2. ¿Qué riesgo hay en A*?",
+      "options": [
+        "Que A* no termine nunca",
+        "Que A* se convierta en búsqueda en anchura",
+        "Que no se garantice el camino óptimo",
+        "Que A* pase a usar una pila en vez de una cola"
+      ],
+      "answer": 2,
+      "explanation": "La h sobreestima, así que no es admisible. Entonces A* puede descartar el nodo B por su f alta y devolver un camino que no es el óptimo.",
+      "source": "MIA UD1, apartado 3.1.2",
+      "difficulty": 3
+    },
+    {
+      "id": "mia-ud01-q250",
+      "type": "fill",
+      "prompt": "Completa la función de evaluación de A*: el valor f de un nodo es lo recorrido más lo que se estima que falta.",
+      "code": "g = 4\nh = 3\nf = g ___ h\nprint(f)",
+      "answer": [
+        "+"
+      ],
+      "explanation": "f(n) = g(n) + h(n): g es el coste real desde el inicio y h la estimación hasta el destino.",
+      "source": "MIA UD1, apartado 3.1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q251",
+      "type": "truefalse",
+      "prompt": "Todo algoritmo genético es un algoritmo evolutivo.",
+      "answer": true,
+      "explanation": "Los genéticos son un tipo específico de algoritmo evolutivo, así que es verdad. Al revés no: hay evolutivos que no son genéticos, como los de enjambre.",
+      "source": "MIA UD1, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q252",
+      "type": "choice",
+      "prompt": "p1 = 1100 y p2 = 0011. Se cruzan con corte tras 2 bits: hijo = p1[:2] + p2[2:]. ¿Qué sale?",
+      "options": [
+        "1100",
+        "0011",
+        "1111",
+        "0000"
+      ],
+      "answer": 2,
+      "explanation": "p1[:2] son los 2 primeros caracteres de p1 (\"11\") y p2[2:] los que quedan de p2 desde el tercero (\"11\"). El resultado es 1111.",
+      "source": "MIA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q253",
+      "type": "choice",
+      "prompt": "Una población tiene tres individuos con aptitud: 10110010 (4 unos), 01000001 (2 unos) y 11100110 (5 unos). Si se seleccionan los 2 mejores, ¿cuáles son?",
+      "options": [
+        "Los tres",
+        "11100110 y 01000001",
+        "01000001 y 10110010",
+        "11100110 y 10110010"
+      ],
+      "answer": 3,
+      "explanation": "Se seleccionan los de mayor aptitud: 11100110 (5) y 10110010 (4). El de aptitud 2 queda fuera.",
+      "source": "MIA UD1, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q254",
+      "type": "choice",
+      "prompt": "¿Para qué sirve la mutación en un algoritmo genético?",
+      "options": [
+        "Para medir la aptitud de cada individuo",
+        "Para seleccionar a los mejores progenitores de la población",
+        "Para aplicar ligeros cambios al azar a la descendencia",
+        "Para codificar el espacio de soluciones"
+      ],
+      "answer": 2,
+      "explanation": "La mutación aplica ligeros cambios al azar a la descendencia, y así aparecen genes que no estaban en la población.",
+      "source": "MIA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q255",
+      "type": "fill",
+      "prompt": "Completa para que el hijo coja de p2 lo que queda a partir del punto de corte.",
+      "code": "p1 = \"11100110\"\np2 = \"10101011\"\ncorte = 4\nhijo = p1[:corte] + p2[___:]\nprint(hijo)",
+      "answer": [
+        "corte"
+      ],
+      "explanation": "p2[corte:] es la parte de p2 desde el punto de corte hasta el final. Con p1[:corte] delante, el hijo tiene la primera parte de p1 y la segunda de p2.",
+      "source": "MIA UD1, apartado 3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q256",
+      "type": "truefalse",
+      "prompt": "En la inteligencia de enjambre, cada individuo es muy inteligente por sí solo y actúa de forma aislada.",
+      "answer": false,
+      "explanation": "Es al revés: los individuos son aparentemente tontos y el comportamiento inteligente aparece al actuar el grupo.",
+      "source": "MIA UD1, apartado 3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q257",
+      "type": "choice",
+      "prompt": "Una aseguradora tiene años de reclamaciones marcadas como fraudulentas o no. ¿Qué hace el algoritmo supervisado cuando se equivoca durante el entrenamiento?",
+      "options": [
+        "Nada: solo guarda los datos",
+        "Compara con la respuesta correcta y ajusta el modelo",
+        "Pide al usuario que lo etiquete todo de nuevo",
+        "Empieza a agrupar los datos sin etiquetas"
+      ],
+      "answer": 1,
+      "explanation": "En el supervisado el algoritmo compara su resultado con el correcto, encuentra el error y modifica el modelo en consecuencia.",
+      "source": "MIA UD1, apartado 3.3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q258",
+      "type": "choice",
+      "prompt": "En k-means, después de asignar cada dato a su centro más cercano, ¿qué se hace con los centros?",
+      "options": [
+        "Se borran todos y se vuelven a elegir al azar",
+        "Se multiplican por el valor de k",
+        "Se dejan como estaban al principio",
+        "Pasan a ser la media de su grupo"
+      ],
+      "answer": 3,
+      "explanation": "Los centros pasan a ser la media de los datos de su grupo, y se repite hasta que los grupos ya no cambian.",
+      "source": "MIA UD1, apartado 3.3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q259",
+      "type": "choice",
+      "prompt": "Un robot parte con 0 puntos en la acción «empujar». La prueba tres veces y las tres recibe una penalización de -1 porque la puerta no se abre. ¿Cuántos puntos tiene ahora «empujar»?",
+      "options": [
+        "0",
+        "-3",
+        "-1",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "Cada penalización suma -1 a los puntos de la acción: 0 - 1 - 1 - 1 = -3. Una acción con puntos negativos es una acción que el robot tenderá a evitar.",
+      "source": "MIA UD1, apartado 3.3.3",
+      "difficulty": 3
+    },
+    {
+      "id": "mia-ud01-q260",
+      "type": "truefalse",
+      "prompt": "En el aprendizaje no supervisado se entrega al algoritmo la respuesta correcta de cada dato.",
+      "answer": false,
+      "explanation": "Es falso: el no supervisado trabaja con datos sin etiquetas y el algoritmo debe descubrir la estructura por su cuenta.",
+      "source": "MIA UD1, apartado 3.3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q261",
+      "type": "choice",
+      "prompt": "Una recta y = 5 + 3x se ha obtenido por regresión lineal. ¿Qué predice para x = 4?",
+      "options": [
+        "12",
+        "15",
+        "20",
+        "17"
+      ],
+      "answer": 3,
+      "explanation": "Se sustituye: y = 5 + 3 · 4 = 17. Aquí c = 5 es el corte con el eje Y y m = 3 la pendiente.",
+      "source": "MIA UD1, apartado 3.3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q262",
+      "type": "truefalse",
+      "prompt": "Si el modelo no alcanza la precisión deseada, se puede probar con más datos, otras características o un algoritmo distinto.",
+      "answer": true,
+      "explanation": "Sí: son las recomendaciones de los apuntes (más datos, preparar los datos con otras técnicas, otras características u otro algoritmo, como un árbol de decisión).",
+      "source": "MIA UD1, apartado 3.3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q263",
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su ejemplo.",
+      "pairs": [
+        [
+          "Supervisado",
+          "Detectar fraude con transacciones ya etiquetadas"
+        ],
+        [
+          "No supervisado",
+          "Agrupar clientes parecidos sin etiquetas"
+        ],
+        [
+          "Refuerzo",
+          "Robot que aprende a abrir puertas con premios y penalizaciones"
+        ],
+        [
+          "Regresión lineal",
+          "Hallar la recta y = c + mx que mejor se ajusta"
+        ]
+      ],
+      "explanation": "Cada tipo de aprendizaje se reconoce por sus datos: etiquetados, sin etiquetas o con premios. La regresión lineal es un algoritmo que ajusta una recta.",
+      "source": "MIA UD1, apartado 3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q264",
+      "type": "choice",
+      "prompt": "Al comparar el perceptrón con una neurona, ¿qué parte de la neurona equivale a las modificaciones que el perceptrón hace a las entradas según ciertos criterios?",
+      "options": [
+        "Las sinapsis",
+        "Las dendritas",
+        "El axón",
+        "El núcleo"
+      ],
+      "answer": 0,
+      "explanation": "El perceptrón recibe entradas (como las dendritas), las modifica según criterios (como las sinapsis) y produce un resultado (como el axón).",
+      "source": "MIA UD1, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q265",
+      "type": "choice",
+      "prompt": "Con la función de la tarjeta, ¿qué devuelve perceptron(1, 0, 1, 1, -1.5), es decir, a = 1, b = 0, pesos 1 y 1 y sesgo -1,5?",
+      "options": [
+        "0",
+        "1",
+        "-0.5",
+        "1.5"
+      ],
+      "answer": 0,
+      "explanation": "La suma es 1·1 + 0·1 - 1.5 = -0.5, que no es mayor que 0, así que devuelve 0. Solo da 1 cuando a y b valen 1.",
+      "source": "MIA UD1, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q266",
+      "type": "choice",
+      "prompt": "Una red identifica objetos en una foto con una capa para el color, otra para las formas y otra para las relaciones entre objetos. ¿Qué enfoque es?",
+      "options": [
+        "Búsqueda en anchura",
+        "Aprendizaje profundo",
+        "Un algoritmo genético",
+        "Un árbol de decisiones hecho a mano"
+      ],
+      "answer": 1,
+      "explanation": "Es aprendizaje profundo: muchas capas de ANN, cada una especializada en una parte del problema.",
+      "source": "MIA UD1, apartado 3.4",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q267",
+      "type": "fill",
+      "prompt": "Completa la función del perceptrón: devuelve 1 solo si la suma supera 0.",
+      "code": "def salida(suma):\n    return 1 if suma ___ 0 else 0\nprint(salida(0.5))",
+      "answer": [
+        ">"
+      ],
+      "explanation": "El perceptrón compara la suma ponderada con 0: si es mayor, devuelve 1 y si no, 0.",
+      "source": "MIA UD1, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q268",
+      "type": "truefalse",
+      "prompt": "El aprendizaje profundo se basa solo en el aprendizaje supervisado.",
+      "answer": false,
+      "explanation": "Falso: se basa en el supervisado, el no supervisado y el aprendizaje por refuerzo.",
+      "source": "MIA UD1, apartado 3.4",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q269",
+      "type": "choice",
+      "prompt": "Una empresa desarrolla un programa que reconoce daños en las fotos de un coche y se lo vende a otras aseguradoras. ¿Qué nueva acción de IA es?",
+      "options": [
+        "Producto mayor",
+        "Apoyo a la toma de decisiones",
+        "IA como producto",
+        "Automatización de procesos"
+      ],
+      "answer": 2,
+      "explanation": "Es IA como producto: la herramienta de IA se empaqueta y se vende a otras organizaciones. En un producto mayor, la IA sería solo una parte de un aparato.",
+      "source": "MIA UD1, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q270",
+      "type": "choice",
+      "prompt": "Un sistema de IA ayuda a la dirección a decidir si abrir una tienda nueva. ¿Qué nueva acción es?",
+      "options": [
+        "IA como producto vendido a otras organizaciones",
+        "Sistema de apoyo a la toma de decisiones",
+        "Sistema totalmente autónomo",
+        "Automatización de procesos empresariales"
+      ],
+      "answer": 1,
+      "explanation": "La IA ayuda a una persona a tomar mejores decisiones: es un sistema de apoyo a la toma de decisiones. La decisión final sigue siendo humana.",
+      "source": "MIA UD1, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q271",
+      "type": "choice",
+      "prompt": "Una empresa quiere que la IA analice miles de grabaciones de llamadas de atención al cliente. Según Schmarzo, ¿qué posibilidad aprovecha?",
+      "options": [
+        "Utilizar datos estructurados",
+        "Conocer los resultados más rápidamente",
+        "Predecir un evento futuro",
+        "Utilizar datos no estructurados"
+      ],
+      "answer": 3,
+      "explanation": "El audio es un dato no estructurado, junto con el texto, la imagen y el vídeo. La IA ayuda a comprender grandes cantidades de este tipo de datos.",
+      "source": "MIA UD1, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "mia-ud01-q272",
+      "type": "truefalse",
+      "prompt": "En el proceso iterativo sentir, analizar y reaccionar, «reaccionar» consiste en obtener los datos.",
+      "answer": false,
+      "explanation": "Es falso: obtener los datos es sentir. Reaccionar es llevar a cabo acciones concretas del dominio, tomando una decisión con lo analizado.",
+      "source": "MIA UD1, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q273",
+      "type": "choice",
+      "prompt": "Un sistema de IA causa un daño y nadie sabe quién debe responder por él. ¿Qué principio falta?",
+      "options": [
+        "Responsabilidad algorítmica",
+        "Privacidad de los datos personales",
+        "Transparencia de los procesos",
+        "Codificación del espacio de soluciones"
+      ],
+      "answer": 0,
+      "explanation": "Sin responsabilidad algorítmica clara es difícil saber quién responde por los errores o daños. Ese principio recae en los desarrolladores.",
+      "source": "MIA UD1, apartado 5",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q274",
+      "type": "choice",
+      "prompt": "Un sistema de IA concede hipotecas y rechaza el doble de solicitudes de un grupo que de otro, sin que nadie pueda explicar por qué. ¿Qué principios están en juego?",
+      "options": [
+        "Solo la privacidad",
+        "Solo la responsabilidad de los usuarios",
+        "Ninguno: es un fallo técnico sin implicaciones éticas",
+        "Justicia y no discriminación, y transparencia"
+      ],
+      "answer": 3,
+      "explanation": "Hay un posible sesgo (justicia y no discriminación) y además nadie puede explicar la decisión (transparencia). Una auditoría ayudaría a detectar y corregir el sesgo.",
+      "source": "MIA UD1, apartado 5",
+      "difficulty": 3
+    },
+    {
+      "id": "mia-ud01-q275",
+      "type": "choice",
+      "prompt": "En el grupo A hay 3 solicitudes aprobadas de 4. ¿Qué tasa de aprobación sale?",
+      "options": [
+        "0.25",
+        "0.5",
+        "0.75",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "La tasa es aprobadas entre total: 3 / 4 = 0,75, o sea, el 75 %.",
+      "source": "MIA UD1, apartado 5",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q276",
+      "type": "fill",
+      "prompt": "Completa el cálculo de la tasa de aprobación de un grupo.",
+      "code": "aprobadas = 3\ntotal = 4\ntasa = aprobadas ___ total\nprint(tasa)",
+      "answer": [
+        "/"
+      ],
+      "explanation": "La tasa es el número de aprobadas dividido entre el total de solicitudes, y en Python se divide con /.",
+      "source": "MIA UD1, apartado 5",
+      "difficulty": 1
+    },
+    {
+      "id": "mia-ud01-q277",
+      "type": "choice",
+      "prompt": "Según los apuntes, ¿qué norma española de protección de datos se cita junto al Reglamento General de Protección de Datos?",
+      "options": [
+        "Ley de Propiedad Intelectual y su reglamento de desarrollo",
+        "Ley Orgánica de Protección de Datos y garantía de los derechos digitales",
+        "Ley de Servicios de la Sociedad de la Información y del Comercio Electrónico",
+        "Estatuto de los Trabajadores y normativa laboral"
+      ],
+      "answer": 1,
+      "explanation": "Los apuntes citan la Ley Orgánica de Protección de Datos y garantía de los derechos digitales como la norma española, junto al reglamento general.",
+      "source": "MIA UD1, apartado 5",
+      "difficulty": 2
     }
   ],
   "explain": [
@@ -2133,6 +3587,199 @@
         },
         {
           "say": "Tras muchos intentos, repite la secuencia que le dio recompensa y evita la penalizada."
+        }
+      ]
+    },
+    {
+      "term": "test de Turing",
+      "what": "Una prueba en la que una persona charla por escrito con dos desconocidos, una persona y una máquina, y tiene que adivinar cuál es la máquina. Si no lo consigue, la máquina pasa el test.",
+      "example": "Pregunta: ¿Qué desayunaste hoy?\nRespuesta A: Una tostada con aceite.\nRespuesta B: Un café y una tostada.",
+      "steps": [
+        {
+          "say": "El interrogador está solo ante dos pantallas. Detrás de una hay una persona y detrás de la otra, una máquina; no sabe cuál es cuál."
+        },
+        {
+          "say": "Hace preguntas por escrito a las dos y recibe las respuestas también por escrito."
+        },
+        {
+          "say": "Tras varias preguntas intenta decir qué pantalla es la máquina."
+        },
+        {
+          "say": "Si no es capaz de distinguirlas, la máquina ha pasado el test. Si acierta, no."
+        }
+      ]
+    },
+    {
+      "term": "silogismos",
+      "what": "Razonamientos de dos premisas y una conclusión. Si las premisas son verdaderas y el razonamiento está bien construido, la conclusión es correcta.",
+      "example": "Premisa 1: Todos los hombres son mortales.\nPremisa 2: Sócrates es un hombre.\nConclusión: Sócrates es mortal.",
+      "steps": [
+        {
+          "say": "Premisa 1: una regla general, todos los hombres son mortales."
+        },
+        {
+          "say": "Premisa 2: un caso concreto, Sócrates es un hombre."
+        },
+        {
+          "say": "Conclusión: Sócrates es mortal. Sale sola de las dos premisas."
+        }
+      ]
+    },
+    {
+      "term": "agente autónomo",
+      "what": "Un programa o robot que percibe su entorno y actúa por su cuenta para lograr un objetivo, adaptándose a los cambios sin que alguien le dé cada orden.",
+      "example": "Robot aspirador: percibe obstáculos, recuerda lo limpiado, se adapta y vuelve solo a su base.",
+      "steps": [
+        {
+          "say": "Interactúa con su entorno: el aspirador detecta paredes y muebles."
+        },
+        {
+          "say": "Se mantiene activo durante un periodo largo: limpia la casa entera sin que lo manejes."
+        },
+        {
+          "say": "Se adapta a los cambios: si mueves una silla, replanifica el camino."
+        },
+        {
+          "say": "Tiene un objetivo y lo logra: dejar el suelo limpio y volver a cargarse."
+        }
+      ]
+    },
+    {
+      "term": "singularidad",
+      "what": "El punto de inflexión en el que existiría una IA fuerte, una superinteligencia sin retos técnicos, sociales ni económicos, con cambios impredecibles para el mundo.",
+      "steps": [
+        {
+          "say": "Hoy solo existe IA débil: hace tareas concretas y no entiende lo que hace."
+        },
+        {
+          "say": "Si apareciera una IA general, entendería y aprendería como una persona."
+        },
+        {
+          "say": "Si además tuviera estados mentales y conciencia de sí misma, sería IA fuerte."
+        },
+        {
+          "say": "Ese salto sería la singularidad: los cambios para el mundo serían impredecibles."
+        }
+      ]
+    },
+    {
+      "term": "optimización de rutas inteligente (IRO)",
+      "what": "Usar IA para decidir en qué orden y por dónde reparte cada vehículo, coordinando recursos y viajes de la forma más rentable y, a menudo, en tiempo real.",
+      "example": "Una furgoneta con 3 entregas: A, B y C.\nIRO elige el orden con menos kilómetros y lo recalcula si hay un atasco.",
+      "steps": [
+        {
+          "say": "Entran los datos: pedidos, vehículos disponibles, tráfico y plazos de entrega."
+        },
+        {
+          "say": "La IA calcula qué vehículo hace cada entrega y en qué orden para gastar menos."
+        },
+        {
+          "say": "Si cambia algo, por ejemplo un atasco, recalcula la ruta en tiempo real."
+        },
+        {
+          "say": "El resultado: viajes más rentables y menos sorpresas."
+        }
+      ]
+    },
+    {
+      "term": "actuadores",
+      "what": "Las piezas de un robot que mueven la máquina o manipulan cosas: motores, brazos articulados, ruedas. Ejecutan lo que decide el procesador.",
+      "steps": [
+        {
+          "say": "Sensores: una cámara percibe una pieza sobre la cinta."
+        },
+        {
+          "say": "Procesamiento y toma de decisiones: el procesador decide que hay que cogerla."
+        },
+        {
+          "say": "Actuadores: el motor del brazo lo mueve y la pinza agarra la pieza."
+        }
+      ]
+    },
+    {
+      "term": "mutación",
+      "what": "Cambio pequeño y al azar en un descendiente: un gen (aquí un bit) se invierte con poca probabilidad. Mete variedad que no estaba en la población.",
+      "example": "import random\nrandom.seed(1)\nhijo = \"11101011\"\nmutado = \"\"\nfor b in hijo:\n    if random.random() < 0.15:\n        b = \"1\" if b == \"0\" else \"0\"\n    mutado = mutado + b\nprint(mutado)",
+      "steps": [
+        {
+          "say": "Un hijo recién cruzado, en binario.",
+          "boxes": [
+            "1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "say": "Cada bit tiene un 15 % de probabilidad de cambiar. Con la semilla 1 solo cambia el primero.",
+          "boxes": [
+            "1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "El primer bit pasa de 1 a 0 y el hijo mutado es 01101011.",
+          "boxes": [
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          "mark": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "term": "perceptrón",
+      "what": "La neurona artificial: multiplica cada entrada por un peso, lo suma todo con un sesgo y devuelve 1 si el total es mayor que 0, o 0 si no.",
+      "example": "a = 1\nb = 1\nsuma = -1.5 + a * 1 + b * 1\nprint(suma)\nprint(1 if suma > 0 else 0)",
+      "steps": [
+        {
+          "say": "Entradas 1 y 1, pesos 1 y 1, sesgo -1,5. La suma arranca en el sesgo: -1,5."
+        },
+        {
+          "say": "Primera entrada: 1 por 1 = 1. La suma pasa a -0,5."
+        },
+        {
+          "say": "Segunda entrada: otro 1. La suma pasa a 0,5."
+        },
+        {
+          "say": "0,5 es mayor que 0: el perceptrón responde 1. Con entradas 1 y 0 la suma habría quedado en -0,5 y habría respondido 0."
+        }
+      ]
+    },
+    {
+      "term": "admisible",
+      "what": "Una heurística es admisible si nunca dice que falta más de lo que falta de verdad. Con una admisible, A* siempre devuelve el camino óptimo.",
+      "example": "real = 2\nh_buena = 2\nh_mala = 10\nprint(h_buena <= real, h_mala <= real)",
+      "steps": [
+        {
+          "say": "Desde el nodo B faltan en realidad 2 unidades hasta G."
+        },
+        {
+          "say": "Si la heurística dice 2 (o menos), no exagera: es admisible y B conserva una f baja."
+        },
+        {
+          "say": "Si dice 10, sobreestima: la f de B se dispara, A* lo descarta y puede devolver un camino peor."
         }
       ]
     }
