@@ -15,24 +15,40 @@
       "section": "1",
       "cards": [
         {
+          "title": "Para qué sirve esta unidad",
+          "body": "Ana dirige «Envíos Rápidos», una empresa que gestiona los envíos de varias tiendas de moda online. Las ventas por internet han subido, los paquetes llegan tarde o con errores y las quejas se acumulan. Ana quiere probar la **inteligencia artificial** (IA), que son programas capaces de hacer tareas que normalmente requerirían inteligencia humana, como reconocer una voz o decidir qué hacer ante un caso. Y lo primero que necesita es alguien que sepa programar.\n\nEsa es la historia que recorre toda la unidad. Empezamos por qué es programar y qué cualidades tiene un buen programador. Después vienen los lenguajes de programación, cómo se construye un programa y en qué cambia cuando es de IA. Más adelante se tratan los lenguajes y herramientas para IA, los perfiles profesionales y el marco legal y ético.\n\nEsta lección te sirve para tener claro qué es programar y qué le pedirías a la persona que contrate Ana."
+        },
+        {
           "title": "Qué es programar",
-          "body": "**Programar** es diseñar un **algoritmo** para resolver un problema y traducirlo a instrucciones que le dicen a la computadora cómo hacer una tarea. Un **algoritmo** es una **secuencia lógica de instrucciones** que resuelve un problema de forma **efectiva, eficiente y precisa** con los recursos disponibles."
+          "body": "**Programar** es diseñar un algoritmo para resolver un problema y traducirlo a instrucciones que le dicen a una computadora cómo hacer una tarea concreta.\n\nUn **algoritmo** es una secuencia lógica de instrucciones que resuelve un problema de forma efectiva, eficiente y precisa, con los recursos que tenga el ordenador. Piensa en una receta de cocina: pasos ordenados, sin ambigüedades, que llevan siempre al mismo plato. Un algoritmo de Ana podría ser: «ordena los paquetes por barrio y reparte primero el barrio más cercano a la oficina».\n\nFíjate en que hay dos momentos. Primero se piensa la solución (el algoritmo) y después se escribe en un lenguaje que la máquina entienda (el programa). Si la idea es mala, escribirla muy bien no la arregla.\n\nPara el examen: un algoritmo es una secuencia lógica de instrucciones que resuelve un problema.",
+          "check": "pia-ud01-q200"
         },
         {
-          "title": "Abstracción y lógica",
-          "body": "- **Capacidad de abstracción**: separar el problema de su contexto, dividirlo en problemas más básicos y encontrar similitudes con otros ya resueltos. Es **generalizar y reutilizar** ideas.\n- **Pensamiento lógico**: relacionar objetos reales y abstractos y llegar a conclusiones con principios y reglas para crear **algoritmos efectivos**."
+          "title": "Abstracción y pensamiento lógico",
+          "body": "La **capacidad de abstracción** es separar un problema de su contexto, analizarlo, dividirlo en problemas más básicos y buscar parecidos con problemas que ya están resueltos. En resumen: generalizar y reutilizar ideas.\n\nEjemplo con Ana: «repartir paquetes por Sevilla» y «repartir paquetes por Madrid» son, quitando el contexto, el mismo problema de elegir un buen orden de visitas. Quien lo ve así resuelve una vez y reutiliza.\n\nEl **pensamiento lógico** es la capacidad de ver las relaciones entre objetos, reales o abstractos, y llegar a conclusiones a partir de principios y reglas. Es lo que permite construir algoritmos que funcionen. Por ejemplo: «si el pedido es urgente y hay un mensajero libre, se le asigna a él».\n\nPara no confundirlas: la abstracción trocea y reutiliza; la lógica razona paso a paso hasta una conclusión.",
+          "check": "pia-ud01-q201"
         },
         {
-          "title": "Simplicidad, técnica y depuración",
-          "body": "- **Creatividad y simplicidad**: soluciones innovadoras y eficientes; **cuanto más simples, mejores**. Facilitan el mantenimiento y reducen errores y **acoplamiento**.\n- **Conocimientos técnicos**: lenguajes, estructuras de datos, algoritmos, entornos de desarrollo y **plataformas cloud**.\n- **Depurar errores**: aislarlos, identificarlos y corregirlos de forma **sistemática**."
+          "title": "Creatividad y simplicidad",
+          "body": "La **creatividad y simplicidad** es encontrar soluciones innovadoras y eficientes a los problemas. Y vale esta regla: cuanto más simple sea la solución, mejor.\n\nUn programa simple se entiende y se mantiene con más facilidad, tiene menos errores y reduce el **acoplamiento**, que es lo mucho que dependen unas piezas del software de otras. Si cambiar el cálculo de rutas te obliga a tocar también el de facturas, hay mucho acoplamiento.\n\nEn la autoevaluación de los apuntes sale esta idea: un buen programador tiene capacidad de abstracción, y si genera código simple facilita su reutilización y reduce el acoplamiento."
+        },
+        {
+          "title": "Conocimientos técnicos y depuración",
+          "body": "Los **conocimientos técnicos** son los de un oficio. Un buen programador conoce:\n- varios lenguajes de programación;\n- estructuras de datos, que son formas de organizar la información, como listas o tablas;\n- algoritmos;\n- entornos de desarrollo, los programas donde se escribe y prueba el código;\n- plataformas cloud, que son servidores en internet donde se despliega (se pone en marcha) lo que has hecho.\n\nLa **habilidad para depurar errores** es aislar, identificar y corregir fallos del código de forma sistemática y eficiente. Ejemplo: si el programa de reparto calcula mal una ruta, depurar es ir descartando causas hasta dar con la línea que falla.\n\nDepurar no es probar cosas al azar hasta que funciona; es buscar el fallo con método."
         },
         {
           "title": "Matemáticas",
-          "body": "Hacen falta fundamentos en tres áreas:\n- **Lógica**: reglas para ver si un argumento es válido.\n- **Álgebra**: estructuras numéricas; esencial para las operaciones del **aprendizaje automático**.\n- **Estadística**: organizar y analizar datos antes de aplicar técnicas avanzadas."
+          "body": "Para programar IA hacen falta bases sólidas en tres áreas de las matemáticas. Los apuntes dicen para qué sirve cada una:\n- **Lógica**: da las reglas para decidir si un argumento es válido, y se aplica en la programación.\n- **Álgebra**: trabaja con estructuras numéricas y es esencial para las operaciones de las técnicas de aprendizaje automático.\n- **Estadística**: organiza y analiza datos, y da información valiosa antes de aplicar técnicas avanzadas de aprendizaje automático.\n\nPuedes recordarlo así: la lógica valida razonamientos, el álgebra hace las cuentas con números en bloque (tablas enteras de números) y la estadística te dice qué cuentan los datos antes de que el modelo se ponga a aprender. Por ejemplo, con la estadística Ana vería qué retrasos de entrega son los más habituales.",
+          "check": "pia-ud01-q202"
         },
         {
-          "title": "Trabajo en equipo",
-          "body": "Un buen programador colabora con otros desarrolladores, se comunica bien, sabe **defender sus propuestas** y **reconoce el talento** ajeno. Todo eso se articula con **software de control de versiones**."
+          "title": "Trabajo en equipo y control de versiones",
+          "body": "La última característica es la **capacidad de trabajo en equipo**: colaborar con otros desarrolladores, comunicarse bien, saber defender las propuestas y reconocer el talento de los demás.\n\nTodo esto se articula con el **software de control de versiones**. Es una herramienta que guarda la historia de los cambios del código, permite que varias personas trabajen sobre lo mismo sin pisarse y deja volver atrás si algo sale mal. Es como el historial de versiones de un documento compartido, pero para código.\n\nEjemplo: dos programadores de Ana tocan el mismo programa de rutas. Cada uno trabaja en lo suyo, luego se juntan los cambios, y si alguien rompe algo se vuelve a la versión anterior.",
+          "check": "pia-ud01-q203"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Programar** es diseñar un algoritmo y traducirlo a instrucciones para la máquina.\n- Un **algoritmo** es una secuencia lógica de instrucciones que resuelve un problema de forma efectiva, eficiente y precisa.\n- Las características del buen programador son siete: abstracción, pensamiento lógico, creatividad y simplicidad, conocimientos técnicos, depurar errores, matemáticas y trabajo en equipo.\n- Matemáticas: lógica (validar argumentos), álgebra (operaciones del aprendizaje automático) y estadística (analizar datos).\n- Cuanto más simple la solución, menos errores y menos acoplamiento.\n- El trabajo en equipo se apoya en el software de control de versiones."
         }
       ]
     },
@@ -57,28 +73,69 @@
       "section": "1.1",
       "cards": [
         {
-          "title": "Qué es un lenguaje",
-          "body": "Un **lenguaje de programación** es un conjunto de **reglas y sintaxis** para comunicarse con una computadora y darle instrucciones. Los apuntes los clasifican por **seis criterios**: nivel de abstracción, modo de ejecución, paradigma, propósito, sistema de tipado y rigidez del tipado."
+          "title": "Para qué clasificar los lenguajes",
+          "body": "Un **lenguaje de programación** es un conjunto de reglas y sintaxis (la forma correcta de escribir) que permite comunicarse con una computadora para darle instrucciones. Con él se crean aplicaciones, software de sistemas, páginas web dinámicas y mucho más.\n\nHay cientos de lenguajes y cada uno tiene ventajas y desventajas, así que se clasifican con varios criterios. Es como clasificar vehículos: por tamaño, por combustible y por uso; el mismo coche cae en una casilla de cada criterio.\n\nLos apuntes usan seis:\n- Nivel de abstracción\n- Modo de ejecución\n- Paradigma\n- Propósito\n- Sistema del tipado (estático o dinámico)\n- Rigidez del tipado (fuerte o débil)\n\nUn mismo lenguaje, por ejemplo Python, aparece en varios criterios a la vez. Esta lección sirve para poder ponerle etiqueta a cualquier lenguaje: ¿compilado o interpretado?, ¿fuerte o débil? Ahora los vemos uno a uno."
         },
         {
-          "title": "Nivel de abstracción",
-          "body": "- **Bajo nivel**: cerca del lenguaje máquina y **dependientes del hardware**. Ensamblador **MIPS** y **Motorola 68000**; los apuntes también incluyen **C y C++**.\n- **Alto nivel**: lejos del hardware y más fáciles de aprender. Desarrollo rápido **a costa de la eficiencia**. Python, Java, C# y JavaScript."
+          "title": "Según el nivel de abstracción",
+          "body": "Todo ordenador tiene un **lenguaje máquina**: los ceros y unos que el procesador entiende directamente. El **hardware** son las piezas físicas del equipo. La **abstracción** de un lenguaje mide lo lejos que está del lenguaje máquina y del hardware: cuanto más lejos, más se parece a lo que diría una persona.\n\n- **Bajo nivel**: cerca del lenguaje máquina y muy dependientes del hardware donde se ejecutan. Ejemplos: los ensambladores MIPS y Motorola 68000. Los apuntes incluyen también C y C++.\n- **Alto nivel**: lejos del hardware y con más abstracción, así que son más fáciles de aprender y de usar. Permiten desarrollar rápido, a costa de la eficiencia. Ejemplos: Python, Java, C# y JavaScript.\n\nEjemplo: sumar dos números en Python es una línea, `a + b`. En ensamblador son varias órdenes sueltas al procesador: coger un valor, coger otro, sumarlos y guardar el resultado.\n\nAviso: en otros textos C y C++ se consideran de nivel medio, pero tus apuntes los ponen en bajo nivel, así que para el curso valen como bajo nivel.",
+          "check": "pia-ud01-q204"
         },
         {
-          "title": "Modo de ejecución",
-          "body": "- **Compilados**: se traducen enteros a código máquina **antes** de ejecutarse; más rápidos. C, C++, Rust, Swift.\n- **Interpretados**: un intérprete los traduce y ejecuta **línea a línea**, sin ejecutable; más flexibles y portables. Python, R, PHP, Perl.\n- **Híbridos**: Java compila a **bytecode** que ejecuta la **JVM**."
+          "title": "Según el modo de ejecución",
+          "body": "Aquí importa cómo se pasa tu código a algo que la máquina entienda. El **código fuente** es el texto que escribe el programador; el **código máquina** es lo que entiende el procesador.\n\n- Los lenguajes **compilados** se traducen enteros a código máquina antes de ejecutarse. Lo hace un **compilador**, que genera un archivo ejecutable. Salen más rápidos y mejor optimizados. Ejemplos: C, C++, Rust y Swift.\n- Los lenguajes **interpretados** los traduce y ejecuta línea por línea un **intérprete** mientras corre el programa, sin generar ejecutable. Son más flexibles y portables (funcionan en equipos distintos sin cambiarlos), y se desarrollan y depuran con más facilidad. Ejemplos: Python, R, PHP y Perl.\n\nAnalogía: compilar es traducir un libro entero antes de publicarlo; interpretar es tener un intérprete que traduce lo que dices frase a frase mientras hablas.",
+          "check": "pia-ud01-q205"
         },
         {
-          "title": "Paradigma",
-          "body": "- **Imperativo**: **cómo** hacer las cosas paso a paso (C, Python, Java).\n- **Declarativo**: **qué** hacer, no cómo (Prolog; también SQL, HTML, CSS y XSLT).\n- **Orientado a objetos**: objetos con datos y métodos (Java, C++, Python).\n- **Orientado a eventos**: responde a acciones (JavaScript, Visual Basic).\n- **Multiparadigma**: Python, C++, JavaScript."
+          "title": "Lenguajes híbridos",
+          "body": "Hay lenguajes que mezclan los dos enfoques: son los **híbridos**. El ejemplo de los apuntes es Java.\n\nJava no se traduce directamente a código máquina. Primero se compila a un código intermedio llamado **bytecode**, que es más abstracto que el código máquina. Después ese bytecode lo ejecuta una **máquina virtual**, la JVM (Java Virtual Machine), que es un programa que hace de ordenador dentro de tu ordenador.\n\nLa ventaja es la portabilidad: el mismo bytecode corre en cualquier máquina que tenga una JVM.\n\nResumen del criterio: compilado traduce antes de ejecutar; interpretado traduce mientras ejecuta; híbrido hace las dos cosas (compila a bytecode y lo ejecuta una máquina virtual).",
+          "check": "pia-ud01-q206"
         },
         {
-          "title": "Propósito y elección",
-          "body": "- **Uso específico**: tareas concretas, como **R** (análisis de datos) o **HTML/CSS** (web).\n- **Uso general**: muchas aplicaciones, como Python, Java o C.\nElegir lenguaje depende de la **naturaleza del proyecto**, la **experiencia del equipo**, la **plataforma** donde se implanta y los **requisitos de eficiencia**."
+          "title": "Según el paradigma: imperativo y declarativo",
+          "body": "Un **paradigma** es una forma de pensar y organizar un programa.\n\n- **Imperativa**: describe **cómo** hacer las operaciones, paso a paso. Ejemplos: C, Python y Java.\n- **Declarativa**: especifica **qué** hay que hacer, no cómo. Ejemplo: Prolog. Los apuntes añaden SQL, HTML, CSS y XSLT, aunque aclaran que no son lenguajes de programación propiamente dichos.\n\nAnalogía de la cocina: imperativo es darle al cocinero la receta con todos los pasos; declarativo es pedir «una tortilla de patata» y dejar que él decida cómo.\n\nSi en SQL pides «dame los clientes de Sevilla», no dices cómo recorrer la tabla: dices qué quieres. Por eso es declarativo."
         },
         {
-          "title": "Tipado",
-          "body": "- **Estático**: tipos comprobados **al compilar**; hay que declararlos. Más robusto (Java, C++).\n- **Dinámico**: tipos comprobados **al ejecutar**; una variable **puede cambiar de tipo** (Python, Ruby).\n- **Fuerte**: las conversiones se declaran **explícitamente** (Java, Python).\n- **Débil**: conversiones **implícitas** y automáticas (JavaScript, PHP)."
+          "title": "Orientado a objetos, a eventos y multiparadigma",
+          "body": "Otros tres paradigmas:\n- **Orientada a objetos**: organiza el software en objetos que contienen datos y métodos (funciones propias del objeto). Ejemplos: Java, C++ y Python.\n- **Orientada a eventos**: se basa en responder a eventos, es decir, a acciones del usuario o del sistema, como un clic. Ejemplos: JavaScript y Visual Basic.\n- **Multiparadigma**: admite varios paradigmas y deja elegir el más adecuado para cada problema. Ejemplos: Python, C++ y JavaScript.\n\nFíjate en que un mismo lenguaje sale en varias listas: Python aparece como imperativo, orientado a objetos y multiparadigma. No hay contradicción, porque admite varios estilos.",
+          "check": "pia-ud01-q207"
+        },
+        {
+          "title": "Según el propósito",
+          "body": "Este criterio mira para qué se diseñó el lenguaje.\n\n- **Uso específico**: diseñados para tareas concretas. Ejemplos de los apuntes: R para el análisis de datos y HTML/CSS para el desarrollo web.\n- **Uso general**: se pueden usar en una gran variedad de aplicaciones. Ejemplos: Python, Java y C.\n\nPiensa en un destornillador de precisión frente a una navaja multiusos: el específico hace muy bien una cosa y el general sirve para muchas.\n\nEste criterio explica por qué en IA se usan tanto Python (general) como R (específico del análisis de datos), algo que verás más adelante en la unidad."
+        },
+        {
+          "title": "Tipado estático y dinámico",
+          "body": "Una **variable** es un nombre con una caja donde guardas un valor: `edad = 30` guarda el 30 en una caja llamada `edad`. El **tipo** de un dato es su clase: número entero, texto, etc. El criterio del tipado mira **cuándo** comprueba el lenguaje que los tipos cuadran: antes de ejecutar (en tiempo de compilación, cuando se traduce el código) o mientras se ejecuta (en tiempo de ejecución, cuando el programa corre).\n\n- **Tipado estático**: los tipos de las variables se verifican en tiempo de compilación. El tipo de cada variable se declara explícitamente y se verifica antes de ejecutar. Los programas salen más robustos y seguros. Ejemplos: Java y C++.\n- **Tipado dinámico**: los tipos se verifican en tiempo de ejecución. Una variable puede tomar cualquier tipo en cualquier momento y cambiar de tipo mientras corre. Los errores de tipo solo se detectan al ejecutar. Da más flexibilidad y simplicidad. Ejemplos: Python y Ruby.\n\nEjemplo: en Java, si declaras `int pedidos = 25;`, ya no puedes guardar un texto en `pedidos`. En Python sí."
+        },
+        {
+          "title": "Un ejemplo de tipado dinámico",
+          "body": "Mira cómo en Python la misma variable guarda primero un número y luego un texto, sin quejas. `type()` te dice de qué tipo es el valor que hay dentro.\n\nLínea a línea:\n- `pedidos = 25` guarda el número 25 en `pedidos`.\n- `print(pedidos, type(pedidos))` imprime el valor y su tipo: `int` es entero.\n- `pedidos = \"veinticinco\"` guarda ahora un texto en la misma variable.\n- La última línea imprime el valor y su tipo, `str`, que es texto.\n\nEn Java esto daría error antes de ejecutar, porque `pedidos` se habría declarado como entero. Prueba a cambiar el 25 por 3.5 y mira qué tipo sale: `float`, que es un número decimal.",
+          "code": "pedidos = 25\nprint(pedidos, type(pedidos))\npedidos = \"veinticinco\"\nprint(pedidos, type(pedidos))",
+          "output": "25 <class 'int'>\nveinticinco <class 'str'>",
+          "run": true
+        },
+        {
+          "title": "Tipado fuerte y débil",
+          "body": "Este criterio es distinto del anterior: mide lo estrictas que son las **conversiones** entre tipos, es decir, pasar un dato de un tipo a otro (de texto a número, por ejemplo).\n\n- **Tipado fuerte**: el compilador o el intérprete imponen reglas estrictas y exigen coincidencia exacta de tipos para operar. Las conversiones hay que declararlas de forma explícita (un casting). Ejemplos de los apuntes: Java y Python.\n- **Tipado débil**: las conversiones son más flexibles; el lenguaje permite conversiones implícitas y cambia de tipo solo en ciertos contextos. Ejemplos: JavaScript y PHP.\n\nEn el código, `\"5\"` es un texto (va entre comillas) y `int(total)` lo convierte a número a propósito, por eso da 7. La suma `total + 2` mezcla texto y número y Python se niega con un error. Eso es tipado fuerte.\n\nLos apuntes dicen que en Python toda conversión es explícita. En la práctica Python sí convierte solo de entero a decimal (`1 + 2.0` da `3.0`), pero nunca mezcla texto con número. Para el examen, quédate con lo que dicen los apuntes.",
+          "code": "total = \"5\"\nprint(int(total) + 2)\nprint(1 + 2.0)\nprint(total + 2)",
+          "output": "7\n3.0\nTypeError: can only concatenate str (not \"int\") to str",
+          "run": true,
+          "check": "pia-ud01-q209"
+        },
+        {
+          "title": "No mezcles los dos tipados",
+          "body": "Estático/dinámico y fuerte/débil se confunden mucho porque los dos hablan de tipos. Se separan con una pregunta:\n\n- **Estático o dinámico**: ¿cuándo se comprueban los tipos, antes de ejecutar o al ejecutar?\n- **Fuerte o débil**: ¿cuánto deja el lenguaje mezclar y convertir tipos sin que se lo pidas?\n\nSon independientes. Python es dinámico (comprueba al ejecutar) y fuerte (no mezcla texto y número). Java es estático y fuerte. JavaScript es dinámico y débil.\n\nUna frase para el examen: si una variable puede cambiar de tipo durante la ejecución, es **dinámico**; si el lenguaje convierte tipos automáticamente, es **débil**.",
+          "check": "pia-ud01-q208"
+        },
+        {
+          "title": "Cómo elegir lenguaje",
+          "body": "Elegir lenguaje es decisivo para que un proyecto llegue a buen puerto. No hay un lenguaje mejor en general: la decisión depende, entre otros factores, de:\n- la naturaleza del proyecto;\n- la experiencia previa del equipo de desarrollo;\n- la plataforma donde se implantará el software (el equipo o servicio donde va a funcionar);\n- los requisitos de eficiencia y rendimiento.\n\nEjemplo: un equipo que ya domina Python suele escoger Python para un proyecto de datos, aunque exista otro lenguaje algo más rápido, porque la experiencia del equipo pesa.",
+          "check": "pia-ud01-q210"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Seis criterios: nivel de abstracción, ejecución, paradigma, propósito, tipado y rigidez del tipado.\n- Bajo nivel (ensamblador, C y C++ según los apuntes) frente a alto nivel (Python, Java, C#, JavaScript).\n- Compilado traduce antes de ejecutar; interpretado, línea a línea; híbrido (Java) compila a bytecode y lo ejecuta la JVM.\n- Imperativo es el cómo; declarativo, el qué.\n- Estático comprueba al compilar; dinámico, al ejecutar.\n- Fuerte exige conversiones explícitas; débil las hace solo."
         }
       ]
     },
@@ -106,24 +163,56 @@
       "section": "1.2",
       "cards": [
         {
-          "title": "Ocho fases",
-          "body": "Desarrollar software es crear aplicaciones con un **enfoque sistemático** para satisfacer **las necesidades de los usuarios** o las organizaciones. Las fases, en orden:\n- Definición del problema\n- Análisis de requisitos\n- Planificación del desarrollo\n- Diseño del software\n- Codificación\n- Depuración y pruebas\n- Despliegue\n- Mantenimiento"
+          "title": "Las ocho fases",
+          "body": "El **desarrollo de software** es crear aplicaciones con un enfoque sistemático, es decir, siguiendo unas etapas ordenadas en vez de ponerse a programar de golpe. El objetivo es construir soluciones que satisfagan las necesidades de los usuarios o de las organizaciones. Esta lección te sirve para saber en qué orden se construye un programa y qué se hace en cada paso.\n\nEs como construir una casa: no se empieza por las paredes. Primero se sabe qué se quiere, luego se planifica, se diseña, se construye, se revisa y, tras la entrega, se mantiene.\n\nLas ocho fases, en orden:\n1. Definición del problema\n2. Análisis de requisitos\n3. Planificación del desarrollo\n4. Diseño del software\n5. Codificación\n6. Depuración y pruebas\n7. Despliegue\n8. Mantenimiento\n\nEl ciclo es iterativo: se puede volver a fases anteriores si hace falta."
         },
         {
-          "title": "Del problema al plan",
-          "body": "- **Definición**: identificar el problema con claridad; su marco y los **objetivos**.\n- **Análisis de requisitos**: un listado exhaustivo que es el **contrato entre cliente y desarrollador**; el cliente lo revisa y valida.\n- **Planificación**: tareas y sus **dependencias**, tiempos, perfiles y recursos. Se apoya en **PERT** y **Gantt**."
+          "title": "Definición del problema y análisis de requisitos",
+          "body": "- **Definición del problema**: identificar de forma clara y precisa el problema que se quiere resolver. Se fija el marco y los objetivos a alcanzar.\n- **Análisis de requisitos**: se identifican y documentan los **requisitos**, que son lo que el software debe hacer. Hay que entender las necesidades de los usuarios finales y definir las funcionalidades y características. El resultado es un listado exhaustivo de requisitos que funciona como **contrato entre cliente y desarrollador**, y que el cliente revisa y valida antes de pasar a otras fases.\n\nEjemplo con Ana: «los paquetes llegan tarde» es el problema; «el sistema debe calcular la ruta de cada mensajero cada mañana» es un requisito.\n\nRecuerda: el contrato entre cliente y desarrollador sale del análisis de requisitos.",
+          "check": "pia-ud01-q211"
         },
         {
-          "title": "Diseño, código y después",
-          "body": "- **Diseño**: arquitectura, módulos, interfaz y relaciones entre componentes. Busca menos complejidad y **acoplamiento**, y más **reutilización**.\n- **Codificación**: escribir el código y conectar los componentes.\n- **Despliegue**: llevarlo a **producción** o a los usuarios.\n- **Mantenimiento**: actualizaciones, correcciones y mejoras tras el lanzamiento."
+          "title": "Planificación del desarrollo",
+          "body": "La **planificación** detalla cómo se harán las fases siguientes. Consiste en:\n- identificar las tareas a realizar y ver las dependencias entre ellas (qué tarea no puede empezar hasta que acabe otra);\n- estimar los tiempos de desarrollo;\n- identificar los perfiles profesionales que intervienen y los recursos necesarios.\n\nPara ello se apoya en dos herramientas:\n- El diagrama **PERT** modela y analiza las tareas de un proyecto cuando hay dependencias. Sirve para localizar las tareas críticas y los posibles cuellos de botella, es decir, tareas que frenan al resto si se retrasan.\n- El diagrama de **Gantt** representa el calendario con barras horizontales sobre un eje de tiempo, con fechas de inicio y fin y recursos asignados.\n\nPERT mira las dependencias; Gantt, el calendario. Los apuntes citan la web de Lucidchart para dibujarlos.\n\nOjo a una errata: la autoevaluación 3 de los apuntes habla de «la fase del diseño del software» para describir tareas y dependencias, pero eso es la planificación (la respuesta correcta es Planificación del Desarrollo).",
+          "check": "pia-ud01-q217"
         },
         {
-          "title": "Tipos de pruebas",
-          "body": "- **Unitarias**: un elemento (clase, función) **aislado** del resto.\n- **Integración**: que **dos o más componentes** funcionen juntos.\n- **Sistema**: el sistema **completo**, en un entorno que simula producción.\n- **Rendimiento**: condiciones de **carga** reales.\n- **Seguridad**: penetración, vulnerabilidades y riesgos.\n- **Aceptación**: criterios del **cliente** o usuario final."
+          "title": "Diseño del software",
+          "body": "En el **diseño** se crea la arquitectura y un diseño detallado del software a partir de los requisitos. Incluye definir:\n- la estructura del sistema;\n- los módulos (las piezas en que se divide);\n- la interfaz de usuario (lo que ve y toca quien lo usa);\n- las relaciones entre los componentes.\n\nAquí se presta especial atención a cuatro cosas: reducir la complejidad, facilitar el mantenimiento y la extensibilidad (poder añadir cosas luego), reducir el acoplamiento (lo mucho que dependen unas piezas de otras) y poder reutilizar componentes.\n\nEs el plano del edificio antes de poner ladrillos. Un buen diseño ahorra muchos disgustos después.\n\nSi te preguntan en qué fase se busca bajar el acoplamiento, la respuesta es el diseño."
         },
         {
-          "title": "PERT, Gantt y documentación",
-          "body": "- **PERT**: modela tareas con **dependencias**; muestra las **tareas críticas** y los cuellos de botella.\n- **Gantt**: **barras horizontales** sobre un eje de tiempo, con inicio, fin y recursos.\n**Documentar** es comentar el código y describir el diseño. Facilita el **mantenimiento**, acorta desarrollos futuros y sube la calidad."
+          "title": "Codificación",
+          "body": "En la **codificación** los desarrolladores escriben el código fuente del software con un lenguaje de programación concreto. El código fuente es el texto del programa tal como lo escribe una persona.\n\nEl código implementa el diseño que se definió antes, y debe ser claro, eficiente y fácil de mantener. En esta fase también se definen las conexiones entre los distintos componentes del software.\n\nEs la fase que mucha gente imagina cuando piensa en «programar», pero solo es la quinta de ocho. Antes se ha definido, analizado, planificado y diseñado; después hay que probar, desplegar y mantener.\n\nNo se inventa en esta fase: se implementa lo diseñado. Si el diseño es malo, el código tampoco se salva.",
+          "check": "pia-ud01-q212"
+        },
+        {
+          "title": "Depuración y pruebas: unitarias e integración",
+          "body": "Después de codificar, el software se somete a pruebas exhaustivas para encontrar errores, problemas de rendimiento y comportamientos inesperados. Se busca garantizar que cumple los requisitos y funciona de forma fiable. Hay varios tipos. Los dos primeros:\n\n- **Pruebas unitarias**: se hacen sobre elementos independientes (clases, funciones, procesos) y analizan su funcionamiento aislado del resto del sistema.\n- **Pruebas de integración**: verifican que dos o más componentes funcionan bien juntos, evaluando sus interacciones.\n\nAnalogía con un coche: la unitaria prueba una bujía por separado; la de integración comprueba que el motor y la caja de cambios se entienden.\n\nUnitaria: una pieza sola. Integración: piezas hablando entre sí.",
+          "check": "pia-ud01-q213"
+        },
+        {
+          "title": "Pruebas de sistema y de rendimiento",
+          "body": "- **Pruebas de sistema**: verifican que el sistema completo cumple los requisitos especificados. Se hacen en un entorno que simula el entorno de producción (donde funcionará de verdad), para validar el comportamiento en condiciones reales.\n- **Pruebas de rendimiento**: evalúan el comportamiento del sistema en condiciones de carga reales, para garantizar la estabilidad y la eficiencia deseadas. Por ejemplo, ver qué pasa cuando mil clientes consultan su envío a la vez.\n\nPara no liarte con la escalera de pruebas: unitaria (una pieza), integración (varias piezas), sistema (todo junto, en un entorno parecido al real) y rendimiento (todo junto, bajo carga).",
+          "check": "pia-ud01-q214"
+        },
+        {
+          "title": "Pruebas de seguridad y de aceptación",
+          "body": "- **Pruebas de seguridad**: se centran en identificar vulnerabilidades y posibles brechas de seguridad. Se hacen pruebas de penetración (intentar entrar como lo haría un atacante), análisis de vulnerabilidades y evaluación de riesgos, para proteger el sistema de amenazas externas o internas.\n- **Pruebas de aceptación**: validan que el sistema cumple los criterios de aceptación que definió el cliente o el usuario final. Suelen centrarse en los requisitos de rendimiento y en la amigabilidad de las interfaces, es decir, en lo fácil y agradable que resulta usarlas.\n\nLas de aceptación las valida el cliente o el usuario final: es quien dice si lo da por bueno.\n\nSon seis tipos en total: unitarias, integración, sistema, rendimiento, seguridad y aceptación.",
+          "check": "pia-ud01-q215"
+        },
+        {
+          "title": "Despliegue y mantenimiento",
+          "body": "- **Despliegue**: una vez probado y validado, el software se despliega en el entorno de producción o se distribuye a los usuarios finales. Es el momento de ponerlo en marcha para que lo use la gente.\n- **Mantenimiento**: después del despliegue se hacen actualizaciones, corrección de errores y mejoras adicionales cuando hace falta. Las actualizaciones de código suelen ser consecuencia de los cambios introducidos en un proyecto después de su lanzamiento. Esta fase garantiza que el software siga siendo útil y funcional con el tiempo.\n\nEl ciclo no acaba al lanzar: el mantenimiento es una fase más, la octava.",
+          "check": "pia-ud01-q216"
+        },
+        {
+          "title": "Documentar el código",
+          "body": "Los apuntes cierran el apartado con una idea que no es una fase, pero que importa mucho. **Documentar el código** consiste en añadir comentarios que explican cómo funciona y en generar documentos que expliquen el diseño del sistema, su propósito y cualquier otra cosa que ayude a entenderlo.\n\nLa cita que usan: «Documentation is a love letter that you write to your future self», es decir, la documentación es una carta de amor que te escribes a tu yo del futuro. Dentro de seis meses no recordarás por qué hiciste algo así.\n\nSu objetivo es facilitar el mantenimiento, reducir los tiempos de desarrollo de nuevas funcionalidades y de depuración de errores, y aumentar la calidad del software.",
+          "check": "pia-ud01-q218"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Las ocho fases en orden: definición, requisitos, planificación, diseño, codificación, depuración y pruebas, despliegue y mantenimiento.\n- El listado de requisitos es el **contrato entre cliente y desarrollador**.\n- La planificación estima tareas, tiempos, dependencias y perfiles, y se apoya en **PERT** (dependencias) y Gantt (calendario).\n- En el diseño se baja el acoplamiento y se busca reutilizar componentes.\n- Pruebas: unitarias (una pieza), integración (piezas juntas), sistema (todo en entorno simulado), rendimiento (bajo carga), seguridad (vulnerabilidades) y aceptación (criterios del cliente).\n- Documentar facilita el mantenimiento."
         }
       ]
     },
@@ -153,23 +242,40 @@
       "cards": [
         {
           "title": "Qué es el Machine Learning",
-          "body": "Los sistemas de IA hacen tareas que requerirían **inteligencia humana**: reconocer la voz, decidir, traducir o percibir imágenes. El **Machine Learning** o aprendizaje automático crea algoritmos para que las computadoras **aprendan de los datos** y hagan **predicciones o clasificaciones** con la **mínima intervención humana**."
+          "body": "Hasta ahora has visto el ciclo del software clásico. El software basado en **inteligencia artificial** (IA) tiene diferencias propias, y esta lección sirve para entender cómo se construye un sistema de IA y qué se hace en cada fase.\n\nComo ya sabes, la IA hace tareas que normalmente requerirían inteligencia humana. Su objetivo principal es pensar, aprender y adaptarse como las personas.\n\nPara lograrlo se usa el **Machine Learning** (ML), o aprendizaje automático. Es la rama de la programación de IA que desarrolla algoritmos para que las computadoras aprendan a partir de datos y hagan predicciones o clasificaciones con ellos. Las máquinas aprenden de los datos, identifican patrones (repeticiones) y hacen predicciones con la mínima intervención humana.\n\nEjemplo para Ana: un modelo que mira miles de entregas pasadas y aprende a predecir qué paquetes llegarán tarde. Nadie le escribe las reglas; las saca de los datos."
         },
         {
-          "title": "Tres fases",
-          "body": "Una aplicación de IA pasa por **tres fases**, con **retroalimentación** entre ellas:\n- **Preparación de los datos**\n- **Entrenamiento y ajuste**\n- **Despliegue y monitorización**\nCuando los resultados no son los esperados, a menudo hay que **volver atrás** y revisar."
+          "title": "Las tres fases",
+          "body": "En el aprendizaje automático se distinguen **tres fases**, con retroalimentación entre ellas:\n\n1. **Preparación de los datos**.\n2. **Entrenamiento y ajuste**.\n3. **Despliegue y monitorización**.\n\nRetroalimentación quiere decir que se puede volver atrás. Si en una fase detectas que algo falla, no sigues adelante: regresas a la anterior. Por ejemplo, si al ajustar el modelo ves que los datos tienen un problema, se vuelve a la preparación de los datos.\n\nLa comparación con cocinar: primero consigues y preparas los ingredientes, luego cocinas y pruebas hasta que sale bien, y después sirves el plato y ves qué tal le sienta a los clientes.",
+          "check": "pia-ud01-q219"
         },
         {
-          "title": "Preparación de los datos",
-          "body": "Datos para **entrenar, validar y probar**: relevantes, de calidad y suficientes. Cuatro tareas:\n- **Ingesta**: fuentes internas y externas; recopilar, estructurar y validar.\n- **Análisis y transformación**: estadísticas, valores perdidos, **sesgos y correlaciones**.\n- **Estudio del problema**: tipo de modelo (regresión, clasificación o agrupamiento) y algoritmo.\n- **Transformación y optimización** antes de entrenar."
+          "title": "Preparación de los datos: ingesta",
+          "body": "La preparación de los datos consiste en conseguir los datos necesarios para **entrenar, validar y probar** el modelo. Un **modelo** es el programa que aprende de los datos. Esos datos tienen que ser relevantes, de calidad y suficientes en cantidad para que aprenda bien.\n\nHay cuatro tareas. La primera es la **ingesta de datos**, que es meter en el sistema los datos que se van a usar:\n- se identifican las fuentes de datos, internas y externas;\n- se recopilan los datos;\n- se estructuran, es decir, se ordenan en un formato común;\n- se validan, para comprobar que son correctos, antes de analizarlos.\n\nEjemplo de Ana: los datos internos serían sus registros de entregas; los externos, el tráfico o el tiempo."
         },
         {
-          "title": "Entrenar, ajustar y desplegar",
-          "body": "- **Entrenamiento**: con el algoritmo elegido y los **datos de entrenamiento**.\n- Se verifica con los **datos de validación**.\n- **Ajuste**: optimizar los **hiperparámetros**.\n- **Despliegue**: con seguridad, disponibilidad y rendimiento.\n- **Monitorización**: registrar la actividad del modelo (**log**)."
+          "title": "Análisis y transformación de los datos",
+          "body": "La segunda tarea es el **análisis y transformación de los datos**. Aquí se analizan los datos y se evalúa si sirven para el problema. Se hacen cuatro cosas:\n- estudios estadísticos;\n- tratamiento de los **valores perdidos** (casillas vacías, por ejemplo un pedido sin fecha de entrega);\n- identificar posibles **sesgos**;\n- identificar las **correlaciones** entre datos, o sea, cuándo dos datos suben o bajan juntos.\n\nUn **sesgo** son tendencias o prejuicios sistemáticos que pueden influir en las decisiones de un modelo de IA. Tiene consecuencias serias: puede perpetuar desigualdades, causar discriminación y llevar a decisiones injustas. Ejemplo: si entrenas un modelo para seleccionar personal con datos de contrataciones pasadas en las que casi todos eran hombres, el modelo tenderá a preferir hombres.\n\nSi te preguntan en qué tarea se buscan sesgos y correlaciones: análisis de los datos.",
+          "check": "pia-ud01-q220"
         },
         {
-          "title": "MLOps",
-          "body": "**MLOps** (Machine Learning Operations) es un conjunto de **buenas prácticas** para facilitar la implementación, el despliegue, la monitorización y el **mantenimiento continuo** de modelos en **producción**. Mejora la eficiencia, la escalabilidad, la calidad y la confiabilidad."
+          "title": "Estudio del problema y transformación",
+          "body": "La tercera tarea es el **estudio de problemas de aprendizaje automático**. Se identifica qué tipo de modelo se necesita y se elige el algoritmo más apropiado. Hay tres tipos:\n- **Regresión**: predecir un número, como cuántos paquetes habrá mañana.\n- **Clasificación**: poner un dato en una categoría, como correo «spam» o «no spam».\n- **Agrupamiento**: juntar datos parecidos en grupos, sin categorías previas.\n\nTambién se preparan los datos apropiados para ese algoritmo.\n\nLa cuarta tarea es la **transformación y optimización de los datos**. Suele ser necesario transformar los datos como paso previo al entrenamiento, una vez identificadas sus características.\n\nOrden de las cuatro: ingesta, análisis, estudio del problema, transformación.",
+          "check": "pia-ud01-q221"
+        },
+        {
+          "title": "Entrenamiento y ajuste",
+          "body": "En esta fase se **entrena** el modelo con el algoritmo elegido y el conjunto de **datos de entrenamiento**: es cuando aprende.\n\nDespués se verifica que sirve con los **datos de validación**, que son otros datos distintos para comprobar que de verdad ha aprendido y no se limita a recordar los ejemplos. Es como estudiar con unos ejercicios y examinarte con otros. Los apuntes hablan de tres usos de los datos (entrenar, validar y probar), pero aquí solo detallan los dos primeros.\n\nPor último se optimizan los **hiperparámetros** del entrenamiento para obtener los mejores resultados posibles. Los hiperparámetros son los ajustes que decide la persona antes de entrenar, como la velocidad a la que aprende; no los aprende el modelo solo.\n\nOrden: entrenar, validar, ajustar hiperparámetros.",
+          "check": "pia-ud01-q222"
+        },
+        {
+          "title": "Despliegue, monitorización y MLOps",
+          "body": "En el **despliegue y monitorización** se pone el sistema en marcha garantizando seguridad, disponibilidad (que funcione cuando se necesite) y rendimiento. Monitorizar es vigilar cómo se comporta el modelo una vez en marcha. Además se registra la actividad del modelo, es decir, se guarda lo que hace para poder revisarlo luego.\n\nEn «Para saber más», los apuntes presentan **MLOps**, abreviatura de «Machine Learning Operations». Es un conjunto de buenas prácticas para facilitar la implementación, el despliegue, la monitorización y el mantenimiento continuo de modelos de aprendizaje automático en entornos de producción. Ayuda a mejorar la eficiencia, la escalabilidad, la calidad y la fiabilidad de los sistemas de ML.\n\nMLOps no es un algoritmo ni un programa: son prácticas, algo parecido a un manual de buen hacer para tener los modelos funcionando.",
+          "check": "pia-ud01-q223"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El **Machine Learning** crea algoritmos que aprenden de los datos y hacen predicciones o clasificaciones con poca intervención humana.\n- Tres fases con retroalimentación: preparación de los datos, entrenamiento y ajuste, despliegue y monitorización.\n- La preparación tiene cuatro tareas: ingesta, análisis y transformación, estudio del problema y transformación y optimización.\n- Sesgos y correlaciones se estudian en el análisis de los datos; el tipo de modelo (regresión, clasificación o agrupamiento), en el estudio del problema.\n- Se entrena con datos de entrenamiento, se verifica con datos de validación y se ajustan los hiperparámetros.\n- **MLOps**: buenas prácticas para desplegar y mantener modelos en producción."
         }
       ]
     },
@@ -197,24 +303,50 @@
       "section": "2",
       "cards": [
         {
-          "title": "Clasificar y predecir",
-          "body": "- **Clasificación y reconocimiento de patrones**: poner los datos en categorías. Spam, imágenes médicas, reconocimiento de voz en asistentes.\n- **Predicción y análisis de datos**: tendencias futuras a partir de datos históricos. Demanda, inventarios, **fraudes financieros**, desastres naturales."
+          "title": "Para qué sirve saber qué problemas resuelve la IA",
+          "body": "Antes de elegir lenguaje o plataforma hay que tener claro **qué problema** quieres resolver. Es como ir a la ferretería: primero sabes si necesitas colgar un cuadro o arreglar un grifo, y luego eliges la herramienta.\n\nVolvemos con Ana y «Envíos Rápidos». Quiere aplicar la IA en su negocio y se pregunta por dónde empezar. Los apuntes le dan una pista: la IA se usa en casi todos los sectores (medicina, astronomía, agricultura, industria, entretenimiento) y los problemas que resuelve se agrupan en **ocho tipos**. Si sabes reconocer el tipo, sabes por dónde atacar. Aquí tienes los ocho, cada uno con su ejemplo, y al final los aplicamos al caso de Ana."
         },
         {
-          "title": "Optimizar y recomendar",
-          "body": "- **Optimización y planificación**: soluciones óptimas a problemas complejos. **Rutas de entrega**, almacenamiento de mercancías, asignar recursos, horarios.\n- **Recomendación personalizada**: según preferencias y comportamiento. Películas, música, tiendas online, redes sociales."
+          "title": "Clasificación y reconocimiento de patrones",
+          "body": "La **clasificación y reconocimiento de patrones** consiste en identificar patrones en los datos y meterlos en categorías concretas. Piensa en el cartero que reparte las cartas en casillas según el código postal: mira cada carta y decide en qué casilla va.\n\nEjemplos de los apuntes:\n- Detectar **spam** en el correo: cada mensaje es «spam» o «normal».\n- Clasificar **imágenes médicas** o datos de laboratorio.\n- El **reconocimiento de voz** de los asistentes virtuales.\n\nLa pista para reconocerlo: el resultado es **una etiqueta o categoría**, no un número ni una ruta.",
+          "check": "pia-ud01-q240"
         },
         {
-          "title": "Lenguaje y visión",
-          "body": "- **NLP** (procesamiento del lenguaje natural): comprender y generar texto. Traducción, resúmenes, **análisis de sentimientos**, extraer datos de documentos, **chatbots**.\n- **Visión por computadora**: imágenes y vídeos. Detección de objetos, **reconocimiento facial**, inspección de calidad, **conducción autónoma**."
+          "title": "Predicción y análisis de datos",
+          "body": "La **predicción y análisis de datos** busca adivinar tendencias y comportamientos futuros a partir de datos históricos. Es lo que hace el hombre del tiempo: mira lo que ha pasado otros años y estima lo que pasará.\n\nEjemplos de los apuntes:\n- Análisis predictivo para **decisiones empresariales**.\n- Gestión de **inventarios** y predicción de la **demanda**: cuántos pedidos habrá la semana que viene.\n- Detección de **fraudes financieros**.\n- Modelizar **fenómenos naturales** y predecir desastres.\n\nOjo con el fraude: los apuntes lo colocan aquí, en predicción y análisis, no en clasificación. Para el examen, recuerda que lo que mira al futuro con datos del pasado es predicción."
         },
         {
-          "title": "Aprender y generar",
-          "body": "- **Aprendizaje automático**: modelos que aprenden de datos para tareas concretas. Diseñar **fármacos** con datos moleculares, materiales nuevos, robots que se adaptan.\n- **Generación de contenidos**: producciones digitales nuevas. Escenarios y personajes de videojuegos, música, historias, simuladores."
+          "title": "Optimización y planificación",
+          "body": "La **optimización y planificación** busca la **mejor solución posible** a un problema complejo con muchas combinaciones. Es como organizar las rutas de diez repartidores para que entre todos recorran los menos kilómetros: probar a mano todas las combinaciones es imposible.\n\nEjemplos de los apuntes:\n- Planificar **rutas de entrega**.\n- Distribución y almacenamiento de **mercancías**.\n- **Asignación de recursos**.\n- Programación de **horarios**.\n- Optimizar **procesos industriales**.\n\nPista para reconocerlo: el resultado es **un plan** (una ruta, un horario, un reparto) y se pide que sea el mejor. Por eso la pregunta de la autoevaluación sobre mejorar rutas y bajar costes y tiempos de entrega se responde con este tipo.",
+          "check": "pia-ud01-q245"
+        },
+        {
+          "title": "Recomendación personalizada",
+          "body": "La **recomendación personalizada** genera sugerencias distintas para cada usuario según sus preferencias y su comportamiento. Es el dependiente que ya te conoce y te dice «esto te va a gustar» porque recuerda lo que compraste la última vez. El objetivo, según los apuntes, es **interactuar mejor con los usuarios**.\n\nEjemplos de los apuntes:\n- Películas y música que te sugiere una plataforma.\n- Productos de **tiendas en línea**.\n- Contenido de **redes sociales**.\n\nPista para reconocerlo: el sistema usa **lo que ha hecho cada persona** para proponerle algo suyo, no lo mismo para todos.",
+          "check": "pia-ud01-q242"
+        },
+        {
+          "title": "Procesamiento del lenguaje natural",
+          "body": "El **procesamiento del lenguaje natural** (**NLP**, por sus siglas en inglés) es el tipo de problema donde la IA **comprende y genera texto** como lo hacemos las personas. Es el que permite que una máquina entienda tu pregunta escrita en español normal.\n\nEjemplos de los apuntes:\n- **Traducción automática** y generación de resúmenes.\n- **Análisis de sentimientos** y evaluación de la satisfacción del cliente: leer reseñas y saber si el cliente está contento.\n- **Extracción de información** de documentos.\n- Atención al cliente con **chatbots**.\n\nUn **chatbot** es un programa que usa IA y NLP para comprender las preguntas de los clientes y automatizar las respuestas, simulando una conversación humana (definición que citan los apuntes de IBM).",
+          "check": "pia-ud01-q241"
+        },
+        {
+          "title": "Visión por computadora",
+          "body": "La **visión por computadora** es el tipo de problema donde la IA **interpreta y analiza imágenes y vídeos**. Es dar ojos a la máquina: le pasas una foto y te dice qué hay en ella.\n\nEjemplos de los apuntes:\n- **Detección de objetos** en una imagen.\n- **Seguimiento de movimientos**.\n- **Reconocimiento facial**.\n- **Inspección automatizada de calidad**: una cámara mira las piezas que salen de una fábrica y aparta las defectuosas.\n- **Conducción autónoma**.\n\nPista para reconocerlo: los datos de entrada son **imágenes o vídeo**. Si la entrada es texto, es NLP; si es una imagen, visión por computadora.",
+          "check": "pia-ud01-q244"
+        },
+        {
+          "title": "Aprendizaje automático y generación de contenidos",
+          "body": "Los dos últimos tipos de los apuntes:\n\n- **Aprendizaje automático**: desarrollar modelos que **aprenden de datos** para hacer tareas específicas. Los apuntes ponen ejemplos de ciencia e ingeniería: **diseñar nuevos fármacos** analizando muchos datos moleculares, desarrollar **materiales** prediciendo sus propiedades, diseñar **robots** de propósito específico o dotarlos de capacidad para **adaptarse al entorno**.\n- **Generación de contenidos**: **crear producciones digitales nuevas**, como escenarios virtuales y personajes de videojuegos o películas, contenidos educativos, **música**, historias narrativas y simuladores o modelos.\n\nLa diferencia con el resto: aquí la IA no clasifica ni predice un dato, sino que **diseña o crea algo nuevo**.",
+          "check": "pia-ud01-q243"
         },
         {
           "title": "El caso de Envíos Rápidos",
-          "body": "Ana ve cuatro usos de la IA en su empresa de mensajería:\n- **Optimizar las rutas** de los repartidores.\n- Un **chatbot** de atención al cliente 24 horas.\n- **Predecir la demanda** por zonas y épocas.\n- **Detectar fraudes** en la entrega y el pago."
+          "body": "El equipo de Ana detectó cuatro usos de la IA en su empresa. Con lo que ya sabes, puedes ponerle tipo a cada uno:\n- **Optimizar las rutas** de los mensajeros con datos históricos de entregas, para reducir tiempos y costes operativos: **optimización y planificación**.\n- Un **chatbot** en la web y las apps, atendiendo 24 horas los 7 días: **NLP**.\n- **Predecir la demanda** de servicios por zonas y épocas del año, para asignar recursos con más eficiencia: **predicción y análisis de datos**.\n- **Detectar fraudes** en la entrega y el pago, analizando patrones de comportamiento y transacciones sospechosas. Los apuntes sitúan el fraude financiero en **predicción y análisis de datos**.\n\nFíjate en que un mismo negocio mezcla varios tipos de problema a la vez. Eso es lo normal."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Los problemas típicos de la IA son **ocho**: clasificación y reconocimiento de patrones, predicción y análisis de datos, optimización y planificación, recomendación personalizada, NLP, visión por computadora, aprendizaje automático y generación de contenidos.\n- Mejorar rutas y bajar costes es **optimización y planificación**.\n- Predecir demanda, inventarios y fraudes financieros es **predicción y análisis de datos**.\n- Chatbots, traducción y análisis de sentimientos son **NLP**; imágenes y vídeo son **visión por computadora**.\n- Un **chatbot** usa IA y NLP para entender preguntas y responderlas simulando una conversación humana."
         }
       ]
     },
@@ -241,20 +373,46 @@
       "section": "2.1",
       "cards": [
         {
-          "title": "Qué se le pide al lenguaje",
-          "body": "- **Simplicidad**: escribir y mantener el código.\n- **Prototipado rápido**: versiones operativas en fases tempranas.\n- **Legibilidad**: alto nivel de abstracción, cerca del lenguaje natural.\n- **Bibliotecas y frameworks**: reutilizar código.\n- **Comunidad** amplia: compartir soluciones."
+          "title": "Por qué importa elegir bien el lenguaje",
+          "body": "Ya sabes lo que es un **lenguaje de programación**. Para la IA hay varios y no todos valen igual: es como elegir vehículo, porque una furgoneta no sirve para una carrera ni un deportivo para una mudanza.\n\nLos apuntes hacen dos cosas. Primero, listan las **cinco características deseables** que debería tener un lenguaje para desarrollar IA. Después, repasan los cinco lenguajes más extendidos: **Python, R, Java, C++ y Julia**. Al final avisan de que la elección depende de los requisitos del proyecto, de las preferencias del equipo y de las bibliotecas y recursos disponibles. No hay un ganador absoluto, aunque uno destaca mucho sobre los demás, como verás."
         },
         {
-          "title": "Python y R",
-          "body": "- **Python**: el **lenguaje de referencia** para la IA por su sintaxis simple y legible y sus bibliotecas: **TensorFlow, Keras, PyTorch y Scikit-learn**.\n- **R**: **estadística y análisis de datos**. Muchos paquetes de análisis estadístico y **visualización**; útil para modelado predictivo y exploración de datos."
+          "title": "Las cinco características deseables",
+          "body": "Lo que se le pide a un lenguaje para IA:\n- **Simplicidad**: facilita escribir y mantener el código.\n- **Prototipado rápido**: poder generar versiones que funcionen en fases tempranas, ejecutando y probando el código de manera ágil. Un prototipo es una primera versión para probar la idea, como la maqueta de un edificio.\n- **Legibilidad**: los lenguajes con **alto nivel de abstracción** se escriben cerca de la lógica humana y del lenguaje natural. Por ejemplo, en Python `print(\"hola\")` basta para sacar un texto por pantalla. Eso facilita el trabajo en equipo y programar **algoritmos** ya diseñados.\n- **Bibliotecas y frameworks**: una **biblioteca** es código ya escrito que reutilizas, como usar una calculadora en vez de hacer las cuentas a mano. Un **framework** es un conjunto grande de esas piezas ya montado para construir algo encima.\n- **Comunidad de desarrollo**: mucha gente que comparte experiencias y soluciones a problemas ya resueltos.",
+          "check": "pia-ud01-q246"
         },
         {
-          "title": "Java, C++ y Julia",
-          "body": "- **Java**: portable gracias a la **JVM** y el **bytecode**. Menos común en IA; sistemas **empresariales** y de gran escala. **Weka** y **Deeplearning4j**.\n- **C++**: **velocidad y eficiencia**; sistemas embebidos, señales y visión. **OpenCV** y TensorFlow.\n- **Julia**: el menos conocido; **cómputo científico**, sintaxis como Python y R y rendimiento como C++."
+          "title": "Python",
+          "body": "**Python** es hoy **el lenguaje de referencia para la IA**. Se ha hecho muy popular por dos motivos: su **sintaxis simple y legible** (se lee casi como una frase en inglés) y su gran cantidad de **bibliotecas y frameworks de aprendizaje automático**, es decir, piezas ya hechas para crear y entrenar modelos de IA.\n\nLas cuatro que citan los apuntes:\n- **TensorFlow**\n- **Keras**\n- **PyTorch**\n- **Scikit-learn**\n\nNo hace falta saber aún qué hace cada una; solo que existen y que son de Python. Para el examen, la frase redonda: Python es el lenguaje de referencia en IA por ser simple, legible y tener muchas bibliotecas."
+        },
+        {
+          "title": "R",
+          "body": "**R** es un lenguaje muy usado en **estadística y análisis de datos**, y por eso encaja bien en la **investigación en ciencia de datos y aprendizaje automático**. Tiene una gran variedad de **paquetes y librerías** especializados en dos cosas: **análisis estadístico** y **visualización de datos** (hacer gráficos).\n\nLo que se hace con él en proyectos de IA: **modelado predictivo** y **exploración de datos**, es decir, mirar los datos con calma antes de entrenar la IA.\n\nPara quedarte con ello: si el enunciado habla de estadística, análisis y visualización de datos para investigar, la respuesta es R, no Python."
+        },
+        {
+          "title": "Java y su máquina virtual",
+          "body": "**Java** ofrece un entorno de desarrollo de alto nivel y su gran característica es la **portabilidad**: el mismo programa funciona en distintos ordenadores. Lo consigue así: el código que escribes se convierte en **bytecode** (lo viste al hablar de lenguajes híbridos), y ese bytecode se ejecuta en cualquier máquina que tenga una **máquina virtual**, la **JVM** (Java Virtual Machine).\n\nEs un lenguaje menos común en IA que Python o R, pero se usa en **sistemas de IA empresariales y aplicaciones de gran escala**. Sus bibliotecas para aprendizaje automático son **Weka** y **Deeplearning4j**.\n\nSi te preguntan qué aporta la JVM: que el mismo código se ejecute en cualquier máquina que la tenga instalada.",
+          "check": "pia-ud01-q247"
+        },
+        {
+          "title": "Qué es el bytecode",
+          "body": "El **bytecode** es un código **intermedio, más abstracto que el lenguaje máquina**: ningún procesador lo entiende directamente. Imagina que traduces un libro del español a un idioma común que muchos traductores entienden; después, cada traductor lo adapta a su ordenador.\n\nSe parece a un **módulo objeto**, que es el archivo con **código máquina** que produce un compilador. La diferencia es que el bytecode de Java **lo interpreta la JVM**.\n\nResumen: el compilador de Java (el programa que traduce lo que has escrito) no genera código para un ordenador concreto, sino bytecode, y cada JVM lo ejecuta en su equipo.",
+          "check": "pia-ud01-q248"
+        },
+        {
+          "title": "C++ y Julia",
+          "body": "**C++** es un lenguaje orientado a objetos, compatible con C, con soporte para clases, polimorfismo y plantillas y una biblioteca estándar potente y flexible (son términos de programación que ahora no necesitas entender). Su fama es la **velocidad y la eficiencia**, así que se usa en IA que necesita **rendimiento óptimo**: **sistemas embebidos** (los que van dentro de un aparato), **procesamiento de señales** y **visión por computadora**. Bibliotecas: **OpenCV** y **TensorFlow**, que también dan soporte a C++.\n\n**Julia** es, de los cinco, el **menos conocido**. Está diseñado para el **cómputo científico y numérico**, y encaja con IA que hace cálculos intensivos y modelado matemático. Su sintaxis recuerda a la de Python y R, pero su rendimiento es **comparable al de C++**.",
+          "check": "pia-ud01-q046"
         },
         {
           "title": "TIOBE y Stack Overflow",
-          "body": "- El **índice TIOBE** mide la **popularidad** de los lenguajes con los resultados de buscadores como Google, Baidu, Wikipedia o YouTube. Lo creó la empresa TIOBE, de **Eindhoven** (Países Bajos).\n- **Stack Overflow**: comunidad para resolver dudas técnicas que también sirve para la **promoción profesional**."
+          "body": "Dos recursos que los apuntes destacan en «Debes conocer»:\n\n- El **índice TIOBE** mide la **popularidad** de los lenguajes de programación. Lo creó la empresa TIOBE, con sede en **Eindhoven (Países Bajos)**. Se calcula a partir del **número de resultados de buscadores** para consultas con el nombre del lenguaje. Cubre Google, Google Blogs, MSN, Yahoo!, Baidu, Wikipedia y YouTube.\n- **Stack Overflow** es una comunidad donde se plantean y se responden dudas técnicas. Sirve para resolver **errores al programar** o dificultades al desplegar software, y también para la **promoción profesional**: tus respuestas las pueden leer miles de personas.",
+          "check": "pia-ud01-q249"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Cinco características deseables: **simplicidad, prototipado rápido, legibilidad, bibliotecas y frameworks, y comunidad**.\n- **Python** es el lenguaje de referencia (TensorFlow, Keras, PyTorch, Scikit-learn).\n- **R** es el de estadística, análisis y visualización de datos.\n- **Java** destaca por la portabilidad (bytecode y JVM) y se usa en sistemas empresariales; bibliotecas Weka y Deeplearning4j.\n- **C++** es velocidad (sistemas embebidos, señales, visión; OpenCV).\n- **Julia** es el menos conocido: cómputo científico con rendimiento tipo C++.\n- TIOBE mide popularidad con buscadores; Stack Overflow resuelve dudas.",
+          "check": "pia-ud01-q044"
         }
       ]
     },
@@ -279,20 +437,49 @@
       "section": "2.2",
       "cards": [
         {
-          "title": "Qué son",
-          "body": "Los **lenguajes de marcas** están formados por **etiquetas y reglas de uso**. A diferencia de los lenguajes de programación, **solo sirven para estructurar y organizar datos** que después se procesarán."
+          "title": "Para qué sirven los lenguajes de marcas",
+          "body": "Cuando dos programas se pasan datos, hace falta que ambos los entiendan igual. Es como rellenar un formulario con casillas: «Nombre», «Dirección», «Teléfono». Cada dato va en su sitio y quien lo lea sabe qué es cada cosa. Los **lenguajes de marcas** y formatos parecidos hacen eso con los datos.\n\nEn este apartado los apuntes tratan tres: **HTML, XML y JSON**. A primera vista no parecen tener que ver con la IA, pero se usan muchísimo: para dar forma a las páginas, para guardar configuraciones, para recibir los resultados de una IA y para sacar datos de la web con los que entrenar modelos. Cada uno tiene su papel, y los tres caen en el examen."
+        },
+        {
+          "title": "Qué es un lenguaje de marcas",
+          "body": "Un **lenguaje de marcas** está formado por un conjunto de **etiquetas** y unas **reglas de uso**. Las etiquetas «marcan» qué es cada trozo del contenido, igual que el subrayador marca lo importante en un libro.\n\nLa diferencia con un lenguaje de programación es clave: un lenguaje de programación **da órdenes** (haz esto, repite aquello), mientras que uno de marcas **solo estructura y organiza los datos** para que otro programa los procese después. No calcula nada ni toma decisiones.\n\nLa frase para el examen: los lenguajes de marcas solo sirven para estructurar y organizar datos; no son lenguajes de programación."
         },
         {
           "title": "HTML",
-          "body": "**HTML** (HyperText Markup Language) es el estándar para hacer **páginas web**: define el contenido y cómo lo presenta el navegador. En IA sirve para diseñar la **interfaz de usuario** o como **fuente de datos** mediante **web scraping** para entrenar el modelo."
+          "body": "**HTML** (HyperText Markup Language) es el lenguaje de marcado **estándar para hacer páginas web**. Con él defines el **contenido** de la página (texto, imágenes, enlaces, viñetas, tablas) y también su **apariencia y disposición**. Es decir: le dices al navegador qué contenidos hay y cómo debe presentarlos.\n\nEn el ejemplo, `<h1>` marca un título, `<p>` un párrafo, `<b>` pone texto en negrita y `<a>` es un enlace. Cada etiqueta se abre (`<p>`) y se cierra (`</p>`), y las etiquetas de HTML **están fijadas de antemano**: no puedes inventarte las tuyas.\n\nEn IA se usa para dos cosas: hacer la interfaz (la pantalla con la que alguien maneja la IA) y sacar datos de páginas web (web scraping). Las ves más abajo.",
+          "code": "<h1>Estado del pedido</h1>\n<p>Tu paquete va a <b>Málaga</b>.</p>\n<a href=\"https://ejemplo.es/seguimiento\">Seguimiento</a>",
+          "check": "pia-ud01-q054"
         },
         {
           "title": "XML",
-          "body": "**XML** (Extensible Markup Language) es de propósito general: permite **definir etiquetas propias**. Sirve para **estructurar y compartir datos** entre sistemas. En IA intercambia datos con otros componentes y se usa en **ficheros de configuración**."
+          "body": "**XML** (Extensible Markup Language) es un lenguaje de marcado de **propósito general**. Lo que lo distingue es que **permite definir etiquetas propias**: tú decides cómo se llaman. Su objetivo principal es **estructurar y compartir datos entre sistemas diferentes**.\n\nEn el ejemplo, nadie ha fijado que exista una etiqueta `<envio>` o `<peso>`: las ha inventado quien escribió el dato. Cada dato va entre una etiqueta de apertura y una de cierre, y unas etiquetas pueden contener a otras (`<destino>` y `<peso>` están dentro de `<envio>`).\n\nPara recordarlo: HTML tiene etiquetas fijas y sirve para páginas; XML tiene etiquetas propias y sirve para datos.",
+          "code": "<envio>\n  <destino>Málaga</destino>\n  <peso>2.5</peso>\n</envio>",
+          "check": "pia-ud01-q051"
         },
         {
           "title": "JSON",
-          "body": "**JSON** (JavaScript Object Notation) **no es un lenguaje de marcas** en sentido tradicional: es un formato **ligero** de intercambio de datos, basado en texto, con pares **«clave: valor»** y **listas ordenadas**. Las **APIs de IA** suelen devolver sus resultados en JSON, y se usa en **bases de datos no relacionales**."
+          "body": "**JSON** (JavaScript Object Notation) es un **formato de intercambio de datos ligero y basado en texto**. Ojo, porque aquí los apuntes avisan: **no es un lenguaje de marcas** en el sentido tradicional como HTML o XML. Se parece a XML en que sirve para estructurar y compartir datos entre sistemas.\n\nLos datos se organizan en pares `clave: valor` y **listas ordenadas** de valores. En el ejemplo, `pedido` es una clave y `1042` su valor. Las llaves `{ }` encierran el conjunto de pares y los corchetes `[ ]` encierran una lista, aquí la lista de paradas. Los textos van entre comillas dobles.\n\nSuele ocupar menos que el XML equivalente y, según los apuntes, es el formato más popular para intercambiar datos.",
+          "code": "{\n  \"pedido\": 1042,\n  \"estado\": \"en reparto\",\n  \"paradas\": [\"Sevilla\", \"Córdoba\"]\n}",
+          "check": "pia-ud01-q050"
+        },
+        {
+          "title": "HTML en la IA: interfaz y web scraping",
+          "body": "Los dos usos de **HTML** en proyectos de IA, con más detalle:\n\n- Diseñar la **interfaz de usuario**: la pantalla desde la que alguien usa la IA.\n- Servir como **fuente de datos** mediante **web scraping**, para entrenar el modelo.\n\nEl **web scraping** es una técnica para **extraer datos de sitios web de forma automatizada**. Se descargan los documentos HTML, se analizan y se extraen los datos que interesan; después se estructuran y se almacenan. Sirve para reunir muchos datos de la web sin copiarlos a mano, y esos datos pueden alimentar a una IA.",
+          "check": "pia-ud01-q251"
+        },
+        {
+          "title": "XML y JSON en la IA",
+          "body": "Los usos que dan los apuntes:\n\n- **XML**: estructurar y compartir datos entre la IA y otros componentes del sistema, y además **establecer el funcionamiento del sistema mediante ficheros de configuración**: un fichero donde se ajustan los parámetros de cómo trabaja el programa.\n- **JSON**: intercambiar datos entre elementos del sistema. Las **APIs de inteligencia artificial** suelen entregar los resultados al usuario en este formato. Una API es la «ventanilla» por la que un programa pide algo a otro. También se usa para construir **bases de datos no relacionales**, que no guardan los datos en tablas rígidas sino como fichas, cada una con sus propios campos.\n\nLos apuntes dicen que JSON es el más popular para intercambiar datos, y que **HTML no suele usarse para ese fin**.",
+          "check": "pia-ud01-q253"
+        },
+        {
+          "title": "Comparativa rápida",
+          "body": "Resumen de los tres para no mezclarlos:\n\n- **HTML**: páginas web. Etiquetas fijas. En IA: interfaz y fuente de datos con web scraping.\n- **XML**: datos entre sistemas. Etiquetas propias. En IA: compartir datos y ficheros de configuración.\n- **JSON**: datos entre sistemas. Pares clave: valor y listas. En IA: resultados de APIs y bases de datos no relacionales.\n\nHTML y XML son lenguajes de marcas. JSON no lo es en sentido tradicional, aunque sirve para algo parecido a XML.\n\nPregunta típica: «¿qué lenguajes sirven para intercambiar datos entre aplicaciones?». Respuesta: XML y JSON, no HTML.",
+          "check": "pia-ud01-q055"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Un lenguaje de marcas son **etiquetas y reglas de uso** y solo estructura y organiza datos; no programa.\n- **HTML**: páginas web (contenido y apariencia). En IA, interfaz y web scraping.\n- **XML**: etiquetas propias; estructurar y compartir datos; ficheros de configuración.\n- **JSON**: formato ligero de texto con pares clave: valor y listas ordenadas; **no es un lenguaje de marcas** tradicional; es lo que devuelven las APIs de IA y se usa en bases de datos no relacionales.\n- Para intercambiar datos entre aplicaciones: **XML y JSON**, siendo JSON el más popular."
         }
       ]
     },
@@ -318,28 +505,65 @@
       "section": "2.3 y 2.4",
       "cards": [
         {
-          "title": "Qué es la nube",
-          "body": "Según el **NIST**, es un modelo de acceso **ubicuo, cómodo y a la carta** a recursos informáticos **compartidos y configurables** (redes, servidores, almacenamiento, aplicaciones y servicios) que se **aprovisionan y liberan rápido** con un **mínimo esfuerzo de gestión**."
+          "title": "Para qué sirve la nube",
+          "body": "Para entrenar una IA hacen falta ordenadores potentes, y comprarlos cuesta mucho. La **computación en la nube** (cloud computing) resuelve eso: en lugar de comprar los equipos, **los alquilas por internet** y pagas solo mientras los usas. Es como usar el taxi en vez de comprar un coche: no pagas el seguro ni el garaje.\n\nEste apartado cubre dos cosas. Primero, qué es la nube y qué ventajas tiene (apartado 2.3). Después, las **plataformas cloud de IA** de las grandes empresas (apartado 2.4), que ofrecen herramientas ya montadas para crear aplicaciones inteligentes sin ocuparte de la parte difícil."
         },
         {
-          "title": "Ventajas",
-          "body": "- **Bajo demanda y ahorro de costes**: recursos cuando hacen falta, sin mantener infraestructura; **pagas por consumo** (horas, tráfico, almacenamiento).\n- **Agilidad y elasticidad**: **escalar** según la carga y monitorizar para subir o bajar recursos.\n- **Facilidad para el despliegue**: herramientas que **automatizan** el paso de prototipo a producción."
+          "title": "Qué es «la nube»",
+          "body": "Los apuntes lo explican con un vídeo. La nube es el **conjunto de dispositivos y conexiones que permiten transferir datos por internet**.\n\nEjemplo: Carlos y Margarita trabajan juntos en un documento desde sitios distintos. El documento está guardado en un **servidor** en algún lugar del mundo; los dos se conectan por internet (con cables submarinos, satélites y mucho más por el medio) y acceden a él sin importar dónde estén. Todo eso junto es la nube.\n\nAdemás de guardar archivos, en la nube se **alquilan servicios**: infraestructura o maquinaria para procesar datos, y software. Otro ejemplo: Francisco, un director de cine, necesita hacer el **render** de su película en 3D (convertir los modelos en imágenes finales), no tiene equipos y contrata a una empresa externa que lo haga. Eso es usar la nube."
         },
         {
-          "title": "Plataformas de IA",
-          "body": "Una **plataforma de IA** es un **ecosistema completo** de herramientas y servicios que facilita crear aplicaciones inteligentes y **oculta la complejidad** de la tarea. Nacen de las infraestructuras cloud. Las principales son **AWS, Google Cloud Platform, Microsoft Azure e IBM Watson**."
+          "title": "La definición del NIST",
+          "body": "Los apuntes citan la definición del **NIST** (National Institute of Standards and Technology): la computación en la nube es un modelo que permite el acceso **ubicuo, cómodo y a la carta** a un conjunto **compartido** de recursos informáticos **configurables** (redes, servidores, almacenamiento, aplicaciones y servicios), que pueden ser **rápidamente aprovisionados y liberados** con un **mínimo esfuerzo de gestión** o de interacción con el proveedor.\n\nEn cristiano:\n- **Ubicuo**: desde cualquier sitio.\n- **A la carta**: pides lo que necesitas, cuando lo necesitas.\n- **Aprovisionar**: poner un recurso a tu disposición. **Liberar**: devolverlo cuando ya no lo quieres.\n- Casi sin hablar con el proveedor: lo gestionas tú.",
+          "check": "pia-ud01-q098"
         },
         {
-          "title": "AWS y Google",
-          "body": "- **AWS**: **SageMaker** (modelos de ML), **Rekognition** (imágenes y vídeos), **Comprehend** (lenguaje natural), **Lex** (chatbots), **Polly** (síntesis de voz).\n- **Google**: **Cloud AI Platform** (ML), **AutoML** (modelos sin experiencia previa), **Cloud Vision** (imágenes), **Cloud Natural Language**, **Dialogflow** (chatbots).\n\nDesde 2024 Google agrupa estos servicios en **Vertex AI**, su plataforma unificada de IA y ML. Lo aclaró el profesor en la fe de erratas: los apuntes aún no lo recogen."
+          "title": "Ventaja 1: bajo demanda y ahorro de costes",
+          "body": "Primera ventaja: **bajo demanda y ahorro de costes**. La nube te da los recursos **en el momento oportuno, previo pago**, sin que tú tengas que comprar ni mantener los equipos necesarios para desplegar tus aplicaciones. **Desplegar** es dejar la aplicación funcionando donde la use la gente.\n\nSolo **pagas por el consumo realizado**, ya sean:\n- horas de uso,\n- cantidad de tráfico,\n- o almacenamiento.\n\nEs como la factura de la luz: pagas lo que gastas, no una instalación entera que casi nunca usas.",
+          "check": "pia-ud01-q099"
         },
         {
-          "title": "Azure e IBM",
-          "body": "- **Azure**: **Azure Machine Learning**, **Cognitive Services** (imágenes, voz y texto), **Azure Bot Service** (chatbots), **Azure Speech Services** (texto a voz y viceversa).\n- **IBM Watson**: **Watson Studio** (ML), **Watson Assistant** (chatbots), **Watson Discovery** (datos no estructurados)."
+          "title": "Ventaja 2: agilidad y elasticidad",
+          "body": "Segunda ventaja: **agilidad y elasticidad**. La nube permite disponer de recursos **a medida que se necesitan**, de modo que puedes **escalar** (aumentar o reducir) lo contratado según la **carga del sistema**. La carga es el trabajo que tiene que soportar: más visitas o más pedidos significan más carga.\n\nSe puede **monitorizar** (vigilar) el funcionamiento del sistema para **subir o bajar la infraestructura** según haga falta. Piensa en una tienda online: en Navidad hay muchísimos pedidos y necesitas más capacidad; en febrero, mucha menos, y no quieres seguir pagando lo de diciembre.\n\nPalabra para el examen: la capacidad de crecer y encogerse según la carga se llama **elasticidad**.",
+          "check": "pia-ud01-q255"
+        },
+        {
+          "title": "Ventaja 3: facilidad para el despliegue",
+          "body": "Tercera ventaja: **facilidad para el despliegue**. En IA es habitual crear primero un **prototipo** del modelo y luego llevarlo a **producción**, que es el entorno real donde lo usa la gente. Ese paso suele ser complicado.\n\nLa nube lo **flexibiliza** con herramientas que **automatizan el despliegue**: no tienes que preparar a mano cada ajuste para pasar del prototipo al sistema real.\n\nLas tres ventajas juntas, para memorizar: **bajo demanda y ahorro de costes**, **agilidad y elasticidad**, y **facilidad para el despliegue**.",
+          "check": "pia-ud01-q057"
+        },
+        {
+          "title": "Qué es una plataforma de IA",
+          "body": "Los sistemas de IA necesitan **grandes conjuntos de datos** que solo pueden procesarse con **arquitecturas hardware potentes**. Los gigantes tecnológicos han invertido mucho para acercar esa tecnología al público general.\n\nUna **plataforma de IA** es un **ecosistema completo de herramientas y servicios** que facilita desarrollar aplicaciones inteligentes y **oculta la complejidad** de la tarea. Es como una cocina de restaurante ya montada: tú solo cocinas, no instalas los fogones.\n\nEstos ecosistemas nacen de la mano de las **infraestructuras cloud**, porque tienen recursos masivos con los que alimentar los modelos de aprendizaje automático. Las más relevantes son cuatro: **AWS, Google Cloud Platform, Microsoft Azure e IBM Watson**."
+        },
+        {
+          "title": "Amazon Web Services",
+          "body": "**AWS** (Amazon Web Services) tiene un catálogo extenso de servicios de IA. Los cinco que citan los apuntes:\n\n- **Amazon SageMaker**: desarrollo de modelos de machine learning.\n- **Amazon Rekognition**: análisis de imágenes y vídeos. Extrae características y reconoce objetos, texto, rostros y sentimientos.\n- **Amazon Comprehend**: procesamiento de lenguaje natural.\n- **Amazon Lex**: creación de chatbots.\n- **Amazon Polly**: síntesis de voz, es decir, convertir texto en voz hablada.\n\nTruco para no liarte: Rekognition suena a «recognition» (reconocimiento), que es lo que hace con las imágenes; Polly recuerda al loro, que habla.",
+          "check": "pia-ud01-q058"
+        },
+        {
+          "title": "Google Cloud Platform y la errata de Vertex AI",
+          "body": "**GCP** (Google Cloud Platform) ofrece, según los apuntes:\n\n- **Google Cloud AI Platform**: desarrollar, entrenar y desplegar modelos de machine learning.\n- **AutoML**: crear modelos personalizados **sin necesidad de experiencia previa** en ML.\n- **Google Cloud Vision**: análisis de imágenes.\n- **Google Cloud Natural Language**: procesamiento de lenguaje natural.\n- **Dialogflow**: creación de chatbots.\n\nErrata aclarada por el profesor: los apuntes presentan estos servicios sueltos, pero hoy Google los agrupa en **Vertex AI**, su plataforma unificada de IA. Para estudiar, conoce los nombres de los apuntes (pueden salir en preguntas) y sabe que la plataforma actual de Google es Vertex AI.",
+          "check": "pia-ud01-q059"
+        },
+        {
+          "title": "Microsoft Azure",
+          "body": "**Microsoft Azure** ofrece servicios como:\n\n- **Azure Machine Learning**: desarrollo y despliegue de modelos de machine learning.\n- **Cognitive Services**: análisis de **imágenes, voz y texto**. Hoy Microsoft lo llama Azure AI Services, pero en los apuntes (y en el examen) sale con el nombre antiguo.\n- **Azure Bot Service**: creación de chatbots.\n- **Azure Speech Services**: conversión de **texto a voz y viceversa**, es decir, que lea un texto en voz alta o que transcriba lo que dices.\n\nPista para el examen: si la pregunta habla de analizar imágenes, voz y texto en Azure, la respuesta es Cognitive Services; si habla de desarrollar modelos, Azure Machine Learning.",
+          "check": "pia-ud01-q060"
+        },
+        {
+          "title": "IBM Watson",
+          "body": "**IBM Watson** proporciona estos servicios:\n\n- **Watson Studio**: desarrollo y entrenamiento de modelos de machine learning.\n- **Watson Assistant**: creación de chatbots.\n- **Watson Discovery**: búsqueda y análisis de **datos no estructurados**. Son los que no tienen un formato fijo de tabla, como documentos, correos o textos.\n\nLos apuntes añaden una nota sobre logotipos: IBM no autoriza su uso para referenciar sus productos sin acuerdo expreso, ni siquiera con fines educativos. Por eso en el temario no sale su logo.\n\nPara no mezclarlos, los chatbots se llaman: Lex (AWS), Dialogflow (Google), Azure Bot Service (Azure) y Watson Assistant (IBM).",
+          "check": "pia-ud01-q061"
         },
         {
           "title": "Cómo elegir plataforma",
-          "body": "Por orden de importancia:\n- Que dé una **solución** de IA acorde al proyecto.\n- Que el **coste** quepa en el presupuesto.\n- Que esté disponible en la **localización** del despliegue.\n- Que soporte los **lenguajes** necesarios."
+          "body": "Para elegir plataforma de IA, los apuntes dan cuatro cuestiones **ordenadas por importancia**:\n\n1. Que la plataforma ofrezca **una solución de IA acorde a las necesidades** del proyecto.\n2. Que el **coste** del servicio cuadre dentro del presupuesto del desarrollo.\n3. Que la **infraestructura cloud esté disponible en la localización** donde se realiza el despliegue.\n4. Que los **lenguajes de programación** necesarios para diseñar el software estén soportados.\n\nLo primero siempre es que sirva para lo que necesitas; el precio viene después. Una plataforma baratísima que no hace lo que quieres no vale de nada. Es el caso de Ana: comparó AWS, GCP, Azure e IBM Watson, habló con otras empresas y eligió la que combinaba machine learning, análisis de datos y NLP, que era lo que necesitaba su logística.",
+          "check": "pia-ud01-q063"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Nube** (definición NIST): acceso ubicuo, cómodo y a la carta a recursos compartidos y configurables que se aprovisionan y liberan rápido con mínimo esfuerzo de gestión.\n- Tres ventajas: **bajo demanda y ahorro de costes**, **agilidad y elasticidad**, **facilidad para el despliegue**.\n- Plataforma de IA: ecosistema de herramientas que oculta la complejidad. Las cuatro: **AWS, GCP, Azure e IBM Watson**.\n- AWS: SageMaker, Rekognition, Comprehend, Lex, Polly. Azure: Cognitive Services y Bot Service. IBM: Watson Studio, Assistant, Discovery.\n- Errata del profesor: los servicios de IA de Google que listan los apuntes hoy se agrupan en **Vertex AI**.\n- Para elegir, por orden: solución, coste, localización, lenguajes soportados."
         }
       ]
     },
@@ -366,28 +590,104 @@
     {
       "id": "pia-ud01-l17",
       "kind": "read",
-      "title": "Perfiles profesionales y promoción",
+      "title": "Perfiles profesionales en IA",
       "section": "3 y 3.1",
       "cards": [
         {
+          "title": "Qué perfiles buscar y para qué",
+          "body": "Ana, para meter la IA en su negocio, empieza por buscar a la gente adecuada: publica una oferta detallada en LinkedIn y en Stack Overflow, y va a conferencias internacionales de IA para hablar con profesionales y contarles la visión de su empresa.\n\nPero para buscar bien hay que saber a quién buscas. Dentro de la IA hay perfiles distintos, cada uno con su papel. Esta lección te enseña qué hace cada uno, para que sepas a cuál buscar según el trabajo. Los apuntes citan siete: científico de datos, ingeniero de Machine Learning, ingeniero de datos, desarrollador de software de IA, especialista en NLP, ingeniero de visión por computadora y experto en ética de IA."
+        },
+        {
+          "title": "Formación continua",
+          "body": "Antes de ver los perfiles, una idea que los apuntes repiten: **formación continua**. La IA evoluciona mucho más deprisa que otras disciplinas, así que quien trabaja en ella tiene que estar siempre aprendiendo y alerta.\n\nLos apuntes dicen cómo mantenerse al día: comunidades, eventos y proyectos colaborativos. Lo verás con detalle en la lección de promoción profesional.\n\nPiensa en un médico que tuviera que reciclarse cada pocos meses porque los tratamientos cambian sin parar. En IA pasa algo parecido.\n\nPara recordarlo: en IA, lo que sabes hoy caduca pronto, y por eso todos los perfiles necesitan formación continua."
+        },
+        {
           "title": "Científico de datos",
-          "body": "Recopila, **limpia, analiza y visualiza** datos para entrenar modelos y desarrolla algoritmos de ML. Se dedica a **investigar** algoritmos nuevos y optimizar los existentes. Necesita **álgebra lineal, cálculo numérico y estadística** en profundidad. Como la IA cambia muy deprisa, todos los perfiles necesitan **formación continua**."
+          "body": "El **científico de datos** se encarga de recopilar, limpiar, analizar y visualizar datos para sacar información que sirva para entrenar modelos de IA. También desarrolla algoritmos y técnicas de aprendizaje automático (machine learning) para problemas concretos.\n\nLo que lo distingue es que **investiga**: busca algoritmos nuevos y optimiza los modelos que ya existen.\n\nPor eso necesita matemáticas profundas: **álgebra lineal**, **cálculo numérico** y **estadística**.\n\nFrase para el examen: el científico de datos investiga y crea algoritmos, y necesita álgebra lineal, cálculo numérico y estadística.",
+          "check": "pia-ud01-q280"
         },
         {
-          "title": "Ingenieros de ML y de datos",
-          "body": "- **Ingeniero de ML / Analista de Datos / Experto en MLOps**: diseña, implementa, optimiza y **mantiene modelos** para aplicaciones prácticas; **aplica** herramientas existentes para apoyar decisiones.\n- **Ingeniero de Datos / Especialista en Big Data**: gestiona **grandes volúmenes de datos**, diseña arquitecturas escalables y crea **pipelines** que alimentan los modelos."
+          "title": "Ingeniero de Machine Learning",
+          "body": "Los apuntes agrupan tres nombres en un mismo perfil: **ingeniero de Machine Learning**, analista de datos y experto en MLOps. Diseñan, implementan, optimizan y mantienen modelos de aprendizaje automático para aplicaciones prácticas. Construyen sistemas de IA que aprenden y mejoran solos a partir de los datos.\n\nNecesitan buenas bases de matemáticas, estadística y programación, y saber elegir y adaptar el algoritmo adecuado para cada problema.\n\nLa diferencia con el científico de datos: este investiga algoritmos nuevos; el ingeniero de ML **aplica** los desarrollos y herramientas que ya existen a un problema concreto, para obtener información de valor que sirva en la toma de decisiones.\n\nResumen: el científico investiga; el ingeniero de ML aplica y mantiene.",
+          "check": "pia-ud01-q281"
         },
         {
-          "title": "Otros perfiles",
-          "body": "- **Desarrollador de software de IA**: integra modelos en aplicaciones; programación y **trabajo en equipo**.\n- **Especialista en NLP**: comprender y generar **lenguaje natural**.\n- **Ingeniero de visión por computadora**: **imágenes y vídeos**, como el reconocimiento facial.\n- **Experto en ética de IA**: **sesgos algorítmicos**, privacidad e impacto social; filosofía moral y legislación."
+          "title": "Ingeniero de datos",
+          "body": "El **ingeniero de datos** (o especialista en Big Data) gestiona, almacena y procesa **grandes volúmenes de datos** para los proyectos de IA. Diseña arquitecturas de datos escalables y eficientes y crea los pipelines que alimentan los modelos.\n\nUn **pipeline** es un conjunto de procesos y herramientas que recopilan datos en bruto de varias fuentes, los analizan, los transforman y los almacenan de forma conveniente. En IA definen el flujo de datos que luego sirve para entrenar los modelos. Es como una cadena de montaje: entran los datos sin tratar y salen listos para usarse.\n\nSu perfil pide conocimientos de bases de datos, programación y tecnologías de almacenamiento y procesamiento distribuido.\n\nPara recordarlo: ingeniero de datos = grandes volúmenes de datos y pipelines.",
+          "check": "pia-ud01-q282"
         },
         {
-          "title": "Promoción profesional",
-          "body": "Iniciativas en el ecosistema de la IA:\n- **Plataformas especializadas**: LinkedIn, Stack Overflow, GitHub, Kaggle.\n- **Eventos y conferencias**: actualizarse y hacer contactos.\n- **Comunidad y colaboración**: foros, grupos, hackathones; relación **bidireccional**.\n- **Formación y divulgación**: talleres, cursos, tutoriales, artículos."
+          "title": "Desarrollador de software de IA",
+          "body": "El **desarrollador de software de IA** implementa sistemas de IA dentro de software y aplicaciones prácticas. No se queda en los modelos: desarrolla algoritmos, los integra en sistemas que ya existen y optimiza el rendimiento del software.\n\nSu perfil requiere programación y conocimiento de algoritmos de aprendizaje automático, y los apuntes subrayan una gran capacidad de trabajo en equipo.\n\nImagina una aplicación de reparto que decide la ruta más rápida: alguien tiene que meter el modelo dentro de la app. Ese es el desarrollador de software de IA."
         },
         {
-          "title": "Hackathones y Kaggle",
-          "body": "Un **hackathon** es un evento en el que equipos trabajan **intensivamente** para resolver un reto, normalmente durante **pocos días**, de forma **presencial** y multidisciplinar. **Kaggle** es la alternativa para quien no puede ir: desafíos de ML con datos de empresas y un **catálogo de conjuntos de datos** para practicar."
+          "title": "Especialista en NLP",
+          "body": "El **Procesamiento del Lenguaje Natural** (NLP, por sus siglas en inglés) es la parte de la IA que trata el lenguaje humano. El **especialista en NLP** desarrolla algoritmos y modelos que comprenden y generan lenguaje natural.\n\nSe aplica en la traducción automática, la generación de texto y la interpretación de documentos.\n\nSu perfil requiere conocimientos de algoritmos de NLP, además de habilidades de programación y análisis de datos.\n\nEjemplo en «Envíos Rápidos»: un sistema que lee los correos de los clientes y los clasifica sería trabajo de este perfil."
+        },
+        {
+          "title": "Ingeniero de visión por computadora",
+          "body": "El **ingeniero de visión por computadora** se centra en sistemas de IA que interpretan y analizan **imágenes y vídeos**. Aplicaciones: reconocimiento facial, detección de objetos y visión artificial en sistemas autónomos.\n\nSu perfil requiere conocimientos de algoritmos de tratamiento de imágenes, además de habilidades de programación y análisis de datos.\n\nEjemplo en «Envíos Rápidos»: una cámara que lea la matrícula de los camiones al entrar en el almacén.\n\nPara no mezclarlos: NLP trabaja con lenguaje, visión por computadora con imágenes y vídeo.",
+          "check": "pia-ud01-q285"
+        },
+        {
+          "title": "Experto en ética de IA",
+          "body": "El **experto en ética de IA** aborda los desafíos éticos y sociales del desarrollo y uso de la IA. Se ocupa de identificar y reducir los **sesgos algorítmicos**, de la privacidad de los datos y del impacto social de la IA.\n\nEs el perfil más distinto de los demás, porque combina conocimientos muy variados: filosofía moral, legislación y regulaciones, privacidad y seguridad de los datos, análisis de datos para detectar sesgos y análisis de riesgos e impacto.\n\nUn sesgo algorítmico es, por ejemplo, un sistema que trata peor a un grupo de personas porque los datos con los que aprendió ya tenían ese prejuicio.\n\nFrase para recordar: el experto en ética sabe de filosofía moral y de ley, además de datos."
+        },
+        {
+          "title": "El caso de Ana, resuelto",
+          "body": "En la autoevaluación, Ana monta su equipo. Primero decide contratar un perfil para **organizar y procesar la enorme cantidad de datos** acumulados por la empresa: eso es un **especialista en Big Data** (ingeniero de datos).\n\nDespués quiere estudiar las aplicaciones prácticas de la IA y **seleccionar los modelos más adecuados**: eso es un **ingeniero de Machine Learning**.\n\nPrimero se prepara el terreno (los datos) y después se eligen y aplican los modelos. Primero Big Data, luego ML.",
+          "check": "pia-ud01-q284"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- El **científico de datos** investiga algoritmos y necesita álgebra lineal, cálculo numérico y estadística.\n- El **ingeniero de ML** aplica y mantiene modelos; el **ingeniero de datos** gestiona grandes volúmenes y crea pipelines.\n- El **desarrollador de software de IA** integra modelos en aplicaciones y trabaja en equipo.\n- **NLP** es lenguaje natural; **visión por computadora**, imágenes y vídeos.\n- El **experto en ética** se ocupa de sesgos, privacidad e impacto social.\n- Todos necesitan formación continua.",
+          "check": "pia-ud01-q283"
+        }
+      ]
+    },
+    {
+      "id": "pia-ud01-l50",
+      "kind": "read",
+      "title": "Promoción profesional en IA",
+      "section": "3 y 3.1",
+      "cards": [
+        {
+          "title": "Para qué sirve promocionarse",
+          "body": "La **promoción profesional** permite crecer en tu carrera: adquirir nuevas habilidades, conocimientos y experiencias. Eso mejora tu desarrollo personal y tu confianza y satisfacción en el trabajo.\n\nSi aumentas tu visibilidad y reputación, puedes acceder a mejores oportunidades: aumentos de sueldo, mejores beneficios y condiciones, y puestos más desafiantes y gratificantes.\n\nTambién le conviene a la empresa: las oportunidades de promoción ayudan a **retener a los empleados con talento**, comprometidos con su trabajo y con la organización a largo plazo.\n\nLos apuntes proponen cuatro iniciativas concretas para el ecosistema de la IA.",
+          "check": "pia-ud01-q286"
+        },
+        {
+          "title": "Plataformas especializadas",
+          "body": "La primera iniciativa es ser activo en **plataformas de reclutamiento especializadas** en tecnología e IA: LinkedIn, Stack Overflow, GitHub, Kaggle, entre otras.\n\nSuelen atraer profesionales de alto nivel del campo de la IA, así que es donde te ven quienes buscan gente como tú. Es lo mismo que hace Ana en el caso práctico, pero visto desde el otro lado: ella publica la oferta y tú tienes tu perfil al día.\n\nPara recordarlo: plataformas especializadas = LinkedIn, Stack Overflow, GitHub, Kaggle.",
+          "check": "pia-ud01-q291"
+        },
+        {
+          "title": "Eventos y conferencias",
+          "body": "La segunda iniciativa es asistir a **eventos y conferencias** de tecnología, IA y aprendizaje automático, donde los expertos comparten lo que saben y lo que han vivido.\n\nTe sirve para tres cosas: mantenerte actualizado, hacer contactos con profesionales de la industria y enterarte de las oportunidades de trabajo en empresas pujantes (que van creciendo con fuerza).\n\nAna también hizo esto en el caso: fue a conferencias internacionales de IA y habló con gente en charlas, paneles y sesiones de networking."
+        },
+        {
+          "title": "Comunidad y colaboración",
+          "body": "La tercera iniciativa es participar en **comunidades en línea** o grupos de interés sobre IA: foros de discusión, grupos de estudio, hackathones (eventos de trabajo intensivo en equipo, los ves más abajo) o proyectos colaborativos. Allí se comparten ideas, se colabora y se aprende unos de otros.\n\nLos apuntes insisten en que la relación sea **bidireccional**: que aportes tanto como recibes. Es como un grupo de estudio donde todos comparten sus apuntes; si solo copias y nunca compartes, la cosa no funciona.\n\nFrase para recordar: en las comunidades, aporta y recibe.",
+          "check": "pia-ud01-q288"
+        },
+        {
+          "title": "Formación y divulgación",
+          "body": "La cuarta iniciativa es **formar y divulgar**: organizar talleres, cursos o seminarios sobre temas de IA, y crear y compartir recursos educativos como tutoriales, guías, libros electrónicos o artículos.\n\nEstos recursos ayudan a difundir el conocimiento y facilitan el aprendizaje autodidacta (aprender por cuenta propia) de quien los usa.\n\nSi escribes un tutorial sobre cómo limpiar datos, estás divulgando; si das un taller de una tarde, estás formando."
+        },
+        {
+          "title": "Hackathones",
+          "body": "Los **hackathones** son eventos tradicionales del desarrollo de software. Los participantes trabajan intensivamente, en equipo, para resolver un problema o reto planteado, normalmente durante unos pocos días.\n\nSuelen ser presenciales y multidisciplinares, con equipos formados al principio del evento. La organización da los servicios básicos, pero los participantes suelen traer su propio equipo.\n\nPiensa en un fin de semana intenso en el que juntas a gente de perfiles distintos, os dan un reto y tenéis que sacar algo funcionando.",
+          "check": "pia-ud01-q289"
+        },
+        {
+          "title": "Kaggle",
+          "body": "No todo el mundo puede ir a un hackathon presencial. **Kaggle** es una alternativa: permite participar en desafíos de machine learning online, con conjuntos de datos que proporcionan empresas y organizaciones, y aportar soluciones útiles para sus misiones.\n\nAdemás tiene un catálogo variado de conjuntos de datos para que aprendices y profesionales prueben técnicas nuevas con datos reales y actuales.\n\nPara el examen: hackathon = presencial, equipo y pocos días; Kaggle = online, datos de empresas y catálogo de datasets.",
+          "check": "pia-ud01-q290"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- La promoción profesional te da mejores oportunidades; a la empresa le sirve para retener talento.\n- Cuatro iniciativas: plataformas especializadas, eventos y conferencias, comunidad y colaboración, formación y divulgación.\n- En comunidades, la relación debe ser bidireccional.\n- Un hackathon es un evento intensivo de pocos días, normalmente presencial y en equipos.\n- Kaggle ofrece desafíos de machine learning y un catálogo de conjuntos de datos.",
+          "check": "pia-ud01-q287"
         }
       ]
     },
@@ -412,20 +712,60 @@
     {
       "id": "pia-ud01-l19",
       "kind": "read",
-      "title": "Implicaciones de la IA",
+      "title": "Implicaciones éticas, legales y sociales",
       "section": "4",
       "cards": [
         {
-          "title": "Implicaciones éticas",
-          "body": "- **Privacidad**: la IA recopila muchos datos de las personas.\n- **Transparencia**: sus algoritmos son complejos y cuesta entender cómo decide; plantea dudas de **responsabilidad y rendición de cuentas**.\n- **Seguridad**: puede usarse para **ataques** más sofisticados, como detectar vulnerabilidades y explotarlas."
+          "title": "Tres tipos de implicaciones",
+          "body": "Ana tiene ilusión por la IA, pero también le preocupan las implicaciones éticas y legales. Así que se pone a investigar: lee artículos e informes y consulta con asesores legales especializados en tecnología y ética empresarial.\n\nLos apuntes dicen que la IA tiene muchas ventajas, pero también presenta preocupaciones de tres tipos: **éticas**, **legales** y **sociales**. Al acabar sabrás decir si un problema es ético, legal o social.\n\nDato curioso de los apuntes: este texto sale de la Estrategia Andaluza de Inteligencia Artificial 2030, y esa página la escribió ChatGPT entera. Un experto en IA la revisó y no cambió nada."
         },
         {
-          "title": "Implicaciones legales",
-          "body": "- **Responsabilidad**: ¿quién responde si una IA daña a alguien, el fabricante, el usuario o el propio sistema?\n- **Propiedad intelectual**: ¿de quién es una obra creada por una IA?\n- **Privacidad**: las leyes actuales pueden **no bastar** y necesitar actualizarse."
+          "title": "Ética: privacidad",
+          "body": "Una de las principales preocupaciones éticas es la **privacidad**. La IA suele recopilar grandes cantidades de datos sobre las personas, y eso plantea preguntas sobre cómo se van a usar esos datos y si se respetarán los derechos de privacidad.\n\nPor ejemplo, si una empresa de transporte reúne datos de sus clientes y empleados para entrenar un modelo, ¿quién los ve?, ¿para qué más se usan?"
         },
         {
-          "title": "Implicaciones sociales",
-          "body": "- **Automatización**: algunos trabajos pueden ser **reemplazados** por IA.\n- **Discriminación**: en contratación, vivienda o crédito, la IA puede **perpetuar prejuicios** y la desigualdad, y afectar a grupos marginados.\nAbordarlo puede pedir cambios en la legislación, la política y la educación."
+          "title": "Ética: transparencia",
+          "body": "Otra preocupación ética es la **transparencia**. La IA suele usar algoritmos complejos para decidir, y a los usuarios les cuesta entender cómo se ha llegado a una decisión.\n\nEso plantea preguntas de **responsabilidad y rendición de cuentas**, sobre todo cuando la IA toma decisiones importantes. Los apuntes ponen un ejemplo: la asignación de recursos de atención médica.\n\nSi no sabes por qué la IA te ha dado prioridad o no en una lista de espera, nadie puede explicártelo ni responder por ello.\n\nFrase para el examen: la transparencia es una preocupación ética porque cuesta entender cómo decide la IA.",
+          "check": "pia-ud01-q292"
+        },
+        {
+          "title": "Ética: seguridad",
+          "body": "La tercera preocupación ética es la **seguridad**. La IA puede mejorar la seguridad en algunos casos, pero también sirve para crear **ataques más sofisticados**.\n\nLos apuntes dan un ejemplo: pueden entrenarse sistemas de IA para **detectar vulnerabilidades** en la seguridad de otros sistemas y **explotarlas**.\n\nEs como una ganzúa que aprende sola a abrir cualquier cerradura. La misma técnica que protege puede atacar.\n\nResumen de la ética: privacidad, transparencia y seguridad.",
+          "check": "pia-ud01-q293"
+        },
+        {
+          "title": "Legal: responsabilidad",
+          "body": "En las implicaciones legales, uno de los problemas clave es la **responsabilidad**. ¿Quién responde cuando un sistema de IA toma una decisión que daña a alguien? ¿El fabricante de la IA, el usuario o el propio sistema?\n\nLos apuntes reconocen que estas preguntas son difíciles de responder.\n\nImagina que una IA de una empresa de transporte decide mal una ruta y causa un accidente. ¿Culpa de quien la fabricó, de quien la usó, o del programa? No hay una respuesta sencilla.",
+          "check": "pia-ud01-q294"
+        },
+        {
+          "title": "Legal: propiedad intelectual",
+          "body": "Otro problema legal es la **propiedad intelectual**. La IA puede crear productos y servicios nuevos, pero es difícil saber de quién son.\n\nEl ejemplo de los apuntes: si un sistema de IA crea una obra de arte, ¿quién es el propietario? ¿El fabricante de la IA, el usuario o el sistema?\n\nLas leyes tradicionales pensaron en autores humanos, y por eso hay dudas.\n\nPara el examen: la propiedad intelectual plantea de quién es lo que crea una IA.",
+          "check": "pia-ud01-q295"
+        },
+        {
+          "title": "Legal: privacidad",
+          "body": "El tercer problema legal también es la **privacidad**. Las leyes de privacidad actuales pueden **no ser suficientes** para proteger a las personas en un mundo impulsado por la IA.\n\nLa razón: la IA puede recopilar enormes cantidades de datos y usarlos para tomar decisiones importantes. Por eso las leyes **pueden necesitar actualizarse**.\n\nFíjate: la privacidad aparece dos veces en los apuntes. Como preocupación **ética** (cuántos datos recopila y cómo los usa) y como problema **legal** (si las leyes bastan). Ese detalle es fácil de pasar por alto.",
+          "check": "pia-ud01-q298"
+        },
+        {
+          "title": "Social: automatización",
+          "body": "Las implicaciones sociales son las que afectan a la sociedad en conjunto. La primera es la **automatización**: a medida que la IA avanza, es posible que algunos trabajos sean **reemplazados** por sistemas de IA.\n\nTiene un impacto significativo en las personas que dependen de esos trabajos. Por ejemplo, si un sistema clasifica paquetes más rápido que una persona, esa persona puede perder su puesto.",
+          "check": "pia-ud01-q299"
+        },
+        {
+          "title": "Social: discriminación",
+          "body": "La segunda preocupación social es la **discriminación**. Si la IA se usa para decisiones importantes, como la **contratación**, la **vivienda** y el **crédito**, existe el riesgo de que perpetúe prejuicios existentes y discriminación sistemática.\n\nEso afecta sobre todo a **grupos marginados** y puede aumentar la desigualdad en la sociedad.\n\nEl motivo: la IA aprende de datos del pasado. Si en esos datos ya había prejuicios, el modelo los repite.\n\nFrase para el examen: discriminación = la IA perpetúa prejuicios en contratación, vivienda o crédito.",
+          "check": "pia-ud01-q297"
+        },
+        {
+          "title": "Cómo se clasifica cada cosa",
+          "body": "Un resumen para no mezclarlas, tal y como las colocan los apuntes:\n\n- **Éticas**: privacidad, transparencia y seguridad.\n- **Legales**: responsabilidad, propiedad intelectual y privacidad.\n- **Sociales**: automatización y discriminación.\n\nLos apuntes terminan diciendo que hay que abordar estos problemas para tener una IA ética y justa que beneficie a toda la sociedad. Eso puede requerir cambios en la legislación, la política y la educación, y un diálogo abierto y continuo entre los creadores de IA, los usuarios y la sociedad.",
+          "check": "pia-ud01-q296"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Tres tipos de implicaciones: éticas, legales y sociales.\n- Éticas: privacidad, transparencia (cuesta entender cómo decide) y seguridad (ataques más sofisticados).\n- Legales: responsabilidad, propiedad intelectual y privacidad (las leyes pueden no bastar).\n- Sociales: automatización (empleos reemplazados) y discriminación (prejuicios perpetuados).\n- La privacidad sale como ética y como legal."
         }
       ]
     },
@@ -450,24 +790,46 @@
       "section": "4.1",
       "cards": [
         {
-          "title": "LOPD-GDD",
-          "body": "La **Ley Orgánica 3/2018**, de Protección de Datos Personales y Garantía de los Derechos Digitales (**LOPD-GDD**), adapta el Derecho español al **Reglamento General de Protección de Datos**. Deroga la **LO 15/1999**, que sigue vigente para algunas actividades."
+          "title": "Qué normas hay en España",
+          "body": "La IA se desarrolla muy rápido y hace falta una regulación eficaz, pero crear un marco normativo para ella no es fácil y es un debate abierto en muchos países.\n\nAna lo sabe: por eso consulta a asesores legales. En España hay que tener en cuenta varias normas e iniciativas, que verás una a una; al acabar sabrás qué es cada una y para qué sirve:\n\n- La LOPD-GDD (protección de datos).\n- La Carta de Derechos Digitales.\n- La Ley 15/2022 (igualdad de trato).\n- La Estrategia Nacional de Inteligencia Artificial.\n- El Compliance en las empresas."
         },
         {
-          "title": "Carta y Ley 15/2022",
-          "body": "- **Carta de Derechos Digitales**: refuerza los derechos de la ciudadanía, da certidumbre ante la realidad digital y aumenta la **confianza** en las nuevas tecnologías.\n- **Ley 15/2022**, integral para la igualdad de trato y la no discriminación: la **primera regulación positiva del uso de la IA** por administraciones y empresas en España."
+          "title": "LOPD-GDD",
+          "body": "La **Ley Orgánica 3/2018**, de 5 de diciembre, de Protección de Datos Personales y Garantía de los Derechos Digitales, se conoce como **LOPD-GDD**. Su objetivo es adaptar el Derecho interno español al **Reglamento General de Protección de Datos** (el RGPD, la norma europea).\n\nDeroga la anterior **Ley Orgánica 15/1999**, de Protección de Datos de Carácter Personal, aunque esta se mantiene vigente para regular ciertas actividades.\n\nPara recordarlo: LOPD-GDD = la ley española que adapta el RGPD, de 2018, y sustituye a la de 1999.",
+          "check": "pia-ud01-q300"
+        },
+        {
+          "title": "Carta de Derechos Digitales",
+          "body": "La **Carta de Derechos Digitales** pretende reforzar los derechos de la ciudadanía y generar certidumbre en la nueva realidad digital. Es decir, que la gente sepa a qué atenerse.\n\nTambién quiere aumentar la **confianza** de las personas ante los cambios y disrupciones que traen consigo las nuevas tecnologías.\n\nLos apuntes no le atribuyen obligaciones concretas ni sanciones. Su idea es reforzar derechos y dar confianza."
+        },
+        {
+          "title": "Ley 15/2022",
+          "body": "La **Ley 15/2022**, de 12 de julio, integral para la igualdad de trato y la no discriminación, contiene la **primera regulación positiva del uso de la inteligencia artificial** por las administraciones públicas y las empresas en España.\n\nLos apuntes no explican qué quiere decir «positiva»; quédate con la expresión tal cual, porque es la que sale en el test.\n\nTiene sentido: la discriminación es una de las implicaciones sociales de la IA que viste en el apartado anterior.\n\nFrase para el examen: la primera regulación positiva del uso de la IA en España está en la Ley 15/2022.",
+          "check": "pia-ud01-q301"
         },
         {
           "title": "Estrategia Nacional de IA",
-          "body": "Dentro del **Plan España Digital 2026**, el **Eje Cuarto** trata la Economía del Dato e IA y su **Medida Catorce** propone un **marco normativo y ético** para desplegar una IA **fiable, explicable, transparente e inclusiva** que respete los derechos fundamentales."
+          "body": "El Ministerio para la Transformación Digital y la Función Pública del Gobierno de España ha puesto en marcha el **Plan España Digital 2026**. Su **Eje Cuarto** trata la Economía del Dato e Inteligencia Artificial.\n\nDentro de él, la **Medida Catorce** propone un marco normativo y ético para el despliegue de la IA en España, con el objetivo de avanzar hacia una IA **fiable, explicable, transparente e inclusiva**, cuya implementación respete los derechos fundamentales de la ciudadanía.\n\nPara recordarlo: Plan España Digital 2026, Eje cuarto, Medida catorce, y cuatro adjetivos: fiable, explicable, transparente e inclusiva."
         },
         {
-          "title": "Medidas del marco",
-          "body": "- **Sandbox Regulatorio** de IA, con la Comisión Europea: espacio para definir buenas prácticas.\n- **Agencia Nacional de Supervisión** de la IA.\n- Investigación y sensibilización: Plan de Protección para **Colectivos Vulnerables**.\n- **OBISAL**: Observatorio del impacto social y ético de los algoritmos.\n- **Sello de IA confiable**."
+          "title": "Sandbox y Agencia",
+          "body": "Para cumplir la Medida Catorce se proponen varias medidas. Las dos primeras:\n\n- **Sandbox Regulatorio** de IA, elaborado con la Comisión Europea. Un sandbox es un espacio de pruebas controlado. Aquí es un espacio digital que conecta a las autoridades con las compañías de IA para definir juntas **buenas prácticas** al implantar la futura regulación europea y garantizar su aplicación.\n- **Agencia Nacional de Supervisión de la Inteligencia Artificial**: un organismo para supervisarla.",
+          "check": "pia-ud01-q303"
+        },
+        {
+          "title": "Sensibilización, OBISAL y sello",
+          "body": "Las medidas restantes de la Medida Catorce:\n\n- **Investigación y sensibilización** en IA, con dos planes: el **Plan de Protección para Colectivos Vulnerables** en IA y el **Plan de sensibilización y confianza** hacia la IA.\n- **OBISAL**: el Observatorio del impacto social y ético de los algoritmos.\n- El **Sello de IA confiable**.\n\nVisto de golpe son cinco medidas: sandbox, agencia, planes de investigación y sensibilización, OBISAL y sello.",
+          "check": "pia-ud01-q302"
         },
         {
           "title": "Compliance",
-          "body": "El **Compliance** son los procedimientos y prácticas de una empresa para **identificar y clasificar los riesgos operativos y legales** del desarrollo de software de IA, y los mecanismos internos para **prevenirlos, gestionarlos, controlarlos** y reaccionar ante ellos."
+          "body": "El **Compliance** (cumplimiento normativo) en el desarrollo de software de IA es un conjunto de procedimientos y prácticas que adoptan las empresas para **identificar y clasificar los riesgos operativos y legales** asociados al desarrollo de IA, y para establecer mecanismos internos que permitan **prevenir, gestionar, controlar y reaccionar** ante esos riesgos.\n\nLos apuntes añaden que la rápida evolución de la legislación y las sanciones más severas han hecho más importante tomar medidas preventivas de cumplimiento.\n\nEs lo que hace Ana cuando consulta a asesores legales: prevenir antes que arreglar.",
+          "check": "pia-ud01-q304"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- LOPD-GDD (Ley Orgánica 3/2018): adapta el RGPD; deroga la LO 15/1999, que sigue vigente para algunas actividades.\n- Ley 15/2022: primera regulación positiva del uso de la IA en España.\n- Plan España Digital 2026, Eje cuarto, Medida catorce: IA fiable, explicable, transparente e inclusiva.\n- Medidas: sandbox, Agencia de Supervisión, planes de sensibilización, OBISAL y sello de IA confiable.\n- Compliance: prevenir, gestionar y controlar los riesgos legales de la IA.",
+          "check": "pia-ud01-q305"
         }
       ]
     },
@@ -493,28 +855,58 @@
       "section": "4.2",
       "cards": [
         {
-          "title": "Qué es",
-          "body": "La **Ley de IA de la UE** es la **primera ley integral sobre IA del mundo**. Viene de la Resolución legislativa del Parlamento Europeo de **13 de marzo de 2024**. Busca una **IA fiable** que respete los derechos fundamentales, la seguridad y los principios éticos, y define **cuatro niveles de riesgo**."
+          "title": "Qué es la Ley de IA",
+          "body": "El uso de la IA en la UE está regulado por la **Ley de Inteligencia Artificial**, la primera ley integral sobre IA del mundo. El Parlamento Europeo la aprobó el 13 de marzo de 2024.\n\nLa norma se llama oficialmente Reglamento (UE) 2024/1689 y los apuntes la llaman Ley de IA; es la misma.\n\nAl acabar sabrás decir en qué nivel de riesgo cae un sistema de IA y qué le exige la ley.\n\nSu objetivo es fomentar una **IA fiable**, en Europa y fuera de ella, garantizando que los sistemas respeten los derechos fundamentales, la seguridad y los principios éticos, y que se aborden los riesgos de los modelos de IA muy potentes e impactantes."
+        },
+        {
+          "title": "Cuatro niveles de riesgo",
+          "body": "La idea central: la ley no trata igual a todos los sistemas, sino según el **riesgo** que suponen. Define **cuatro niveles de riesgo**:\n\n1. **Riesgo inaceptable**: prohibido.\n2. **Alto riesgo**: permitido con obligaciones estrictas.\n3. **Riesgo limitado**: obligaciones de transparencia.\n4. **Riesgo mínimo o nulo**: uso libre.\n\nPiensa en un semáforo con cuatro luces: prohibido el paso; paso con muchas condiciones; paso avisando; paso libre.\n\nPara recordarlo: cuanto más riesgo, más norma.",
+          "check": "pia-ud01-q312"
         },
         {
           "title": "Riesgo inaceptable",
-          "body": "Aplicaciones **prohibidas**, como:\n- **Categorización biométrica** por características sensibles y captura **indiscriminada** de imágenes faciales.\n- **Puntuación ciudadana**: vigilar el comportamiento, clasificar a las personas y darles premios o castigos.\n- IA que **manipule** el comportamiento o explote **vulnerabilidades**.\n\nCaso resuelto por el profesor en el foro: una IA que selecciona personal con el CV **y su comportamiento en redes sociales** es de **riesgo inaceptable**, porque usa datos sociales fuera de su contexto para puntuar a personas. Filtrar solo por el CV sería **alto riesgo**."
+          "body": "Son las aplicaciones **prohibidas** porque atentan contra los derechos de la ciudadanía. Los apuntes citan:\n\n- Los sistemas de **categorización biométrica** (clasificar a las personas por sus rasgos físicos) basados en características sensibles y la captura indiscriminada de imágenes faciales.\n- Los sistemas de **puntuación ciudadana**: registran y controlan el comportamiento de los ciudadanos, los evalúan y clasifican y aplican penalizaciones y recompensas.\n- La IA que **manipule** el comportamiento humano o explote las vulnerabilidades de las personas.\n\nEjemplo: una app que vigila a los vecinos de una comunidad y da bonificaciones según su civismo es una puntuación ciudadana. Está prohibida.",
+          "check": "pia-ud01-q311"
+        },
+        {
+          "title": "Aviso: selección de personal",
+          "body": "Un caso que el profesor aclaró en el foro y que puede caer en examen: una IA que **selecciona personal** usando el CV y además el comportamiento de los candidatos en **redes sociales**.\n\nEs de **riesgo inaceptable**: puntúa a las personas por su comportamiento, y eso es puntuación ciudadana (art. 5.1.c).\n\nSi la IA filtrase solo por el CV, sería de **alto riesgo** (anexo III.4.a): empleo y gestión de trabajadores.\n\nSi un test te da «alto riesgo» como respuesta a la IA que usa también las redes sociales, está mal: la correcta es inaceptable.\n\nPara recordarlo: solo CV, alto riesgo; CV más redes sociales, inaceptable.",
+          "check": "pia-ud01-q306"
         },
         {
           "title": "Alto riesgo: ámbitos",
-          "body": "Ejemplos de ámbitos:\n- **Infraestructuras críticas**.\n- **Formación** educativa o profesional.\n- Componentes de **seguridad** de productos.\n- **Empleo** y gestión de trabajadores.\n- Servicios esenciales, como la **calificación crediticia**.\n- **Justicia** y procesos democráticos."
+          "body": "Los sistemas de **alto riesgo** son los que se usan en áreas donde un fallo puede dañar derechos o la seguridad. Los apuntes ponen estos ejemplos:\n\n- **Infraestructuras críticas**, que podrían poner en peligro la vida y la salud de los ciudadanos.\n- **Formación educativa o profesional**, que puede determinar el acceso a la educación y el curso profesional de una persona.\n- **Componentes de seguridad** de los productos que asistan a tareas críticas.\n- **Empleo**, gestión de los trabajadores y acceso al trabajo por cuenta propia.\n- **Servicios públicos y privados esenciales**, como la calificación crediticia.\n- **Administración de justicia** y procesos democráticos.",
+          "check": "pia-ud01-q307"
         },
         {
           "title": "Alto riesgo: obligaciones",
-          "body": "Antes de comercializarse necesitan: evaluación y **mitigación de riesgos**, **datos de alta calidad**, **registro de actividad** para la trazabilidad, **documentación** exhaustiva, información clara al usuario, **supervisión humana** y alta robustez, seguridad y precisión."
+          "body": "Estos sistemas no están prohibidos, pero quedan sujetos a obligaciones estrictas **antes de comercializarse**:\n\n- Sistemas efectivos de **evaluación y mitigación de riesgos**.\n- **Conjuntos de datos de alta calidad**, para reducir riesgos y evitar resultados discriminatorios.\n- Un **registro de actividad** detallado, para asegurar la trazabilidad de los resultados (poder rastrear qué hizo el sistema).\n- **Documentación** exhaustiva que describa el sistema y su propósito, para que las autoridades evalúen su conformidad.\n- **Información clara** para el usuario y **supervisión humana**.\n- Alto nivel de **robustez, seguridad y precisión**.",
+          "check": "pia-ud01-q308"
         },
         {
-          "title": "Riesgo limitado y mínimo",
-          "body": "- **Limitado**: riesgos por falta de **transparencia**. Un **chatbot** debe dejar claro que hablas con una máquina; el contenido de IA debe ser identificable y los textos de interés público y los **deepfakes**, etiquetados.\n- **Mínimo o nulo**: **uso libre**. Videojuegos con IA o **filtros de spam**; es la **mayoría** de sistemas en la UE."
+          "title": "Riesgo limitado",
+          "body": "El **riesgo limitado** se reduce a los riesgos por **falta de transparencia**. La ley obliga a que las personas estén informadas cuando haga falta, para fomentar la confianza.\n\nEjemplo: un **chatbot** (el programa que conversa con el usuario, ya lo conoces) debe dejar claro que estás hablando con una máquina, para que puedas decidir seguir o echarte atrás.\n\nAdemás, los proveedores deben asegurar que el contenido generado por IA sea **identificable**. El texto generado por IA publicado para informar al público sobre asuntos de interés público debe **etiquetarse** como generado artificialmente, y lo mismo vale para el audio y vídeo que sean falsificaciones profundas (**deepfakes**).",
+          "check": "pia-ud01-q309"
         },
         {
-          "title": "Lo que cuenta el vídeo de RTVE",
-          "body": "El vídeo de RTVE incluido en la unidad añade:\n- Multas de hasta **35 millones de euros o el 7 %** del negocio anual.\n- **Dos años** de plazo para su completo desarrollo.\n- Datos biométricos en tiempo real solo en casos concretos y con **autorización judicial** previa."
+          "title": "Riesgo mínimo o nulo",
+          "body": "La ley permite el **uso libre** de la IA de riesgo mínimo. Ejemplos: los **videojuegos con IA** y los **filtros de spam** del correo.\n\nLa gran mayoría de los sistemas de IA que se usan hoy en la UE son de este nivel.",
+          "check": "pia-ud01-q310"
+        },
+        {
+          "title": "El vídeo de RTVE",
+          "body": "Los apuntes incluyen la transcripción de un vídeo de RTVE sobre la aprobación de la ley. Dice:\n\n- Es la primera ley del mundo sobre IA y más de 400 millones de europeos quedan más protegidos.\n- Lo fundamental: **marcas de agua** en contenidos hechos con IA y prohibir usos como clasificar personas para premiarlas o castigarlas según su comportamiento.\n- La recogida de **datos biométricos en tiempo real** se permitirá solo para casos concretos, con **autorización judicial** previa (terrorismo, tráfico de personas, explotación sexual…).\n- Multas de hasta **35 millones de euros o el 7 %** del negocio anual.\n- **Dos años** de plazo para su desarrollo completo.",
+          "check": "pia-ud01-q313"
+        },
+        {
+          "title": "Fechas: cambio posterior a los apuntes",
+          "body": "Un aviso que no está en los apuntes. Las fechas de aplicación del Reglamento son escalonadas, y en julio de 2026 se modificó (Reglamento (UE) 2026/1744): las obligaciones de alto riesgo del anexo III pasan al **2 de diciembre de 2027**, y las de los productos ya regulados al **2 de agosto de 2028**.\n\nAntes, las del anexo III se aplicaban desde el 2 de agosto de 2026.\n\nPara el examen, responde con lo que dicen los apuntes; esto te lo cuento para que no te pille desprevenido si ves fechas distintas fuera de la unidad.",
+          "check": "pia-ud01-q314"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Primera ley integral sobre IA del mundo; Reglamento (UE) 2024/1689.\n- Cuatro niveles: inaceptable (prohibido), alto (obligaciones estrictas), limitado (transparencia) y mínimo (libre).\n- Prohibido: categorización biométrica sensible, puntuación ciudadana y manipulación.\n- Alto riesgo: infraestructuras críticas, educación, empleo, crédito y justicia.\n- Selección de personal: solo CV es alto riesgo; con redes sociales, inaceptable (puntuación ciudadana).\n- Según el vídeo de RTVE, multas de hasta 35 millones de euros o el 7 % del negocio anual.",
+          "check": "pia-ud01-q315"
         }
       ]
     },
@@ -2065,6 +2457,1250 @@
       "source": "PIA UD1, apartado 3.1",
       "difficulty": 2,
       "id": "pia-ud01-q102"
+    },
+    {
+      "id": "pia-ud01-q200",
+      "type": "truefalse",
+      "prompt": "Un algoritmo es un programa ya escrito en un lenguaje de programación concreto.",
+      "answer": false,
+      "explanation": "No: el algoritmo es la idea, la secuencia lógica de instrucciones que resuelve el problema. Programar es diseñarlo y luego traducirlo a un lenguaje que la máquina entienda.",
+      "source": "PIA UD1, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q201",
+      "type": "choice",
+      "prompt": "Ana ve que repartir en Sevilla y repartir en Madrid es, en el fondo, el mismo problema, y decide resolverlo una sola vez. ¿Qué capacidad usa?",
+      "options": [
+        "Conocimientos técnicos",
+        "Habilidad para depurar errores",
+        "Trabajo en equipo",
+        "Capacidad de abstracción"
+      ],
+      "answer": 3,
+      "explanation": "Quitar el contexto (la ciudad) para ver el problema de fondo y reutilizar la solución es abstracción. Depurar es buscar y corregir fallos del código.",
+      "source": "PIA UD1, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q202",
+      "type": "fill",
+      "prompt": "Completa con el área de las matemáticas que corresponde.",
+      "code": "La ___ organiza y analiza los datos antes de aplicar técnicas avanzadas de aprendizaje automático.",
+      "answer": [
+        "estadística",
+        "estadistica"
+      ],
+      "explanation": "La estadística se ocupa de organizar y analizar datos. La lógica valida argumentos y el álgebra trabaja con estructuras numéricas.",
+      "source": "PIA UD1, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q203",
+      "type": "choice",
+      "prompt": "¿Para qué sirve el software de control de versiones en el trabajo de un programador?",
+      "options": [
+        "Para que el código se ejecute más rápido una vez desplegado en producción",
+        "Para traducir el código fuente a lenguaje máquina antes de ejecutarlo",
+        "Para colaborar sobre el mismo código con su historial de cambios",
+        "Para detectar y corregir los errores del programa de forma automática"
+      ],
+      "answer": 2,
+      "explanation": "Articula el trabajo en equipo: guarda los cambios, permite colaborar sin pisarse y volver atrás. No acelera el código ni lo traduce.",
+      "source": "PIA UD1, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q204",
+      "type": "choice",
+      "prompt": "Un lenguaje que se parece mucho al lenguaje máquina y depende del hardware donde corre, ¿de qué nivel de abstracción es?",
+      "options": [
+        "Bajo nivel",
+        "Alto nivel",
+        "Multiparadigma",
+        "Declarativo"
+      ],
+      "answer": 0,
+      "explanation": "Cerca de la máquina y dependiente del hardware es bajo nivel (el ensamblador, por ejemplo). Alto nivel es lo contrario: más lejos del hardware y más fácil de usar.",
+      "source": "PIA UD1, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q205",
+      "type": "choice",
+      "prompt": "¿Qué diferencia a un lenguaje compilado de uno interpretado?",
+      "options": [
+        "El compilado lo ejecuta línea a línea un intérprete y el interpretado genera un ejecutable antes de correr",
+        "El compilado solo sirve para páginas web y el interpretado solo sirve para programas de sistemas",
+        "El compilado no necesita ninguna traducción y el interpretado sí necesita traducirse a código máquina",
+        "El compilado se traduce entero antes de ejecutarse; el interpretado, línea a línea mientras corre"
+      ],
+      "answer": 3,
+      "explanation": "Compilado: traducción completa previa y archivo ejecutable. Interpretado: un intérprete traduce y ejecuta sobre la marcha, sin ejecutable. Por eso el compilado suele ser más rápido.",
+      "source": "PIA UD1, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q206",
+      "type": "fill",
+      "prompt": "Completa el nombre del código intermedio.",
+      "code": "Java se compila a un código intermedio llamado ___, que luego ejecuta la máquina virtual JVM.",
+      "answer": [
+        "bytecode"
+      ],
+      "explanation": "El bytecode es un código intermedio más abstracto que el código máquina. Lo ejecuta la JVM, y por eso Java es un lenguaje híbrido.",
+      "source": "PIA UD1, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q207",
+      "type": "match",
+      "prompt": "Relaciona cada lenguaje con la categoría en la que lo sitúan los apuntes.",
+      "pairs": [
+        [
+          "Prolog",
+          "Declarativo"
+        ],
+        [
+          "Visual Basic",
+          "Orientado a eventos"
+        ],
+        [
+          "R",
+          "Uso específico: análisis de datos"
+        ],
+        [
+          "Rust",
+          "Compilado"
+        ]
+      ],
+      "explanation": "Prolog es el ejemplo de lenguaje declarativo, Visual Basic es de eventos (como JavaScript), R es de uso específico (análisis de datos) y Rust aparece entre los compilados.",
+      "source": "PIA UD1, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q208",
+      "type": "choice",
+      "prompt": "En un lenguaje, una variable guarda un número y más tarde un texto sin dar error. ¿Qué tipado es?",
+      "options": [
+        "Estático",
+        "Dinámico",
+        "Fuerte",
+        "Compilado"
+      ],
+      "answer": 1,
+      "explanation": "Que una variable cambie de tipo durante la ejecución es tipado dinámico. Fuerte o débil habla de conversiones entre tipos, no de cuándo se comprueban.",
+      "source": "PIA UD1, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q209",
+      "type": "truefalse",
+      "prompt": "En Python, sumar un texto y un número directamente da error porque el lenguaje exige hacer la conversión de forma explícita.",
+      "answer": true,
+      "explanation": "Es lo que enseñan los apuntes del tipado fuerte: para sumar \"5\" y 2 hay que convertir antes con int(). Python lo deja claro con un TypeError.",
+      "source": "PIA UD1, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q210",
+      "type": "choice",
+      "prompt": "¿Qué factores deciden la elección del lenguaje de un proyecto, según los apuntes?",
+      "options": [
+        "El tipo de proyecto, la experiencia del equipo, la plataforma y el rendimiento",
+        "Solo la popularidad del lenguaje entre los programadores de todo el mundo",
+        "Únicamente la velocidad de ejecución que ofrezca el lenguaje que se elija",
+        "El número de paradigmas distintos que admita el lenguaje de programación"
+      ],
+      "answer": 0,
+      "explanation": "No hay un lenguaje mejor en general: se elige según el proyecto, el equipo, la plataforma y la eficiencia que se exija.",
+      "source": "PIA UD1, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q211",
+      "type": "choice",
+      "prompt": "El cliente revisa y valida un listado exhaustivo de lo que debe hacer el software antes de pasar a otras fases. ¿De qué fase sale?",
+      "options": [
+        "Planificación del desarrollo",
+        "Diseño del software",
+        "Análisis de requisitos",
+        "Despliegue"
+      ],
+      "answer": 2,
+      "explanation": "El análisis de requisitos produce el listado que es el contrato entre cliente y desarrollador y que el cliente valida. La planificación va después y habla de tiempos y recursos.",
+      "source": "PIA UD1, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q212",
+      "type": "match",
+      "prompt": "Relaciona cada fase con lo que se hace en ella.",
+      "pairs": [
+        [
+          "Definición del problema",
+          "Fijar el marco del problema y los objetivos"
+        ],
+        [
+          "Planificación",
+          "Estimar tiempos y perfiles profesionales"
+        ],
+        [
+          "Diseño",
+          "Definir la arquitectura, los módulos y la interfaz"
+        ],
+        [
+          "Codificación",
+          "Escribir el código fuente que implementa el diseño"
+        ]
+      ],
+      "explanation": "Cada fase tiene un resultado distinto: la definición fija el problema, la planificación el trabajo, el diseño la estructura y la codificación el programa.",
+      "source": "PIA UD1, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q213",
+      "type": "choice",
+      "prompt": "Pruebas sobre una función aislada, sin tener en cuenta el resto del sistema. ¿Cómo se llaman?",
+      "options": [
+        "Pruebas unitarias",
+        "Pruebas de sistema",
+        "Pruebas de integración",
+        "Pruebas de aceptación"
+      ],
+      "answer": 0,
+      "explanation": "Las unitarias se hacen sobre elementos independientes (funciones, clases, procesos), separados del resto. Las de integración miran cómo interactúan varios componentes.",
+      "source": "PIA UD1, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q214",
+      "type": "choice",
+      "prompt": "Un equipo prueba su aplicación completa en un entorno que simula el de producción para ver si cumple los requisitos. ¿Qué pruebas son?",
+      "options": [
+        "Pruebas unitarias",
+        "Pruebas de rendimiento",
+        "Pruebas de sistema",
+        "Pruebas de seguridad"
+      ],
+      "answer": 2,
+      "explanation": "Probar el sistema completo en un entorno que simula producción es lo propio de las pruebas de sistema. Las de rendimiento miden además cómo responde bajo carga.",
+      "source": "PIA UD1, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q215",
+      "type": "truefalse",
+      "prompt": "Las pruebas de aceptación validan que el sistema cumple los criterios definidos por el cliente o el usuario final.",
+      "answer": true,
+      "explanation": "Son las pruebas con las que el cliente o usuario final da por bueno el sistema. Suelen fijarse en rendimiento y en lo amigable de las interfaces.",
+      "source": "PIA UD1, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q216",
+      "type": "order",
+      "prompt": "Ordena estas fases del ciclo de desarrollo de la primera a la última.",
+      "steps": [
+        "Análisis de requisitos",
+        "Diseño del software",
+        "Depuración y pruebas",
+        "Despliegue",
+        "Mantenimiento"
+      ],
+      "explanation": "Se documenta lo que debe hacer, se diseña, se prueba, se pone en producción y después se mantiene. El mantenimiento va tras el despliegue.",
+      "source": "PIA UD1, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q217",
+      "type": "fill",
+      "prompt": "Completa el nombre de la herramienta.",
+      "code": "El diagrama de ___ representa el calendario de un proyecto con barras horizontales sobre un eje de tiempo.",
+      "answer": [
+        "Gantt"
+      ],
+      "explanation": "Gantt muestra el calendario con fechas de inicio y fin. PERT, en cambio, se centra en las dependencias entre tareas y en las tareas críticas.",
+      "source": "PIA UD1, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q218",
+      "type": "truefalse",
+      "prompt": "Según los apuntes, el objetivo de documentar el código es facilitar el mantenimiento y reducir los tiempos de desarrollo y depuración.",
+      "answer": true,
+      "explanation": "Documentar añade comentarios y documentos que explican el funcionamiento y el diseño. Así se mantiene mejor y aumenta la calidad del software.",
+      "source": "PIA UD1, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q219",
+      "type": "choice",
+      "prompt": "¿Qué significa que haya retroalimentación entre las fases del aprendizaje automático?",
+      "options": [
+        "Que las tres fases se hacen siempre a la vez, sin ningún orden",
+        "Que se puede volver atrás a una fase anterior si algo falla",
+        "Que solo se puede avanzar de fase y nunca volver a la anterior",
+        "Que el modelo se reentrena solo sin que intervenga ninguna persona"
+      ],
+      "answer": 1,
+      "explanation": "Retroalimentación es poder volver atrás: si al ajustar el modelo se detecta un problema con los datos, se regresa a la preparación de los datos.",
+      "source": "PIA UD1, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q220",
+      "type": "truefalse",
+      "prompt": "El análisis de sesgos y correlaciones se hace en la ingesta de datos.",
+      "answer": false,
+      "explanation": "En la ingesta solo se identifican fuentes y se recopilan, estructuran y validan los datos. Sesgos y correlaciones se estudian en el análisis y transformación de los datos.",
+      "source": "PIA UD1, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q221",
+      "type": "match",
+      "prompt": "Relaciona cada concepto con su significado.",
+      "pairs": [
+        [
+          "Regresión",
+          "Predecir un valor numérico"
+        ],
+        [
+          "Clasificación",
+          "Asignar cada dato a una categoría"
+        ],
+        [
+          "Agrupamiento",
+          "Juntar datos parecidos en grupos"
+        ],
+        [
+          "Sesgo",
+          "Tendencia sistemática que influye en las decisiones del modelo"
+        ]
+      ],
+      "explanation": "Regresión, clasificación y agrupamiento son los tres tipos de modelo que citan los apuntes; las descripciones concretas (número, categoría, grupo) son para distinguirlos. El sesgo es un prejuicio sistemático que se busca en el análisis de los datos.",
+      "source": "PIA UD1, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q222",
+      "type": "fill",
+      "prompt": "Completa con el tipo de datos.",
+      "code": "Tras entrenar el modelo, se verifica su idoneidad con los datos de ___.",
+      "answer": [
+        "validación",
+        "validacion"
+      ],
+      "explanation": "El entrenamiento usa los datos de entrenamiento y la verificación usa los de validación, que son distintos. Después se optimizan los hiperparámetros.",
+      "source": "PIA UD1, apartado 1.2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q223",
+      "type": "choice",
+      "prompt": "¿Qué es MLOps?",
+      "options": [
+        "Un algoritmo de clasificación que agrupa los datos parecidos",
+        "Un tipo de datos que sirve para validar el modelo entrenado",
+        "La tarea que trata los valores perdidos de los datos de entrada",
+        "Buenas prácticas para desplegar y mantener modelos en producción"
+      ],
+      "answer": 3,
+      "explanation": "MLOps (Machine Learning Operations) son buenas prácticas para implementar, desplegar, monitorizar y mantener modelos en producción.",
+      "source": "PIA UD1, apartado 1.2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q240",
+      "type": "truefalse",
+      "prompt": "Según los apuntes, el reconocimiento de voz de los asistentes virtuales es un ejemplo de clasificación y reconocimiento de patrones.",
+      "answer": true,
+      "explanation": "Sí: los apuntes meten el reconocimiento de voz de los asistentes virtuales en clasificación y reconocimiento de patrones, junto con la detección de spam y la clasificación de imágenes médicas.",
+      "source": "PIA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q241",
+      "type": "truefalse",
+      "prompt": "Un chatbot usa IA y procesamiento del lenguaje natural para entender las preguntas de los clientes y responderlas simulando una conversación humana.",
+      "answer": true,
+      "explanation": "Es la definición de chatbot que citan los apuntes (IBM): IA más NLP para comprender preguntas y automatizar respuestas.",
+      "source": "PIA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q242",
+      "type": "fill",
+      "prompt": "Completa el tipo de problema.",
+      "code": "Sugerir películas a cada usuario según lo que ha visto es un problema de ___ personalizada.",
+      "answer": [
+        "recomendación",
+        "recomendacion"
+      ],
+      "explanation": "Los motores que sugieren películas, música o productos según tus preferencias y comportamiento son recomendación personalizada.",
+      "source": "PIA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q243",
+      "type": "match",
+      "prompt": "Relaciona cada ejemplo con su tipo de problema.",
+      "pairs": [
+        [
+          "Diseñar nuevos fármacos con datos moleculares",
+          "Aprendizaje automático"
+        ],
+        [
+          "Componer música nueva",
+          "Generación de contenidos"
+        ],
+        [
+          "Inspeccionar piezas con cámaras",
+          "Visión por computadora"
+        ],
+        [
+          "Generar resúmenes de textos",
+          "Procesamiento del lenguaje natural"
+        ]
+      ],
+      "explanation": "Diseñar fármacos es aprendizaje automático; crear música, generación de contenidos; inspeccionar piezas con cámaras, visión por computadora; resumir textos, NLP.",
+      "source": "PIA UD1, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q244",
+      "type": "choice",
+      "prompt": "Un coche que circula solo interpretando lo que ve la cámara. ¿A qué tipo de problema pertenece la conducción autónoma, según los apuntes?",
+      "options": [
+        "Visión por computadora",
+        "Predicción y análisis de datos",
+        "Procesamiento del lenguaje natural",
+        "Recomendación personalizada"
+      ],
+      "answer": 0,
+      "explanation": "La conducción autónoma figura entre los ejemplos de visión por computadora, que interpreta y analiza imágenes y vídeos.",
+      "source": "PIA UD1, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q245",
+      "type": "truefalse",
+      "prompt": "La programación de horarios y la asignación de recursos son ejemplos de optimización y planificación.",
+      "answer": true,
+      "explanation": "Sí: la optimización y planificación busca soluciones óptimas a problemas complejos, como rutas, almacenamiento, asignación de recursos o programación de horarios.",
+      "source": "PIA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q246",
+      "type": "choice",
+      "prompt": "¿Qué significa que un lenguaje tenga buena legibilidad, según los apuntes?",
+      "options": [
+        "Que el programa se ejecuta muy rápido en cualquier ordenador",
+        "Que se escribe cerca de la lógica humana y del lenguaje natural",
+        "Que tiene muchas bibliotecas listas para reutilizar en proyectos",
+        "Que hay una gran comunidad que comparte soluciones a problemas"
+      ],
+      "answer": 1,
+      "explanation": "La legibilidad la dan los lenguajes de alto nivel de abstracción: se escriben cerca de la lógica humana y del lenguaje natural, lo que ayuda al trabajo en equipo.",
+      "source": "PIA UD1, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q247",
+      "type": "fill",
+      "prompt": "Completa lo que necesita Java para ejecutar su bytecode.",
+      "code": "El bytecode de Java se puede ejecutar en cualquier equipo que tenga una ___ virtual (JVM).",
+      "answer": [
+        "máquina",
+        "maquina"
+      ],
+      "explanation": "El código fuente de Java se convierte en bytecode y se ejecuta en cualquier máquina que tenga una máquina virtual (JVM). Eso da la portabilidad.",
+      "source": "PIA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q248",
+      "type": "choice",
+      "prompt": "¿Quién interpreta el bytecode de un programa Java?",
+      "options": [
+        "El navegador web en el que se abre el programa",
+        "La biblioteca Weka, que viene incluida con Java",
+        "La JVM (máquina virtual de Java)",
+        "El procesador del equipo, que lo ejecuta directamente"
+      ],
+      "answer": 2,
+      "explanation": "El bytecode es un lenguaje intermedio, más abstracto que el lenguaje máquina, y no lo ejecuta directamente el procesador: en Java lo interpreta la JVM. Por eso funciona en cualquier equipo que la tenga.",
+      "source": "PIA UD1, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q249",
+      "type": "choice",
+      "prompt": "¿Para qué sirve Stack Overflow, según los apuntes?",
+      "options": [
+        "Para medir la popularidad de los lenguajes de programación",
+        "Para descargar el bytecode de Java",
+        "Para entrenar modelos de IA en la nube",
+        "Para resolver dudas técnicas con ayuda de la comunidad"
+      ],
+      "answer": 3,
+      "explanation": "Es una comunidad donde plantear y consultar dudas técnicas, útil para resolver errores al programar o desplegar y también para la promoción profesional. Medir la popularidad de los lenguajes es cosa del índice TIOBE.",
+      "source": "PIA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q250",
+      "type": "truefalse",
+      "prompt": "XML permite definir etiquetas propias, mientras que las etiquetas de HTML están pensadas para páginas web.",
+      "answer": true,
+      "explanation": "XML es de propósito general y deja inventar etiquetas para estructurar datos. HTML sirve para definir el contenido y la apariencia de páginas web.",
+      "source": "PIA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q251",
+      "type": "order",
+      "prompt": "Ordena los pasos del web scraping.",
+      "steps": [
+        "Descargar los documentos HTML",
+        "Analizar los documentos",
+        "Extraer los datos objetivo",
+        "Estructurar y almacenar los datos extraídos"
+      ],
+      "explanation": "Se descargan los documentos HTML, se analizan, se extraen los datos objetivo y por último se estructuran y se almacenan.",
+      "source": "PIA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q252",
+      "type": "fill",
+      "prompt": "Completa cómo organiza JSON los datos.",
+      "code": "JSON estructura los datos en pares «clave: ___» y listas ordenadas.",
+      "answer": [
+        "valor"
+      ],
+      "explanation": "JSON organiza los datos en pares clave: valor y en listas ordenadas de valores.",
+      "source": "PIA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q253",
+      "type": "choice",
+      "prompt": "¿Qué lenguaje usan los apuntes para los ficheros de configuración que establecen el funcionamiento de un sistema de IA?",
+      "options": [
+        "HTML",
+        "JSON",
+        "XML",
+        "Julia"
+      ],
+      "answer": 2,
+      "explanation": "XML se usa para estructurar y compartir datos y también para los ficheros de configuración. JSON se asocia a los resultados de las APIs.",
+      "source": "PIA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q254",
+      "type": "match",
+      "prompt": "Relaciona cada formato con su uso en IA.",
+      "pairs": [
+        [
+          "HTML",
+          "Interfaz de usuario de la IA"
+        ],
+        [
+          "XML",
+          "Ficheros de configuración"
+        ],
+        [
+          "JSON",
+          "Resultados de las APIs de IA"
+        ],
+        [
+          "Web scraping",
+          "Extraer datos de sitios web de forma automatizada"
+        ]
+      ],
+      "explanation": "HTML sirve para la interfaz (y como fuente de datos con scraping); XML, para ficheros de configuración; JSON, para los resultados de las APIs; el web scraping extrae datos de sitios web de forma automatizada.",
+      "source": "PIA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q255",
+      "type": "truefalse",
+      "prompt": "La elasticidad de la nube permite aumentar o reducir los recursos contratados según la carga del sistema.",
+      "answer": true,
+      "explanation": "La agilidad y elasticidad es una de las tres ventajas: escalar la infraestructura según las necesidades, monitorizando el sistema.",
+      "source": "PIA UD1, apartado 2.3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q256",
+      "type": "fill",
+      "prompt": "Completa el servicio de AWS.",
+      "code": "Amazon ___ es el servicio de AWS para la síntesis de voz.",
+      "answer": [
+        "Polly"
+      ],
+      "explanation": "Amazon Polly es el servicio de AWS para la síntesis de voz.",
+      "source": "PIA UD1, apartado 2.4",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q257",
+      "type": "choice",
+      "prompt": "Quieres convertir texto a voz y voz a texto en Microsoft Azure. ¿Qué servicio usas?",
+      "options": [
+        "Azure Bot Service",
+        "Azure Speech Services",
+        "Watson Studio",
+        "Azure Machine Learning"
+      ],
+      "answer": 1,
+      "explanation": "Azure Speech Services hace la conversión de texto a voz y viceversa. Cognitive Services analiza imágenes, voz y texto, pero el servicio de conversión es Speech.",
+      "source": "PIA UD1, apartado 2.4",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud01-q258",
+      "type": "match",
+      "prompt": "Relaciona cada plataforma con su servicio para desarrollar modelos de machine learning.",
+      "pairs": [
+        [
+          "AWS",
+          "Amazon SageMaker"
+        ],
+        [
+          "Google Cloud",
+          "Cloud AI Platform"
+        ],
+        [
+          "Microsoft Azure",
+          "Azure Machine Learning"
+        ],
+        [
+          "IBM Watson",
+          "Watson Studio"
+        ]
+      ],
+      "explanation": "SageMaker es de AWS, Cloud AI Platform de Google, Azure Machine Learning de Azure y Watson Studio de IBM.",
+      "source": "PIA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q259",
+      "type": "truefalse",
+      "prompt": "Según la aclaración del profesor, hoy los servicios de IA de Google Cloud que listan los apuntes se agrupan en Vertex AI.",
+      "answer": true,
+      "explanation": "Es la errata aclarada por el profesor en el apartado 2.4: los apuntes listan AI Platform, AutoML, Vision, etc. por separado, pero hoy Google los agrupa en Vertex AI.",
+      "source": "PIA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q260",
+      "type": "choice",
+      "prompt": "¿Qué servicio de AWS procesa lenguaje natural?",
+      "options": [
+        "Amazon Lex",
+        "Amazon Rekognition",
+        "Amazon Polly",
+        "Amazon Comprehend"
+      ],
+      "answer": 3,
+      "explanation": "Amazon Comprehend es el de lenguaje natural. Lex crea chatbots, Rekognition analiza imágenes y Polly sintetiza voz.",
+      "source": "PIA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q280",
+      "type": "choice",
+      "prompt": "Tu empresa quiere que alguien investigue algoritmos nuevos y mejore los que ya existen, y que sepa álgebra lineal, cálculo numérico y estadística a fondo. ¿Qué perfil buscas?",
+      "options": [
+        "Ingeniero de datos",
+        "Científico de datos",
+        "Desarrollador de software de IA",
+        "Experto en ética de IA"
+      ],
+      "answer": 1,
+      "explanation": "Investigar algoritmos nuevos y optimizar los existentes, con matemáticas profundas, es lo que los apuntes atribuyen al científico de datos. El ingeniero de datos se ocupa de almacenar y mover datos, no de investigar algoritmos.",
+      "source": "PIA UD1, apartado 3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q281",
+      "type": "truefalse",
+      "prompt": "El ingeniero de Machine Learning aplica herramientas y desarrollos que ya existen a un problema concreto para sacar información útil en la toma de decisiones.",
+      "answer": true,
+      "explanation": "Es la diferencia con el científico de datos: este investiga y crea algoritmos; el ingeniero de ML aplica lo que hay y mantiene los modelos funcionando.",
+      "source": "PIA UD1, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q282",
+      "type": "choice",
+      "prompt": "¿Qué es un pipeline en el ámbito de la IA?",
+      "options": [
+        "Un tipo de red neuronal que reconoce imágenes y vídeos a partir de datos etiquetados",
+        "Un lenguaje de marcas pensado para guardar y describir datos en ficheros",
+        "Un contrato legal entre la empresa y el proveedor del servicio de IA",
+        "Un conjunto de procesos que recoge datos en bruto, los transforma y los almacena"
+      ],
+      "answer": 3,
+      "explanation": "Un pipeline es una cadena por la que pasan los datos: de varias fuentes, se analizan y transforman y se guardan. Al final alimentan el entrenamiento de los modelos.",
+      "source": "PIA UD1, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q283",
+      "type": "match",
+      "prompt": "Relaciona cada perfil con lo que hace.",
+      "pairs": [
+        [
+          "Especialista en NLP",
+          "Traducción automática y generación de texto"
+        ],
+        [
+          "Ingeniero de visión por computadora",
+          "Reconocimiento facial y detección de objetos"
+        ],
+        [
+          "Experto en ética de IA",
+          "Sesgos algorítmicos y privacidad"
+        ],
+        [
+          "Ingeniero de datos",
+          "Arquitecturas escalables y pipelines"
+        ]
+      ],
+      "explanation": "NLP trabaja con lenguaje, visión con imágenes y vídeo, ética con sesgos y privacidad, e ingeniería de datos con el almacenamiento y el flujo de grandes volúmenes de datos.",
+      "source": "PIA UD1, apartado 3",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q284",
+      "type": "choice",
+      "prompt": "Ana quiere un perfil que organice y procese la enorme cantidad de datos que acumula su empresa. ¿A quién contrata?",
+      "options": [
+        "A un ingeniero de Machine Learning",
+        "A un especialista en NLP",
+        "A un especialista en Big Data",
+        "A un experto en ética de IA"
+      ],
+      "answer": 2,
+      "explanation": "Gestionar, almacenar y procesar grandes volúmenes de datos es trabajo del ingeniero de datos o especialista en Big Data. El ingeniero de ML llega después, para elegir y aplicar modelos.",
+      "source": "PIA UD1, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q285",
+      "type": "fill",
+      "prompt": "Completa: el perfil que trabaja con imágenes y vídeos, por ejemplo en el reconocimiento facial, es el ingeniero de ___ por computadora.",
+      "code": "Ingeniero de ___ por computadora",
+      "answer": [
+        "visión"
+      ],
+      "explanation": "El ingeniero de visión por computadora desarrolla sistemas que interpretan y analizan imágenes y vídeos.",
+      "source": "PIA UD1, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q286",
+      "type": "choice",
+      "prompt": "Según los apuntes, ¿qué gana una empresa ofreciendo oportunidades de promoción a sus empleados?",
+      "options": [
+        "Pagar menos a sus trabajadores en el futuro porque ya han ascendido",
+        "Retener a empleados con talento y comprometidos a largo plazo",
+        "Evitar tener que ofrecer cursos de formación a la plantilla",
+        "Dejar de contratar perfiles nuevos y cerrar sus ofertas de empleo"
+      ],
+      "answer": 1,
+      "explanation": "Desde el punto de vista de la empresa, la promoción ayuda a retener a empleados con talento y comprometidos con la organización a largo plazo.",
+      "source": "PIA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q287",
+      "type": "match",
+      "prompt": "Relaciona cada iniciativa de promoción con un ejemplo.",
+      "pairs": [
+        [
+          "Plataformas especializadas",
+          "Mantener activo tu perfil en LinkedIn o GitHub"
+        ],
+        [
+          "Eventos y conferencias",
+          "Ir a un congreso de IA para hacer contactos"
+        ],
+        [
+          "Comunidad y colaboración",
+          "Participar en un hackathon o en un foro"
+        ],
+        [
+          "Formación y divulgación",
+          "Publicar tutoriales o dar un taller"
+        ]
+      ],
+      "explanation": "Son las cuatro iniciativas de los apuntes. Cada una cubre una forma distinta de darte a conocer: tu perfil, tus contactos, tu colaboración y lo que enseñas.",
+      "source": "PIA UD1, apartado 3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q288",
+      "type": "truefalse",
+      "prompt": "En la iniciativa de comunidad y colaboración, los apuntes recomiendan intentar que la relación sea bidireccional: aportar además de recibir.",
+      "answer": true,
+      "explanation": "Pone «es importante intentar establecer una relación bidireccional para promocionarse profesionalmente»: compartes y aprendes, no solo pides.",
+      "source": "PIA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q289",
+      "type": "choice",
+      "prompt": "Un hackathon es un evento en el que...",
+      "options": [
+        "se firma un contrato con una empresa de IA para desarrollar un producto",
+        "se compran y venden conjuntos de datos entre empresas y organizaciones",
+        "equipos resuelven un reto de forma intensiva durante pocos días",
+        "una sola persona da una conferencia que dura varios meses seguidos"
+      ],
+      "answer": 2,
+      "explanation": "Los hackathones son eventos del sector del software: equipos formados al principio, trabajo intensivo durante pocos días y, normalmente, presenciales.",
+      "source": "PIA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q290",
+      "type": "choice",
+      "prompt": "No puedes ir a un hackathon presencial pero quieres practicar con datos reales de empresas. ¿Qué te ofrece Kaggle?",
+      "options": [
+        "Un título oficial de la Junta de Andalucía que acredita tu formación en IA",
+        "Desafíos de machine learning con datos que ponen empresas y organizaciones",
+        "Una oferta de empleo garantizada en una de las empresas participantes",
+        "Un servidor propio para ejecutar los sistemas de tu empresa"
+      ],
+      "answer": 1,
+      "explanation": "Kaggle permite trabajar en desafíos de machine learning online y tiene un catálogo de conjuntos de datos para probar técnicas con datos reales y actuales.",
+      "source": "PIA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q291",
+      "type": "fill",
+      "prompt": "Completa: LinkedIn, Stack Overflow, GitHub y Kaggle son ejemplos de plataformas ___ en tecnología e IA.",
+      "code": "Plataformas ___ en tecnología e IA",
+      "answer": [
+        "especializadas"
+      ],
+      "explanation": "Los apuntes llaman así a las plataformas de reclutamiento donde se concentran profesionales de alto nivel del campo de la IA.",
+      "source": "PIA UD1, apartado 3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q292",
+      "type": "choice",
+      "prompt": "Un sistema de IA toma una decisión importante y nadie entiende cómo ha llegado a ella. ¿Qué preocupación ética es?",
+      "options": [
+        "La transparencia",
+        "La capacidad de almacenamiento",
+        "La velocidad de procesamiento",
+        "La interoperabilidad"
+      ],
+      "answer": 0,
+      "explanation": "Los algoritmos complejos dificultan entender cómo se decide, y eso plantea dudas de responsabilidad y rendición de cuentas.",
+      "source": "PIA UD1, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q293",
+      "type": "truefalse",
+      "prompt": "Según los apuntes, la seguridad es una preocupación ética porque la IA también puede usarse para crear ataques más sofisticados.",
+      "answer": true,
+      "explanation": "Pueden entrenarse sistemas de IA para detectar vulnerabilidades de seguridad y explotarlas.",
+      "source": "PIA UD1, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q294",
+      "type": "choice",
+      "prompt": "Un coche autónomo provoca un accidente. Nadie sabe si responde el fabricante, el usuario o el sistema. ¿Qué implicación es?",
+      "options": [
+        "Social, por la automatización",
+        "Ética, por la transparencia",
+        "Legal, por la responsabilidad",
+        "Ninguna: la IA no tiene implicaciones"
+      ],
+      "answer": 2,
+      "explanation": "Preguntar quién responde cuando una IA daña a alguien es el problema legal de la responsabilidad.",
+      "source": "PIA UD1, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q295",
+      "type": "choice",
+      "prompt": "Un sistema de IA crea una obra de arte y no está claro quién es su propietario. ¿Qué problema legal es?",
+      "options": [
+        "Responsabilidad por el daño causado",
+        "Propiedad intelectual",
+        "Privacidad de los datos personales",
+        "Automatización de empleos"
+      ],
+      "answer": 1,
+      "explanation": "La IA puede crear productos nuevos, pero cuesta saber de quién son: fabricante, usuario o el propio sistema.",
+      "source": "PIA UD1, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q296",
+      "type": "match",
+      "prompt": "Relaciona cada preocupación con su tipo de implicación.",
+      "pairs": [
+        [
+          "Transparencia de los algoritmos",
+          "Ética"
+        ],
+        [
+          "Propiedad intelectual",
+          "Legal"
+        ],
+        [
+          "Pérdida de empleos por automatización",
+          "Social"
+        ]
+      ],
+      "explanation": "Transparencia de los algoritmos: ética. Propiedad intelectual: legal. Pérdida de empleos por la automatización: social. La privacidad sale en los apuntes como ética y como legal.",
+      "source": "PIA UD1, apartado 4",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q297",
+      "type": "choice",
+      "prompt": "Un banco usa una IA que perpetúa prejuicios y rechaza más créditos a un grupo marginado. ¿Qué implicación social es?",
+      "options": [
+        "Automatización",
+        "Seguridad",
+        "Discriminación",
+        "Propiedad intelectual"
+      ],
+      "answer": 2,
+      "explanation": "En contratación, vivienda o crédito la IA puede perpetuar prejuicios existentes y la desigualdad, y afecta sobre todo a grupos marginados.",
+      "source": "PIA UD1, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q298",
+      "type": "truefalse",
+      "prompt": "Los apuntes consideran que las leyes de privacidad actuales bastan sin cambios para un mundo impulsado por la IA.",
+      "answer": false,
+      "explanation": "Dicen lo contrario: pueden no ser suficientes y quizá haya que actualizarlas, porque la IA recopila muchos datos y los usa para decidir.",
+      "source": "PIA UD1, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q299",
+      "type": "fill",
+      "prompt": "Completa: la IA puede ___ trabajos y tener un impacto importante en las personas que dependen de ellos.",
+      "code": "La IA puede ___ trabajos",
+      "answer": [
+        "reemplazar"
+      ],
+      "explanation": "La automatización es una implicación social: algunos trabajos pueden ser reemplazados por sistemas de IA.",
+      "source": "PIA UD1, apartado 4",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q300",
+      "type": "choice",
+      "prompt": "¿Qué hace la LOPD-GDD (Ley Orgánica 3/2018)?",
+      "options": [
+        "Crea la Agencia Nacional de Supervisión de la IA y el sello de IA confiable",
+        "Adapta el Derecho español al Reglamento General de Protección de Datos",
+        "Regula las multas de la Ley de IA de la UE",
+        "Crea el Observatorio OBISAL"
+      ],
+      "answer": 1,
+      "explanation": "Es la ley de protección de datos personales y garantía de los derechos digitales y adapta el Derecho interno al RGPD.",
+      "source": "PIA UD1, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q301",
+      "type": "choice",
+      "prompt": "¿Qué dice la Ley 15/2022 sobre la IA?",
+      "options": [
+        "Prohíbe todo uso de IA en la administración y en las empresas del país",
+        "Obliga a las empresas a usar IA",
+        "Recoge la primera regulación positiva del uso de la IA en España",
+        "Deroga la LOPD-GDD"
+      ],
+      "answer": 2,
+      "explanation": "Es la ley integral para la igualdad de trato y la no discriminación, de 12 de julio de 2022.",
+      "source": "PIA UD1, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q302",
+      "type": "match",
+      "prompt": "Relaciona cada medida de la Estrategia Nacional con lo que es.",
+      "pairs": [
+        [
+          "Sandbox Regulatorio",
+          "Espacio para definir buenas prácticas con las compañías de IA"
+        ],
+        [
+          "Agencia Nacional de Supervisión",
+          "Organismo para supervisar la IA"
+        ],
+        [
+          "OBISAL",
+          "Observatorio del impacto social y ético de los algoritmos"
+        ],
+        [
+          "Sello de IA confiable",
+          "Distintivo para la IA fiable"
+        ]
+      ],
+      "explanation": "Son medidas de la Medida Catorce del Plan España Digital 2026, junto con los planes para colectivos vulnerables y de sensibilización.",
+      "source": "PIA UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q303",
+      "type": "choice",
+      "prompt": "¿Cuál es el objetivo del sandbox regulatorio de IA?",
+      "options": [
+        "Entrenar modelos de IA con datos personales de los ciudadanos",
+        "Multar a las empresas que incumplan la regulación europea de IA",
+        "Almacenar en la nube los datos de las empresas de IA",
+        "Conectar a autoridades y empresas de IA para definir buenas prácticas"
+      ],
+      "answer": 3,
+      "explanation": "Es un espacio digital, hecho junto con la Comisión Europea, para definir de forma conjunta cómo aplicar la regulación europea y garantizar su cumplimiento.",
+      "source": "PIA UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q304",
+      "type": "choice",
+      "prompt": "¿Qué es el Compliance en el desarrollo de IA?",
+      "options": [
+        "Un tipo de licencia de software que permite usar un programa de IA",
+        "El procedimiento oficial para registrar la patente de un algoritmo de IA",
+        "Prácticas de la empresa para prevenir, gestionar y controlar riesgos legales",
+        "Un lenguaje de programación"
+      ],
+      "answer": 2,
+      "explanation": "Compliance es cumplimiento normativo: procedimientos internos para detectar, clasificar y controlar los riesgos legales de desarrollar IA.",
+      "source": "PIA UD1, apartado 4.1",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q305",
+      "type": "truefalse",
+      "prompt": "La Ley Orgánica 15/1999 queda totalmente sin efecto: la LOPD-GDD no deja ninguna actividad regulada por ella.",
+      "answer": false,
+      "explanation": "La LOPD-GDD la deroga, pero los apuntes dicen que la antigua se mantiene vigente para regular ciertas actividades.",
+      "source": "PIA UD1, apartado 4.1",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q306",
+      "type": "choice",
+      "prompt": "Una IA selecciona personal usando el CV y además el comportamiento de los candidatos en redes sociales. ¿Qué nivel de riesgo tiene según el profesor?",
+      "options": [
+        "Riesgo mínimo o nulo",
+        "Alto riesgo",
+        "Riesgo limitado",
+        "Riesgo inaceptable"
+      ],
+      "answer": 3,
+      "explanation": "Puntuar a personas con su comportamiento en redes es puntuación ciudadana (art. 5.1.c): prohibida. Solo con el CV sería alto riesgo (anexo III.4.a).",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud01-q307",
+      "type": "choice",
+      "prompt": "La misma IA de selección de personal, pero que mira solo el CV. ¿Qué nivel de riesgo tiene?",
+      "options": [
+        "Alto riesgo",
+        "Riesgo inaceptable",
+        "Riesgo limitado",
+        "Riesgo mínimo"
+      ],
+      "answer": 0,
+      "explanation": "Empleo y selección de personal están en el anexo III.4.a: alto riesgo, permitido con obligaciones estrictas.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 3
+    },
+    {
+      "id": "pia-ud01-q308",
+      "type": "choice",
+      "prompt": "¿Cuál de estas obligaciones afecta a los sistemas de alto riesgo?",
+      "options": [
+        "Dejar de usar datos de entrenamiento para evitar resultados discriminatorios",
+        "Llevar un registro de la actividad para poder rastrear los resultados",
+        "Cerrar el sistema a las autoridades",
+        "Publicar el código fuente"
+      ],
+      "answer": 1,
+      "explanation": "Entre las obligaciones: gestión de riesgos, datos de calidad, registro de actividad, documentación, información clara, supervisión humana y robustez, seguridad y precisión.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q309",
+      "type": "choice",
+      "prompt": "Un chatbot atiende las incidencias de los clientes y las deriva a un técnico si no puede resolverlas. ¿Qué obligación tiene?",
+      "options": [
+        "Pasar una evaluación de riesgos como infraestructura crítica",
+        "Informar al usuario de que habla con una máquina",
+        "Está prohibido",
+        "Ninguna, es de riesgo mínimo"
+      ],
+      "answer": 1,
+      "explanation": "Es riesgo limitado: lo que se exige es transparencia, que el usuario sepa que interactúa con una IA.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q310",
+      "type": "truefalse",
+      "prompt": "Un filtro de spam o un videojuego con IA son de riesgo mínimo, y la mayoría de los sistemas de IA usados hoy en la UE están en esta categoría.",
+      "answer": true,
+      "explanation": "El riesgo mínimo o nulo permite el uso libre; es la gran mayoría de los sistemas.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q311",
+      "type": "choice",
+      "prompt": "Una comunidad de vecinos quiere una IA que clasifique el comportamiento de los residentes y dé bonificaciones según su civismo. ¿Qué es?",
+      "options": [
+        "Riesgo inaceptable",
+        "Riesgo limitado",
+        "Alto riesgo",
+        "Riesgo mínimo o nulo"
+      ],
+      "answer": 0,
+      "explanation": "Vigilar el comportamiento, clasificar a las personas y premiar o penalizar es puntuación ciudadana: prohibida.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q312",
+      "type": "match",
+      "prompt": "Relaciona cada nivel de riesgo con su consecuencia.",
+      "pairs": [
+        [
+          "Riesgo inaceptable",
+          "Prohibido"
+        ],
+        [
+          "Alto riesgo",
+          "Permitido con obligaciones estrictas"
+        ],
+        [
+          "Riesgo limitado",
+          "Obligaciones de transparencia"
+        ],
+        [
+          "Riesgo mínimo",
+          "Uso libre"
+        ]
+      ],
+      "explanation": "Cuanto más grave el riesgo, más dura la norma: de la prohibición total al uso libre.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q313",
+      "type": "choice",
+      "prompt": "Según los apuntes, ¿cuándo se permite la recogida de datos biométricos en tiempo real?",
+      "options": [
+        "Siempre que lo pida una empresa privada que lo necesite",
+        "Nunca, en ningún caso, ni siquiera con una orden judicial de por medio",
+        "Solo en casos concretos y con autorización judicial previa",
+        "Solo en la UE, sin control"
+      ],
+      "answer": 2,
+      "explanation": "El vídeo de RTVE dice que se permitirá solo para casos concretos, como terrorismo o tráfico de personas, y previa autorización judicial.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q314",
+      "type": "truefalse",
+      "prompt": "Tras la modificación del Reglamento de julio de 2026, las obligaciones de alto riesgo del anexo III pasan al 2 de diciembre de 2027.",
+      "answer": true,
+      "explanation": "Es un cambio posterior a los apuntes: anexo III al 2027-12-02 y productos regulados al 2028-08-02. En un examen sobre los apuntes, responde lo que dicen ellos.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 2
+    },
+    {
+      "id": "pia-ud01-q315",
+      "type": "choice",
+      "prompt": "Una IA que manipula el comportamiento de las personas o explota sus vulnerabilidades pertenece a...",
+      "options": [
+        "Riesgo limitado",
+        "Riesgo inaceptable",
+        "Alto riesgo",
+        "Riesgo mínimo o nulo"
+      ],
+      "answer": 1,
+      "explanation": "Es una de las aplicaciones prohibidas del riesgo inaceptable, junto con la puntuación ciudadana y la categorización biométrica sensible.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q316",
+      "type": "order",
+      "prompt": "Ordena los niveles de riesgo de la Ley de IA, del más grave al más leve.",
+      "steps": [
+        "Riesgo inaceptable",
+        "Alto riesgo",
+        "Riesgo limitado",
+        "Riesgo mínimo o nulo"
+      ],
+      "explanation": "Prohibido, permitido con obligaciones estrictas, solo transparencia y uso libre.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q317",
+      "type": "truefalse",
+      "prompt": "Una IA que decide a quién se concede un crédito está en un ámbito de alto riesgo.",
+      "answer": true,
+      "explanation": "Los servicios esenciales, como la calificación crediticia, son ámbito de alto riesgo.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q318",
+      "type": "choice",
+      "prompt": "Una web publica textos generados por IA para informar al público sobre asuntos de interés público. ¿Qué debe hacer?",
+      "options": [
+        "Nada, porque se considera un sistema de riesgo mínimo",
+        "Dejar de publicarlos",
+        "Etiquetarlos como generados artificialmente",
+        "Pedir autorización judicial"
+      ],
+      "answer": 2,
+      "explanation": "En riesgo limitado, el texto de IA publicado para informar sobre asuntos de interés público debe etiquetarse; igual que los deepfakes.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 1
+    },
+    {
+      "id": "pia-ud01-q319",
+      "type": "fill",
+      "prompt": "Completa: Los sistemas de ___ ciudadana registran y controlan el comportamiento y aplican penalizaciones o recompensas; están prohibidos.",
+      "code": "Sistemas de ___ ciudadana",
+      "answer": [
+        "puntuación"
+      ],
+      "explanation": "Puntuación ciudadana: evaluar y clasificar a las personas por su comportamiento. Riesgo inaceptable.",
+      "source": "PIA UD1, apartado 4.2",
+      "difficulty": 1
     }
   ],
   "explain": [
@@ -2125,6 +3761,436 @@
         },
         {
           "say": "C tiene 2 días de margen: puede tardar hasta 3 días sin retrasar nada."
+        }
+      ]
+    },
+    {
+      "term": "compilados",
+      "what": "Un lenguaje **compilado** se traduce entero a código máquina antes de ejecutarlo, y el resultado es un archivo ejecutable.",
+      "example": "# programa.c  ->  compilador  ->  programa.exe\n# después solo se ejecuta programa.exe",
+      "steps": [
+        {
+          "say": "Escribes el código fuente, por ejemplo `programa.c`."
+        },
+        {
+          "say": "El compilador lo traduce entero a código máquina y avisa de los errores antes de ejecutar nada."
+        },
+        {
+          "say": "Se genera un archivo ejecutable, `programa.exe`."
+        },
+        {
+          "say": "Ejecutas ese archivo cuantas veces quieras, ya sin traducir. Por eso suele ir más rápido."
+        }
+      ]
+    },
+    {
+      "term": "interpretados",
+      "what": "Un lenguaje **interpretado** lo lee y ejecuta línea a línea un intérprete mientras el programa corre, sin crear ningún ejecutable.",
+      "example": "print(\"uno\")\nprint(\"dos\")\nprint(\"tres\")",
+      "steps": [
+        {
+          "say": "El intérprete lee la línea 1, `print(\"uno\")`, la traduce y la ejecuta: sale `uno`."
+        },
+        {
+          "say": "Pasa a la línea 2, la traduce y la ejecuta: sale `dos`."
+        },
+        {
+          "say": "Lo mismo con la línea 3: sale `tres`. No ha hecho falta crear ningún archivo ejecutable."
+        },
+        {
+          "say": "Si la línea 3 fallara al ejecutarse (por ejemplo, al dividir entre cero), las dos primeras ya se habrían ejecutado."
+        }
+      ]
+    },
+    {
+      "term": "Tipado dinámico",
+      "what": "En el **tipado dinámico** los tipos se comprueban al ejecutar, así que una variable puede guardar un número y luego un texto.",
+      "example": "x = 10\nx = \"diez\"\nprint(type(x))",
+      "steps": [
+        {
+          "say": "`x = 10`: la variable `x` guarda un entero (`int`)."
+        },
+        {
+          "say": "`x = \"diez\"`: ahora guarda un texto (`str`). Python no se queja, porque no comprueba el tipo hasta que hace falta."
+        },
+        {
+          "say": "`type(x)` pregunta qué hay dentro ahora: sale `<class 'str'>`."
+        },
+        {
+          "say": "En un lenguaje de tipado estático como Java, el segundo paso daría error antes de ejecutar."
+        }
+      ]
+    },
+    {
+      "term": "acoplamiento",
+      "what": "El **acoplamiento** mide lo mucho que dependen unas piezas del software de otras. Cuanto más bajo, mejor: se puede cambiar una pieza sin romper las demás.",
+      "steps": [
+        {
+          "say": "Acoplamiento alto: si cambias la pieza A, tienes que tocar también B y C porque dependen de ella.",
+          "boxes": [
+            "A",
+            "B",
+            "C"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Acoplamiento bajo: cada pieza se comunica con las demás por una entrada clara y puedes cambiar A sin tocar el resto.",
+          "boxes": [
+            "A",
+            "B",
+            "C"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Por eso en el diseño se intenta reducir el acoplamiento y poder reutilizar componentes."
+        }
+      ]
+    },
+    {
+      "term": "datos de validación",
+      "what": "Son datos distintos de los de entrenamiento, que el modelo no ha visto al aprender. Sirven para comprobar si de verdad ha aprendido o solo se sabe los ejemplos de memoria.",
+      "example": "datos = list(range(1, 11))\nentrenamiento = datos[:8]\nvalidacion = datos[8:]\nprint(entrenamiento)\nprint(validacion)",
+      "steps": [
+        {
+          "say": "Tienes 10 datos en total.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "say": "Los 8 primeros se usan para entrenar: de ahí aprende el modelo.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "say": "Los 2 últimos se guardan para validar: el modelo no los ha visto y se comprueba cuánto acierta con ellos.",
+          "boxes": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "mark": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "term": "hiperparámetros",
+      "what": "Son los ajustes del entrenamiento que fija una persona antes de empezar, como cuánto aprende en cada paso. No los aprende el modelo; se prueban varios valores y se queda el que da mejores resultados.",
+      "steps": [
+        {
+          "say": "Entrenas el modelo con un ajuste inicial, por ejemplo aprender despacio."
+        },
+        {
+          "say": "Miras los resultados con los datos de validación."
+        },
+        {
+          "say": "Cambias el ajuste (aprender más rápido) y vuelves a entrenar y validar."
+        },
+        {
+          "say": "Te quedas con los valores que dan los mejores resultados. Eso es optimizar los hiperparámetros."
+        }
+      ]
+    },
+    {
+      "term": "web scraping",
+      "what": "Sacar datos de páginas web de forma automática: un programa descarga el HTML, lo lee y se queda solo con lo que interesa.",
+      "example": "html = '<p>Precio: 25 euros</p>'\nprecio = html.split('Precio: ')[1].split(' ')[0]\nprint(precio)",
+      "steps": [
+        {
+          "say": "Se descarga el documento HTML de la página."
+        },
+        {
+          "say": "Se analiza: el programa recorre las etiquetas buscando lo que quiere."
+        },
+        {
+          "say": "Se extrae el dato objetivo, por ejemplo el precio `25`."
+        },
+        {
+          "say": "Se estructura y se guarda (en una tabla, un JSON...) para usarlo después, por ejemplo para entrenar un modelo."
+        }
+      ]
+    },
+    {
+      "term": "bytecode",
+      "what": "Código intermedio de Java: no es código para un ordenador concreto, sino para la JVM, que lo ejecuta en cada equipo. Por eso Java es portable.",
+      "steps": [
+        {
+          "say": "Escribes el programa en Java (código fuente).",
+          "boxes": [
+            "Código Java"
+          ]
+        },
+        {
+          "say": "El compilador lo convierte en bytecode, que vale para cualquier máquina.",
+          "boxes": [
+            "Código Java",
+            "Bytecode"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Cada ordenador con una JVM interpreta ese mismo bytecode y lo ejecuta.",
+          "boxes": [
+            "Código Java",
+            "Bytecode",
+            "JVM en Windows",
+            "JVM en Linux"
+          ],
+          "mark": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "term": "elasticidad",
+      "what": "Poder aumentar los recursos contratados cuando hay mucha carga y reducirlos cuando baja, pagando solo por lo que se usa.",
+      "steps": [
+        {
+          "say": "Un día normal: 2 servidores bastan para atender los pedidos.",
+          "boxes": [
+            "Servidor 1",
+            "Servidor 2"
+          ]
+        },
+        {
+          "say": "Llega la campaña de Navidad y la carga se dispara: se contratan 2 más.",
+          "boxes": [
+            "Servidor 1",
+            "Servidor 2",
+            "Servidor 3",
+            "Servidor 4"
+          ],
+          "mark": [
+            2,
+            3
+          ]
+        },
+        {
+          "say": "Pasa la campaña: se liberan los dos extra y se deja de pagar por ellos.",
+          "boxes": [
+            "Servidor 1",
+            "Servidor 2"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "clave: valor",
+      "what": "Un par en JSON: la clave es el nombre del dato (entre comillas) y el valor es el dato en sí. Varios pares se separan con comas dentro de llaves.",
+      "example": "{\"pedido\": 1042, \"estado\": \"en reparto\"}",
+      "steps": [
+        {
+          "say": "`\"pedido\"` es la clave y `1042` su valor."
+        },
+        {
+          "say": "`\"estado\"` es la clave y `\"en reparto\"` su valor."
+        },
+        {
+          "say": "Las llaves `{ }` encierran el conjunto de pares."
+        }
+      ]
+    },
+    {
+      "term": "pipeline",
+      "what": "Una cadena de procesos por la que pasan los datos: se recogen en bruto de varias fuentes, se transforman y se guardan listos para entrenar un modelo.",
+      "example": "datos = [' 10 ', '20', 'x', ' 30']\nlimpios = [int(d) for d in datos if d.strip().isdigit()]\nprint(limpios)",
+      "steps": [
+        {
+          "say": "Entran los datos en bruto de varias fuentes.",
+          "boxes": [
+            "fuente A",
+            "fuente B",
+            "fuente C"
+          ]
+        },
+        {
+          "say": "Se limpian y transforman.",
+          "boxes": [
+            "recoger",
+            "limpiar",
+            "transformar"
+          ],
+          "mark": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "Se almacenan.",
+          "boxes": [
+            "recoger",
+            "limpiar",
+            "transformar",
+            "guardar"
+          ],
+          "mark": [
+            3
+          ]
+        },
+        {
+          "say": "Alimentan el entrenamiento del modelo."
+        }
+      ]
+    },
+    {
+      "term": "cuatro niveles de riesgo",
+      "what": "La Ley de IA ordena los sistemas por el riesgo que suponen y, según el nivel, prohíbe, exige mucho, exige solo transparencia o deja libre.",
+      "steps": [
+        {
+          "say": "Del más grave al más leve.",
+          "boxes": [
+            "Inaceptable",
+            "Alto",
+            "Limitado",
+            "Mínimo"
+          ]
+        },
+        {
+          "say": "Inaceptable: prohibido.",
+          "boxes": [
+            "Inaceptable",
+            "Alto",
+            "Limitado",
+            "Mínimo"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Alto riesgo: permitido con obligaciones estrictas.",
+          "boxes": [
+            "Inaceptable",
+            "Alto",
+            "Limitado",
+            "Mínimo"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Limitado: avisar con transparencia.",
+          "boxes": [
+            "Inaceptable",
+            "Alto",
+            "Limitado",
+            "Mínimo"
+          ],
+          "mark": [
+            2
+          ]
+        },
+        {
+          "say": "Mínimo: uso libre.",
+          "boxes": [
+            "Inaceptable",
+            "Alto",
+            "Limitado",
+            "Mínimo"
+          ],
+          "mark": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "term": "puntuación ciudadana",
+      "what": "Un sistema que vigila el comportamiento de las personas, les pone una nota y las premia o castiga según esa nota. Está prohibido (riesgo inaceptable, art. 5.1.c).",
+      "example": "Comunidad de vecinos: una IA anota quién deja los patios limpios y quién no, y da bonificaciones según su civismo.",
+      "steps": [
+        {
+          "say": "La IA vigila el comportamiento de cada vecino."
+        },
+        {
+          "say": "Los clasifica y les da una nota."
+        },
+        {
+          "say": "Aplica premios o penalizaciones según la nota."
+        },
+        {
+          "say": "Eso es puntuación ciudadana: riesgo inaceptable, prohibido. La misma lógica aplicada al CV y las redes sociales de un candidato también lo es."
+        }
+      ]
+    },
+    {
+      "term": "registro de actividad",
+      "what": "Un diario detallado de lo que hace el sistema de alto riesgo, para poder rastrear cómo llegó a sus resultados (trazabilidad).",
+      "example": "2026-01-10 09:00 solicitud 17 -> crédito denegado (motivo: ingresos)\n2026-01-10 09:02 solicitud 18 -> crédito concedido",
+      "steps": [
+        {
+          "say": "El sistema decide y anota cada decisión."
+        },
+        {
+          "say": "Meses después alguien reclama."
+        },
+        {
+          "say": "Con el registro se reconstruye qué datos se usaron y por qué salió ese resultado."
+        }
+      ]
+    },
+    {
+      "term": "Sandbox Regulatorio",
+      "what": "Un espacio de pruebas controlado donde autoridades y empresas de IA acuerdan juntas cómo aplicar bien la regulación europea.",
+      "steps": [
+        {
+          "say": "Una empresa de IA presenta su sistema en el espacio de pruebas."
+        },
+        {
+          "say": "Las autoridades revisan con ella cómo cumplir la regulación."
+        },
+        {
+          "say": "Resultado: buenas prácticas compartidas antes de salir al mercado."
         }
       ]
     }

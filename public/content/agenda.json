@@ -429,8 +429,8 @@
         "date": "2027-01-11",
         "items": [
           {
-            "t": "App, PIA UD1: parte 1 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 88,
+            "t": "App, PIA UD1: de «Programar y el buen programador» a «Clasificación de los lenguajes» (4 lecciones)",
+            "min": 95,
             "go": "/unidad/pia-ud01"
           }
         ]
@@ -439,8 +439,8 @@
         "date": "2027-01-12",
         "items": [
           {
-            "t": "App, PIA UD1: parte 2 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 88,
+            "t": "App, PIA UD1: de «Ciclo de desarrollo del software» a «Problemas típicos de la IA» (5 lecciones)",
+            "min": 115,
             "go": "/unidad/pia-ud01"
           }
         ]
@@ -449,8 +449,8 @@
         "date": "2027-01-13",
         "items": [
           {
-            "t": "App, PIA UD1: parte 3 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 88,
+            "t": "App, PIA UD1: de «Problemas típicos de la IA» a «Lenguajes de marcas en IA» (5 lecciones)",
+            "min": 85,
             "go": "/unidad/pia-ud01"
           }
         ]
@@ -459,8 +459,8 @@
         "date": "2027-01-14",
         "items": [
           {
-            "t": "App, PIA UD1: parte 4 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 88,
+            "t": "App, PIA UD1: de «La nube y las plataformas de IA» a «Perfiles profesionales y promoción» (5 lecciones)",
+            "min": 110,
             "go": "/unidad/pia-ud01"
           }
         ]
@@ -473,20 +473,20 @@
             "min": 10
           },
           {
-            "t": "App, PIA UD1: parte 5 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 88,
+            "t": "App, PIA UD1: de «Implicaciones éticas, legales y sociales» a «Ley de IA de la UE» (6 lecciones)",
+            "min": 105,
             "go": "/unidad/pia-ud01"
-          },
-          {
-            "t": "Examen de PIA UD1 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
-            "min": 10,
-            "go": "/quiz/exam/pia-ud01"
           }
         ]
       },
       {
         "date": "2027-01-16",
         "items": [
+          {
+            "t": "Examen de PIA UD1 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
+            "min": 10,
+            "go": "/quiz/exam/pia-ud01"
+          },
           {
             "t": "App, PIA UD2: parte 1 de 8. La estoy rehaciendo; el plan se ajusta cuando esté",
             "min": 84,
