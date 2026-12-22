@@ -15,24 +15,54 @@
       "section": "1. Motivación y origen",
       "cards": [
         {
+          "title": "De qué va la unidad",
+          "body": "Imagina que te piden guardar y analizar los datos de todos los camiones de una empresa, o las páginas de medio internet. Un ordenador normal no puede. **Apache Hadoop** es la plataforma que nació para resolver ese problema, y esta unidad cuenta por qué apareció, qué es, cómo está montada y cuándo conviene usarla.\n\nLa unidad tiene cinco partes:\n- Motivación, origen e historia de Hadoop.\n- Qué es Hadoop y sus características.\n- Ecosistema y distribuciones: las herramientas que giran alrededor.\n- Arquitectura: dónde se instala, qué hardware pide y cómo funciona.\n- Beneficios, desventajas y dificultades.\n\nEmpezamos por el principio: la historia de dos ingenieros con un problema de dinero."
+        },
+        {
           "title": "El problema de Apache Nutch",
-          "body": "En 2002, **Doug Cutting** y **Mike Cafarella** trabajan en **Apache Nutch**, un motor de búsqueda que quiere indexar **mil millones de páginas web**. Con su arquitectura costaría más de medio millón de euros en hardware y otro medio al año en mantenimiento. Necesitan **almacenar** muchísimos datos, **procesarlos** para crear los índices y que todo salga **barato**."
+          "body": "En 2002, **Doug Cutting** y **Mike Cafarella** trabajan en **Apache Nutch**, un motor de búsqueda que quiere **indexar mil millones de páginas web**. Un índice es como el de un libro: te dice dónde está cada palabra para encontrarla rápido.\n\nAnalizan su arquitectura y sale una cuenta imposible: más de **medio millón de euros en hardware** y **otro medio millón al año** de mantenimiento. Necesitan tres cosas a la vez: **almacenar** un volumen enorme de datos, **procesarlos** para generar los índices y que todo sea **barato**.\n\nMira la cuenta en pequeño. El `for` repite el cálculo para 1, 3 y 5 años. Cambia el 3 de la lista del `for` por un 10 y ejecútalo (los apuntes dicen «más de» medio millón, así que son cifras mínimas).",
+          "code": "euros_hardware = 500_000\neuros_por_anio = 500_000\npaginas = 1_000_000_000\nfor anios in (1, 3, 5):\n    total = euros_hardware + euros_por_anio * anios\n    print(anios, \"años:\", total, \"euros\")\nprint(\"Por página a 3 años:\", (euros_hardware + euros_por_anio * 3) / paginas, \"euros\")",
+          "output": "1 años: 1000000 euros\n3 años: 2000000 euros\n5 años: 3000000 euros\nPor página a 3 años: 0.002 euros",
+          "run": true,
+          "check": "bda-ud01-q200"
         },
         {
-          "title": "Los papers de Google",
-          "body": "- **Octubre de 2003**: Google publica **The Google File System** (GFS), cómo almacenar petabytes a bajo coste con un modelo de **almacenamiento distribuido**. Inspira el almacenamiento de Nutch.\n- **Diciembre de 2004**: publica **MapReduce: Simplified Data Processing on Large Clusters**, cómo procesar datos voluminosos con el paradigma **MapReduce**. Resuelve la generación de índices."
+          "title": "Google ya lo había resuelto",
+          "body": "En 2002 casi nadie manejaba tantos datos, pero **Google** y **Yahoo!** sí, y ya habían encontrado cómo hacerlo. Así que Doug y Mike hicieron lo lógico: mirar cómo lo habían resuelto ellos.\n\nUn **paper** es un documento donde se publican los resultados de un trabajo de investigación: expone el problema, los pasos seguidos y los resultados. Google publicó dos que lo cambiaron todo, uno sobre cómo guardar los datos y otro sobre cómo procesarlos.\n\nLa idea que debes quedarte: Hadoop no se inventó de cero. Se construyó leyendo lo que ya habían publicado quienes habían topado antes con el mismo muro."
         },
         {
-          "title": "De Nutch a Hadoop",
-          "body": "Los papers explicaban la solución **a alto nivel**, sin código. Para dos personas el desarrollo era muy largo y Nutch no podía aprovecharlo del todo. En **2006**, Doug Cutting entra en **Yahoo!** para implementar GFS y MapReduce como **código libre**: los saca de Nutch, les da entidad propia y nace **Hadoop**."
+          "title": "Primer paper: GFS (octubre de 2003)",
+          "body": "En **octubre de 2003** Google publica **The Google File System**, **GFS**. Explica cómo guardar un volumen enorme de datos (**petabytes**: 1 petabyte son mil terabytes, y 1 terabyte son mil gigas) a **bajo coste** con un modelo de **almacenamiento distribuido**: en vez de un disco gigante y carísimo, los datos se reparten entre muchas máquinas.\n\nPara Doug y Mike era justo lo que les faltaba para el almacenamiento de Nutch. Les quedaba la otra mitad del problema: cómo procesar todo eso para fabricar los índices.\n\nFrase para el examen: el paper de **GFS** resuelve el **almacenamiento**; el de MapReduce, el procesamiento.",
+          "check": "bda-ud01-q201"
         },
         {
-          "title": "Cómo creció",
-          "body": "- **2007**: versión beta en Yahoo!, probada con **más de 1.000 nodos**.\n- **Enero de 2008**: Yahoo! dona Hadoop a la **Apache Software Foundation** y pasa a ser proyecto **Top-Level**.\n- **2009**: Cutting se va a **Cloudera**, que quiere hacer de Hadoop un producto **empresarial**.\n- **Diciembre de 2011**: primera versión estable, la **1.0**."
+          "title": "Segundo paper: MapReduce (diciembre de 2004)",
+          "body": "En **diciembre de 2004** Google publica **MapReduce: Simplified Data Processing on Large Clusters**. Cuenta cómo procesó conjuntos de datos enormes con un **paradigma de computación que ya existía** (una forma de plantear cómo se hace el cálculo), **MapReduce**. No lo inventó Google: lo aplicó a gran escala.\n\nCon esto Nutch ya tenía sobre el papel las dos piezas:\n- Almacenar: la idea de GFS, 2003.\n- Procesar y generar los índices de búsqueda: MapReduce, 2004.\n\nOjo con el orden, porque cae mucho: primero el paper de almacenamiento (2003) y después el de procesamiento (2004)."
         },
         {
-          "title": "El nombre",
-          "body": "Doug Cutting llamó Hadoop al proyecto por el **peluche de elefante de su hijo**: era fácil de pronunciar y de recordar, y tenía un valor emocional para él."
+          "title": "Del papel al código",
+          "body": "Había un problema: los papers describían la solución **a alto nivel**, pero **no daban detalles de cómo se había programado**. Había que escribirlo desde cero dentro de Nutch.\n\nDoug y Mike vieron dos obstáculos:\n- El desarrollo era **complejo** y **solo dos personas** tardarían muchísimo.\n- Nutch **no podría sacar toda la potencia** de lo que estaban construyendo, por limitaciones técnicas.\n\nPor eso buscaron ayuda de una empresa con máquinas y gente de sobra. Y de paso: ni GFS ni MapReduce vinieron con código. Los papers explican la idea; programarla fue trabajo de ellos."
+        },
+        {
+          "title": "2006: Yahoo! y el nacimiento de Hadoop",
+          "body": "En **2006**, Doug Cutting se incorpora a **Yahoo!** para aprovechar su capacidad y su equipo, implementar **GFS** y **MapReduce** y ofrecerlos al mundo como **código libre**. Estaba convencido de que un almacenamiento masivo y barato, junto con un procesamiento igual de barato, iba a revolucionar la tecnología del momento.\n\nSacó GFS y MapReduce del proyecto Nutch y les dio **entidad propia**. Ese proyecto nuevo se llamó **Hadoop**.\n\nEl nombre viene de un **peluche de elefante** de su hijo: era fácil de pronunciar y de recordar, y tenía un valor emocional para él.\n\nRecuerda: Hadoop nace en **2006**, no en 2003 ni en 2004.",
+          "check": "bda-ud01-q203"
+        },
+        {
+          "title": "De proyecto interno a estándar",
+          "body": "Tras 2006 la cosa corrió deprisa:\n- **2007**: Hadoop ya está en Yahoo! en una primera versión **beta**, probada en más de **1.000 nodos** (un nodo es cada servidor del grupo de máquinas).\n- **Enero de 2008**: Yahoo! lo **dona a la Apache Software Foundation** y pasa a ser proyecto **Top-Level** (así se llama a los proyectos principales de Apache). Muchas empresas y desarrolladores empiezan a contribuir y crece mucho.\n- **2009**: Doug Cutting deja Yahoo! y entra en **Cloudera**, que quería llevar Hadoop al uso empresarial, porque hasta entonces tenía vocación de investigación e innovación.\n- **Diciembre de 2011**: sale la primera versión estable, la **1.0**.\n\nLa Apache Software Foundation es una organización sin ánimo de lucro que da soporte a proyectos de software opensource."
+        },
+        {
+          "title": "La línea del tiempo",
+          "body": "Junta todas las fechas en una sola línea. El código recorre una lista de pares (año, hecho) con un `for`: en cada vuelta, `anio` toma el año y `hecho` el texto, y se imprime junto a los años que han pasado desde 2002 (`anio - 2002`).\n\nFíjate en el salto de 2006 a 2011: Hadoop existe como proyecto desde 2006, pero su primera versión estable (la 1.0) no llega hasta diciembre de 2011. Por eso la pregunta «¿cuándo se originó Hadoop?» se responde con **2006**: en 2011 solo salió la 1.0, y los papers de 2003 y 2004 fueron la inspiración.\n\nPrueba a añadir un hito más, por ejemplo `(2009, \"Cutting entra en Cloudera\")`, y ejecútalo.",
+          "code": "hitos = [\n    (2002, \"Nutch quiere indexar mil millones de páginas\"),\n    (2003, \"Paper de GFS\"),\n    (2004, \"Paper de MapReduce\"),\n    (2006, \"Cutting entra en Yahoo! y nace Hadoop\"),\n    (2008, \"Yahoo! dona Hadoop a Apache\"),\n    (2011, \"Hadoop 1.0\"),\n]\nfor anio, hecho in hitos:\n    print(anio, hecho, \"(+\" + str(anio - 2002) + \" años)\")",
+          "output": "2002 Nutch quiere indexar mil millones de páginas (+0 años)\n2003 Paper de GFS (+1 años)\n2004 Paper de MapReduce (+2 años)\n2006 Cutting entra en Yahoo! y nace Hadoop (+4 años)\n2008 Yahoo! dona Hadoop a Apache (+6 años)\n2011 Hadoop 1.0 (+9 años)",
+          "run": true,
+          "check": "bda-ud01-q204"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Nutch** (2002) necesitaba almacenar y procesar mil millones de páginas y salía carísimo: más de medio millón de euros en hardware y otro medio al año.\n- **GFS** (octubre de 2003) inspiró el almacenamiento y **MapReduce** (diciembre de 2004) el procesamiento. Eran papers: ideas, sin código.\n- Hadoop nace en **2006**, cuando Doug Cutting entra en Yahoo! y saca GFS y MapReduce de Nutch.\n- En **enero de 2008** Yahoo! lo dona a la Apache Software Foundation; la **1.0** es de **diciembre de 2011**.\n- El nombre es el del peluche de elefante del hijo de Cutting."
         }
       ]
     },
@@ -60,24 +90,40 @@
       "section": "2 y 2.1. ¿Qué es Apache Hadoop?",
       "cards": [
         {
-          "title": "Definición",
-          "body": "Hadoop es una **plataforma opensource** para **almacenar y procesar**, a **bajo coste**, **grandes volúmenes** de datos de **cualquier estructura**. Funciona en un entorno **distribuido, escalable y tolerante a fallos**, sobre **hardware commodity** y acercando el **procesamiento a los datos**."
+          "title": "Un caso: los camiones de Roberto",
+          "body": "Roberto es el director técnico de una empresa de transportes. Quiere analizar los datos de los GPS de todos los camiones para **optimizar rutas**, detectar **comportamientos incorrectos** de los conductores y **predecir qué camiones necesitan mantenimiento** antes de que fallen. Su amiga María, ingeniera de datos, le dice: «usa Hadoop».\n\nAntes de dar un solo paso, Roberto necesita saber qué es. **Hadoop** es una plataforma que permite **almacenar y procesar grandes volúmenes de datos**. No es sencilla: tiene **muchos componentes** y se instala en **muchos servidores**.\n\nEn esta lección la vemos desde arriba: qué es, para qué sirve y cómo funciona. Los componentes, uno a uno, vienen en los apartados siguientes."
+        },
+        {
+          "title": "La definición completa",
+          "body": "La definición oficial es una frase larga, pero cada palabra cuenta:\n\n«Hadoop es una plataforma opensource que ofrece la capacidad de almacenar y procesar, a “bajo” coste, grandes volúmenes de datos, sin importar su estructura, en un entorno distribuido, escalable y tolerante a fallos, basado en la utilización de hardware commodity y en un paradigma de acercamiento del procesamiento a los datos.»\n\nPiensa en ella como una lista de características: plataforma, opensource, almacenar, procesar, coste, volumen, estructura, distribuido, escalable, tolerante a fallos, hardware commodity (servidores corrientes, sin nada especial) y acercamiento del procesamiento a los datos. Las vamos desgranando una a una. Si sabes explicar cada palabra, sabes explicar Hadoop.",
+          "check": "bda-ud01-q208"
         },
         {
           "title": "Plataforma",
-          "body": "Es la **base para construir aplicaciones**, como una caja de herramientas: eliges la herramienta según el caso de uso. Abajo, **HDFS** almacena; encima, **YARN** procesa; y arriba van las aplicaciones. No es sencilla: tiene **muchos componentes** y se instala en **muchos servidores**. **MongoDB** y otras **NoSQL** no son plataformas: tienen **un único propósito**."
+          "body": "Una **plataforma** es la base sobre la que construyes aplicaciones. Hadoop es como una **caja de herramientas**: trae un conjunto de herramientas y tú eliges cuál usar según el caso de uso. Con la misma caja puedes montar aplicaciones muy distintas que necesiten almacenar y procesar muchos datos.\n\nPor eso otras soluciones, como **MongoDB** u otras bases de datos NoSQL, **no se consideran plataformas**: tienen un único propósito y ofrecen un solo tipo de funcionalidad.\n\nUna aclaración: MongoDB es una base de datos NoSQL que guarda documentos JSON y permite consultarlos. Las bases de datos NoSQL buscan más escalabilidad y rendimiento que las relacionales de toda la vida, a costa de perder algunas características como la transaccionalidad (que una operación, como una transferencia, se haga entera o no se haga).\n\nFrase redonda: Hadoop es una caja de herramientas; MongoDB es una sola herramienta."
         },
         {
-          "title": "Opensource y coste",
-          "body": "Todo su código es libre: **no pagas licencias** del software. Implantarlo cuesta **órdenes de magnitud menos** (10 veces, 1.000 veces...) que las **bases de datos relacionales** o los **mainframe**. Hadoop **no fue la primera** plataforma para muchos datos: los **bancos** ya usaban **mainframe** en los 90. La gran diferencia es el **coste**."
+          "title": "Opensource",
+          "body": "**Opensource** significa que el código es libre: Hadoop no es una solución comercial, así que **no pagas licencias ni costes de adquisición** por el software de la plataforma.\n\nCuidado con sacar de aquí que sea gratis de verdad. Evitas la licencia, pero seguirás pagando las máquinas, la electricidad y a las personas que lo manejan. Los apuntes lo avisan más adelante: opensource no significa que no haya ningún coste.\n\nPara el examen, lo que importa es esto: opensource = sin licencias.",
+          "check": "bda-ud01-q215"
         },
         {
           "title": "Almacenar y procesar",
-          "body": "- **Almacenar**: guarda y recupera datos con su sistema de ficheros, **HDFS**.\n- **Procesar**: permite crear aplicaciones que procesan lo almacenado, tanto en **batch** como en **real-time**."
+          "body": "Las dos funciones básicas:\n\n- **Almacenar**: Hadoop guarda y recupera datos con su propio sistema de ficheros, **HDFS** (Hadoop Filesystem). Se basa en el paper de Google File System y se estudia más adelante.\n- **Procesar**: permite crear aplicaciones que procesan los datos guardados en ese sistema de ficheros, de dos formas: **batch** y **real-time**.\n\nEl procesamiento **batch** (por lotes) se hace a posteriori, normalmente en una ventana nocturna: no procesa los datos cuando ocurren, sino cada cierto tiempo. El **real-time** procesa los datos según llegan al sistema.\n\nEjemplo con camiones: calcular cada noche las rutas del día es batch; avisar al momento de que un conductor se salta un límite es real-time.",
+          "check": "bda-ud01-q210"
+        },
+        {
+          "title": "Coste y mainframes",
+          "body": "El **coste** de implantar Hadoop es **órdenes de magnitud más bajo** que el de las soluciones tradicionales, como las **bases de datos relacionales** o los **mainframe** (grandes ordenadores centrales, caros, que usaban los bancos).\n\n«Órdenes de magnitud» quiere decir que no hablamos de un 20 % más barato, sino de 10 veces, 1.000 veces... menos.\n\nOjo con un fallo típico: Hadoop **no fue la primera** plataforma capaz de manejar muchos datos. En los años 90 un banco ya tenía que guardar y tratar transferencias, pagos con tarjeta y movimientos de acciones, y lo hacía con mainframes. Ya existían casos «Big Data» antes de Hadoop. Lo que cambia es el precio.\n\nLa frase para recordar: la gran diferencia de Hadoop frente a lo anterior es el **coste**."
         },
         {
           "title": "Volumen y estructura",
-          "body": "- **Volumen**: admite prácticamente cualquiera, desde **megabytes** hasta **petabytes**.\n- **Estructura**: puede almacenar y procesar datos **estructurados**, **semiestructurados** y **no estructurados**."
+          "body": "Dos características más:\n\n- **Volumen**: puede guardar prácticamente cualquier cantidad, desde pocos **megabytes** hasta **petabytes**. (1 petabyte son mil terabytes.)\n- **Estructura**: admite datos de cualquier tipo. Los **estructurados** tienen filas y columnas fijas, como una tabla de clientes. Los **semiestructurados** tienen cierta forma pero flexible, como un fichero JSON (texto con los datos etiquetados). Los **no estructurados** no tienen forma previa, como un vídeo, una foto o un texto libre.\n\nPor tanto, Hadoop puede guardar vídeos y procesarlos. Los apuntes lo remachan en una pregunta de autoevaluación: es falso que Hadoop solo pueda guardarlos y no procesarlos, o que exija servidores especiales con un terabyte de RAM (la memoria de trabajo del equipo).",
+          "check": "bda-ud01-q214"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Hadoop es una **plataforma** (caja de herramientas) **opensource** para **almacenar** con HDFS y **procesar** en batch o real-time grandes volúmenes de datos.\n- Admite **cualquier volumen** (de megabytes a petabytes) y **cualquier estructura**: estructurada, semiestructurada o no estructurada.\n- Sin licencias, y con un coste **órdenes de magnitud** menor que bases de datos relacionales o mainframes.\n- MongoDB y las NoSQL **no son plataformas**: sirven para una sola cosa.\n- Hadoop **no fue la primera** plataforma de datos grandes: los bancos ya usaban mainframes en los años 90."
         }
       ]
     },
@@ -104,28 +150,60 @@
       "section": "2.1. ¿Qué es Apache Hadoop?",
       "cards": [
         {
-          "title": "Distribuido",
-          "body": "Hadoop usa **muchos servidores**, también llamados **nodos**, que trabajan juntos para almacenar o procesar los datos. En un **sistema centralizado**, en cambio, todo se hace en **un único servidor**."
+          "title": "Distribuido: muchos servidores",
+          "body": "Esta lección explica por qué Hadoop se monta con muchos servidores y qué pasa cuando hay que crecer o cuando uno se rompe. Un sistema **distribuido** reparte el trabajo entre muchos servidores. Hadoop funciona así: tiene muchos servidores, llamados también **nodos**, que trabajan juntos para almacenar o procesar los datos.\n\nEl contrario es un sistema **centralizado**, donde todo se hace en **un único servidor**. Es como una cocina con un solo cocinero frente a otra con cien: si hay mucho pedido, a la segunda le cuesta mucho menos.\n\nEste es el primer pilar de lo que sigue: como son muchos servidores, se puede crecer añadiendo más (escalable) y hay que aguantar que alguno se rompa (tolerante a fallos).",
+          "check": "bda-ud01-q216"
         },
         {
-          "title": "Escalado horizontal",
-          "body": "Para crecer, Hadoop **añade más servidores del mismo tipo** (**escalado horizontal**) en vez de cambiar el servidor por otro mayor (**escalado vertical**).\n- En horizontal el coste es **lineal**: pasar de 1 PB a 2 PB cuesta el doble.\n- En vertical suele ser **exponencial**: de 1 TB a 2 TB puede costar 3 veces más."
+          "title": "Escalable: horizontal frente a vertical",
+          "body": "Hadoop es **escalable**: puede crecer en infraestructura hasta adaptarse a lo que pida el caso de uso. Y lo hace con **escalado horizontal**: si la plataforma necesita crecer, **añades más servidores del mismo tipo**.\n\nLo contrario es el **escalado vertical**: cambiar el servidor por otro de mayor capacidad.\n\nImagina un almacén. Horizontal es abrir otro almacén igual al lado; vertical es derribar el que tienes y construir uno gigante.\n\nHay dos ventajas del horizontal: el coste de crecer es lineal y el límite de capacidad es mucho más alto. Las vemos en las dos tarjetas siguientes."
+        },
+        {
+          "title": "Coste lineal frente a exponencial",
+          "body": "Con escalado horizontal el coste de crecer es **lineal**: si tu plataforma tiene 1 petabyte y quieres 2, cuesta el doble de lo que costó la primera. Con escalado vertical suele ser **exponencial**: pasar de 1 terabyte a 2 puede costar 3 veces más.\n\nUn ejemplo de casa: un disco duro de 3 terabytes frente a uno de 6. El de 6 cuesta mucho más que dos de 3.\n\nAquí tienes la cuenta con unidades de coste inventadas, solo para ver la diferencia. Cambia `coste_1` por otro valor y comprueba que el vertical siempre sale la mitad más caro que el horizontal.",
+          "code": "coste_1 = 100  # coste de la capacidad inicial, en unidades inventadas\nhorizontal_2 = coste_1 * 2   # doblar capacidad añadiendo servidores\nvertical_2 = coste_1 * 3     # doblar capacidad cambiando de servidor\nprint(\"Horizontal, doblar capacidad:\", horizontal_2)\nprint(\"Vertical, doblar capacidad:\", vertical_2)",
+          "output": "Horizontal, doblar capacidad: 200\nVertical, doblar capacidad: 300",
+          "run": true,
+          "check": "bda-ud01-q218"
         },
         {
           "title": "Límite de crecimiento",
-          "body": "En horizontal, la capacidad máxima depende del número máximo de servidores: en Hadoop, unos **10.000 nodos**, y cada nodo puede guardar muchos terabytes. En vertical, el límite es el **servidor más grande que puedas comprar**."
+          "body": "La segunda ventaja: la capacidad máxima depende del número máximo de servidores que puedas añadir. En Hadoop el límite está **en torno a 10.000 nodos**, y cada nodo puede guardar **muchos terabytes**. En el escalado vertical, el límite lo marca **el servidor más grande que puedas comprar**.\n\nPara hacerte una idea de lo que son 10.000 nodos, supón que cada nodo tiene 12 discos de 3 terabytes, o sea 36 TB. Es un ejemplo inventado por mí: los apuntes no dan ese dato. El cálculo sale a cientos de petabytes en bruto. Más adelante los apuntes hablan de 50-100 PB para un clúster así y no explican la diferencia, así que quédate solo con los 10.000 nodos.\n\nCuando se dice que Hadoop escala casi sin límite, es en este sentido: el techo está muy lejos, pero existe.",
+          "code": "nodos = 10_000\ntb_por_nodo = 36   # ejemplo inventado: 12 discos de 3 TB\ntotal_tb = nodos * tb_por_nodo\nprint(total_tb, \"TB\")\nprint(total_tb / 1000, \"PB\")",
+          "output": "360000 TB\n360.0 PB",
+          "run": true
         },
         {
           "title": "Tolerante a fallos",
-          "body": "Si cae un servidor, el sistema **sigue funcionando** y **no se pierden datos**. Hace falta porque un sistema empresarial debe funcionar **24x7** y porque con tantos servidores algo se rompe cada día: con **1.000 servidores de 12 discos** que duran 3 años, caen unos **11 discos al día**."
+          "body": "Que Hadoop sea **tolerante a fallos** significa que, si cae uno de los servidores, el sistema **sigue funcionando y no se pierden datos**. Hay dos motivos para exigirlo:\n\n- Un sistema empresarial debe funcionar **24x7**, es decir, las 24 horas de los 7 días. A nadie le gusta que le digan que no se puede hacer una transferencia en ese momento. Y menos que el banco te diga que ha perdido tus datos.\n- Al ser distribuido, con muchos servidores, la probabilidad de que alguno se rompa cada día es muy alta.\n\nPor eso Hadoop está pensado para que romperse sea lo normal, no la excepción. Frase redonda: un servidor puede caer y ni se para el servicio ni se pierde un dato."
+        },
+        {
+          "title": "La cuenta de los discos",
+          "body": "El cálculo de los apuntes: una plataforma de **1.000 servidores** con **12 discos** cada uno son 12.000 discos. Si un disco dura unos **3 años**, que son unos 1.095 días, y las averías se reparten por igual, cada día se rompen unos **11 discos** (12.000 entre 1.095).\n\nEl código recorre tres tamaños de clúster (un **clúster** es el conjunto de servidores que trabajan juntos) con un `for`, calcula la división y la redondea con `round(x, 1)` (un decimal). Verás que con 500 servidores son unos 5 al día y con 2.000, unos 22.\n\nLa moraleja es que en un sistema así una avería diaria no es una emergencia. Prueba a cambiar `vida_anios` a 5 y mira cuántos se rompen entonces.",
+          "code": "vida_anios = 3\nfor servidores in (500, 1000, 2000):\n    discos = servidores * 12\n    print(servidores, \"servidores:\", round(discos / (vida_anios * 365), 1), \"discos rotos al día\")",
+          "output": "500 servidores: 5.5 discos rotos al día\n1000 servidores: 11.0 discos rotos al día\n2000 servidores: 21.9 discos rotos al día",
+          "run": true,
+          "check": "bda-ud01-q220"
         },
         {
           "title": "Hardware commodity",
-          "body": "Hadoop **no necesita servidores específicos** con exigencias muy concretas. Ojo: eso **no** quiere decir que valgan los **portátiles reciclados** de una oficina."
+          "body": "Hadoop **no exige servidores específicos** con unos requisitos muy concretos: usa **hardware commodity**, es decir, hardware estándar, de mercado, sin nada especial.\n\nCuidado con la trampa que avisan los apuntes: **no significa** que Hadoop se pueda desplegar con los portátiles reciclados de una oficina. Son servidores normales, pero servidores de verdad, con sus discos, su memoria y su red.\n\nEl ahorro está en que no necesitas máquinas exclusivas y caras: compras muchas máquinas corrientes en lugar de pocas especiales."
         },
         {
           "title": "Acercar el procesamiento a los datos",
-          "body": "Los sistemas tradicionales **separan almacenamiento y procesamiento**: antes de procesar hay que leer los datos y **llevarlos por la red** al sistema de cómputo. La red no llega al ancho de banda del disco y la CPU de una misma máquina, así que el **cuello de botella** es siempre la **red**."
+          "body": "Los sistemas tradicionales **separan** el almacenamiento (donde están los datos) del procesamiento (donde se calcula). Antes de hacer nada hay que **leer todos los datos y transportarlos por la red** hasta el sistema de cómputo. Pero la red es mucho más lenta que leer un disco de la propia máquina y procesarlo ahí mismo, en su CPU (el procesador). Por eso el **cuello de botella** (el punto que frena a todo lo demás) es siempre la red.\n\nHadoop hace lo contrario: va a **llevar el procesamiento a los datos**. El cálculo se ejecuta en los nodos donde ya están guardados, así que casi no viajan datos.\n\nEs como cocinar donde está la compra: mejor que cada nodo cocine lo suyo que cargar toda la compra hasta una sola cocina.",
+          "check": "bda-ud01-q222"
+        },
+        {
+          "title": "Los números del cuello de botella",
+          "body": "Para ver por qué importa, unas cifras inventadas por mí (no son de los apuntes). Una red corriente de empresa mueve unos 125 MB (megabytes) por segundo. Con eso, llevar 1 terabyte por la red tarda más de dos horas. Si en cambio ese terabyte ya está repartido en 100 nodos y cada uno lee su parte (10 GB, gigabytes) de su propio disco a 100 MB por segundo, todos a la vez, acaban en menos de dos minutos.\n\nEl código divide primero el terabyte (1.000.000 MB) entre la velocidad de la red y luego lo reparte entre 100 nodos. Cambia `nodos` a 200 y mira cómo baja el tiempo local.",
+          "code": "datos_mb = 1_000_000   # 1 TB en MB\nred_mb_s = 125         # red de 1 Gbit/s, unos 125 MB/s\nseg_red = datos_mb / red_mb_s\nprint(\"Llevar 1 TB por la red:\", seg_red, \"s =\", round(seg_red / 3600, 1), \"h\")\nnodos = 100\ndisco_mb_s = 100\nseg_local = (datos_mb / nodos) / disco_mb_s\nprint(nodos, \"nodos leyendo su parte:\", seg_local, \"s\")",
+          "output": "Llevar 1 TB por la red: 8000.0 s = 2.2 h\n100 nodos leyendo su parte: 100.0 s",
+          "run": true
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Distribuido**: muchos servidores (nodos) trabajan juntos; en un sistema centralizado todo pasa por uno.\n- **Escalado horizontal**: se añaden servidores del mismo tipo. El coste es **lineal** (doblar capacidad cuesta el doble) y el límite está en unos **10.000 nodos**. El vertical es exponencial y llega hasta el mayor servidor comprable.\n- **Tolerante a fallos**: con 1.000 servidores de 12 discos que duran 3 años, caen unos 11 discos al día y no se pierde nada.\n- **Hardware commodity**: servidores estándar, pero no portátiles reciclados.\n- **Procesamiento cerca de los datos**: en los sistemas tradicionales el cuello de botella es la red."
         }
       ]
     },
@@ -152,28 +230,49 @@
       "section": "2.2. Ecosistema Hadoop y distribuciones",
       "cards": [
         {
-          "title": "Componentes core",
-          "body": "- **HDFS**: sistema de ficheros, la **capa de almacenamiento**. Organiza los datos en **espacios de nombres** (directorios, subdirectorios...).\n- **YARN**: **gestor de recursos**, la **capa de procesamiento**. Ejecuta aplicaciones sobre los datos de HDFS.\n- **MapReduce**: procesamiento masivo, que se usa **directamente** con su API o **indirectamente** con aplicaciones que lo usan por debajo."
+          "title": "Una caja de herramientas",
+          "body": "Roberto lleva los sistemas de una empresa de transportes y quiere analizar los GPS de todos sus camiones. Guardar los datos no basta: hay que traerlos desde donde se generan, consultarlos, lanzar tareas cada noche y vigilar que todo funcione. Para cada cosa hay una herramienta distinta.\n\nEso es el **ecosistema Hadoop**: el núcleo de Hadoop más una serie de componentes independientes que se añaden según lo que necesite cada proyecto. Aquí vemos para qué sirve cada uno, sin entrar a fondo. Lo que te tienes que llevar es saber qué componente elegir para cada tarea: traer datos, consultarlos con SQL, procesar eventos al vuelo, coordinar trabajos..."
         },
         {
-          "title": "El ecosistema",
-          "body": "Normalmente, «Hadoop» incluye también **componentes independientes** que se añaden para la **ingesta**, el acceso con **lenguajes estándar** o la **administración y monitorización**. Suelen ser **proyectos opensource de Apache**. No hace falta dominarlos todos: cada proyecto usa una parte. Los más usados son **Spark, Hive y Kafka**, además de **HDFS y YARN**."
+          "title": "Los componentes core",
+          "body": "El núcleo de Hadoop son tres piezas:\n- **HDFS**: el sistema de ficheros, la capa de almacenamiento. Organiza los datos en directorios y subdirectorios (los apuntes los llaman espacios de nombres), como las carpetas de tu ordenador, pero repartidos por muchos servidores.\n- **YARN**: el gestor de recursos, la capa de procesamiento. Permite ejecutar aplicaciones sobre los datos guardados en HDFS.\n- **MapReduce**: un sistema de procesamiento masivo de datos. Se puede usar directamente, programando sobre su API (el conjunto de funciones que ofrece), o indirectamente, con aplicaciones que lo usan por debajo sin que lo notes.\n\nLos tres se ven a fondo en la UD2. Ahora quédate con el reparto: HDFS guarda, YARN reparte los recursos para ejecutar, MapReduce procesa."
         },
         {
-          "title": "SQL y scripting",
-          "body": "- **Hive**: accede a ficheros de HDFS estructurados o semiestructurados **como tablas**, con un lenguaje **similar a SQL**.\n- **Impala**: como Hive, pero con **más rendimiento** (respuestas más rápidas).\n- **Phoenix**: **interfaz SQL** sobre los datos de **HBase**.\n- **Pig**: define flujos de transformación o consulta con un lenguaje de **scripting**."
+          "title": "Qué es el ecosistema",
+          "body": "Cuando en una empresa dicen «Hadoop», casi nunca hablan solo de HDFS, YARN y MapReduce. Hablan de todo el **ecosistema**: los componentes independientes que se instalan junto al núcleo para cubrir lo que necesita un proyecto Big Data de empresa:\n- la **ingesta** de información, es decir, traer los datos a la plataforma desde sistemas externos;\n- el acceso a los datos con lenguajes estándar, como SQL;\n- la administración y la monitorización.\n\nSuelen ser proyectos opensource de Apache, cada uno con su propio equipo. No hace falta dominarlos todos: un proyecto real usa solo una parte pequeña. En las siguientes tarjetas están agrupados por lo que hacen.\n\nEn la práctica, los más usados son Spark, Hive y Kafka, además de HDFS y YARN.",
+          "check": "bda-ud01-q240"
         },
         {
-          "title": "NoSQL e ingesta",
-          "body": "- **HBase**: NoSQL **columnar** con acceso aleatorio, atómico y **edición** de datos.\n- **Accumulo**: NoSQL con acceso **aleatorio y atómico**.\n- **Flume**: ingesta **streams** de sistemas real-time.\n- **Sqoop**: **importa o exporta** datos estructurados entre **bases relacionales** y Hadoop.\n- **Kafka**: **mensajería** que recoge eventos en tiempo real y permite procesarlos."
+          "title": "Consultar con SQL y con scripts",
+          "body": "- **Apache Hive**: te deja acceder a ficheros estructurados o semiestructurados de HDFS como si fueran una tabla de una base de datos relacional, con un lenguaje parecido a SQL. Es lo que usarías para preguntar «cuántos kilómetros hizo cada camión» sobre un fichero de rutas.\n- **Apache Impala**: hace lo mismo que Hive (SQL sobre los datos de HDFS), pero con un rendimiento elevado: responde en menos tiempo.\n- **Apache Phoenix**: una capa que da interfaz SQL a los datos de HBase (una base de datos que verás en la tarjeta siguiente).\n- **Apache Pig**: sirve para definir flujos de transformación o consulta de datos con un lenguaje de scripting, es decir, escribiendo una serie de órdenes en un fichero.\n\nTruco para no liarte: Hive e Impala miran HDFS; Phoenix mira HBase."
         },
         {
-          "title": "Procesamiento y orquestación",
-          "body": "- **Spark**: motor de procesamiento masivo **muy eficiente** (ingeniería de datos, machine learning, grafos). No suele asociarse a Hadoop, pero es su **mejor complemento**.\n- **Storm**: procesamiento real-time de eventos con **baja latencia**.\n- **Oozie**: define **flujos de trabajo** y su orquestación y planificación.\n- **ZooKeeper**: **sincroniza el estado** de los servicios distribuidos."
+          "title": "Bases de datos NoSQL: HBase y Accumulo",
+          "body": "Ya viste con MongoDB lo que es una base de datos **NoSQL**: renuncia a algunas cosas de las relacionales, como la transaccionalidad, a cambio de más escalabilidad y rendimiento. En el ecosistema hay dos:\n- **Apache HBase**: base de datos NoSQL de tipo **columnar** (guarda los datos por columnas y no por filas). Permite acceso aleatorio (ir directo a un dato concreto sin recorrerlo todo), atómico (la operación se hace entera o no se hace) y con edición de datos.\n- **Apache Accumulo**: otra base de datos NoSQL con acceso aleatorio y atómico.\n\nPhoenix, que viste antes, es la pieza que permite consultar HBase con SQL. Así que si alguien te pregunta qué componente da SQL sobre HBase, la respuesta es Phoenix, no Hive.",
+          "check": "bda-ud01-q241"
         },
         {
-          "title": "Análisis y gobierno",
-          "body": "- **Mahout**: librerías para crear y ejecutar modelos de **machine learning** con la potencia de Hadoop.\n- **Zeppelin**: aplicación web de **notebooks** para analizar, evaluar código y colaborar.\n- **Atlas**: **gobierno de datos** de Hadoop."
+          "title": "Traer los datos: Sqoop, Flume y Kafka",
+          "body": "Para la **ingesta**, o sea, meter datos desde sistemas externos, hay tres componentes:\n- **Apache Sqoop**: importa o exporta datos estructurados entre bases de datos relacionales y Hadoop, en los dos sentidos. Es el que usarías para traer las tablas de una base Oracle.\n- **Apache Flume**: ingesta streams de datos (flujos continuos) que vienen de sistemas en tiempo real.\n- **Apache Kafka**: sistema de mensajería que recoge eventos en tiempo real y permite procesarlos.\n\nRegla rápida: si los datos están quietos en tablas, Sqoop; si llegan sin parar, Flume o Kafka.",
+          "check": "bda-ud01-q242"
+        },
+        {
+          "title": "Procesar y analizar",
+          "body": "- **Apache Spark**: motor de procesamiento masivo de datos muy eficiente, con funciones para ingeniería de datos, machine learning, grafos... Los apuntes dicen que habitualmente no se asocia al ecosistema Hadoop, pero que ha sido su mejor complemento en los últimos años.\n- **Apache Storm**: procesamiento de eventos en tiempo real con baja latencia, o sea, con muy poco retraso entre que llega el dato y se procesa.\n- **Apache Mahout**: librerías para desarrollar y ejecutar modelos de machine learning usando la capacidad de cálculo de Hadoop.\n- **Apache Zeppelin**: aplicación web de **notebooks**. Un notebook deja a los científicos de datos probar trozos pequeños de código, ver el resultado al momento y compartirlo con el equipo."
+        },
+        {
+          "title": "Coordinar y gobernar",
+          "body": "- **Apache Oozie**: define flujos de trabajo en Hadoop y se encarga de orquestarlos y planificarlos. Por ejemplo: cada noche, importar con Sqoop y luego consultar con Hive, en ese orden.\n- **Apache ZooKeeper**: herramienta técnica que sincroniza el estado de los distintos servicios distribuidos de Hadoop, para que todos tengan la misma información sobre cómo está el clúster.\n- **Apache Atlas**: herramienta de gobierno de datos de Hadoop, es decir, para tener controlado qué datos hay y cómo se manejan.\n\nOozie manda en el cuándo y el orden de los trabajos; ZooKeeper, en que los servicios estén de acuerdo entre sí.",
+          "check": "bda-ud01-q243"
+        },
+        {
+          "title": "Un caso completo",
+          "body": "Queremos traer datos de una base Oracle, almacenarlos y calcular medias y máximos con un lenguaje parecido a SQL. Vamos pieza por pieza:\n- almacenar: **HDFS**;\n- ejecutar las aplicaciones sobre los datos: **YARN**;\n- traer las tablas de una base relacional: **Sqoop**;\n- consultar con algo parecido a SQL: **Hive**.\n\nLa combinación buena es HDFS + YARN + Sqoop + Hive. Si cambias Sqoop por Flume fallas, porque Flume es para flujos en tiempo real, no para tablas. Y si te dejas HDFS, no tienes dónde guardar nada. Así, pieza a pieza, es como hay que razonar estas preguntas.",
+          "check": "bda-ud01-q244"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Core: **HDFS** guarda, **YARN** gestiona recursos y MapReduce procesa. El resto del ecosistema son proyectos Apache independientes.\n- SQL: Hive e Impala (HDFS) y Phoenix (HBase). Impala es más rápido que Hive.\n- Ingesta: Sqoop para bases relacionales, Flume y Kafka para tiempo real.\n- Tiempo real y análisis: Storm, Spark, Mahout y Zeppelin.\n- Coordinación: Oozie planifica flujos y ZooKeeper sincroniza servicios.\n- En la práctica, los más usados son Spark, Hive y Kafka, además de HDFS y YARN."
         }
       ]
     },
@@ -216,28 +315,62 @@
       "section": "2.2. Ecosistema Hadoop y distribuciones",
       "cards": [
         {
-          "title": "Hadoop Vanilla",
-          "body": "Instalar Hadoop y sus componentes **por separado** se llama **Hadoop Vanilla** y es **muy complicado**: cada componente es un proyecto Apache independiente, con su propio **versionado**, **dependencias** (Hive depende de HDFS; Phoenix, de HBase), **roadmap** y **committers**. Por ejemplo, Phoenix puede pedir una versión de HBase y Hive otra distinta."
+          "title": "Instalar todo por separado: Hadoop Vanilla",
+          "body": "Ahora toca ver por qué existen las distribuciones comerciales de Hadoop y qué ofrece Hadoop en la nube.\n\nImagina que montas tu clúster descargando cada componente por tu cuenta: HDFS, YARN, Hive, HBase, Phoenix, Spark... Instalar la plataforma así, con los componentes por separado, se llama **Hadoop Vanilla**, y es muy complicado porque cada componente es un proyecto Apache independiente. Se nota en cuatro cosas:\n- el **versionado**: cada uno publica versiones cuando quiere y con las mejoras que decide;\n- las **dependencias**: unos componentes necesitan a otros;\n- el **roadmap**: la estrategia de cada proyecto, que no siempre está alineada con la de los demás;\n- los **committers**: los desarrolladores de cada proyecto, que son equipos distintos."
         },
         {
-          "title": "Resolver incidencias",
-          "body": "Aunque logres instalarlo todo, en **producción** surgen errores: un servidor sin espacio en disco, un trabajo que falla... Si la plataforma da soporte a la empresa hay que arreglarlo rápido, y cuesta porque hay que **buscar el fallo en muchos componentes**."
+          "title": "El lío de las dependencias",
+          "body": "Una dependencia es que un componente solo funciona con ciertas versiones de otro. Hive depende de HDFS y Phoenix depende de HBase. El problema llega cuando las exigencias chocan: la versión X de Phoenix necesita la versión Y de HBase, pero otro componente, Hive por ejemplo, pide la versión Z de HBase. Solo puedes instalar una, así que alguien se queda sin funcionar.\n\nEl código usa un diccionario (`pide_hbase`), que apunta junto a cada componente la versión de HBase que pide, y un `set`, que guarda cada valor una sola vez. Si en el set hay más de una versión, hay conflicto. Prueba a cambiar la `\"Z\"` por una `\"Y\"` y mira qué pasa.",
+          "code": "pide_hbase = {\"Phoenix\": \"Y\", \"Hive\": \"Z\"}\nversiones = set(pide_hbase.values())\nprint(\"Versiones de HBase que piden:\", sorted(versiones))\nprint(\"¿Hay conflicto?\", len(versiones) > 1)",
+          "output": "Versiones de HBase que piden: ['Y', 'Z']\n¿Hay conflicto? True",
+          "run": true
+        },
+        {
+          "title": "Y luego llega la producción",
+          "body": "Supón que has conseguido instalarlo todo sin conflictos. Enhorabuena, pero no has terminado: cuando la plataforma funciona en **producción** (es decir, ya dando servicio real a la empresa) aparecen errores. A un servidor se le llena el disco, o un trabajo falla sin más.\n\nSi la plataforma sostiene las operaciones de la empresa, el fallo hay que arreglarlo cuanto antes, y no es fácil, porque hay que buscar la causa en muchos componentes a la vez. Estas dos dificultades, instalar sin conflictos y resolver incidencias, son el motivo de que existan las distribuciones comerciales.",
+          "check": "bda-ud01-q247"
         },
         {
           "title": "Distribuciones comerciales",
-          "body": "Reúnen en **un único paquete** casi todos los componentes, con las **dependencias resueltas**. Ofrecen:\n- un **instalador** de toda la plataforma;\n- **soporte 24x7** para las incidencias en producción;\n- **documentación más completa** que la de los proyectos Apache."
+          "body": "Una **distribución comercial** de Hadoop mete en un único paquete la mayoría de los componentes del ecosistema, con las dependencias ya resueltas, y a veces añade utilidades propias. Lo que te ofrece:\n- un instalador de toda la plataforma, que simplifica mucho el despliegue;\n- un servicio de soporte 24x7 (las 24 horas, los 7 días) para resolver las incidencias que salgan en producción;\n- documentación más completa que la de los proyectos Apache.\n\nEn resumen: pagas, y a cambio no tienes que pelearte tú con versiones ni buscar solo el origen de cada fallo."
         },
         {
           "title": "Cloudera, Hortonworks y MapR",
-          "body": "- **Cloudera** (**2009**): la **primera** y la de **más clientes**. Usa componentes Apache, a veces modificados, y añade algunos **propietarios** (Cloudera Manager, Cloudera Navigator).\n- **Hortonworks** (**2012**): componentes Apache **sin modificar**.\n- **MapR**: **reimplementó el core** con las mismas interfaces para rendir más."
+          "body": "Aparecieron tres distribuciones principales:\n- **Cloudera** (2009): la primera en salir al mercado y la que más clientes ha tenido. Usa la mayoría de los componentes de Apache, a veces con modificaciones, y añade componentes propietarios como Cloudera Manager o Cloudera Navigator.\n- **Hortonworks** (2012): lleva los componentes originales de Apache sin ninguna modificación.\n- **MapR**: rehízo la mayor parte de los componentes con las mismas interfaces, pero reimplementando el núcleo para dar más rendimiento.\n\nPara el examen: Cloudera, la primera y con componentes propietarios; Hortonworks, la de los componentes Apache sin tocar."
         },
         {
-          "title": "Hoy, solo Cloudera",
-          "body": "En **octubre de 2018** se anunció la **fusión de Cloudera y Hortonworks**, efectiva en **2019**. Ese año **MapR** cerró por falta de fondos y vendió su portfolio a **HPE**. Hoy la **única distribución** es **Cloudera**, con lo relevante de Hortonworks. En la práctica basta con conocer el Hadoop **«estándar»**, porque las alternativas apenas difieren."
+          "title": "Hoy solo queda Cloudera",
+          "body": "El mercado cambió mucho en poco tiempo:\n- En octubre de 2018 se anunció la fusión de Cloudera y Hortonworks, que se hizo efectiva durante 2019.\n- En 2019, MapR no consiguió fondos para financiarse, cesó su actividad y vendió todo su portfolio a HPE.\n\nResultado: la única distribución de Hadoop que existe hoy es la de Cloudera, que integra las funcionalidades relevantes de Hortonworks. Y eso choca: con el Big Data y la IA en pleno auge, ¿por qué solo queda una? La respuesta está en la tarjeta siguiente."
         },
         {
-          "title": "Hadoop en la nube",
-          "body": "**Hadoop-as-a-Service**: **Amazon EMR**, **Azure HDInsight** y **Google Dataproc**. Levantan infraestructuras **elásticas** en minutos, con **pago por uso** (unos **0,25-2 € por nodo y hora**).\n- Ventajas: aprovisionamiento de **meses a minutos**, **elasticidad** y sin inversión inicial.\n- Desventajas: **vendor lock-in**, soluciones **no estándar** y un coste difícil de prever."
+          "title": "La respuesta: el cloud",
+          "body": "Amazon (AWS), Microsoft (Azure) y Google (Google Cloud) han lanzado y potenciado servicios de Hadoop gestionados: puedes desplegar una plataforma Hadoop pagando por lo que usas. Además, la mayoría de empresas están migrando a la nube y apagando su propia infraestructura (lo que se llama **on-premise**, en su propio centro de datos). Las plataformas Hadoop no son una excepción.\n\nPor eso la principal competencia de Cloudera no es otro fabricante de distribuciones, sino los grandes proveedores de cloud. La idea para recordar: antes la empresa compraba máquinas y una distribución; ahora alquila un clúster por horas a Amazon, Microsoft o Google, y el mercado de las distribuciones se queda estrecho.",
+          "check": "bda-ud01-q248"
+        },
+        {
+          "title": "Hadoop como servicio",
+          "body": "Los proveedores cloud ofrecen **Hadoop-as-a-Service**, Hadoop como servicio:\n- Amazon Elastic MapReduce (**EMR**);\n- Microsoft Azure **HDInsight** (y sus evoluciones);\n- Google **Dataproc**.\n\nPermiten levantar un clúster que crece o se encoge a tu gusto en pocos minutos y pagando por uso, con un coste aproximado de 0,25 a 2 euros por nodo y hora. Esa es la horquilla de los apuntes, no una tarifa real de Amazon, Microsoft o Google. Como se paga por nodo y hora, la factura es multiplicar: nodos por horas por precio. El escenario del código (20 nodos encendidos 6 horas al día durante 22 días) es inventado. Cambia el número de nodos y mira cómo se mueve el rango de coste.",
+          "code": "nodos = 20\nhoras_al_dia = 6\ndias = 22\nhoras_de_nodo = nodos * horas_al_dia * dias\nprint(\"Horas de nodo al mes:\", horas_de_nodo)\nprint(\"Coste mínimo:\", horas_de_nodo * 0.25, \"€\")\nprint(\"Coste máximo:\", horas_de_nodo * 2, \"€\")",
+          "output": "Horas de nodo al mes: 2640\nCoste mínimo: 660.0 €\nCoste máximo: 5280 €",
+          "run": true
+        },
+        {
+          "title": "Ventajas del cloud",
+          "body": "Estas soluciones aportan tres ventajas:\n- **Aprovisionamiento rápido**: instalar, configurar y desplegar pasa de meses (en la infraestructura propia de la empresa) a minutos. Interesa por el **time-to-market**, la rapidez para lanzar nuevas soluciones.\n- **Elasticidad**: si necesitas más capacidad, escalar la plataforma es muy sencillo, y reducirla también.\n- **Pago por uso**: pagas por el número de servidores y las horas que están levantados, así que no hay inversión inicial (comprar máquinas, contratar soporte un año como mínimo, pagar a una empresa que lo instale).\n\nEn resumen: menos riesgo, porque no hay inversión inicial, y más agilidad.",
+          "check": "bda-ud01-q249"
+        },
+        {
+          "title": "Desventajas del cloud",
+          "body": "Tampoco es todo bueno:\n- **vendor lock-in**: quedarte atado al proveedor. La barrera para pasar a otro cloud o a un Hadoop propio es alta; por ejemplo, los proveedores te cobran por sacar los datos fuera de su entorno.\n- Las soluciones no suelen ser Hadoop estándar, sino adaptaciones que hacen los propios proveedores.\n- El coste puede ser mucho más elevado y es difícil conocerlo de antemano, porque las fórmulas usan variables que no se pueden estimar, como el consumo de CPU que vas a tener.\n\nPor eso el coste por nodo y hora de la tarjeta de Hadoop como servicio sale en horquilla y no con una cifra fija.",
+          "check": "bda-ud01-q250"
+        },
+        {
+          "title": "Qué distribución estudiar",
+          "body": "Los apuntes lo dicen claro: no te preocupes por las diferencias entre distribuciones, el Hadoop «estándar» y los servicios en la nube. En la mayoría de las actividades basta conocer Hadoop estándar, porque las alternativas apenas difieren y lo que aprendas en una te sirve para las otras. Es como aprender a conducir: da igual la marca del coche.\n\nLo que sí tienes que saber es por qué existen las distribuciones (instalar y dar soporte), cuáles hubo (Cloudera, Hortonworks y MapR) y qué aporta y qué cuesta el cloud."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Hadoop Vanilla** es instalar los componentes por separado: muy complicado por versiones, dependencias, roadmap y committers distintos.\n- Una distribución comercial da instalador, soporte 24x7 y mejor documentación.\n- Cloudera fue la primera (2009), Hortonworks (2012) llevaba Apache sin tocar y MapR reimplementó el núcleo.\n- Tras la fusión de 2018-2019 y el cierre de MapR, solo queda Cloudera. El motivo es el cloud.\n- Cloud: EMR, HDInsight y Dataproc. Ventajas: rapidez, elasticidad y pago por uso. Inconvenientes: vendor lock-in, soluciones no estándar y coste difícil de prever."
         }
       ]
     },
@@ -265,28 +398,52 @@
       "section": "2.3. Arquitectura",
       "cards": [
         {
-          "title": "Clúster y nodo",
-          "body": "Hadoop se instala sobre un conjunto de servidores que trabajan juntos: ese conjunto es el **clúster** y cada servidor es un **nodo**. Para quien lo usa, todo actúa **como una sola máquina**: en **HDFS** ves directorios y ficheros sin saber en qué servidores están."
+          "title": "Un clúster que parece una sola máquina",
+          "body": "Ahora vemos cómo se organiza un clúster de Hadoop y cómo aguanta los fallos.\n\nHadoop se instala sobre un conjunto de servidores que trabajan juntos y a la vez. A ese conjunto se le llama **clúster**, y a cada servidor, **nodo**. Cuando oigas «clúster de Hadoop», piensa en toda la plataforma funcionando; cuando oigas «nodo», en cada servidor suelto.\n\nLo importante es que, para quien lo usa desde fuera, todo actúa como si fuera una sola máquina. En HDFS ves directorios, subdirectorios y ficheros, pero no tienes que saber en qué servidores está cada uno ni que existen varios. Lo mismo vale para cualquier otro componente: usas la función sin conocer la infraestructura que hay detrás."
         },
         {
           "title": "Tres tipos de nodos",
-          "body": "- **Worker**: hacen el trabajo; cada uno **guarda una parte** de los datos o **ejecuta una parte** del proceso.\n- **Master**: **controlan** a los workers: reparten datos y trabajo, vigilan que no estén caídos y **rebalancean** si uno falla.\n- **Edge** o **frontera**: hacen de **puente** con la red exterior y ofrecen las **APIs** del clúster."
+          "body": "Los nodos del clúster son de tres tipos:\n- **Worker**: los que hacen el trabajo. Para el almacenamiento, cada worker guarda una parte de los datos; para ejecutar un trabajo, cada uno hace una parte.\n- **Master**: los que controlan. Asignan a cada worker su parte del proceso o de los datos, vigilan que estén trabajando y no caídos, y reparten el trabajo a otros nodos si un worker tiene problemas.\n- **Edge** o nodo **frontera**: hacen de puente entre el clúster y la red exterior y ofrecen las APIs para invocar los servicios del clúster.\n\nPiénsalo como una obra: los workers son los albañiles, los masters el encargado que reparte el trabajo y los edge la puerta por la que entra quien viene de fuera."
         },
         {
-          "title": "Por qué hacen falta los edge",
-          "body": "Normalmente el clúster **no tiene conexión** con el resto de servidores de la empresa, así que **toda la comunicación desde fuera** pasa por los **nodos frontera**."
+          "title": "Por qué hacen falta los nodos edge",
+          "body": "Normalmente un clúster Hadoop **no tiene conexión** con el resto de servidores e infraestructura de la empresa. Por eso toda la comunicación desde fuera hacia el clúster pasa por los nodos frontera.\n\nAdemás de hacer de puente, los edge ofrecen las APIs, es decir, las funciones con las que un programa externo pide cosas al clúster. Un analista que está en su ordenador, fuera del clúster, se conecta a un nodo edge y desde ahí lanza sus trabajos. Es como la recepción de un edificio de oficinas: nadie entra directo a las salas, primero pasa por el mostrador, que le indica adónde ir.",
+          "check": "bda-ud01-q254"
         },
         {
-          "title": "Tolerancia a fallos en los master",
-          "body": "Hadoop **supone que el hardware falla**. Lo habitual son **dos masters por servicio** (HDFS, YARN...) en modo **activo-pasivo**: el activo hace la operativa y el pasivo **copia** todo lo que hace. Si cae el activo, el **pasivo toma el control** y sigue hasta que se arregle el error."
+          "title": "Alta disponibilidad: el hardware falla",
+          "body": "La **alta disponibilidad** es lo mismo que la tolerancia a fallos que ya viste: si falla un nodo, el sistema sigue funcionando y no se pierden datos. El fallo puede ser total (cae un nodo entero por un fallo de red o de la fuente de alimentación) o parcial (se rompe un disco).\n\nHadoop parte de la suposición de que el hardware falla, y con miles de nodos es una suposición razonable. Por eso no intenta evitar los fallos, sino aguantarlos. La forma de conseguirlo es distinta según el tipo de nodo: masters, workers para guardar, workers para ejecutar, y edge. Las vamos viendo."
         },
         {
-          "title": "Workers y edge ante fallos",
-          "body": "- **Almacenamiento**: cada dato tiene **varias réplicas** en nodos distintos.\n- **Procesamiento**: el master reparte las tareas y **consulta el estado** de los workers; si uno cae, **envía su fragmento a otro nodo**.\n- **Edge**: no suelen ser críticos, pero se montan los **servicios en varios nodos**."
+          "title": "Masters: activo y pasivo",
+          "body": "Lo habitual es que cada servicio (HDFS, YARN...) tenga dos nodos master funcionando en modo **activo-pasivo**:\n- El **activo** (o primario) se ocupa de toda la operativa.\n- El **pasivo** (o secundario) solo hace una copia de todo lo que hace el activo.\n\nSi el activo se cae, el pasivo toma el control. Como tiene una copia exacta de los datos del activo, puede seguir trabajando hasta que el error se arregle. Es como tener un copiloto que va anotando todo lo que hace el piloto: si el piloto se desmaya, el copiloto coge los mandos sabiendo exactamente dónde estaban.",
+          "check": "bda-ud01-q255"
+        },
+        {
+          "title": "Workers: tolerar fallos al guardar",
+          "body": "Para el almacenamiento, Hadoop **duplica los datos**: cada dato tiene varias réplicas en nodos distintos. Si un nodo se cae o un disco se corrompe, las otras réplicas garantizan que sigues teniendo el dato. La replicación se ve en detalle en la UD2.\n\nEl código lo simula con un caso de juguete: cuatro bloques de datos, cada uno copiado en tres nodos (el tres es solo del ejemplo; los apuntes dicen «varias réplicas»), y un nodo caído. Recorre los bloques y mira en cuántos nodos sigue vivo cada uno. Prueba a poner `caidos = [\"nodo3\", \"nodo4\", \"nodo5\"]` y verás que ahora sí se pierde un bloque, el que solo estaba en esos tres.",
+          "code": "bloques = {\n    \"B1\": [\"nodo1\", \"nodo2\", \"nodo3\"],\n    \"B2\": [\"nodo2\", \"nodo3\", \"nodo4\"],\n    \"B3\": [\"nodo3\", \"nodo4\", \"nodo5\"],\n    \"B4\": [\"nodo4\", \"nodo5\", \"nodo1\"],\n}\ncaidos = [\"nodo3\"]\nperdidos = 0\nfor bloque, nodos in bloques.items():\n    vivos = [n for n in nodos if n not in caidos]\n    print(bloque, \"sigue en\", vivos)\n    if not vivos:\n        perdidos += 1\nprint(\"Bloques perdidos:\", perdidos)",
+          "output": "B1 sigue en ['nodo1', 'nodo2']\nB2 sigue en ['nodo2', 'nodo4']\nB3 sigue en ['nodo4', 'nodo5']\nB4 sigue en ['nodo4', 'nodo5', 'nodo1']\nBloques perdidos: 0",
+          "run": true
+        },
+        {
+          "title": "Workers: tolerar fallos al ejecutar",
+          "body": "Para la ejecución de aplicaciones, el master ordena a cada worker qué tarea o parte de tarea debe hacer, y va consultando continuamente a todos los workers cómo están. Si uno se cae a mitad de una tarea, el master coge ese trozo de trabajo y se lo manda a otro nodo para que lo haga.\n\nAsí el trabajo sigue adelante aunque un worker se caiga: algún trozo se hace en otro sitio.\n\nImagina un reparto de paquetes: si un repartidor no llega, el encargado se da cuenta porque va preguntando cómo van, y pasa sus paquetes a otro repartidor. El cliente recibe todo igual.",
+          "check": "bda-ud01-q256"
+        },
+        {
+          "title": "Nodos edge y punto único de fallo",
+          "body": "Los nodos edge son servicios externos a Hadoop y no suelen ser críticos. Aun así, se suelen montar varios en nodos diferentes: si cae uno, los usuarios usan los servicios desde otro.\n\nJuntando todo: los masters van en pareja activo-pasivo, los datos tienen réplicas, las tareas de un worker caído se reasignan y los edge se repiten. Por eso los apuntes dan por verdadero que Hadoop **no tiene un punto único de fallo**, es decir, un sitio cuya caída tumbaría todo el sistema.\n\nUn matiz mío, no de los apuntes: la protección es contra la caída de un nodo cada vez. Si se cayeran a la vez los dos masters de un mismo servicio, ese servicio se pararía. Para el examen, la respuesta es «verdadero».",
+          "check": "bda-ud01-q257"
         },
         {
           "title": "Escalabilidad",
-          "body": "Puedes **añadir o quitar workers** para ganar o reducir capacidad. El **master** tiene la **lista de nodos activos** y **redistribuye la carga**. Añadir nodos es sencillo, pero suele exigir **rebalancear** para que los nuevos asuman trabajo o, si quitas nodos, para que los que quedan asuman el de los eliminados."
+          "body": "Si quieres más capacidad de almacenamiento o de ejecución, subes el número de nodos worker. Si quieres menos, lo bajas. El nodo master tiene la lista de nodos activos del clúster y redistribuye la carga entre los disponibles.\n\nAñadir nodos suele ser sencillo, pero normalmente requiere **rebalancear** la carga: repartirla de nuevo para que los nodos nuevos asuman trabajo del resto en una ampliación, o para que los que quedan levantados asuman el de los que se han quitado en una reducción. Un worker recién añadido está vacío, y sin rebalanceo no serviría para nada.",
+          "check": "bda-ud01-q258"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Clúster** es el conjunto de servidores y **nodo** cada servidor. Desde fuera se ve como una sola máquina.\n- Tres tipos de nodos: **worker** (hace el trabajo), **master** (controla) y **edge** (puente con el exterior y APIs).\n- Masters en modo **activo-pasivo**: el pasivo copia al activo y lo sustituye si cae.\n- Workers: los datos se guardan con varias réplicas y las tareas de un worker caído pasan a otro.\n- Para escalar se añaden o quitan workers y se rebalancea la carga.\n- Hadoop asume que el hardware falla y no tiene un punto único de fallo."
         }
       ]
     },
@@ -313,28 +470,58 @@
       "section": "2.3. Arquitectura",
       "cards": [
         {
-          "title": "Hardware commodity",
-          "body": "No es **«hardware de andar por casa»**: es hardware **no específico**, sin requisitos exigentes de **disponibilidad o resiliencia**. Los **masters** y los **workers** tienen requisitos **distintos**."
+          "title": "Qué es hardware commodity",
+          "body": "Ahora vemos qué máquinas lleva cada tipo de nodo y cuánto cuesta montar un clúster.\n\nEl **hardware commodity** se confunde a veces con «hardware de andar por casa», y no es eso. Significa hardware **no específico**: que no tiene requisitos exigentes de disponibilidad o resiliencia (que no hace falta que aguante fallos por sí solo, porque de eso se encarga Hadoop). Siguen siendo servidores en condiciones, ya lo viste con los portátiles reciclados.\n\nAl elegir el hardware, los masters y los workers tienen requisitos diferentes, porque hacen trabajos distintos: unos mandan y otros ejecutan. Empezamos con los masters."
         },
         {
-          "title": "Nodos master",
-          "body": "Más **resistentes**: ejecutan servicios **críticos**. Solo guardan datos de la **operativa del clúster**, así que piden **poco almacenamiento**. Cuanto mayor es el clúster, **más potentes**.\n- Disco: **2 o 4 discos en RAID** (1, 10 o 5), de 2 a 4 TB.\n- CPU: **2 CPU de 6-8 cores**.\n- RAM: **128 o 256 GB**."
+          "title": "Nodos master: disco, CPU y RAM",
+          "body": "Los masters ejecutan servicios críticos del clúster, así que tienen que ser más resistentes. Perder uno no supone a priori perder el servicio, pero recuperarlo es complejo. No guardan los datos generales, solo los que hacen falta para llevar el clúster (qué guarda cada nodo, qué tareas hay y dónde se ejecutan), así que no necesitan mucho almacenamiento. Y cuanto más grande es el clúster, más potentes han de ser, porque controlan a más workers.\n- **Disco**: 2 o 4 discos en **RAID** (1, 10 o 5), de 2 a 4 TB (terabytes: 1 TB son unos mil GB). RAID es montarlos de forma que uno sea espejo del otro: si falla uno, queda una copia exacta.\n- **CPU**: 2 procesadores de 6-8 **cores** (núcleos: cada core hace su trabajo a la vez que los demás). Es de lo más importante, porque sus servicios gastan mucha CPU y memoria y poco almacenamiento.\n- **Memoria**: 128 o 256 GB de **RAM** (la memoria de trabajo del equipo; cuanta más, más cosas a la vez) de alta calidad.",
+          "check": "bda-ud01-q262"
         },
         {
-          "title": "Red y alimentación de los master",
-          "body": "- **Red**: elemento crítico, porque una red lenta es un **cuello de botella**. Lo habitual es **10 Gb/s en par duplicado**, hasta **20 Gb/s**; las redes **Infiniband** superan los **50 Gb/s**.\n- **Fuente de alimentación**: **redundante**, para asegurar el suministro."
+          "title": "Master: red y alimentación",
+          "body": "Dos piezas más de los masters:\n- **Red**: es crítica en cualquier sistema distribuido, porque nodos y datos se comunican por ella, y una red lenta es un cuello de botella para todo el clúster. Lo habitual son 10 gigabits por segundo (Gb/s) en par duplicado, que dan 20. También hay redes de alto rendimiento, como **Infiniband**, que pasan de 50 Gb/s.\n- **Fuente de alimentación**: lo normal es montarlas redundantes, para asegurar el suministro eléctrico en la medida de lo posible. Si falla una, queda la otra.\n\nFíjate en el patrón: en los masters se invierte en que no se caigan."
         },
         {
-          "title": "Nodos worker",
-          "body": "Se asume que **fallan**: se invierte en **almacenar y procesar**, no en resiliencia.\n- Disco: **JBOD**, sin replicación (la hace **HDFS**); **10-12 discos de 3-4 TB**, tantos como cores.\n- CPU: gama media, **2 CPU de 6-8 cores**.\n- RAM: mínimo **64 GB**, lo normal **128 o 256 GB**.\n- Red: la de los masters, **10-20 Gb/s**.\n- Alimentación: no se invierte en **redundancia**."
+          "title": "Nodos worker: discos",
+          "body": "Con los workers se piensa al revés: se asume que fallan, así que se invierte en lo que da rendimiento (almacenar y procesar) y no en lo que da resiliencia.\n\nEn los discos, se montan **sin replicación**, porque la réplica de los datos ya la hace HDFS entre nodos. La configuración se llama **JBOD** (Just a Bunch Of Disks, algo así como «un montón de discos»): cada disco es independiente, nadie es espejo de otro y las capacidades simplemente se suman. Un worker suele llevar muchos discos, uno por core más o menos: lo normal son 10-12 discos grandes de 3-4 TB.",
+          "check": "bda-ud01-q263"
         },
         {
-          "title": "Coste por nodo",
-          "body": "- **Master**: 2 discos de 2-3 TB en RAID, 2 CPU x 8 cores, 256 GB: **5.000-15.000 €**.\n- **Worker**: 12 discos de 2-3 TB en JBOD, misma CPU y RAM: **3.000-12.000 €**.\n- **Edge**: como el master: **5.000-10.000 €**.\n\nAdemás del **hardware** se paga **soporte** (**5.000-15.000 € por nodo y año**) y **consultoría**."
+          "title": "Nodos worker: CPU, memoria, red y alimentación",
+          "body": "- **CPU**: de gama media, con un par de CPU por nodo y 6-8 cores cada una.\n- **Memoria**: se usa para ejecutar tareas. El mínimo ronda los 64 GB y lo habitual son 128 o 256 GB.\n- **Red**: la misma que la de los masters, con el mismo ancho de banda, de 10-20 Gb/s.\n- **Alimentación**: no se gasta en fuentes muy robustas ni redundantes, porque el sistema tolera la caída de nodos sin perder servicio. Es más rentable meter ese dinero en CPU y memoria y arreglar los problemas de los workers cuando toque, sin que se pierda servicio.",
+          "check": "bda-ud01-q264"
         },
         {
-          "title": "Un ejemplo de coste",
-          "body": "Un clúster de **50 workers, 4 masters y 2 edge** cuesta unos **430.000 €** de hardware y **350.000 € al año** de soporte, para unos **400 TB**. Una base de datos relacional tradicional podría pasar de **1 o 2 millones de euros al año** solo en **licencias**, y con un hardware más caro."
+          "title": "El hardware típico, resumido",
+          "body": "Así queda la tabla de los apuntes:\n- **Master**: 2 discos de 2-3 TB en RAID, 2 CPU de 8 cores, 256 GB de RAM, red de 20 Gb/s. Entre 5.000 y 15.000 € por nodo.\n- **Worker**: 12 discos de 2-3 TB en JBOD, 2 CPU de 8 cores, 256 GB de RAM, red de 20 Gb/s. Entre 3.000 y 12.000 € por nodo.\n- **Edge**: 2 discos de 2-3 TB en RAID, 2 CPU de 8 cores, 256 GB de RAM, red de 20 Gb/s. Entre 5.000 y 10.000 € por nodo.\n\nOjo con una cosa: la tabla pone 2-3 TB y 256 GB, mientras que el texto da 2-4 TB en los masters y 128 o 256 GB. Son valores aproximados; los rangos del texto son los que más sirven como referencia. Lo que sí no cambia: el master y el edge, con RAID; el worker, con JBOD."
+        },
+        {
+          "title": "Los tres costes de un clúster",
+          "body": "Montar una plataforma Hadoop tiene tres tipos de coste:\n- **Hardware**: comprar los servidores, los elementos de red, etc.\n- **Soporte empresarial**: si instalas una distribución, que es lo habitual, el soporte ronda de 5.000 a 15.000 € por nodo y año.\n- **Servicios profesionales o consultoría**, para que te ayuden en el proceso. Dependen de lo complejo que sea tu organización y del tamaño del clúster.\n\nOpensource no quiere decir coste cero: sin licencias del software, pero con hardware, soporte y gente que lo monte. Es una de las cosas que se repiten en el apartado 2.4."
+        },
+        {
+          "title": "Ejemplo: el hardware de 50 workers",
+          "body": "Los apuntes ponen un ejemplo: un clúster de 50 workers, 4 masters y 2 edge cuesta de hardware aproximadamente 430.000 euros, pero no explican la cuenta. Yo he multiplicado cada tipo de nodo por su mínimo y su máximo de la tabla: sale una horquilla de 180.000 a 680.000 euros, y el punto medio es justo 430.000. Seguramente viene de ahí, pero es deducción mía: aprende solo la cifra de los apuntes.\n\nEl código recorre las tres filas de datos: cada una es una tupla `(cantidad, mínimo, máximo)`. Con `for cantidad, barato, caro in (...)` el bucle desempaqueta cada tupla en tres variables y va acumulando con `+=`. Prueba a poner 100 workers y mira cuánto sube el rango.",
+          "code": "# (cantidad, euros mínimo por nodo, euros máximo por nodo)\nworkers = (50, 3000, 12000)\nmasters = (4, 5000, 15000)\nedge = (2, 5000, 10000)\nminimo = 0\nmaximo = 0\nfor cantidad, barato, caro in (workers, masters, edge):\n    minimo += cantidad * barato\n    maximo += cantidad * caro\nprint(\"Hardware mínimo:\", minimo)\nprint(\"Hardware máximo:\", maximo)\nprint(\"Punto medio:\", (minimo + maximo) / 2)",
+          "output": "Hardware mínimo: 180000\nHardware máximo: 680000\nPunto medio: 430000.0",
+          "run": true
+        },
+        {
+          "title": "Ejemplo: soporte y capacidad",
+          "body": "En ese mismo clúster hay 56 nodos (50 + 4 + 2). Con 5.000 a 15.000 € por nodo y año, el soporte sale entre 280.000 y 840.000 euros anuales; los apuntes dicen unos 350.000, que cae dentro.\n\nCapacidad: los apuntes dicen que el clúster almacena en torno a 400 TB y no explican la cuenta. Si sumas solo los discos de los 50 workers (12 discos de 2 a 3 TB) salen de 1.200 a 1.800 TB en bruto, mucho más. La diferencia podría deberse a que HDFS guarda cada dato varias veces (se ve en la UD2), pero es suposición mía: con 3 copias saldrían 400 TB si los discos son de 2 TB y 600 si son de 3. Los apuntes no dicen nada de esto, así que quédate solo con la cifra: unos 400 TB.\n\nEn el código, el bucle prueba con discos de 2 TB y de 3 TB.",
+          "code": "nodos = 50 + 4 + 2\nprint(\"Soporte mínimo al año:\", nodos * 5000)\nprint(\"Soporte máximo al año:\", nodos * 15000)\nfor tb_por_disco in (2, 3):\n    bruto = 50 * 12 * tb_por_disco\n    print(\"Discos de\", tb_por_disco, \"TB:\", bruto, \"TB en bruto,\", bruto / 3, \"con 3 copias\")",
+          "output": "Soporte mínimo al año: 280000\nSoporte máximo al año: 840000\nDiscos de 2 TB: 1200 TB en bruto, 400.0 con 3 copias\nDiscos de 3 TB: 1800 TB en bruto, 600.0 con 3 copias",
+          "run": true
+        },
+        {
+          "title": "Hadoop frente a una relacional tradicional",
+          "body": "Para comparar, los apuntes dicen que un sistema tradicional (una base de datos relacional) podría costar **más de 1 o 2 millones de euros al año solo en licencias**, y además su hardware sería más caro que los 430.000 euros del clúster Hadoop.\n\nEn Hadoop pagas hardware y soporte; en el tradicional pagas, además del hardware, las licencias. Esa es la base de lo que decían los apuntes en 2.1: el coste es órdenes de magnitud más bajo. Y una cifra que se recuerda bien: 430.000 € de hardware, 350.000 € de soporte al año, unos 400 TB.",
+          "check": "bda-ud01-q265"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Commodity es hardware no específico, sin exigencias de resiliencia; no son portátiles reciclados.\n- **Master**: 2-4 discos en RAID, 2 CPU de 6-8 cores, 128-256 GB, red de 10-20 Gb/s y fuente redundante.\n- **Worker**: 10-12 discos en JBOD (sin replicación, la hace HDFS), CPU de gama media, 64-256 GB y sin fuentes redundantes.\n- La red es crítica: una red lenta frena todo el clúster.\n- Tres costes: hardware, soporte (5.000-15.000 € por nodo y año) y servicios profesionales.\n- Ejemplo: 50 workers, 4 masters y 2 edge: unos 430.000 € de hardware, 350.000 € de soporte al año y unos 400 TB."
         }
       ]
     },
@@ -363,28 +550,46 @@
       "section": "2.4. Beneficios, desventajas y dificultades",
       "cards": [
         {
-          "title": "No es la única opción",
-          "body": "Hadoop **no es la única tecnología** para Big Data, pero sí la que **más casos cubre**. Para un caso concreto suele haber algo mejor:\n- **tiempo real**: **Apache Cassandra**;\n- **cuadros de mando online**: bases **OLAP en memoria** o **SAP Hana**;\n- **transformación de datos**: herramientas de **ETL**;\n- **machine learning**: **R**."
+          "title": "Una navaja suiza para Big Data",
+          "body": "Una navaja suiza no es el mejor cuchillo, ni el mejor abrelatas, ni la mejor tijera. Pero lleva todo y, para la mayoría de usos, vale. Con Hadoop pasa lo mismo.\n\nHadoop es una plataforma para almacenar y procesar datos de cualquier tipo y volumen, a un coste razonable cuando el volumen es grande. No es la única tecnología Big Data, pero sí la que cubre más casos. Aquí vemos por qué la usan tantas empresas: qué hace bien, con qué se compara y qué beneficios tiene. En la siguiente, sus problemas."
         },
         {
-          "title": "Todo en la misma plataforma",
-          "body": "Aunque no sea la mejor en esos casos, es **suficientemente buena** en la mayoría y lo hace **todo en la misma plataforma**, sin una herramienta para cada caso. Por eso es la **plataforma más usada** en Big Data. Recuerda que es una **plataforma**, no una herramienta."
+          "title": "No es la mejor en cada caso",
+          "body": "Para muchos casos de uso concretos, hay algo que rinde mejor que Hadoop:\n- **Almacenar y consultar datos en tiempo real** (según llegan): Apache Cassandra tiene mejor rendimiento.\n- **Cuadros de mando con acceso online** (pantallas con gráficas e indicadores que se consultan en directo): las bases de datos OLAP en memoria (pensadas para analizar datos muy rápido, trabajando en la RAM), o soluciones mixtas como SAP HANA, rinden más.\n- **Transformar datos**: las herramientas de ETL (extraer, transformar y cargar datos) son más eficientes.\n- **Machine learning**: soluciones como R (un lenguaje pensado para estadística) tienen más riqueza de operaciones.\n\nLa frase para recordar: probablemente Hadoop no es la mejor tecnología para gran parte de los casos de uso."
         },
         {
-          "title": "Frente a otras tecnologías",
-          "body": "- **MongoDB**: bien en casos **operacionales** y algún analítico, pero no en todos, y cuesta hacer **machine learning** con sus datos.\n- **SAP HANA**: operacionales y analíticos, pero **mucho más cara** y no cubre volúmenes muy altos.\n- **Relacional**: operacionales o analíticos, pero le cuestan los **no estructurados** y pasar de **50 TB**."
+          "title": "Pero lo hace todo en la misma plataforma",
+          "body": "Aunque no sea la mejor en ninguno de esos casos, Hadoop es suficientemente buena para cubrir la mayoría con buen desempeño, y todo en la misma plataforma. No necesitas una herramienta específica para cada caso de uso. Por eso es la plataforma más utilizada en Big Data.\n\nEs lo mismo que la navaja suiza: si tienes que afrontar muchos casos de uso variopintos, es más difícil equivocarse con Hadoop. Y recuerda: es una **plataforma**, no una herramienta, porque da la base para construir aplicaciones y muchas herramientas para casos concretos.",
+          "check": "bda-ud01-q270"
         },
         {
-          "title": "Sin esquema previo",
-          "body": "Hadoop guarda datos de cualquier tipo **sin definir antes su estructura**: es **schema-on-read** (**esquema en lectura**). Las relacionales son **schema-on-write**: describes la estructura antes de meter datos. Así guardas los datos sin tratar (**raw data**) y los procesas después, algo muy rápido cuando los formatos cambian a menudo."
+          "title": "Frente a MongoDB, SAP HANA y las relacionales",
+          "body": "Las empresas adoptan Hadoop porque cubre la mayoría de casos con buen desempeño, algo que no ocurre con otras opciones:\n- **MongoDB**: cubre bien los casos **operacionales** (los que dan soporte a la operativa diaria de la empresa) y algún caso **analítico** (los que estudian los datos para sacar conclusiones), pero no todos los analíticos, y es difícil hacer machine learning con sus datos.\n- **SAP HANA**: cubre bien operacionales y analíticos, pero su coste es muy superior al de Hadoop y no cubre volúmenes muy elevados.\n- **Base de datos relacional**: cubre bien los casos operacionales o los analíticos, según la que elijas, pero le cuesta gestionar datos no estructurados y con volúmenes altos (más de 50 TB) se queda corta."
         },
         {
-          "title": "Coste y escalabilidad",
-          "body": "- **Bajo coste**: hardware commodity y código opensource, **órdenes de magnitud** por debajo de las relacionales.\n- **Escalabilidad «ilimitada» y lineal**: el límite lo marca la capacidad del **master**, pero es muy alto: unos **10.000 nodos** por clúster, unos **50-100 PB**."
+          "title": "Sin esquema previo: schema-on-read",
+          "body": "Hadoop guarda los datos de cualquier tipo, estructurados, no estructurados o semiestructurados, sin definir antes cómo son. Esa característica se llama **schema-on-read** (esquema en lectura): la estructura se decide al leer el dato. En una base relacional pasa lo contrario, es **schema-on-write** (esquema en escritura): antes de meter nada tienes que detallar la estructura con mucho detalle.\n\nGracias a eso Hadoop puede almacenar los datos sin tratar, el llamado **raw data**, y procesarlos o analizarlos después. Es muy útil si los datos cambian a menudo de estructura o llegan en muchos formatos. En la tarjeta siguiente lo ves con un ejemplo."
         },
         {
-          "title": "Enfoque distribuido",
-          "body": "Muchos nodos dan un rendimiento **excelente** con trabajos **complejos** o **mucho volumen**, pero **peor** con **pocos datos** o tareas **sencillas**, como consultar un **registro aislado**. Además, Hadoop ofrece **múltiples herramientas** para trabajar con los datos."
+          "title": "Dos formas de leer el mismo dato",
+          "body": "Los datos están guardados como texto crudo: cada línea es un texto con campos separados por `;`. `for linea in crudo` recorre las líneas una a una. `split(\";\")` corta la línea en trozos por cada punto y coma y los devuelve en una lista. La primera lectura reparte los cuatro trozos en cuatro variables; la segunda solo mira el trozo 0 y el trozo 1 (en programación se cuenta desde 0).\n\nEl dato crudo es el mismo y lo leemos dos veces con propósitos distintos. Si mañana el proveedor cambia el formato, el dato original sigue guardado tal cual y solo cambias la forma de leerlo. Con schema-on-write tendrías que modificar primero la tabla. Prueba a cambiar el `;` de una línea por una coma: las dos lecturas fallan, porque ya no cortan por donde esperan. El dato no sabe nada de su estructura; la pone quien lo lee.",
+          "check": "bda-ud01-q271",
+          "code": "# Datos guardados tal cual llegan (raw data), sin definir columnas\ncrudo = [\n    \"2024-01-02;ACME;10;9\",\n    \"2024-01-03;ZETA;4;4\",\n]\n# Lectura 1: me interesan los cuatro campos\nfor linea in crudo:\n    fecha, cliente, pedidos, entregas = linea.split(\";\")\n    print(fecha, cliente, \"pidió\", pedidos, \"y entregó\", entregas)\n# Lectura 2: solo la fecha y el cliente\nfor linea in crudo:\n    campos = linea.split(\";\")\n    print(campos[0], campos[1])",
+          "output": "2024-01-02 ACME pidió 10 y entregó 9\n2024-01-03 ZETA pidió 4 y entregó 4\n2024-01-02 ACME\n2024-01-03 ZETA",
+          "run": true
+        },
+        {
+          "title": "Bajo coste y escalabilidad",
+          "body": "- **Bajo coste**: hardware commodity más código opensource. El coste de una plataforma Hadoop es órdenes de magnitud inferior al de otras tecnologías de datos, como las relacionales.\n- **Escalabilidad «ilimitada» y lineal**: no significa que no haya límite. El límite lo marca la capacidad del master para soportar la carga. Se dice «ilimitado» porque el tope es muy alto: en torno a 10.000 nodos en un solo clúster, unos 50-100 petabytes. Y es lineal, como ya viste en 2.1: duplicar la capacidad cuesta el doble."
+        },
+        {
+          "title": "Enfoque distribuido y múltiples herramientas",
+          "body": "- **Enfoque distribuido**: al ser un sistema de muchos nodos, rinde de maravilla con trabajos muy complejos o con un volumen de datos muy elevado. Pero rinde peor cuando el volumen es pequeño o la tarea es sencilla, como consultar un registro aislado.\n- **Múltiples herramientas**: es una plataforma con mucha capacidad de almacenamiento y con muchas herramientas para trabajar con los datos (las del ecosistema que viste en 2.2).\n\nFíjate en que lo que es una ventaja con mucho volumen es un inconveniente con poco: la lección siguiente lo retoma.",
+          "check": "bda-ud01-q272"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Hadoop no es la mejor tecnología para un caso concreto, pero sí la que más casos cubre bien y todo en la misma plataforma. Por eso es la más usada en Big Data.\n- Mejores en lo suyo: Cassandra (tiempo real), OLAP en memoria o SAP HANA (cuadros de mando), ETL (transformar datos) y R (machine learning).\n- **schema-on-read**: la estructura se decide al leer; permite guardar raw data. Las relacionales usan schema-on-write.\n- Bajo coste, escalabilidad «ilimitada» (unos 10.000 nodos, 50-100 PB) y lineal.\n- Excelente con mucho volumen o tareas complejas, peor con poco volumen o tareas sencillas."
         }
       ]
     },
@@ -411,24 +616,56 @@
       "section": "2.4. Beneficios, desventajas y dificultades",
       "cards": [
         {
+          "title": "Lo malo también cuenta",
+          "body": "Roberto, el de los camiones, ya sabe lo que ofrece Hadoop. Antes de decidir si lo usa, tiene que conocer sus inconvenientes, que también los tiene: son los que explican por qué no todas las empresas lo han adoptado. Repasamos los problemas (personal, coste real, integración, enfoque distribuido y madurez) y acabamos con cuándo usar Hadoop y cuándo no, con dos casos resueltos: un banco y una aseguradora. El mismo Hadoop es buena idea en uno y mala en el otro: lo que decide es el tipo de problema, no la tecnología."
+        },
+        {
           "title": "Perfiles escasos",
-          "body": "Hay **pocos profesionales** de Hadoop y la demanda supera a la oferta. Es uno de los factores que **más limitan** su uso:\n- suben los **costes**, por salarios más altos;\n- hay un riesgo alto de **rotación** de personal;\n- los **profesionales** consiguen mejores condiciones y aceleran su carrera."
+          "body": "Hadoop y sus herramientas son tecnologías con poca antigüedad, así que hay pocos profesionales que sepan usarlas, a diferencia de lo que pasa con las bases de datos relacionales. Los apuntes dicen que esto es uno de los factores que más limita su uso en las organizaciones. La demanda de estos perfiles es muy superior a la oferta, y eso tiene consecuencias:\n- los costes suben, porque los salarios de Big Data son más altos;\n- hay un riesgo alto de rotación: con tantas ofertas, las empresas deben asumir una fuga de talento continua;\n- para los profesionales es una ventaja: mejores salarios y condiciones, elegir proyecto y una carrera que se acelera.",
+          "check": "bda-ud01-q276"
         },
         {
-          "title": "Coste real e integración",
-          "body": "- Commodity no es reutilizar PCs y opensource no es **coste cero**: hay que **estimar bien** la adquisición y el mantenimiento.\n- Es una **nueva pieza**: los empleados tienen que **formarse**, y Hadoop **no reemplaza** las tecnologías existentes, las **complementa**, así que hay que **integrarlo**."
+          "title": "El coste real",
+          "body": "Hadoop cuesta menos que otras tecnologías, pero a menudo se le supone un coste menor que el real. Dos ideas que se confunden:\n- **hardware commodity** no significa reutilizar los PC que ya tienes;\n- **opensource** no significa que no haya ningún coste: no pagas licencias, pero sí hardware, soporte y consultoría (los tres costes de 2.3).\n\nLos apuntes lo resumen así: hay que hacer una buena estimación económica de adquisición y mantenimiento, para no tener que parar un proyecto por falta de presupuesto.",
+          "check": "bda-ud01-q277"
         },
         {
-          "title": "Problemas del enfoque distribuido",
-          "body": "- **Administración** más compleja (**N nodos x M componentes**).\n- **Consumo energético** y **espacio** en el CPD.\n- **Menor eficiencia** que un sistema centralizado con poco volumen o procesos sencillos.\n- **Madurez, seguridad y gobierno**: unos **10 años** de uso frente a las relacionales, que surgieron en los **70-80**."
+          "title": "Una pieza nueva que hay que integrar",
+          "body": "Hadoop es una nueva pieza en las arquitecturas de gestión de datos, y su integración no es sencilla. La empresa tiene que adaptarse en dos frentes:\n- **Formación y capacitación**: los empleados están acostumbrados a otras tecnologías y deben aprender esta.\n- **Integración**: Hadoop no reemplaza las tecnologías existentes, normalmente las complementa. Hay que encajarlo en la arquitectura que ya tiene la empresa, y el esfuerzo no es trivial: hay que diseñar bien el papel que juega y cómo se integra.\n\nPor ejemplo, en un banco, Hadoop no sustituye a la base de datos de las transferencias: va al lado, guardando y analizando datos que antes no se aprovechaban."
+        },
+        {
+          "title": "Los problemas del enfoque distribuido",
+          "body": "Tener muchos nodos da potencia pero trae sus propios problemas:\n- **Administración más compleja**: N nodos por M componentes. Si tienes 56 nodos (el clúster de ejemplo de 2.3) y 8 componentes (cifra inventada), hay que vigilar, como mucho, 448 piezas. El código solo multiplica N por M; prueba a poner 12 componentes. Cada una puede fallar o estar mal configurada.\n- Consumo energético y espacio en el CPD (el centro de datos).\n- **Menor eficiencia** que los enfoques centralizados cuando el volumen es bajo o el proceso es sencillo.\n\nLos apuntes avisan de que es habitual ver empresas que implantan Hadoop para casos sencillos y, al ponerlos en producción, descubren que otra tecnología rendía mejor.",
+          "code": "nodos = 56\ncomponentes = 8\nprint(\"Piezas que vigilar, como mucho:\", nodos * componentes)",
+          "output": "Piezas que vigilar, como mucho: 448",
+          "run": true
+        },
+        {
+          "title": "Madurez, seguridad y gobierno de datos",
+          "body": "Hadoop lleva apenas unos 10 años de uso en las empresas, y no se puede comparar en madurez con las bases de datos relacionales, que surgieron entre los años 70 y 80. La diferencia se nota sobre todo en los mecanismos de seguridad, integración y gobierno de datos.\n\nNo es un problema bloqueante, pero hay que tenerlo en cuenta antes de elegirlo para casos de uso críticos. Es como comparar algo que lleva medio siglo pulido con algo de hace diez años: lo segundo tiene menos herramientas de control y menos costumbre de usarlas. Por eso, en casos críticos, mira bien qué seguridad y qué gobierno de datos ofrece.",
+          "check": "bda-ud01-q278"
         },
         {
           "title": "Cuándo usar Hadoop",
-          "body": "- El **volumen** supera a los sistemas tradicionales (**no cabe en una máquina**).\n- Hay **variedad** de datos, diversos o que cambian a menudo.\n- Necesitas una **escalabilidad** que no dan los tradicionales y **no** hace falta mucha **transaccionalidad**.\n- Quieres **una plataforma** para muchos casos de uso."
+          "body": "Con todo lo anterior, Hadoop encaja bien cuando:\n- el **volumen** de datos es mayor que el que aguantan los sistemas tradicionales: no cabe en una máquina;\n- hay un problema de **variedad** de datos: son diversos o cambian con frecuencia;\n- necesitas una escalabilidad que los sistemas tradicionales no ofrecen (por volumen, velocidad de proceso o rendimiento global) y no necesitas un nivel de transaccionalidad elevado;\n- quieres una plataforma que almacene y procese mucho volumen para cubrir varios casos de uso con la misma plataforma."
         },
         {
-          "title": "Cuándo no usarlo",
-          "body": "- Los sistemas tradicionales ya cubren el caso y los formatos son **fijos**.\n- Hay requisitos de **transaccionalidad muy estrictos**, como las transferencias y pagos de un banco.\n- Solo necesitas resolver **un caso Big Data muy específico**."
+          "title": "Cuándo no usar Hadoop",
+          "body": "Hadoop no es, a priori, la mejor opción cuando:\n- los sistemas tradicionales ya pueden soportar el caso de uso y los formatos de datos son fijos o casi no cambian;\n- hay requisitos de transaccionalidad muy estrictos, es decir, cuando se trata de cubrir la operativa diaria de una empresa, como las transferencias, movimientos y pagos de un banco;\n- solo hay que resolver un caso de uso Big Data muy concreto.\n\nLa frase para recordar: Hadoop para complejidad «Big Data» (volumen, procesamiento, variedad...), no para casos pequeños ni para la operativa transaccional.",
+          "check": "bda-ud01-q279"
+        },
+        {
+          "title": "Caso resuelto: un banco",
+          "body": "Un banco tiene los datos de cada canal (teléfono, oficinas, banca online) aislados. Si un cliente reclama por teléfono y al día siguiente va a la oficina, el director no sabe nada. Además no procesa la navegación web (cada clic de millones de usuarios), el detalle de los pagos con tarjeta ni los emails y transcripciones de llamadas, porque por volumen o por naturaleza no puede.\n\n¿Le sirve Hadoop? Sí. Guardaría todos los canales y daría una **ficha única de cliente**: el gestor vería su actividad y podría preguntarle por la reclamación. Los científicos de datos podrían analizar emails y llamadas para ver los motivos de las quejas, predecir cuándo habrá más y qué hacer. Se podrían hacer modelos predictivos (qué cliente contratará un producto o puede irse) y analizar los pagos con tarjeta y los cajeros: por ejemplo, dónde poner un cajero nuevo o qué riesgo tiene un comercio según los clientes que pagan en él. Por eso los bancos fueron los primeros en usarlo masivamente."
+        },
+        {
+          "title": "Caso resuelto: la aseguradora",
+          "body": "Una compañía de intermediación de seguros tiene 300.000 clientes, con sus datos de contacto y sus pólizas. Quiere cuadros de mando y modelos predictivos para anticipar la demanda y prever bajas.\n\n¿Le sirve Hadoop? A priori no, por tres razones:\n- el volumen es pequeño: cualquier base de datos relacional maneja 300.000 clientes;\n- los datos son solo estructurados, no hay datos no estructurados que analizar;\n- los cuadros de mando y los modelos predictivos se pueden hacer con herramientas de visualización y de machine learning sin capacidades Big Data.\n\nCompara con el banco: allí había volumen, variedad y datos que no se aprovechaban; aquí, no.",
+          "check": "bda-ud01-q280"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Problemas: perfiles escasos (salarios y rotación altos), coste real mayor del que se supone, integración no trivial y formación.\n- Enfoque distribuido: administración compleja (N nodos x M componentes), consumo energético y menor eficiencia con poco volumen.\n- Madurez: unos 10 años de uso frente a las relacionales de los 70-80; menos madurez en seguridad y gobierno.\n- Usar Hadoop con volumen alto, variedad, escalabilidad necesaria y varios casos de uso.\n- No usarlo si los sistemas tradicionales bastan, si la transaccionalidad es estricta o si es un caso Big Data muy específico."
         }
       ]
     },
@@ -1768,6 +2005,971 @@
       ],
       "answer": 1,
       "explanation": "Los masters guardan poco, solo la operativa del clúster, y deben ser resistentes: 2 o 4 discos en RAID 1, 10 o 5. Los 10-12 discos en JBOD son de los workers."
+    },
+    {
+      "id": "bda-ud01-q200",
+      "type": "choice",
+      "prompt": "¿Por qué Doug y Mike tuvieron que replantear la arquitectura inicial de Apache Nutch?",
+      "options": [
+        "Porque Nutch no sabía guardar páginas web ni los índices",
+        "Porque Google les prohibió copiar su buscador",
+        "Porque nadie del equipo sabía programar en Java",
+        "Porque salía carísimo y era inviable"
+      ],
+      "answer": 3,
+      "explanation": "Con la tecnología de 2002 costaría más de medio millón de euros en hardware y otro medio al año. Era inviable, y por eso buscaron cómo almacenar y procesar mil millones de páginas a bajo coste.",
+      "source": "BDA UD1, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q201",
+      "type": "truefalse",
+      "prompt": "El paper de GFS explicaba cómo procesar grandes volúmenes de datos para generar índices.",
+      "answer": false,
+      "explanation": "Es falso: GFS (octubre de 2003) trata el almacenamiento distribuido. El procesamiento lo resuelve el paper de MapReduce (diciembre de 2004).",
+      "source": "BDA UD1, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q202",
+      "type": "fill",
+      "prompt": "Completa la definición de paper.",
+      "code": "Un paper es un documento en el que se publican los resultados de un trabajo de ___.",
+      "answer": [
+        "investigación"
+      ],
+      "explanation": "Un paper es un documento donde se publican los resultados de un trabajo de investigación o un artículo científico. Los de Google explicaban la idea, no daban el código.",
+      "source": "BDA UD1, apartado 1",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q203",
+      "type": "choice",
+      "prompt": "¿Qué dos piezas sacó Doug Cutting de Nutch para crear Hadoop como proyecto propio?",
+      "options": [
+        "GFS y MapReduce",
+        "Un buscador y un rastreador de páginas web",
+        "Yahoo! y Cloudera",
+        "HDFS y Apache"
+      ],
+      "answer": 0,
+      "explanation": "Sacó la implementación de GFS (almacenamiento) y la de MapReduce (procesamiento) y les dio entidad propia: ese proyecto se llamó Hadoop.",
+      "source": "BDA UD1, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q204",
+      "type": "match",
+      "prompt": "Relaciona cada año con lo que pasó.",
+      "pairs": [
+        [
+          "2003",
+          "Google publica el paper de GFS"
+        ],
+        [
+          "2004",
+          "Google publica el paper de MapReduce"
+        ],
+        [
+          "2006",
+          "Doug Cutting entra en Yahoo!"
+        ],
+        [
+          "Enero de 2008",
+          "Yahoo! dona Hadoop a Apache"
+        ],
+        [
+          "Diciembre de 2011",
+          "Se publica la versión 1.0"
+        ]
+      ],
+      "explanation": "El orden es: 2003 paper de GFS, 2004 paper de MapReduce, 2006 Cutting en Yahoo! y nace Hadoop, 2008 donación a Apache y 2011 la versión 1.0.",
+      "source": "BDA UD1, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q208",
+      "type": "choice",
+      "prompt": "Según la definición de los apuntes, ¿cuál de estas cosas NO describe a Hadoop?",
+      "options": [
+        "Almacena y procesa grandes volúmenes de datos",
+        "Funciona en un entorno distribuido y tolerante a fallos",
+        "Requiere servidores propietarios y muy específicos",
+        "Admite datos de cualquier estructura"
+      ],
+      "answer": 2,
+      "explanation": "Hadoop es opensource, distribuido y basado en hardware commodity. Que exija servidores propietarios y muy específicos contradice la definición.",
+      "source": "BDA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q209",
+      "type": "truefalse",
+      "prompt": "MongoDB se considera una plataforma igual que Hadoop porque guarda muchos datos.",
+      "answer": false,
+      "explanation": "Es falso: según los apuntes, MongoDB y otras NoSQL no son plataformas porque tienen un único propósito y ofrecen un solo tipo de funcionalidad. Hadoop es una caja de herramientas.",
+      "source": "BDA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q210",
+      "type": "choice",
+      "prompt": "Un banco procesa cada noche todas las operaciones del día. ¿Qué tipo de procesamiento es?",
+      "options": [
+        "Batch, por lotes",
+        "Real-time, en tiempo real",
+        "24x7",
+        "Centralizado"
+      ],
+      "answer": 0,
+      "explanation": "Batch es el procesamiento por lotes: se hace a posteriori, normalmente de noche, no cuando ocurren los datos. El real-time sería procesarlas según llegan.",
+      "source": "BDA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q211",
+      "type": "fill",
+      "prompt": "Completa con el nombre del sistema de ficheros de Hadoop.",
+      "code": "Hadoop guarda y recupera los datos en su sistema de ficheros, que se llama ___.",
+      "answer": [
+        "HDFS"
+      ],
+      "explanation": "HDFS (Hadoop Filesystem) es el sistema de ficheros de Hadoop, basado en el paper de Google File System.",
+      "source": "BDA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q212",
+      "type": "choice",
+      "prompt": "¿En qué se diferencia el coste de Hadoop del de las soluciones tradicionales como el mainframe?",
+      "options": [
+        "Es un poco más barato, alrededor de un 10 %",
+        "Cuesta lo mismo pero va más rápido",
+        "Es más caro, pero más fiable",
+        "Es órdenes de magnitud más barato"
+      ],
+      "answer": 3,
+      "explanation": "Los apuntes dicen que Hadoop es órdenes de magnitud más barato (10 veces, 1.000 veces...). Y que no fue la primera plataforma de datos grandes.",
+      "source": "BDA UD1, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q213",
+      "type": "match",
+      "prompt": "Relaciona cada término con su significado.",
+      "pairs": [
+        [
+          "Batch",
+          "Se procesa a posteriori, por lotes"
+        ],
+        [
+          "Real-time",
+          "Se procesa nada más llegar el dato"
+        ],
+        [
+          "24x7",
+          "Funcionando 24 horas, 7 días a la semana"
+        ],
+        [
+          "NoSQL",
+          "Más escalabilidad que las relacionales, a costa de perder transaccionalidad"
+        ]
+      ],
+      "explanation": "Batch procesa cada cierto tiempo; real-time, nada más llegar el dato; 24x7, siempre funcionando; NoSQL, más escalabilidad y rendimiento que las relacionales.",
+      "source": "BDA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q214",
+      "type": "choice",
+      "prompt": "Una empresa quiere guardar en Hadoop los vídeos de sus cámaras de seguridad. ¿Qué tipo de dato son?",
+      "options": [
+        "Estructurados",
+        "No estructurados",
+        "Semiestructurados",
+        "Hadoop no puede guardarlos"
+      ],
+      "answer": 1,
+      "explanation": "Los vídeos no tienen forma previa de filas y columnas: son datos no estructurados. Hadoop admite estructurados, semiestructurados y no estructurados.",
+      "source": "BDA UD1, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q215",
+      "type": "truefalse",
+      "prompt": "Como Hadoop es opensource, montar un clúster no cuesta nada.",
+      "answer": false,
+      "explanation": "Es falso: no pagas licencias del software, pero las máquinas, el mantenimiento y las personas siguen costando dinero.",
+      "source": "BDA UD1, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q216",
+      "type": "choice",
+      "prompt": "¿Qué diferencia hay entre un sistema distribuido y uno centralizado?",
+      "options": [
+        "El distribuido usa muchos servidores trabajando juntos",
+        "El centralizado reparte el trabajo entre muchos servidores",
+        "El distribuido usa un único servidor muy potente",
+        "No hay diferencia, son dos nombres de lo mismo"
+      ],
+      "answer": 0,
+      "explanation": "En el distribuido muchos servidores (nodos) trabajan juntos. En el centralizado todo ocurre en un único servidor.",
+      "source": "BDA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q217",
+      "type": "fill",
+      "prompt": "Completa con el tipo de escalado de Hadoop.",
+      "code": "En el escalado ___ se añaden más servidores del mismo tipo en lugar de cambiar el servidor por uno mayor.",
+      "answer": [
+        "horizontal"
+      ],
+      "explanation": "Escalado horizontal significa añadir más servidores del mismo tipo. El vertical es cambiar el servidor por uno mayor.",
+      "source": "BDA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q218",
+      "type": "choice",
+      "prompt": "Tu clúster Hadoop de 1 PB costó 300.000 euros. Por coste lineal, ¿cuánto costaría llegar a 3 PB?",
+      "options": [
+        "900.000 euros",
+        "600.000 euros",
+        "Menos de 300.000 euros",
+        "Más de 2.000.000 de euros"
+      ],
+      "answer": 0,
+      "explanation": "Con escalado horizontal el coste es lineal: 3 PB cuestan 3 veces lo que costó 1 PB, es decir, 900.000 euros. En vertical, el coste se dispara.",
+      "source": "BDA UD1, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q219",
+      "type": "truefalse",
+      "prompt": "Un disco de 6 terabytes cuesta lo mismo que dos de 3 terabytes.",
+      "answer": false,
+      "explanation": "Es falso: el de 6 terabytes cuesta mucho más que dos de 3. Es el ejemplo de que, en vertical, el coste sube más que la capacidad.",
+      "source": "BDA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q220",
+      "type": "choice",
+      "prompt": "Un clúster tiene 500 servidores con 12 discos cada uno, y cada disco dura 3 años. ¿Cuántos discos se rompen más o menos al día?",
+      "options": [
+        "Menos de 1",
+        "Unos 5 o 6",
+        "Unos 11",
+        "Unos 22"
+      ],
+      "answer": 1,
+      "explanation": "500 servidores por 12 discos son 6.000 discos. Entre 3 años (unos 1.095 días) salen unos 5,5 discos al día: media docena a diario.",
+      "source": "BDA UD1, apartado 2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud01-q221",
+      "type": "truefalse",
+      "prompt": "Hardware commodity significa que vale cualquier ordenador, incluso portátiles reciclados.",
+      "answer": false,
+      "explanation": "Es falso: los apuntes avisan de que no se puede desplegar con portátiles reciclados. Commodity es hardware estándar, pero servidores de verdad.",
+      "source": "BDA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q222",
+      "type": "choice",
+      "prompt": "¿Qué hace Hadoop para evitar el cuello de botella de la red?",
+      "options": [
+        "Compra redes más rápidas",
+        "Guarda todos los datos juntos en un único servidor central",
+        "Procesa los datos solo de noche",
+        "Lleva el cálculo a los nodos donde están los datos"
+      ],
+      "answer": 3,
+      "explanation": "Hadoop acerca el procesamiento a los datos: el cálculo se ejecuta donde están guardados, así que no hace falta transportarlos por la red.",
+      "source": "BDA UD1, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q223",
+      "type": "truefalse",
+      "prompt": "En los sistemas tradicionales, antes de procesar hay que transportar los datos por la red hasta el sistema de cómputo.",
+      "answer": true,
+      "explanation": "Es verdad: almacenamiento y procesamiento están separados, así que los datos viajan por la red, y esa red es el cuello de botella.",
+      "source": "BDA UD1, apartado 2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q224",
+      "type": "order",
+      "prompt": "Ordena el procesamiento en un sistema tradicional, con almacenamiento separado.",
+      "steps": [
+        "Los datos están en el sistema de almacenamiento",
+        "Se leen todos los datos",
+        "Se transportan por la red de comunicaciones",
+        "El sistema de computación los procesa"
+      ],
+      "explanation": "Primero están los datos en el almacenamiento, se leen, viajan por la red (el cuello de botella) y por último los procesa el sistema de cómputo.",
+      "source": "BDA UD1, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q225",
+      "type": "fill",
+      "prompt": "Completa el cálculo de discos rotos al día.",
+      "code": "print(1000 * 12 / (3 * ___))",
+      "answer": [
+        "365"
+      ],
+      "explanation": "Son servidores por discos por servidor, entre los días de vida de un disco: 3 años por 365 días.",
+      "source": "BDA UD1, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q240",
+      "type": "choice",
+      "prompt": "En el mundo de los datos, ¿qué significa «ingesta»?",
+      "options": [
+        "Traer los datos a la plataforma",
+        "Consultar los datos con un lenguaje parecido a SQL",
+        "Repartir un trabajo entre los nodos worker de un clúster",
+        "Borrar los datos que ya no se usan en el clúster"
+      ],
+      "answer": 0,
+      "explanation": "La ingesta es el proceso de entrada o adquisición de los datos en la plataforma desde sistemas externos. Sqoop, Flume y Kafka son componentes pensados para eso; consultar o procesar viene después.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q241",
+      "type": "truefalse",
+      "prompt": "Phoenix es una base de datos NoSQL independiente que compite con HBase.",
+      "answer": false,
+      "explanation": "Phoenix no es una base de datos: es una capa que permite acceder a los datos de HBase mediante interfaz SQL. Por eso depende de HBase.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q242",
+      "type": "choice",
+      "prompt": "Los sensores de los camiones envían lecturas sin parar y quieres recogerlas en Hadoop según llegan. ¿Qué componente de ingesta encaja mejor?",
+      "options": [
+        "Apache Atlas",
+        "Apache Sqoop",
+        "Apache Flume",
+        "Apache Pig"
+      ],
+      "answer": 2,
+      "explanation": "Flume está pensado para ingestar streams de datos de sistemas en tiempo real. Sqoop mueve datos estructurados entre bases relacionales y Hadoop, así que sirve para tablas, no para un flujo continuo.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q243",
+      "type": "choice",
+      "prompt": "¿Para qué sirve Apache ZooKeeper?",
+      "options": [
+        "Sincronizar el estado de los servicios",
+        "Controlar el gobierno de los datos de Hadoop",
+        "Planificar y orquestar flujos de trabajo cada noche",
+        "Dar una interfaz SQL a las tablas de HBase"
+      ],
+      "answer": 0,
+      "explanation": "ZooKeeper sincroniza el estado de los distintos servicios distribuidos de Hadoop. Planificar flujos de trabajo es cosa de Oozie, y el gobierno de datos, de Atlas.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q244",
+      "type": "choice",
+      "prompt": "Quieres traer datos de una base Oracle, guardarlos y consultarlos con algo parecido a SQL. ¿Qué combinación sirve?",
+      "options": [
+        "HDFS + YARN + Sqoop + Hive",
+        "HDFS + Flume + YARN + Impala",
+        "HDFS + Storm + Pig",
+        "YARN + Sqoop + Hive"
+      ],
+      "answer": 0,
+      "explanation": "Hace falta almacenar (HDFS), ejecutar (YARN), traer los datos de la relacional (Sqoop) y consultar (Hive). Sin HDFS no hay dónde guardar, y Flume es para tiempo real, no para tablas.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud01-q245",
+      "type": "fill",
+      "prompt": "Completa la definición de Hive.",
+      "code": "Hive accede a ficheros de HDFS como si fueran ___ de una base de datos relacional.",
+      "answer": [
+        "tablas"
+      ],
+      "explanation": "Hive accede a los ficheros de HDFS como si fueran tablas de una base de datos relacional, y para consultarlos usa un lenguaje parecido a SQL.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q246",
+      "type": "match",
+      "prompt": "Relaciona cada componente con lo que hace.",
+      "pairs": [
+        [
+          "Storm",
+          "Procesar eventos en tiempo real con baja latencia"
+        ],
+        [
+          "Mahout",
+          "Librerías de machine learning sobre Hadoop"
+        ],
+        [
+          "Zeppelin",
+          "Notebooks web para analizar datos de forma interactiva"
+        ],
+        [
+          "Atlas",
+          "Gobierno de datos de Hadoop"
+        ]
+      ],
+      "explanation": "Storm procesa eventos en tiempo real con baja latencia; Mahout aporta librerías de machine learning; Zeppelin es la web de notebooks y Atlas es la herramienta de gobierno de datos.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q247",
+      "type": "choice",
+      "prompt": "Has instalado Phoenix y Hive por separado, y uno pide una versión de HBase y el otro, otra. ¿Qué dificultad de Hadoop Vanilla es esta?",
+      "options": [
+        "La falta de elasticidad al crecer o reducir",
+        "La ausencia de soporte 24x7 del fabricante",
+        "El vendor lock-in con un proveedor cloud",
+        "Un conflicto de dependencias"
+      ],
+      "answer": 3,
+      "explanation": "Es un problema de dependencias entre componentes: cada uno es un proyecto Apache independiente y pide versiones concretas de otros. Las distribuciones comerciales lo resuelven empaquetando versiones que ya encajan.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q248",
+      "type": "choice",
+      "prompt": "Hoy solo queda una distribución de Hadoop, la de Cloudera. ¿Cuál es el motivo de fondo que dan los apuntes?",
+      "options": [
+        "Las empresas ya no necesitan almacenar muchos datos",
+        "Los grandes proveedores de cloud ofrecen Hadoop gestionado",
+        "Los componentes de Apache dejaron de funcionar juntos",
+        "Hadoop dejó de ser opensource y se hizo comercial"
+      ],
+      "answer": 1,
+      "explanation": "Las empresas migran a la nube y usan los servicios de Hadoop gestionados de AWS, Azure y Google Cloud. Por eso la competencia de Cloudera son los proveedores cloud, no otras distribuciones.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q249",
+      "type": "choice",
+      "prompt": "Una empresa necesita Hadoop solo unos días al mes para un trabajo grande y no quiere comprar máquinas. ¿Qué ventaja del cloud le viene mejor?",
+      "options": [
+        "El pago por uso",
+        "El vendor lock-in con el proveedor elegido",
+        "Que las soluciones no sean Hadoop estándar",
+        "Que el coste final sea difícil de prever"
+      ],
+      "answer": 0,
+      "explanation": "Con el pago por uso solo pagas los servidores que tienes levantados y las horas que lo están, sin inversión inicial. Es lo contrario de comprar un clúster que luego estaría parado casi todo el mes.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q250",
+      "type": "truefalse",
+      "prompt": "El vendor lock-in significa que es fácil y barato llevarse los datos de un proveedor cloud a otro.",
+      "answer": false,
+      "explanation": "Es justo lo contrario: lock-in es quedarse atado al proveedor, porque salir de su entorno cuesta (incluso te cobran por sacar los datos).",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q251",
+      "type": "fill",
+      "prompt": "Completa con el modelo de pago de Hadoop en la nube.",
+      "code": "Hadoop como servicio se cobra por nodo y hora: es un modelo de pago por ___.",
+      "answer": [
+        "uso"
+      ],
+      "explanation": "En la nube pagas por el número de servidores y las horas que están levantados: pago por uso. Por eso no hace falta una inversión inicial.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q252",
+      "type": "match",
+      "prompt": "Relaciona cada nombre con quién lo ofrece o qué es.",
+      "pairs": [
+        [
+          "Amazon EMR",
+          "Amazon (AWS)"
+        ],
+        [
+          "Azure HDInsight",
+          "Microsoft"
+        ],
+        [
+          "Dataproc",
+          "Google Cloud"
+        ],
+        [
+          "Cloudera",
+          "Distribución comercial de Hadoop"
+        ]
+      ],
+      "explanation": "EMR es de Amazon, HDInsight de Microsoft Azure y Dataproc de Google Cloud.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q253",
+      "type": "truefalse",
+      "prompt": "Una distribución comercial de Hadoop incluye un instalador, soporte 24x7 y documentación más completa que la de los proyectos Apache.",
+      "answer": true,
+      "explanation": "Esas son las tres cosas que ofrece una distribución comercial, además de reunir los componentes con las dependencias ya resueltas.",
+      "source": "BDA UD1, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q254",
+      "type": "choice",
+      "prompt": "Tu empresa tiene el clúster aislado del resto de la red. ¿Cómo se comunica un programa externo con él?",
+      "options": [
+        "No se puede: el clúster es siempre cerrado",
+        "Conectándose directamente a cada worker",
+        "A través de los nodos edge",
+        "A través del nodo master pasivo"
+      ],
+      "answer": 2,
+      "explanation": "Los nodos edge son el puente entre el clúster y la red exterior y ofrecen las APIs para invocar sus servicios. Los workers y los masters no se exponen directamente.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q255",
+      "type": "choice",
+      "prompt": "En un par de masters en modo activo-pasivo, ¿qué hace el nodo pasivo mientras todo va bien?",
+      "options": [
+        "Almacena los datos generales del clúster",
+        "Copia todo lo que hace el activo",
+        "Se queda apagado hasta que falla el activo",
+        "Reparte las tareas a los workers a la vez que el activo"
+      ],
+      "answer": 1,
+      "explanation": "El pasivo hace una copia de todo lo que hace el activo. Así, si el activo cae, tiene los datos exactos para tomar el control sin perder nada.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q256",
+      "type": "choice",
+      "prompt": "Un worker se cae a mitad de una subtarea de un trabajo. ¿Qué hace el master?",
+      "options": [
+        "Reenvía ese fragmento a otro worker",
+        "Espera a que se arregle el worker caído",
+        "Pide al usuario que relance el trabajo",
+        "Cancela todo el trabajo y empieza de cero cuando el worker vuelva"
+      ],
+      "answer": 0,
+      "explanation": "El master va consultando el estado de los workers. Al detectar la caída, coge ese fragmento de trabajo y lo envía a otro nodo, de modo que el trabajo termina igualmente.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q257",
+      "type": "truefalse",
+      "prompt": "Según los apuntes, Hadoop no tiene un punto único de fallo.",
+      "answer": true,
+      "explanation": "Es cierto según los apuntes: los masters están duplicados en activo-pasivo, los datos tienen réplicas, las tareas se reasignan y los edge se repiten, así que la caída de un nodo no tumba el sistema.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q258",
+      "type": "choice",
+      "prompt": "Añades dos workers nuevos a tu clúster, pero siguen vacíos. ¿Qué hace falta?",
+      "options": [
+        "Añadir un master más por cada worker",
+        "Rebalancear la carga",
+        "Apagar el clúster y reinstalar todo",
+        "Cambiar los discos de los workers antiguos"
+      ],
+      "answer": 1,
+      "explanation": "Hay que rebalancear: repartir la carga de nuevo para que los nodos nuevos asuman parte del trabajo de los demás.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q259",
+      "type": "choice",
+      "prompt": "Cada bloque de datos está copiado en 3 nodos distintos. ¿Cuántos nodos, sean cuales sean, pueden caerse a la vez sin perder ningún bloque?",
+      "options": [
+        "Hasta 3",
+        "Todos menos uno",
+        "Ninguno",
+        "Hasta 2"
+      ],
+      "answer": 3,
+      "explanation": "Un bloque solo se pierde si caen los tres nodos que lo guardan. Con dos nodos caídos, sean los que sean, a cada bloque le queda al menos una copia.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud01-q260",
+      "type": "fill",
+      "prompt": "Completa la frase sobre tipos de nodo.",
+      "code": "El nodo ___ reparte el trabajo entre los workers y vigila que no estén caídos.",
+      "answer": [
+        "master"
+      ],
+      "explanation": "El master controla y reparte trabajo; los workers lo ejecutan.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q261",
+      "type": "order",
+      "prompt": "Ordena lo que pasa cuando se cae un worker a mitad de una tarea.",
+      "steps": [
+        "El master reparte las tareas a los workers",
+        "Un worker se cae a mitad de su tarea",
+        "El master detecta la caída al consultar el estado",
+        "El master envía ese fragmento a otro worker"
+      ],
+      "explanation": "El master está consultando continuamente el estado de los workers; al ver que uno cayó, reasigna su fragmento de trabajo a otro nodo y el trabajo sigue.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q262",
+      "type": "choice",
+      "prompt": "Un master tiene 2 discos en RAID 1. ¿Qué pasa si se rompe uno?",
+      "options": [
+        "HDFS reconstruye los datos desde todos los workers",
+        "Se pierde la mitad de los datos del master",
+        "El otro disco tiene una copia exacta",
+        "El master se apaga hasta que alguien lo repare"
+      ],
+      "answer": 2,
+      "explanation": "En RAID 1 un disco es espejo del otro, así que el que queda tiene una copia exacta. Por eso se usa en los masters, que son críticos.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q263",
+      "type": "choice",
+      "prompt": "Un worker tiene 12 discos en JBOD. ¿Qué significa JBOD?",
+      "options": [
+        "Que solo se usa un disco y los demás quedan de reserva",
+        "Que los discos se reparten entre varios nodos edge",
+        "Que todos los discos son espejos del primero de ellos",
+        "Que cada disco es independiente y suman capacidad"
+      ],
+      "answer": 3,
+      "explanation": "JBOD es Just a Bunch Of Disks: discos independientes, ninguno es espejo de otro, y suman su capacidad. La replicación se hace a nivel de HDFS entre nodos.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q264",
+      "type": "truefalse",
+      "prompt": "Los workers suelen llevar fuentes de alimentación redundantes porque son los nodos más críticos del clúster.",
+      "answer": false,
+      "explanation": "Es al revés: en los workers se asume que fallan y se invierte en CPU y memoria. Las fuentes redundantes son típicas de los masters.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q265",
+      "type": "choice",
+      "prompt": "En el ejemplo de los apuntes, ¿cuál de estas cifras corresponde al hardware del clúster de 50 workers, 4 masters y 2 edge?",
+      "options": [
+        "Unos 350.000 €",
+        "Entre 1 y 2 millones de euros",
+        "Unos 430.000 €",
+        "Unos 15.000 €"
+      ],
+      "answer": 2,
+      "explanation": "El hardware cuesta unos 430.000 €. Los 350.000 € son el soporte anual y los 1-2 millones, las licencias anuales de una relacional tradicional.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud01-q266",
+      "type": "fill",
+      "prompt": "Completa el nombre de la configuración de discos de los workers.",
+      "code": "JBOD significa Just a Bunch Of ___.",
+      "answer": [
+        "Disks",
+        "disks"
+      ],
+      "explanation": "JBOD son las siglas de Just a Bunch Of Disks, el montón de discos independientes de los workers.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q267",
+      "type": "choice",
+      "prompt": "Un clúster va a pasar de 10 a 500 workers. ¿Qué pasa con los masters?",
+      "options": [
+        "Los masters dejan de ser necesarios",
+        "Solo hay que añadir discos al master",
+        "No cambia nada: los masters siempre son iguales",
+        "Hacen falta masters más potentes"
+      ],
+      "answer": 3,
+      "explanation": "Cuanto mayor es el clúster, más workers controlan los masters y más potentes deben ser, con más memoria y CPU. En un clúster pequeño no necesitan tanto.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q268",
+      "type": "match",
+      "prompt": "Relaciona cada concepto de coste con lo que incluye o cuánto cuesta.",
+      "pairs": [
+        [
+          "Hardware",
+          "Servidores y elementos de red"
+        ],
+        [
+          "Soporte empresarial",
+          "5.000-15.000 € por nodo y año"
+        ],
+        [
+          "Servicios profesionales",
+          "Consultoría para ayudar en la implantación"
+        ],
+        [
+          "Licencias de una relacional tradicional",
+          "Más de 1-2 millones al año"
+        ]
+      ],
+      "explanation": "Hardware: servidores y red. Soporte: lo que da la distribución, por nodo y año. Servicios profesionales: la ayuda externa para implantar. Las licencias son el coste extra de una relacional tradicional, que Hadoop no tiene.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q269",
+      "type": "truefalse",
+      "prompt": "El soporte empresarial de un clúster Hadoop se paga una sola vez, al montar la plataforma.",
+      "answer": false,
+      "explanation": "El soporte se cobra por nodo y año: los apuntes lo sitúan entre 5.000 y 15.000 euros por nodo y año, así que es un coste que se repite cada año.",
+      "source": "BDA UD1, apartado 2.3",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud01-q270",
+      "type": "choice",
+      "prompt": "Una empresa quiere cubrir muchos casos de uso distintos de Big Data con una sola tecnología. ¿Por qué suele elegir Hadoop?",
+      "options": [
+        "Porque funciona sin necesidad de servidores",
+        "Porque es la mejor tecnología en todos y cada uno de los casos",
+        "Porque cubre la mayoría de casos en una plataforma",
+        "Porque es la más barata cuando el volumen de datos es pequeño"
+      ],
+      "answer": 2,
+      "explanation": "Hadoop no es la mejor en cada caso, pero es suficientemente buena en la mayoría y lo hace todo en la misma plataforma, sin una herramienta para cada caso.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q271",
+      "type": "choice",
+      "prompt": "En el código de schema-on-read, ¿qué muestra la segunda lectura?",
+      "options": [
+        "La fecha y el cliente",
+        "Las cuatro columnas",
+        "El cliente y el número de pedidos",
+        "Solo la fecha"
+      ],
+      "answer": 0,
+      "explanation": "La segunda lectura corta cada línea con split(\";\") y muestra solo los trozos 0 y 1: la fecha y el cliente. El dato crudo no ha cambiado; solo cambia cómo lo interpretamos.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud01-q272",
+      "type": "truefalse",
+      "prompt": "Hadoop rinde bien incluso con volúmenes pequeños de datos o con tareas muy sencillas, como consultar un registro aislado.",
+      "answer": false,
+      "explanation": "Al ser un sistema distribuido, con pocos datos o tareas simples es poco eficiente. Brilla con mucho volumen o trabajos complejos.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q273",
+      "type": "fill",
+      "prompt": "Completa el término de la característica de Hadoop.",
+      "code": "Hadoop guarda los datos sin estructura previa: es schema-on-___.",
+      "answer": [
+        "read"
+      ],
+      "explanation": "En schema-on-read la estructura se decide al leer el dato; en las relacionales es schema-on-write.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 1
+    },
+    {
+      "id": "bda-ud01-q274",
+      "type": "choice",
+      "prompt": "¿Qué quiere decir que la escalabilidad de Hadoop sea «ilimitada» y lineal?",
+      "options": [
+        "Que solo se puede escalar sustituyendo el servidor",
+        "Que el coste sube el doble por cada nodo que añades al clúster",
+        "Que el tope ronda los 10.000 nodos y el coste es lineal",
+        "Que no hay ningún límite de datos posible"
+      ],
+      "answer": 2,
+      "explanation": "No es literalmente ilimitada: el límite lo marca el master y ronda los 10.000 nodos, unos 50-100 PB. Se dice así porque el tope es muy alto y el coste crece de forma lineal con la capacidad.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q275",
+      "type": "match",
+      "prompt": "Relaciona cada tecnología con lo que, según los apuntes, le ocurre frente a Hadoop.",
+      "pairs": [
+        [
+          "MongoDB",
+          "No cubre todos los casos analíticos y es difícil hacer machine learning con sus datos"
+        ],
+        [
+          "SAP HANA",
+          "Coste muy superior y no cubre volúmenes muy elevados"
+        ],
+        [
+          "Relacional",
+          "Le cuestan los datos no estructurados y más de 50 TB"
+        ],
+        [
+          "Hadoop",
+          "No es la mejor en un caso concreto, pero cubre muchos en la misma plataforma"
+        ]
+      ],
+      "explanation": "MongoDB no cubre todos los casos analíticos; SAP HANA es mucho más cara y no llega a volúmenes muy altos; la relacional sufre con no estructurados y más de 50 TB; Hadoop, en cambio, no es la mejor en un caso concreto pero sí cubre muchos.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q276",
+      "type": "choice",
+      "prompt": "Hay muchos más puestos de Big Data que profesionales para cubrirlos. ¿Qué consecuencia tiene para las empresas?",
+      "options": [
+        "Suben los costes y hay riesgo de rotación",
+        "Hadoop pasa a ser gratuito para las empresas",
+        "Las empresas dejan de necesitar nodos master",
+        "Los salarios bajan porque hay muchos candidatos"
+      ],
+      "answer": 0,
+      "explanation": "Si la demanda supera a la oferta, los salarios suben y las empresas tienen que asumir una rotación alta y la fuga continua de talento.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q277",
+      "type": "truefalse",
+      "prompt": "Al ser opensource y funcionar con hardware commodity, el coste de Hadoop es cero.",
+      "answer": false,
+      "explanation": "No pagas licencias, pero sí hardware, soporte y consultoría. Hay que estimar bien el coste para no parar un proyecto por falta de presupuesto.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q278",
+      "type": "choice",
+      "prompt": "¿En qué se nota más la menor madurez de Hadoop respecto a las bases de datos relacionales?",
+      "options": [
+        "En el precio del hardware que necesita",
+        "En el volumen de datos máximo que admite",
+        "En seguridad, integración y gobierno",
+        "En la velocidad de lectura de un solo registro"
+      ],
+      "answer": 2,
+      "explanation": "Hadoop lleva unos 10 años de uso y las relacionales surgieron entre los años 70 y 80, así que se nota en seguridad, integración y gobierno de datos.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q279",
+      "type": "choice",
+      "prompt": "Una empresa quiere gestionar con Hadoop las transferencias y los pagos de cada día de sus clientes. ¿Qué le dirías?",
+      "options": [
+        "Que solo sirve si tiene menos de 1 TB",
+        "Que lo haga solo en la nube",
+        "Que lo haga, porque Hadoop es la mejor opción para todo",
+        "Que no es lo ideal por la transaccionalidad estricta"
+      ],
+      "answer": 3,
+      "explanation": "La operativa diaria, como transferencias o pagos, tiene requisitos de transaccionalidad muy estrictos, y ahí Hadoop no es lo más adecuado. Mejor un sistema tradicional, y usar Hadoop para analizar esos datos.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud01-q280",
+      "type": "choice",
+      "prompt": "Una aseguradora con 300.000 clientes solo tiene datos estructurados y quiere cuadros de mando y modelos predictivos. ¿Compensa Hadoop?",
+      "options": [
+        "No, no hace falta una plataforma Big Data",
+        "Sí, porque Hadoop no tiene ningún coste asociado",
+        "Solo si contrata una distribución comercial con soporte",
+        "Sí, porque tiene muchos clientes y muchas pólizas"
+      ],
+      "answer": 0,
+      "explanation": "El volumen es pequeño, los datos son estructurados y esos casos se resuelven con herramientas normales de visualización y machine learning. Por eso Hadoop no suele ser la mejor opción aquí.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 3
+    },
+    {
+      "id": "bda-ud01-q281",
+      "type": "fill",
+      "prompt": "Completa la fórmula de la administración de Hadoop.",
+      "code": "La administración se complica: N nodos x ___ componentes.",
+      "answer": [
+        "M"
+      ],
+      "explanation": "La administración crece con el número de nodos por el de componentes: N nodos x M componentes.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q282",
+      "type": "match",
+      "prompt": "Relaciona cada situación con si encaja en Hadoop.",
+      "pairs": [
+        [
+          "Datos que no caben en una máquina",
+          "Volumen: encaja"
+        ],
+        [
+          "Formatos que cambian a menudo",
+          "Variedad: encaja"
+        ],
+        [
+          "Pagos y transferencias de un banco",
+          "Transaccionalidad estricta: no encaja"
+        ],
+        [
+          "300.000 clientes, solo estructurados",
+          "Volumen pequeño: no encaja"
+        ]
+      ],
+      "explanation": "Mucho volumen y variedad encajan; la operativa transaccional y un caso pequeño con datos fijos no son lo ideal.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "bda-ud01-q283",
+      "type": "truefalse",
+      "prompt": "Hadoop no reemplaza las tecnologías que ya tiene la empresa, sino que normalmente las complementa.",
+      "answer": true,
+      "explanation": "Es lo habitual: se integra con la arquitectura existente, y esa integración no es trivial.",
+      "source": "BDA UD1, apartado 2.4",
+      "difficulty": 1
     }
   ],
   "explain": [
@@ -1946,6 +3148,212 @@
         },
         {
           "say": "Al arrancar cada clon, revisa el nombre, la dirección, las claves SSH y el identificador de máquina."
+        }
+      ]
+    },
+    {
+      "term": "llevar el procesamiento a los datos",
+      "what": "En vez de traer todos los datos por la red a un servidor que calcula, el cálculo se ejecuta en los nodos donde ya están guardados.",
+      "steps": [
+        {
+          "say": "Sistema tradicional: los datos están en el almacenamiento y el cálculo en otra máquina.",
+          "boxes": [
+            "Almacenamiento",
+            "Cómputo"
+          ]
+        },
+        {
+          "say": "Hay que mover todos los datos por la red hasta el cómputo; la red es el cuello de botella.",
+          "boxes": [
+            "Almacenamiento",
+            "Red",
+            "Cómputo"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Hadoop: cada nodo guarda su parte y calcula sobre ella, sin moverla.",
+          "boxes": [
+            "Nodo 1: datos y cálculo",
+            "Nodo 2: datos y cálculo",
+            "Nodo 3: datos y cálculo"
+          ]
+        },
+        {
+          "say": "Casi no hay que mover datos por la red."
+        }
+      ]
+    },
+    {
+      "term": "batch",
+      "what": "Procesamiento por lotes: los datos se acumulan y se procesan de golpe cada cierto tiempo, por ejemplo de noche. El real-time los procesa según llegan.",
+      "example": "ventas_del_dia = [120, 80, 45, 300]\nprint(\"Total de la noche:\", sum(ventas_del_dia))",
+      "steps": [
+        {
+          "say": "Durante el día llegan datos y solo se guardan.",
+          "boxes": [
+            "120",
+            "80",
+            "45",
+            "300"
+          ]
+        },
+        {
+          "say": "De noche se procesan todos juntos, de una vez: suman 545."
+        },
+        {
+          "say": "En real-time se procesaría cada venta según llegase."
+        }
+      ]
+    },
+    {
+      "term": "nodos",
+      "what": "Cada servidor del clúster de Hadoop. Trabajan juntos: cada uno guarda y procesa una parte del trabajo.",
+      "steps": [
+        {
+          "say": "Centralizado: un único servidor hace todo.",
+          "boxes": [
+            "Servidor único"
+          ]
+        },
+        {
+          "say": "Distribuido: el trabajo se reparte entre varios nodos.",
+          "boxes": [
+            "Nodo 1",
+            "Nodo 2",
+            "Nodo 3",
+            "Nodo 4"
+          ]
+        },
+        {
+          "say": "Si hace falta más capacidad, se añade otro nodo igual.",
+          "boxes": [
+            "Nodo 1",
+            "Nodo 2",
+            "Nodo 3",
+            "Nodo 4",
+            "Nodo 5"
+          ],
+          "mark": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "term": "RAID",
+      "what": "Forma de montar varios discos para que uno sea espejo de otro: si un disco se rompe, el otro tiene una copia exacta. Es lo que llevan los masters y los edge.",
+      "steps": [
+        {
+          "say": "El master tiene dos discos en RAID y guarda un fichero: se escribe igual en los dos.",
+          "boxes": [
+            "Disco A: config",
+            "Disco B: config"
+          ]
+        },
+        {
+          "say": "Se rompe el disco A.",
+          "boxes": [
+            "Disco A (roto)",
+            "Disco B: config"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "El disco B tiene la copia exacta y el master sigue funcionando.",
+          "boxes": [
+            "Disco A (roto)",
+            "Disco B: config"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "JBOD",
+      "what": "Montar los discos de un nodo sin replicación: cada disco es independiente y las capacidades se suman. Los workers lo usan porque la réplica la hace HDFS entre nodos.",
+      "example": "discos = [3, 3, 3, 3]\nprint(sum(discos), \"TB en el nodo\")",
+      "steps": [
+        {
+          "say": "Un worker con cuatro discos de 3 TB, cada uno independiente.",
+          "boxes": [
+            "Disco 1: 3 TB",
+            "Disco 2: 3 TB",
+            "Disco 3: 3 TB",
+            "Disco 4: 3 TB"
+          ]
+        },
+        {
+          "say": "La capacidad del nodo es la suma: 12 TB. Ninguno es espejo de otro."
+        },
+        {
+          "say": "Si un disco se rompe, se pierde lo suyo, pero HDFS tiene las réplicas en otros nodos.",
+          "boxes": [
+            "Disco 1: 3 TB",
+            "Disco 2 (roto)",
+            "Disco 3: 3 TB",
+            "Disco 4: 3 TB"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "ingesta",
+      "what": "El proceso de traer los datos a la plataforma desde sistemas externos. Sqoop, Flume y Kafka son los componentes de ingesta.",
+      "steps": [
+        {
+          "say": "Los datos están fuera de Hadoop: tablas en una base Oracle y sensores GPS que emiten sin parar.",
+          "boxes": [
+            "Oracle (tablas)",
+            "Sensores GPS (flujo)",
+            "Hadoop"
+          ]
+        },
+        {
+          "say": "Sqoop trae las tablas de Oracle a Hadoop.",
+          "boxes": [
+            "Oracle (tablas)",
+            "Sensores GPS (flujo)",
+            "Hadoop"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Flume o Kafka recogen el flujo de los sensores según llega.",
+          "boxes": [
+            "Oracle (tablas)",
+            "Sensores GPS (flujo)",
+            "Hadoop"
+          ],
+          "mark": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "term": "vendor lock-in",
+      "what": "Quedarte atado a un proveedor cloud: salir de él, a otro cloud o a un Hadoop propio, resulta difícil y caro.",
+      "steps": [
+        {
+          "say": "Tienes tus datos y servicios en el proveedor A, con sus adaptaciones propias de Hadoop."
+        },
+        {
+          "say": "Quieres irte a otro proveedor o a tu propio clúster."
+        },
+        {
+          "say": "El proveedor te cobra por sacar los datos, y sus servicios no son Hadoop estándar, así que tendrías que adaptarlos. Esa barrera es el lock-in."
         }
       ]
     }

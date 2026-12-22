@@ -557,6 +557,11 @@
           {
             "t": "Examen de Pandas de 2024 (carpeta PIA-practica-examen-pandas del escritorio): 90 minutos, sin mirar soluciones ni usar IA",
             "min": 90
+          },
+          {
+            "t": "App, BDA UD1: «Motivación y origen» (1 lección)",
+            "min": 40,
+            "go": "/unidad/bda-ud01"
           }
         ]
       },
@@ -564,13 +569,8 @@
         "date": "2027-01-23",
         "items": [
           {
-            "t": "App, BDA UD1: parte 1 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 90,
-            "go": "/unidad/bda-ud01"
-          },
-          {
-            "t": "App, BDA UD1: parte 2 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 90,
+            "t": "App, BDA UD1: de «Motivación y origen» a «Distribuciones y Hadoop en la nube» (10 lecciones)",
+            "min": 190,
             "go": "/unidad/bda-ud01"
           }
         ],
@@ -580,24 +580,8 @@
         "date": "2027-01-24",
         "items": [
           {
-            "t": "App, BDA UD1: parte 3 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 90,
-            "go": "/unidad/bda-ud01"
-          },
-          {
-            "t": "App, BDA UD1: parte 4 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 90,
-            "go": "/unidad/bda-ud01"
-          }
-        ],
-        "free": true
-      },
-      {
-        "date": "2027-01-25",
-        "items": [
-          {
-            "t": "App, BDA UD1: parte 5 de 5. La estoy rehaciendo; el plan se ajusta cuando esté",
-            "min": 90,
+            "t": "App, BDA UD1: de «Arquitectura y tipos de nodos» a «Acceso al entorno Proxmox VE» (9 lecciones)",
+            "min": 195,
             "go": "/unidad/bda-ud01"
           },
           {
@@ -610,10 +594,11 @@
             "min": 40,
             "go": "/unidad/bda-ud02"
           }
-        ]
+        ],
+        "free": true
       },
       {
-        "date": "2027-01-26",
+        "date": "2027-01-25",
         "items": [
           {
             "t": "App, BDA UD2: de «Qué es HDFS» a «Arquitectura de HDFS» (5 lecciones)",
@@ -623,7 +608,7 @@
         ]
       },
       {
-        "date": "2027-01-27",
+        "date": "2027-01-26",
         "items": [
           {
             "t": "App, BDA UD2: de «Lectura y escritura en HDFS» a «Uso de HDFS» (4 lecciones)",
@@ -633,11 +618,21 @@
         ]
       },
       {
-        "date": "2027-01-28",
+        "date": "2027-01-27",
         "items": [
           {
             "t": "App, BDA UD2: de «Comandos de hadoop fs» a «Contenedores de YARN» (6 lecciones)",
             "min": 115,
+            "go": "/unidad/bda-ud02"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-28",
+        "items": [
+          {
+            "t": "App, BDA UD2: de «Servicios de YARN» a «MapReduce: introducción» (6 lecciones)",
+            "min": 105,
             "go": "/unidad/bda-ud02"
           }
         ]
