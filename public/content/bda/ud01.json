@@ -203,7 +203,7 @@
         },
         {
           "title": "Lo clave",
-          "body": "- **Distribuido**: muchos servidores (nodos) trabajan juntos; en un sistema centralizado todo pasa por uno.\n- **Escalado horizontal**: se añaden servidores del mismo tipo. El coste es **lineal** (doblar capacidad cuesta el doble) y el límite está en unos **10.000 nodos**. El vertical es exponencial y llega hasta el mayor servidor comprable.\n- **Tolerante a fallos**: con 1.000 servidores de 12 discos que duran 3 años, caen unos 11 discos al día y no se pierde nada.\n- **Hardware commodity**: servidores estándar, pero no portátiles reciclados.\n- **Procesamiento cerca de los datos**: en los sistemas tradicionales el cuello de botella es la red."
+          "body": "- **Distribuido**: muchos servidores (nodos) trabajan juntos; en un sistema centralizado todo pasa por uno.\n- **Escalado horizontal**: se añaden servidores del mismo tipo. El coste es **lineal** (doblar capacidad cuesta el doble) y el límite está en unos **10.000 nodos**. El vertical es exponencial y llega hasta el mayor servidor comprable.\n- **Tolerante a fallos**: con 1.000 servidores de 12 discos que duran 3 años, caen unos **11 discos al día** y no se pierde nada.\n- **Hardware commodity**: servidores estándar, pero no portátiles reciclados.\n- **Procesamiento cerca de los datos**: en los sistemas tradicionales el cuello de botella es la red."
         }
       ]
     },
