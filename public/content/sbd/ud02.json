@@ -15,28 +15,62 @@
       "section": "1 y 1.1. Sistemas de ficheros y RAID",
       "cards": [
         {
-          "title": "Sistema de ficheros",
-          "body": "Es la infraestructura para **almacenar y organizar datos** en discos duros, memorias de estado sólido, cintas o DVD. Su unidad atómica es el **fichero**, que se guarda y se lee de forma independiente. Además organiza los ficheros en un **árbol de directorios**."
+          "title": "Por qué hace falta un sistema de ficheros",
+          "body": "Los experimentos del LHC, el acelerador del CERN, generan unos **90 PB de datos al año**, que son 90 millones de gigabytes. Antes de pensar en cómo se guarda algo tan grande, hay que saber cómo se guarda cualquier cosa.\n\nUn disco por dentro son ceros y unos esparcidos. Así no valen para nada: nadie sabe dónde acaba la factura y empieza la carta. Un **sistema de ficheros** es la infraestructura que almacena y organiza los datos en unidades de almacenamiento, ya sean discos duros, memorias de estado sólido, cintas o DVD.\n\nEs como un archivador: sin cajones ni etiquetas, los papeles serían un montón."
         },
         {
-          "title": "Sistema operativo y tipos",
-          "body": "El **sistema operativo** interactúa con el sistema de ficheros y así ofrece almacenamiento y recuperación de datos a las aplicaciones. Hay varios tipos, como **FAT32, NTFS o EXT4**. Cada sistema operativo usa uno para su propia información, pero suele ser compatible con otros para leer datos externos."
+          "title": "Fichero y árbol de directorios",
+          "body": "La **unidad atómica** de almacenamiento es el **fichero**. «Atómica» quiere decir que es lo más pequeño que guardas o lees por separado: una factura, una foto, una carta.\n\nGuardar y leer ficheros de forma independiente es uno de los primeros pasos para que los datos empiecen a ser información.\n\nAdemás, el sistema de ficheros mantiene un **árbol de directorios**: carpetas dentro de carpetas, con la raíz arriba. Así cada fichero va en la carpeta que corresponde a su significado o a su uso, por ejemplo `facturas/2024/enero`.",
+          "check": "sbd-ud02-q200"
         },
         {
-          "title": "RAID",
-          "body": "Reparte los datos entre **varias unidades** para conseguir unidades más grandes que el mayor disco, **replicación automática** o las dos cosas. **No es un sistema de ficheros**: es una capa por debajo. Con dos discos de 2 TB, el sistema de ficheros puede ver **una sola unidad de 4 TB**."
+          "title": "Sistema operativo y tipos de sistema de ficheros",
+          "body": "El **sistema operativo** habla con el sistema de ficheros. Gracias a eso ofrece a las aplicaciones el servicio de guardar y recuperar datos: tu editor de texto no sabe nada de discos, solo le pide al sistema operativo que guarde.\n\nAunque se hable en singular, hay varios tipos: **FAT32** (File Allocation Table 32), **NTFS** y **EXT4** son ejemplos. Cada sistema operativo usa normalmente uno para su propia información, pero suele poder leer otros para acceder a discos externos o a datos auxiliares.\n\nLos apuntes lo llaman también sistema de archivos. Es lo mismo."
         },
         {
-          "title": "Hardware, software y niveles",
-          "body": "- **Por hardware**: con controladoras RAID específicas.\n- **Por software**: el procesador hace ese trabajo, **más lento pero más barato**.\n\nLas estrategias se llaman **niveles**. Los más usados son **RAID 0, RAID 1 y RAID 5**."
+          "title": "RAID: qué es, dónde va y qué niveles",
+          "body": "**RAID** reparte los datos entre **varias unidades** (discos) según una estrategia. Con ello consigues una unidad mayor que el mayor de tus discos, o **replicación** automática (copias de los datos hechas solas), o las dos cosas.\n\nOjo, que lo preguntan: RAID **no es un sistema de ficheros**. Es una capa que trabaja por debajo. Si conectas dos discos de 2 TB mediante RAID, el sistema de ficheros no ve dos discos, ve **una única unidad de 4 TB**.\n\nPuede ir **por hardware**, con controladoras RAID específicas, o **por software**: el procesador ejecuta un programa que hace el trabajo de la controladora. Es **más lento pero más barato**.\n\nLas estrategias se llaman **niveles**. Los más empleados son **RAID 0, RAID 1 y RAID 5**, y son los que tienes que saber. RAID 3 existe, pero los apuntes dicen que no se trata aquí.\n\nPara recordar: el sistema de ficheros organiza; RAID reparte y copia por debajo.",
+          "check": "sbd-ud02-q201"
         },
         {
-          "title": "RAID 0 y RAID 1",
-          "body": "- **RAID 0, conjunto dividido**: dos discos de 1 TB se ven como uno de **2 TB**. **Sin redundancia** y con casi el **doble de velocidad** de lectura y escritura.\n- **RAID 1, espejo**: dos discos de 1 TB se ven como uno de **1 TB** con los datos replicados. Hasta el doble de velocidad de **lectura**, ninguna ganancia en escritura. **Aguanta el fallo de un disco**."
+          "title": "RAID 0: sumar discos sin copia",
+          "body": "**RAID 0, conjunto dividido**: los datos se reparten a trozos entre los discos. Dos discos de 1 TB se ven como uno de **2 TB**.\n\n- Permite unidades virtuales más grandes que las físicas.\n- **Sin redundancia**: no hay copias.\n- Aproximadamente el **doble de velocidad** de lectura y escritura, porque se usan los dos discos a la vez.\n\nEs como dos cajeros atendiendo a la vez una cola: va el doble de rápido, pero si uno se cierra con la mitad de tus papeles dentro, los has perdido.\n\nToca en el término subrayado para ver el reparto de trozos.",
+          "check": "sbd-ud02-q203"
         },
         {
-          "title": "RAID 5",
-          "body": "**Conjunto dividido con paridad distribuida**. Necesita **mínimo 3 discos**: tres de 1 TB se ven como uno de **2 TB** con replicación. Da una unidad mayor que cada disco, lee más rápido porque lee de varias unidades a la vez y **aguanta el fallo de un disco**."
+          "title": "RAID 1: espejo",
+          "body": "**RAID 1, conjunto en espejo**: cada dato se escribe en los dos discos. Dos discos de 1 TB se ven como uno de **1 TB** con los datos replicados.\n\n- Los datos quedan replicados **de forma automática**.\n- Más seguridad, a cambio de **desaprovechar capacidad**: pagas dos discos y ves uno.\n- Hasta el doble de velocidad de **lectura** (puedes leer de cualquiera de los dos). **Sin ganancia en escritura**, porque hay que escribir en ambos.\n- **Tolera el fallo de uno de los discos**.\n\nMira cómo funciona en la explicación del término subrayado."
+        },
+        {
+          "title": "RAID 5: reparto con paridad",
+          "body": "**Conjunto dividido con paridad distribuida**: es el RAID 5. Necesita un **mínimo de 3 discos**. Con tres discos de 1 TB ves una unidad de **2 TB** y además con replicación.\n\nLos datos se parten en trozos y se reparten por los discos, como en RAID 0. Además, por cada tanda de trozos se calcula uno extra, la **paridad**: un dato de control, hecho con los demás, que permite reconstruir cualquiera de ellos. La paridad no vive siempre en el mismo disco, va rotando; por eso se llama distribuida.\n\n- Unidad virtual mayor que cada disco, y con replicación.\n- Lectura rápida, porque se lee de varias unidades a la vez.\n- **Tolera el fallo de uno de los discos**.",
+          "check": "sbd-ud02-q204"
+        },
+        {
+          "title": "Calcular capacidades con Python",
+          "body": "Esta función calcula lo que ves con cada nivel. `def capacidad(nivel, discos, tb)` define una función con tres datos de entrada. Si el nivel es 0, devuelve `discos * tb` (se suma todo). Si es 1, devuelve solo `tb` (espejo). Si es 5, devuelve `(discos - 1) * tb`: un disco se pierde en paridad.\n\n`print` escribe el resultado, y la última línea, al ser un valor suelto, se muestra sola.\n\nPrueba a cambiar el 3 de la última línea por un 5: el resultado pasa a ser 16.",
+          "code": "def capacidad(nivel, discos, tb):\n    if nivel == 0:\n        return discos * tb\n    if nivel == 1:\n        return tb\n    if nivel == 5:\n        return (discos - 1) * tb\n\nprint(\"RAID 0, 2 discos de 1 TB:\", capacidad(0, 2, 1), \"TB\")\nprint(\"RAID 1, 2 discos de 1 TB:\", capacidad(1, 2, 1), \"TB\")\nprint(\"RAID 5, 3 discos de 1 TB:\", capacidad(5, 3, 1), \"TB\")\ncapacidad(5, 3, 4)",
+          "run": true,
+          "output": "RAID 0, 2 discos de 1 TB: 2 TB\nRAID 1, 2 discos de 1 TB: 1 TB\nRAID 5, 3 discos de 1 TB: 2 TB\n8",
+          "check": "sbd-ud02-q207"
+        },
+        {
+          "title": "La paridad, vista con números",
+          "body": "Los apuntes no dicen cómo se calcula la paridad. Una forma sencilla es la operación **XOR**, que en Python se escribe `^`: compara dos números bit a bit (un bit es un 0 o un 1) y da 1 si los bits son distintos. Los números que empiezan por `0b` están escritos en binario.\n\nCon dos trozos de datos, `disco1 ^ disco2` da la paridad. Si se rompe el disco 1, hacemos `disco2 ^ paridad` y recuperamos exactamente lo que tenía. Es un ejemplo para entender la idea, no necesariamente lo que hace tu controladora.\n\n`format(x, \"04b\")` escribe el número en binario con 4 cifras.",
+          "code": "disco1 = 0b1011   # un trozo de datos\ndisco2 = 0b0110   # otro trozo\nparidad = disco1 ^ disco2   # ^ es XOR\nprint(\"paridad:\", format(paridad, \"04b\"))\n# se rompe el disco 1: lo reconstruyo con el disco 2 y la paridad\nrecuperado = disco2 ^ paridad\nprint(\"recuperado:\", format(recuperado, \"04b\"), recuperado == disco1)",
+          "run": true,
+          "output": "paridad: 1101\nrecuperado: 1011 True",
+          "check": "sbd-ud02-q205"
+        },
+        {
+          "title": "Qué nivel elijo",
+          "body": "La pregunta típica del examen: **3 discos de 4 TB, quieres ver 8 TB y que no se pierdan datos si se rompe uno**.\n\n- RAID 0 da 12 TB, pero sin replicación: falla.\n- RAID 1 da la capacidad de uno solo: falla.\n- RAID 3 existe, pero no se trata en la unidad.\n- **RAID 5** da (3 - 1) x 4 = 8 TB y aguanta un disco roto: es la respuesta.\n\nReglas rápidas: quieres solo velocidad y capacidad, RAID 0; quieres seguridad máxima con dos discos, RAID 1; quieres capacidad y seguridad, RAID 5.",
+          "check": "sbd-ud02-q202"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Un **sistema de ficheros** organiza los datos en ficheros (unidad atómica) y carpetas (árbol de directorios). Ejemplos: FAT32, NTFS, EXT4.\n- **RAID no es un sistema de ficheros**: es una capa por debajo que reparte o copia datos entre discos.\n- **RAID 0**: suma capacidad y velocidad, sin copia. **RAID 1**: espejo, tolera un disco roto. **RAID 5**: 3 discos mínimo, paridad distribuida, tolera un disco roto y pierde la capacidad de un disco.\n- Por software es más lento pero más barato que por hardware.",
+          "check": "sbd-ud02-q206"
         }
       ]
     },
@@ -65,28 +99,47 @@
       "section": "1.2. Sistemas de ficheros distribuidos",
       "cards": [
         {
-          "title": "Qué son",
-          "body": "Guardan los ficheros **repartiendo su contenido entre las máquinas de un clúster**. Tú trabajas con ellos de forma unificada, como si los ficheros estuvieran en la máquina donde corre tu aplicación."
+          "title": "Cuando un disco no llega",
+          "body": "Imagina que tienes que guardar un fichero de 50 TB y el servidor más grande que tienes solo guarda 10 TB. Un RAID tampoco te saca del apuro, porque está dentro de una sola máquina.\n\nLa solución es un **sistema de ficheros distribuido**: guarda los ficheros **repartiendo su contenido entre las máquinas de un clúster**. Un clúster es un grupo de máquinas (nodos) que trabajan juntas.\n\nTú los usas de forma unificada: la aplicación trabaja como si los ficheros estuvieran en su propia máquina, aunque por debajo estén repartidos."
         },
         {
           "title": "Bloques",
-          "body": "Los ficheros no se guardan enteros: se dividen en fragmentos llamados **bloques**, que se reparten por el clúster. Por eso puedes guardar un fichero **más grande que el espacio de cualquiera de los nodos**."
+          "body": "Para repartir un fichero, el sistema lo corta en fragmentos llamados **bloques**. Los bloques se distribuyen por el clúster.\n\nPor eso, en Big Data, estos sistemas permiten almacenar ficheros **más grandes que el espacio de cualquiera de los nodos**: nadie guarda el fichero entero, cada nodo guarda solo unos cuantos bloques.\n\nEl código de abajo corta un fichero de 500 MB en bloques de 128 MB y reparte los bloques por cuatro nodos. `math.ceil` redondea hacia arriba (3,9 bloques son 4). `(b + r) % 4` hace que, al llegar al nodo 4, se vuelva al 1. Cada bloque se guarda en dos nodos; de eso hablamos ahora.",
+          "code": "import math\ntam_fichero = 500   # MB\ntam_bloque = 128\nbloques = math.ceil(tam_fichero / tam_bloque)\nnodos = [\"N1\", \"N2\", \"N3\", \"N4\"]\nreplicas = 2\nreparto = {}\nfor b in range(bloques):\n    reparto[\"B\" + str(b + 1)] = [nodos[(b + r) % 4] for r in range(replicas)]\nprint(bloques, \"bloques\")\nfor bloque, donde in reparto.items():\n    print(bloque, \"->\", donde)",
+          "run": true,
+          "output": "4 bloques\nB1 -> ['N1', 'N2']\nB2 -> ['N2', 'N3']\nB3 -> ['N3', 'N4']\nB4 -> ['N4', 'N1']",
+          "check": "sbd-ud02-q209"
         },
         {
           "title": "Replicación integrada",
-          "body": "Son **agnósticos** respecto de los datos que guardan. Dan redundancia y alta disponibilidad **replicando cada bloque en varios nodos**, con un **índice de replicación configurable** que tiene que ser **como mínimo 2** para que haya replicación. Por eso ya no hace falta **RAID** en cada nodo."
+          "body": "Estos sistemas son **agnósticos** respecto de los datos: no les importa si guardas texto, imágenes o logs (los registros de lo que hace un programa).\n\nDan **redundancia** (copias de sobra) y **alta disponibilidad** (el servicio sigue funcionando aunque se rompa una máquina) **replicando cada bloque en varios nodos**. Hay un **índice de replicación** configurable: cada bloque queda al menos en N nodos distintos, y N debe ser **como mínimo 2** para que haya replicación.\n\nComo la replicación es del propio sistema, **ya no hace falta RAID** en cada nodo. Fíjate en el ejemplo de antes: con cada bloque en dos nodos, si cae uno de ellos todo sigue disponible.",
+          "check": "sbd-ud02-q208"
+        },
+        {
+          "title": "Si cae un nodo",
+          "body": "Lo comprobamos con el reparto anterior, suponiendo que cae N2. Para cada bloque nos quedamos solo con los nodos que no son `caido`: la lista `vivos` nunca queda vacía, así que ningún bloque se pierde.\n\nSi el índice de replicación fuera 1, el bloque que estuviera solo en N2 se habría perdido. Prueba a cambiar `caido` por \"N3\" o \"N4\": siempre queda una copia de cada bloque.",
+          "code": "reparto = {\"B1\": [\"N1\", \"N2\"], \"B2\": [\"N2\", \"N3\"], \"B3\": [\"N3\", \"N4\"], \"B4\": [\"N4\", \"N1\"]}\ncaido = \"N2\"\nfor bloque, donde in reparto.items():\n    vivos = [n for n in donde if n != caido]\n    print(bloque, \"sigue en\", vivos)",
+          "run": true,
+          "output": "B1 sigue en ['N1']\nB2 sigue en ['N3']\nB3 sigue en ['N3', 'N4']\nB4 sigue en ['N4', 'N1']"
         },
         {
           "title": "Más velocidad",
-          "body": "Como cada fichero está repartido entre varios nodos, las lecturas y escrituras se hacen **en paralelo**. Así se superan las tasas de una unidad individual y se evita el **cuello de botella** de usar una sola unidad física."
+          "body": "Como cada fichero está repartido en varios nodos, las lecturas y escrituras se hacen **en paralelo**. Es como mover una pila de cajas con cuatro personas en vez de una: cada una carga las suyas.\n\nAsí se alcanzan tasas de lectura y escritura **superiores a las de una unidad individual**, y se evita el **cuello de botella** (el punto por el que tiene que pasar todo y que frena al resto) que supone depender de una sola unidad física.\n\nDos ventajas distintas, que conviene no mezclar: la **replicación** da seguridad, y el **reparto en paralelo** da velocidad.",
+          "check": "sbd-ud02-q212"
         },
         {
-          "title": "Bloques grandes",
-          "body": "Usan **bloques muy grandes** (por ejemplo, **128 MB**). Funcionan mejor con **pocos ficheros grandes** que con muchos pequeños. Si las fuentes envían muchos ficheros pequeños, se **combinan en ficheros grandes durante el ETL**."
+          "title": "Bloques grandes y ficheros pequeños",
+          "body": "Por diseño, los sistemas de ficheros distribuidos para Big Data usan **bloques muy grandes**, por ejemplo de **128 MB**. Por eso no son ideales para muchos ficheros pequeños: funcionan mejor con **pocos ficheros grandes**.\n\nSi las fuentes envían miles de ficheros diminutos, lo que se hace es **combinarlos en ficheros grandes durante el proceso de ETL** (extraer, transformar y cargar los datos).\n\nFrase para el examen: bloques grandes, pocos ficheros grandes y no muchos pequeños.",
+          "check": "sbd-ud02-q210"
         },
         {
           "title": "Ejemplos",
-          "body": "- **HDFS**, de Apache Hadoop, uno de los más conocidos en Big Data. Su precursor es **GFS**, de Google.\n- En la nube, el más conocido es **Amazon S3**; también están Google Cloud Storage y Azure Blob Storage."
+          "body": "El más conocido y empleado en Big Data es **HDFS**, de Apache Hadoop. Su precursor es **GFS**, de Google. A HDFS le dedicamos más adelante un apartado entero, y en BDA lo verás a fondo.\n\nEn el mundo cloud, el más conocido es **Amazon S3**. Hay alternativas como **Google Cloud Storage** y **Azure Blob Storage**.",
+          "check": "sbd-ud02-q211"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Un sistema de ficheros distribuido reparte los ficheros en **bloques** por los nodos de un **clúster** y los usas como si fueran locales.\n- Permite ficheros **mayores que cualquier nodo**.\n- La **replicación** (índice de replicación mínimo 2) da redundancia y alta disponibilidad, y por eso no hace falta RAID.\n- Leer y escribir en **paralelo** da más velocidad que un disco solo.\n- Bloques muy grandes (128 MB): pocos ficheros grandes. Ejemplos: HDFS (precursor GFS) y Amazon S3."
         }
       ]
     },
@@ -112,23 +165,39 @@
       "cards": [
         {
           "title": "Por qué en memoria",
-          "body": "La RAM es cada vez más barata y cabe más en cada máquina. Tener los datos en RAM **elimina la latencia de entrada-salida** y el tiempo de transferencia del almacenamiento. Leer 1 MB seguido tarda unos **20 ms en disco** y del orden de **0,2 ms en RAM**."
+          "body": "La **RAM**, la memoria de trabajo del ordenador, es cada vez más barata y cabe más en cada máquina. Por eso se usan cada vez más los sistemas de almacenamiento distribuido en memoria para Big Data: los datos viven en la RAM de los nodos del clúster, no en sus discos.\n\nCon ello desaparece el gran problema de la **latencia de entrada-salida** (la espera hasta que el disco te da el dato) y el tiempo de transferencia entre el almacenamiento y la memoria.\n\nUna analogía: tener los datos en disco es ir al almacén cada vez que necesitas una herramienta. En memoria la tienes sobre la mesa."
+        },
+        {
+          "title": "Los números",
+          "body": "Los apuntes dan una referencia: la lectura secuencial de **1 MB** puede requerir unos **20 ms** desde disco y del orden de **0,2 ms** desde RAM. Depende de qué disco y qué memoria.\n\nEl código calcula cuánto tardaría leer 1000 MB. `datos_mb * disco_ms_por_mb / 1000` pasa de milisegundos a segundos. La última línea divide los dos tiempos y da cuántas veces más rápida es la RAM.\n\nPrueba a cambiar `datos_mb` a 5000.",
+          "code": "disco_ms_por_mb = 20\nram_ms_por_mb = 0.2\ndatos_mb = 1000\nprint(\"disco:\", datos_mb * disco_ms_por_mb / 1000, \"s\")\nprint(\"RAM:\", datos_mb * ram_ms_por_mb / 1000, \"s\")\ndisco_ms_por_mb / ram_ms_por_mb",
+          "run": true,
+          "output": "disco: 20.0 s\nRAM: 0.2 s\n100.0",
+          "check": "sbd-ud02-q213"
         },
         {
           "title": "Ventajas",
-          "body": "Rinde mejor ante el **flujo rápido de datos** (la característica de velocidad). Al procesar mucho más deprisa permite **analíticas en tiempo real** más complejas y descubrir cosas antes, para tomar buenas decisiones de negocio en menos tiempo."
+          "body": "Un almacenamiento en memoria aguanta mejor el **flujo rápido de datos** que entra al sistema Big Data: es la característica de **velocidad**.\n\nAdemás, como se procesa mucho más deprisa, se pueden hacer **analíticas en tiempo real** más complejas y descubrir cosas en los datos mucho antes. El resultado es tomar buenas decisiones de negocio en menos tiempo."
         },
         {
           "title": "Inconvenientes",
-          "body": "Si los nodos ya tienen toda la RAM que admite su placa, para tener más memoria hay que hacer **escalado horizontal añadiendo nodos**, y eso sale **costoso**. Además **no da durabilidad por sí mismo**: se suele usar para datos de analítica **copiados de otro almacenamiento que sí es persistente**."
+          "body": "Primer inconveniente: el coste. Si los nodos ya tienen toda la RAM que admite su placa base, la única forma de tener más memoria es **escalar horizontalmente**, añadiendo nodos. Cada vez que quieres crecer, pagas un nodo completo, y eso resulta caro.\n\nSegundo, y es el mayor: **no da durabilidad por sí mismo**. Si se apaga la máquina, los datos se pierden. Por eso estos almacenamientos se usan muchas veces solo para datos que se van a analizar y que **vienen copiados de otro almacenamiento persistente**.\n\nAunque estén replicados, un fallo eléctrico podría apagar todos los nodos a la vez.",
+          "check": "sbd-ud02-q215"
         },
         {
           "title": "Cuándo es apropiado",
-          "body": "- Los datos **llegan rápido**.\n- Hace falta analítica continua, en **tiempo real** o en **streaming**.\n- Consultas interactivas o visualizar datos en tiempo real.\n- El **mismo conjunto de datos** sirve a la vez para varias tareas o se recorre de forma iterativa (análisis exploratorio, algoritmos de grafos).\n- Soluciones de **baja latencia** con ACID."
+          "body": "Un almacenamiento en memoria es apropiado cuando:\n\n- Los datos **llegan rápido**.\n- Hace falta analítica continua, en **tiempo real** o en **streaming** (datos que llegan sin parar, como un grifo abierto).\n- Hay **consultas interactivas** (preguntas a los datos con respuesta inmediata mientras trabajas) o hay que visualizar datos en tiempo real.\n- El **mismo conjunto de datos** se usa a la vez para varias tareas, o se accede a él de forma **iterativa** sin recargarlo desde disco.\n- Análisis exploratorio o iterativo, y algoritmos basados en **grafos**.\n- Soluciones de **baja latencia que soporten transacciones ACID** (garantías de que una operación se hace entera o no se hace; se explican en la lección de documentales).",
+          "check": "sbd-ud02-q217"
         },
         {
           "title": "Cuándo no lo es",
-          "body": "- El procesamiento es **por lotes**.\n- Hay que trabajar con **grandes cantidades de datos**.\n- Necesitas que los datos **persistan** nada más llegar.\n- El **presupuesto es limitado** y vas a tener que ampliar memoria con nodos nuevos."
+          "body": "No es adecuado cuando:\n\n- El procesamiento es **por lotes** (procesar mucho de golpe, sin prisa por la respuesta).\n- Hay que trabajar con **grandes cantidades de datos** (la memoria es limitada y cara).\n- Hace falta **persistir los datos según llegan** desde sus fuentes, es decir, que queden guardados aunque se apague todo.\n- El **presupuesto es limitado** y vas a necesitar ampliar memoria con nuevos nodos.\n\nTruco para recordar: la memoria es rápida, pero cara, limitada y volátil. Todo lo que choque con eso, mejor en disco.",
+          "check": "sbd-ud02-q214"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Datos en RAM: se elimina la latencia del disco (unos 20 ms frente a 0,2 ms por MB).\n- Ideal para velocidad, tiempo real, consultas interactivas, iterativo y grafos.\n- Pega mal con lotes, grandes volúmenes, persistencia inmediata y presupuestos justos.\n- **No es duradero por sí mismo**: se alimenta de otro almacenamiento persistente.\n- Para más memoria hay que añadir nodos: escalado horizontal, y caro.",
+          "check": "sbd-ud02-q216"
         }
       ]
     },
@@ -149,32 +218,61 @@
     {
       "id": "sbd-ud02-l07",
       "kind": "read",
-      "title": "HDFS",
+      "title": "HDFS: características y funcionamiento",
       "section": "1.3 y 1.3.1. HDFS: características y funcionamiento",
       "cards": [
         {
-          "title": "Qué es",
-          "body": "**HDFS** (Hadoop Distributed File System) es el sistema de ficheros distribuido de **Hadoop**, la plataforma Big Data de código abierto pionera. Es una versión de código abierto de **GFS**: se basa en un artículo que Google publicó en **2003** explicando cómo funcionaba."
+          "title": "Qué es HDFS",
+          "body": "**HDFS** (Hadoop Distributed File System) es uno de los sistemas de ficheros distribuidos para Big Data más conocidos y usados, porque forma parte de **Hadoop**, la plataforma Big Data de código abierto pionera.\n\nEs, en la práctica, una **versión de código abierto de GFS**, el sistema de ficheros de Google: se basa en un artículo científico que Google publicó en **2003** explicando cómo funcionaba.\n\nSirve para guardar y gestionar muchísimos datos, incluidos ficheros enormes, repartidos por un clúster. En BDA lo verás con más detalle; aquí vemos lo que dicen estos apuntes: sus características y cómo funciona por dentro."
         },
         {
-          "title": "Commodity hardware",
-          "body": "Reparte ficheros grandes por un clúster de nodos **commodity hardware**, que **no equivale a máquinas baratas**. Como los nodos tienen un precio reducido, se suele ver HDFS como un «disco duro enorme que sale barato»."
+          "title": "Hardware commodity",
+          "body": "Los nodos de un clúster HDFS son **commodity hardware**: hardware no especializado, que puede comprar cualquier cliente convencional. No hacen falta servidores carísimos con fuentes y discos redundantes.\n\nOjo con el matiz: **commodity no equivale a máquinas baratas**. Si fueran de bajo rendimiento, el clúster también lo sería.\n\nComo los nodos son de precio reducido, se suele pensar en HDFS como un **«disco duro enorme que sale barato»**.",
+          "check": "sbd-ud02-q218"
         },
         {
           "title": "Schema-on-read",
-          "body": "Como cualquier sistema de ficheros, HDFS **no obliga a que los datos cumplan un esquema** fijado antes (las relacionales son **schema-on-write**). Por eso es habitual guardar en HDFS, según llegan, todos los datos que puedan tener valor y decidir más adelante cómo interpretarlos."
+          "body": "Como cualquier sistema de ficheros, HDFS **no obliga a que los datos cumplan un esquema fijado de antemano**. Eso se llama **schema-on-read**, por oposición a **schema-on-write** de las bases de datos relacionales (las de tablas de toda la vida), que exigen definir la estructura antes de escribir.\n\nVentaja: te ahorras el trabajo de mantener o modificar el esquema con el que se guardan los datos.\n\nEstrategia muy común: guardar en HDFS, según llegan, todos los datos que creas que pueden tener algún valor, y ya verás más adelante cómo interpretarlos. Es como meter todo en cajas sin etiquetar y etiquetar solo cuando lo vayas a usar.",
+          "check": "sbd-ud02-q224"
         },
         {
           "title": "Bloques de 128 MB",
-          "body": "HDFS parte los ficheros en bloques de **128 MB por defecto** (configurable) para **minimizar las búsquedas en disco** y leer a la velocidad de transferencia. Está optimizado para **velocidad de transferencia, no para latencia**: Hadoop nació para analítica **por lotes**. Un fichero más pequeño que el bloque **no desperdicia espacio**."
+          "body": "HDFS parte los ficheros en bloques de gran tamaño: **128 MB por defecto**, aunque el valor es configurable.\n\n¿Por qué tan grandes? Para **minimizar las búsquedas en disco**: cada nodo guarda los bloques en su propio sistema de ficheros local, y lo que se quiere es que lea pocos ficheros grandes de un tirón y no muchos pequeños saltando de un sitio a otro. Así se trabaja casi a la velocidad de transferencia del disco.\n\nFrase para el examen: bloques grandes para minimizar las búsquedas y leer a velocidad de transferencia."
         },
         {
-          "title": "Namenode",
-          "body": "El directorio se mantiene **en la memoria de uno de los nodos, el Namenode**, para acceder más rápido. Por eso HDFS prefiere **ficheros grandes**: muchos ficheros pequeños necesitarían muchísima RAM. Y como cada fichero se reparte en bloques, puede ser **más grande que la mayor unidad física**."
+          "title": "Velocidad, no latencia",
+          "body": "Con bloques tan grandes, HDFS **no está optimizado para la latencia sino para la velocidad de transferencia**. La latencia es lo que tardas en recibir el primer dato. Aquí importa cuánto dato por segundo mueves una vez que arrancas.\n\nTiene sentido porque Hadoop se concibió para hacer analítica **por lotes** (procesar grandes volúmenes de golpe), no en tiempo real.\n\nResumen de contraste: HDFS es un camión que carga mucho pero tarda en arrancar; no es una moto de reparto.",
+          "check": "sbd-ud02-q223"
+        },
+        {
+          "title": "Bloque grande, fichero pequeño",
+          "body": "Un detalle importante: aunque los bloques midan 128 MB, un fichero HDFS más pequeño **no desperdicia espacio**. El fichero local donde el nodo guarda el bloque ocupa solo lo que tiene.\n\nEl código calcula, para varios tamaños de fichero, cuántos bloques ocupan y cuánto ocupa el último. `math.ceil` redondea hacia arriba. Un fichero de 300 MB necesita 3 bloques, y el último ocupa solo 44 MB.\n\nPrueba a añadir un 129 a la lista.",
+          "code": "import math\nbloque = 128\nfor fichero in [10, 128, 300, 1000]:\n    n = math.ceil(fichero / bloque)\n    ultimo = fichero - (n - 1) * bloque\n    print(fichero, \"MB ->\", n, \"bloque(s); el último ocupa\", ultimo, \"MB\")",
+          "run": true,
+          "output": "10 MB -> 1 bloque(s); el último ocupa 10 MB\n128 MB -> 1 bloque(s); el último ocupa 128 MB\n300 MB -> 3 bloque(s); el último ocupa 44 MB\n1000 MB -> 8 bloque(s); el último ocupa 104 MB",
+          "check": "sbd-ud02-q221"
+        },
+        {
+          "title": "El Namenode y los ficheros pequeños",
+          "body": "Además de bloques grandes, HDFS prefiere **ficheros grandes**. La razón: para ir más rápido, el directorio (el listado de qué ficheros hay y dónde está cada bloque) se mantiene **en la memoria de uno de los nodos, el Namenode**.\n\nSi hubiera millones de ficheros pequeños, ese directorio sería enorme y necesitaría una RAM gigantesca.\n\nY gracias a que cada fichero se reparte en bloques por el clúster, un fichero HDFS puede ser **más grande que la mayor unidad física** de almacenamiento.",
+          "check": "sbd-ud02-q220"
+        },
+        {
+          "title": "Reflexiona: tamaño máximo de un fichero",
+          "body": "Los apuntes plantean una pregunta: los identificadores de bloque en HDFS son de **64 bits**, así que se pueden indexar hasta 2 elevado a 64 bloques. ¿Cuál sería el tamaño máximo de un fichero con bloques de 128 MB?\n\nRespuesta: 2 elevado a 64 bloques por 128 MB cada uno. El código lo calcula en bytes y lo pasa a yobibytes (unidad de 1024 elevado a 8 bytes). Sale un tamaño absurdamente grande: en la práctica, el límite no lo pone HDFS, lo ponen tus discos.",
+          "code": "bloques = 2 ** 64\ntotal_bytes = bloques * 128 * 1024 * 1024\nprint(total_bytes == 2 ** 91)\nprint(total_bytes / 1024 ** 8, \"YiB\")",
+          "run": true,
+          "output": "True\n2048.0 YiB"
         },
         {
           "title": "Rack awareness",
-          "body": "HDFS guarda la **topología de conexiones (vía switch)** de los nodos. Así, al ejecutar un trabajo, lo reparte para **maximizar la localidad de los datos** y **minimizar los saltos entre switch**. Aunque se llama así, lo que importa no es el rack sino **el switch al que se conecta el nodo**."
+          "body": "HDFS guarda la **topología de conexiones**, es decir, qué nodos cuelgan de qué switch (el aparato que une los equipos de red).\n\nAsí, al ejecutar un trabajo, se reparte de manera que se **maximice la localidad de los datos** (que el trabajo se ejecute donde están los datos) y se **minimice el número de saltos entre switches**.\n\nSe llama «rack awareness», pero aunque normalmente rack y switch coinciden, lo que importa de verdad es **el switch al que se conecta el nodo**, no el rack donde está.",
+          "check": "sbd-ud02-q222"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- HDFS es la versión de código abierto de GFS (Google, 2003), y forma parte de Hadoop.\n- Nodos commodity: hardware no especializado, no necesariamente barato.\n- **Schema-on-read**: no pide esquema al escribir.\n- Bloques de **128 MB** por defecto, para minimizar las búsquedas; optimizado para **velocidad de transferencia**, no para latencia.\n- Un fichero pequeño no desperdicia espacio, pero muchos ficheros pequeños saturan la RAM del **Namenode**.\n- Rack awareness: lo que cuenta es el switch.",
+          "check": "sbd-ud02-q219"
         }
       ]
     },
@@ -203,24 +301,56 @@
       "section": "1.3.2 y 1.3.3. Acceso a HDFS mediante línea de comandos y Python",
       "cards": [
         {
-          "title": "Poner HDFS en marcha",
-          "body": "HDFS forma parte de Hadoop: lo normal es **descargar e instalar Hadoop**. Como Hadoop son procesos Java, también podrías arrancar solo los procesos **namenode** y **datanode**. Puedes usar la línea de comandos en **cualquier máquina con Hadoop** que ejecute el servicio HDFS, sea namenode o datanode."
+          "title": "Cómo se llega a HDFS",
+          "body": "HDFS forma parte de Apache Hadoop, así que lo normal es **descargar e instalar Hadoop**. Hadoop son procesos Java corriendo en los nodos, por eso técnicamente podrías arrancar solo los procesos **namenode** (el nodo que lleva el directorio de qué fichero está dónde) y **datanode** (los nodos que guardan los bloques) y tener HDFS aparte.\n\nHay dos formas de acceder: por **línea de comandos** (escribes órdenes en una ventana de texto, la consola) o desde un **lenguaje de programación con una librería**.\n\nLa línea de comandos vale en cualquier máquina con Hadoop que ejecute el servicio HDFS, sea un namenode o un datanode, y se parece mucho a la de Unix/Linux.",
+          "check": "sbd-ud02-q229"
         },
         {
-          "title": "hadoop fs",
-          "body": "Se usa `hadoop fs` (o `hdfs dfs`) con un parámetro, como en Unix/Linux. HDFS tiene árbol de directorios y permisos al estilo Unix y la raíz es `/`.\n- `-ls <ruta>`: lista, como `ls -l`.\n- `-mkdir <ruta>`: crea un directorio.\n- `-cp` y `-mv`: copian y mueven dentro de HDFS.\n- `-rm [-r] <ruta>`: borra; con `-r`, de forma **recursiva**.\n- `-help`: muestra la ayuda."
+          "title": "hadoop fs: la forma de los comandos",
+          "body": "Se escribe `hadoop fs` y detrás el nombre del comando con un guion. HDFS tiene árbol de directorios con ficheros y permisos al estilo Unix/Linux (los sistemas operativos de los servidores, cuyos comandos `ls`, `mkdir`, `cp`... imita), y la raíz es `/`. Lo que va entre `<` y `>` lo sustituyes tú.\n\nLos tres primeros:\n\n- `hadoop fs -ls <ruta>`: lista ficheros, como `ls -l`.\n- `hadoop fs -mkdir <ruta>`: crea un directorio, como `mkdir`.\n- `hadoop fs -help`: ayuda con más comandos.\n\nLos apuntes escriben una vez `hadopp` en vez de `hadoop`: es una errata de copia. El comando es `hadoop`.",
+          "check": "sbd-ud02-q228"
         },
         {
-          "title": "Entre local y HDFS",
-          "body": "- `-copyFromLocal <origen_local> <destino>`: copia **de tu disco a HDFS**.\n- `-copyToLocal <origen> <destino_local>`: copia **de HDFS a tu disco**.\n- `-cat <fichero>`: imprime el fichero **completo**.\n- `-tail <fichero>`: imprime el **último kB**."
+          "title": "Entre tu disco y HDFS",
+          "body": "Dos comandos mueven ficheros entre tu disco local y HDFS:\n\n- `-copyFromLocal`: sube del disco local a HDFS. Se escribe `hadoop fs -copyFromLocal <origen_local> <destino>`.\n- `-copyToLocal`: baja de HDFS al disco local. Se escribe `hadoop fs -copyToLocal <origen> <destino_local>`.\n\nUn truco para no confundirlos: mira el nombre. «From local» significa que el origen es tu disco, y «To local» que el destino es tu disco. El original no se borra, es una copia.\n\nLos apuntes lo escriben con una raya larga delante, pero se escribe con guion normal. Toca `-copyFromLocal` (subrayado) para verlo paso a paso.",
+          "check": "sbd-ud02-q225"
         },
         {
-          "title": "Snakebite",
-          "body": "Desde un lenguaje de programación se usan **librerías**, que permiten una interacción más rica que la línea de comandos. En Python, los apuntes usan **Snakebite**: implementa el protocolo **Hadoop RPC** y habla con el **Namenode** sin llamar a `hadoop fs` ni a `hdfs dfs`. Te conectas con `Client('localhost', 9000)`."
+          "title": "Leer, copiar, mover y borrar",
+          "body": "- `hadoop fs -cat <ruta_fichero>`: imprime el fichero completo, como `cat`.\n- `hadoop fs -tail <ruta_fichero>`: imprime solo el último kB del fichero.\n- `hadoop fs -cp <origen> <destino>`: copia dentro de HDFS, como `cp`.\n- `hadoop fs -mv <origen> <destino>`: mueve dentro de HDFS, como `mv`.\n- `hadoop fs -rm [-r] <ruta>`: borra un fichero. Los corchetes indican que `-r` es opcional: con él borra dentro de los directorios de forma recursiva, es decir, la carpeta y todo lo que contiene.\n\nCuidado con `-tail`: en Linux enseña las últimas líneas, pero en HDFS son el último kB.",
+          "check": "sbd-ud02-q226"
         },
         {
-          "title": "Métodos de Snakebite",
-          "body": "- `ls(['/'])`: lista un directorio.\n- `mkdir([...], create_parent=True)`: crea directorios, también los padres que falten.\n- `delete([...], recurse=True)`: borra ficheros y directorios.\n- `copyToLocal([...], '/tmp')`: copia de HDFS a local.\n- `text([...])`: lee el contenido.\n\nDevuelven resultados que recorres con un `for`."
+          "title": "hdfs dfs y un ejemplo completo",
+          "body": "Para el mismo trabajo, puedes usar `hdfs dfs` en lugar de `hadoop fs`: es otra forma de llamarlo.\n\nEl ejemplo une varios comandos: crea una carpeta, sube un fichero, lo lista y lo lee. Son cuatro líneas de consola, empiezan por `$` (que es el aviso de la consola, no se escribe). Los apuntes no incluyen salidas de estos comandos, así que no las pongo.",
+          "code": "$ hadoop fs -mkdir /datos\n$ hadoop fs -copyFromLocal ventas.csv /datos\n$ hadoop fs -ls /datos\n$ hadoop fs -cat /datos/ventas.csv",
+          "check": "sbd-ud02-q227"
+        },
+        {
+          "title": "Librerías: Snakebite",
+          "body": "Con un lenguaje de programación puedes tener una **interacción más rica** que por línea de comandos. En Python hay varias opciones y los apuntes usan **Snakebite**.\n\nSnakebite es un paquete de Python que implementa el protocolo **Hadoop RPC** (una forma de que un programa pida a otro, en otra máquina, que haga algo) para hablar directamente con el **Namenode**, sin hacer llamadas a `hadoop fs` ni a `hdfs dfs`.\n\nLos apuntes escriben «Snakebyte» alguna vez, pero el paquete se llama Snakebite. Todo se hace con un cliente: `Client('localhost', 9000)` se conecta al Namenode que está en tu máquina (`localhost` significa esta misma máquina), en el puerto 9000.\n\nEstos ejemplos no se pueden ejecutar aquí: necesitan un clúster Hadoop.",
+          "check": "sbd-ud02-q230"
+        },
+        {
+          "title": "Listar un directorio",
+          "body": "`client.ls(['/'])` lista el contenido de la raíz. Recibe una lista de rutas y devuelve un resultado por cada elemento, que recorres con un `for`.\n\nLos apuntes están escritos en Python 2, de ahí que `print x` no lleve paréntesis. En Python 3 sería `print(x)`.\n\nCada resultado es un diccionario con datos como `path` (la ruta), `file_type` (la letra `d` indica directorio), `owner`, `group` y `permission`. Con el ejemplo de los apuntes salen dos líneas, una para `/tmp` y otra para `/user`, ambas con `file_type` d y `owner` hduser.",
+          "code": "from snakebite.client import Client\n\nclient = Client('localhost', 9000)\nfor x in client.ls(['/']):\n   print x"
+        },
+        {
+          "title": "Crear y borrar",
+          "body": "**Crear directorios**: `client.mkdir(['/foo/bar', '/input'], create_parent=True)`. Le pasas una lista de rutas. `create_parent=True` crea también las carpetas padre que falten, como el `-p` de Linux. Por cada ruta responde algo como `{'path': '/foo/bar', 'result': True}`.\n\n**Borrar**: `client.delete(['/foo', '/input'], recurse=True)`. Con `recurse=True` borra también el contenido, como `-r`. Responde igual: ruta y `result` True.\n\nLas dos devuelven una respuesta por cada ruta, y por eso se recorren con `for`.",
+          "code": "from snakebite.client import Client\n\nclient = Client('localhost', 9000)\nfor p in client.mkdir(['/foo/bar', '/input'], create_parent=True):\n   print p\n\nfor p in client.delete(['/foo', '/input'], recurse=True):\n   print p",
+          "check": "sbd-ud02-q232"
+        },
+        {
+          "title": "Copiar a local y leer",
+          "body": "**Copiar de HDFS al disco local**: `client.copyToLocal(['/input/input.txt'], '/tmp')`. Es el equivalente a `-copyToLocal`. Devuelve un diccionario con `path` (`/tmp/input.txt`), `source_path` (`/input/input.txt`), `result` (True) y `error` (vacío).\n\n**Leer un fichero**: `client.text(['/input/input.txt'])` devuelve el contenido, que se imprime línea a línea. Si el fichero tiene `blanco`, `negro` y `azul`, salen esas tres líneas.\n\nLos apuntes llaman al primer ejemplo `copiar_a_local.fs`: es una errata, debería ser `.py`.",
+          "code": "from snakebite.client import Client\n\nclient = Client('localhost', 9000)\nfor f in client.copyToLocal(['/input/input.txt'], '/tmp'):\n   print f\n\nfor l in client.text(['/input/input.txt']):\n   print l",
+          "check": "sbd-ud02-q231"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- HDFS se maneja por **línea de comandos** (`hadoop fs` o `hdfs dfs`) o con **librerías** desde un lenguaje.\n- Comandos: `-ls`, `-mkdir`, `-copyFromLocal`, `-copyToLocal`, `-cat`, `-tail` (último kB), `-cp`, `-mv`, `-rm [-r]` y `-help`.\n- **Snakebite** es la librería de Python de los apuntes: usa **Hadoop RPC** y habla con el Namenode.\n- Métodos: `ls`, `mkdir` (con `create_parent`), `delete` (con `recurse`), `copyToLocal` y `text`."
         }
       ]
     },
@@ -251,20 +381,34 @@
       "section": "2 y 2.1. Bases de datos NoSQL y conceptos generales",
       "cards": [
         {
-          "title": "El problema del esquema",
-          "body": "Las bases de datos relacionales son **schema-on-write**: tienes que conocer el formato de los registros (**qué atributos y de qué tipos**) antes de escribirlos. Eso obliga a diseñar el esquema pronto, quizá sin conocer bien el problema. Se puede cambiar sobre la marcha, pero **en producción es peligroso**."
+          "title": "El problema: tablas para todo",
+          "body": "Esta lección cuenta por qué existen las bases de datos NoSQL y qué ideas comparten. Empezamos por un problema.\n\nImagina que guardas personas en una base relacional (la de tablas). Tienes la tabla Persona. Algunas son actores, y de ellas guardas datos propios: otra tabla Actor enlazada. Otras son cantantes: tabla Cantante. Y pilotos: tabla Piloto. Con cientos de profesiones y personas que tienen varias a la vez, el diseño se vuelve un lío.\n\nAdemás, todas esas personas se relacionan por amistad, y lo natural sería recorrerlas como un **grafo**: puntos unidos por líneas, como un mapa de metro. En una base relacional hay que traducirlo todo a tablas.\n\nLa idea de los apuntes: ¿y si la base de datos no estuviera hecha de tablas?"
+        },
+        {
+          "title": "Schema-on-write",
+          "body": "Las bases de datos relacionales son **schema-on-write**: tienes que conocer el formato de los registros (**qué atributos y de qué tipos**) antes de escribirlos en las tablas.\n\nEso te obliga a diseñar el esquema pronto, cuando quizá no sabes todo del problema. Puedes añadir, quitar o modificar columnas más tarde, pero con la base de datos en producción (ya en uso real) es peligroso y un quebradero de cabeza para quien la administra.\n\nUna forma de verlo: es como un formulario en papel con casillas fijas. Si aparece un dato que no tiene casilla, hay que rediseñar el formulario.",
+          "check": "sbd-ud02-q233"
         },
         {
           "title": "Schema-on-read",
-          "body": "Las bases de datos **schema-on-read** permiten escribir (en este caso **documentos**, no registros) **sin cumplir un esquema de tabla**. El esquema de cada documento se interpreta **en el momento de leerlo**."
+          "body": "Las bases de datos **schema-on-read** permiten escribir (en este caso, no registros sino **documentos**, fichas con sus campos y valores) **sin cumplir un esquema de tabla**. El esquema de cada documento se interpreta **en el momento de leerlo**.\n\nEl código muestra tres personas en una misma lista con campos distintos: Ana tiene `peliculas`, Luis tiene `horas_de_vuelo`, Eva tiene varias `profesiones`. En Python, un `{}` con claves y valores es un diccionario, y encaja con la idea de documento. `sorted(p.keys())` ordena los nombres de los campos.\n\nPrueba a añadir una cuarta persona con campos nuevos: el código sigue funcionando.",
+          "code": "personas = [\n    {\"nombre\": \"Ana\", \"profesion\": \"actriz\", \"peliculas\": 12},\n    {\"nombre\": \"Luis\", \"profesion\": \"piloto\", \"horas_de_vuelo\": 3400},\n    {\"nombre\": \"Eva\", \"profesiones\": [\"cantante\", \"actriz\"]},\n]\nfor p in personas:\n    print(p[\"nombre\"], \"->\", sorted(p.keys()))",
+          "run": true,
+          "output": "Ana -> ['nombre', 'peliculas', 'profesion']\nLuis -> ['horas_de_vuelo', 'nombre', 'profesion']\nEva -> ['nombre', 'profesiones']",
+          "check": "sbd-ud02-q235"
         },
         {
-          "title": "NoSQL",
-          "body": "NoSQL significa **«no sólo SQL»** o **«no relacionales»**: bases de datos que, por algún motivo, se salen de la denominación de relacional. Por lo general **no usan SQL**, pero no es una regla absoluta: **algunas sí usan lenguajes de tipo SQL**, y por eso a veces se llaman «no sólo SQL»."
+          "title": "Qué es NoSQL",
+          "body": "**NoSQL** significa **«no sólo SQL»** o **«no relacionales»**. SQL es el lenguaje con el que se consultan las bases relacionales. NoSQL son un conjunto de bases de datos que, por alguna razón, se salen de la denominación de base de datos relacional.\n\nPor lo general **no usan SQL** como lenguaje de consulta, pero no es una regla absoluta. De hecho, a veces se les llama «no sólo SQL» porque algunas sí emplean lenguajes de tipo SQL.\n\nNo son una sola tecnología, sino un grupo con diseños muy distintos. En el apartado 2.2 verás las cuatro familias.",
+          "check": "sbd-ud02-q234"
         },
         {
-          "title": "Conceptos generales",
-          "body": "- **Sharding**: dividir los datos para repartirlos por el clúster.\n- **Replicación**: hacer copias de los datos en distintos nodos.\n- **Sharding con replicación**: combinar las dos para tener las ventajas de ambas.\n\n**No son exclusivos de NoSQL**, y no todas las NoSQL los tienen, aunque **la mayoría sí**."
+          "title": "Los tres conceptos de las bases distribuidas",
+          "body": "Antes de los tipos de NoSQL, tres ideas que se aplican a bases de datos distribuidas (las que reparten sus datos por varios nodos):\n\n- **Sharding**: dividir el conjunto de datos y repartir los trozos por el clúster.\n- **Replicación**: hacer copias de los datos en distintos nodos.\n- **Sharding con replicación**: combinar las dos para obtener las ventajas de ambas.\n\nNo son exclusivas de NoSQL: se usan en muchos otros sistemas. Y no todas las bases NoSQL las tienen, aunque la mayoría sí. Las siguientes lecciones las explican una a una."
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Relacionales = **schema-on-write**: esquema antes de escribir. Documentales = **schema-on-read**: cada documento se interpreta al leer.\n- NoSQL = «no sólo SQL» o «no relacionales». Por lo general no usan SQL, pero algunas sí usan lenguajes de tipo SQL.\n- **Sharding** divide los datos, **replicación** los copia, y se pueden combinar.\n- Nada de esto es exclusivo de NoSQL."
         }
       ]
     },
@@ -290,28 +434,65 @@
       "section": "2.1.1 a 2.1.3. Sharding, replicación y sharding con replicación",
       "cards": [
         {
-          "title": "Sharding",
-          "body": "Particiona un conjunto de datos en subconjuntos más pequeños, los **shards**, que se reparten por los nodos. Permite tratar **conjuntos más grandes** de lo que podría un nodo de forma individual, **reparte la carga** (escalabilidad horizontal) y da **tolerancia parcial a fallos**: si cae un nodo, solo queda afectada su fracción de datos."
+          "title": "Sharding frente a replicación",
+          "body": "Esta lección cuenta dos formas de repartir datos por varias máquinas (los nodos del clúster) y para qué sirve cada una. Se confunden mucho, así que empezamos por la diferencia. Imagina una biblioteca con mil libros y tres sucursales.\n\n- **Sharding**: repartes los libros. Cada sucursal tiene 333 libros distintos. Cabe más que en una sola sucursal, pero si una cierra, esos libros no están.\n- **Replicación**: fotocopias el catálogo entero. Cada sucursal tiene los mil libros. No se pierde nada si una cierra, pero no cabe más que en una sola.\n\nSharding = **dividir** (datos distintos en cada nodo). Replicación = **copiar** (los mismos datos en varios nodos). Y se pueden combinar: repartes los libros y cada reparto lo copias en más de una sucursal.\n\nToca «Sharding» (subrayado) para verlo con seis clientes.",
+          "check": "sbd-ud02-q236"
         },
         {
-          "title": "Consultas y estrategia",
-          "body": "Una consulta va a **todos los nodos que puedan tener datos** y luego se **fusionan** las respuestas. Si solo responde un nodo, ese paso final sobra. El mayor problema es diseñar la **estrategia de sharding** para que los datos que se consultan juntos queden **en el mismo shard**: suele ser complicado y a veces imposible."
+          "title": "Sharding: qué es y qué da",
+          "body": "El **sharding** es un mecanismo para **particionar** un conjunto de datos en subconjuntos más pequeños, los **shards**, y repartirlos por los nodos de un clúster.\n\nQué consigues:\n\n- Tratar conjuntos **más grandes** de lo que podría guardar cualquier máquina del clúster por separado.\n- **Repartir la carga**: cada nodo trabaja con solo una parte, y eso da **escalabilidad horizontal**, es decir, crecer añadiendo máquinas.\n- **Tolerancia parcial a fallos**: si un nodo queda inaccesible, solo se ve afectada la fracción de datos que había en él.",
+          "check": "sbd-ud02-q239"
         },
         {
-          "title": "Replicación",
-          "body": "Guarda **copias del mismo conjunto de datos** (las **réplicas**) en distintos nodos. Da **más disponibilidad**, porque puedes leer desde varios nodos, y **tolerancia a fallos**, porque si un nodo no responde sus datos siguen en otro."
+          "title": "Una consulta con sharding",
+          "body": "Al hacer una consulta hay que **acceder a todos los nodos que puedan tener datos a devolver** y luego **fusionar** las respuestas para dar la final. Solo si un único nodo está implicado se puede evitar la fusión.\n\nEl código reparte seis clientes en tres nodos con `id_cliente % 3` (el resto de dividir el id entre 3). Luego busca los de Sevilla preguntando a cada nodo. Fíjate en que responden los tres, porque el reparto es por id y no por ciudad. `resultado += parcial` va juntando las respuestas.\n\nPrueba a buscar Cádiz en vez de Sevilla.",
+          "code": "clientes = [\n    (1, \"Sevilla\"), (2, \"Cádiz\"), (3, \"Sevilla\"),\n    (4, \"Jaén\"), (5, \"Sevilla\"), (6, \"Cádiz\"),\n]\nnodos = {0: [], 1: [], 2: []}\nfor id_cliente, ciudad in clientes:\n    nodos[id_cliente % 3].append((id_cliente, ciudad))\nfor n, datos in nodos.items():\n    print(\"nodo\", n, datos)\n\n# consulta: clientes de Sevilla (hay que preguntar a todos los nodos)\nresultado = []\nfor n, datos in nodos.items():\n    parcial = [c for c in datos if c[1] == \"Sevilla\"]\n    print(\"nodo\", n, \"responde\", parcial)\n    resultado += parcial\nresultado",
+          "run": true,
+          "output": "nodo 0 [(3, 'Sevilla'), (6, 'Cádiz')]\nnodo 1 [(1, 'Sevilla'), (4, 'Jaén')]\nnodo 2 [(2, 'Cádiz'), (5, 'Sevilla')]\nnodo 0 responde [(3, 'Sevilla')]\nnodo 1 responde [(1, 'Sevilla')]\nnodo 2 responde [(5, 'Sevilla')]\n[(3, 'Sevilla'), (1, 'Sevilla'), (5, 'Sevilla')]",
+          "check": "sbd-ud02-q240"
         },
         {
-          "title": "Maestro-esclavo",
-          "body": "Todas las **escrituras van al maestro** y luego se replican a los esclavos. El maestro es un **punto único de fallo**. Se lee de cualquier nodo, normalmente de los esclavos. Va bien para **lectura intensiva** (añades esclavos), mal para **escritura intensiva** y cuando necesitas **lecturas consistentes**: un esclavo puede no tener aún el último dato."
+          "title": "La estrategia de sharding",
+          "body": "El mayor problema del sharding es **diseñar la estrategia**: el algoritmo o la fórmula que decide qué registro va a qué shard. Hay que pensar en cómo se va a consultar. La regla: que los datos que se piden juntos queden **en el mismo shard**.\n\nEsto muchas veces es complicado y, según el uso de la base de datos, a veces imposible.\n\nEn el código, repartimos por ciudad: ahora todos los de Sevilla están en el nodo 0 y la consulta solo pregunta a uno. A cambio, el reparto es desigual (el nodo 0 tiene tres clientes y el 2 solo uno). No hay una estrategia perfecta: depende de las consultas que vayas a hacer.",
+          "code": "clientes = [(1, \"Sevilla\"), (2, \"Cádiz\"), (3, \"Sevilla\"), (4, \"Jaén\"), (5, \"Sevilla\"), (6, \"Cádiz\")]\nnodo_de = {\"Sevilla\": 0, \"Cádiz\": 1, \"Jaén\": 2}\nnodos = {0: [], 1: [], 2: []}\nfor id_cliente, ciudad in clientes:\n    nodos[nodo_de[ciudad]].append(id_cliente)\nprint(nodos)\nprint(\"Sevilla está solo en el nodo\", nodo_de[\"Sevilla\"], \"->\", nodos[nodo_de[\"Sevilla\"]])",
+          "run": true,
+          "output": "{0: [1, 3, 5], 1: [2, 6], 2: [4]}\nSevilla está solo en el nodo 0 -> [1, 3, 5]"
+        },
+        {
+          "title": "Replicación: qué es y qué da",
+          "body": "La **replicación** consiste en guardar **copias de un mismo conjunto de datos**, llamadas **réplicas**, en distintos nodos de un clúster.\n\nGracias a eso consigues:\n\n- **Mayor disponibilidad**: puedes leer desde varios nodos.\n- **Tolerancia a fallos**: si un nodo no está accesible, los datos que guardaba siguen disponibles en otros.\n\nOjo: replicar no hace que quepan más datos. Cada nodo tiene que poder guardarlos todos.\n\nHay dos estrategias para organizarla: **maestro-esclavo** y **par a par**.",
+          "check": "sbd-ud02-q237"
+        },
+        {
+          "title": "Maestro-esclavo y el esclavo que va por detrás",
+          "body": "Todas las **escrituras van al maestro** (inserciones, actualizaciones y borrados) y después se copian a los esclavos. Las lecturas se pueden hacer en cualquier nodo, normalmente en los esclavos para quitar carga al maestro.\n\n- El maestro es un **punto único de fallo**: si cae, nadie puede escribir.\n- Indicado para **lectura intensiva**: añades esclavos y escalas la lectura.\n- No indicado para **escritura intensiva**: todo pasa por el maestro.\n- No indicado si necesitas **leer siempre el último dato**: un esclavo puede dar uno viejo.\n\nEl código lo enseña: escribimos `x = 2` en el maestro y, antes de que se copie, el esclavo 2 todavía da 1.",
+          "check": "sbd-ud02-q241",
+          "run": true,
+          "code": "maestro = {\"x\": 1}\nesclavo1 = {\"x\": 1}\nesclavo2 = {\"x\": 1}\n\nmaestro[\"x\"] = 2          # la escritura solo entra por el maestro\nprint(\"lectura en esclavo 2:\", esclavo2[\"x\"])   # aún no ha llegado\n\nesclavo1[\"x\"] = maestro[\"x\"]   # el maestro replica\nesclavo2[\"x\"] = maestro[\"x\"]\nprint(\"lectura en esclavo 2:\", esclavo2[\"x\"])",
+          "output": "lectura en esclavo 2: 1\nlectura en esclavo 2: 2"
         },
         {
           "title": "Par a par",
-          "body": "Todos los nodos (**peers**) están al mismo nivel: **no hay punto único de fallo** y se lee y escribe en todos. Puede haber inconsistencias si se modifica a la vez el mismo dato.\n- **Pesimista**: usa **bloqueos**; baja la disponibilidad mientras dura el bloqueo.\n- **Optimista**: **sin bloqueos**; admite inconsistencias mientras se propagan las escrituras y siempre está disponible."
+          "body": "En la replicación **par a par** (peer-to-peer) **no hay maestro**: todos los nodos, llamados **peers**, están al mismo nivel.\n\n- Sin maestro, **no hay punto único de fallo**.\n- Se puede **escribir y leer en todos los nodos**.\n- Cada escritura en un nodo se replica después a los demás.\n- Riesgo: puede haber **inconsistencias de escritura** si se modifica a la vez el mismo dato en nodos distintos.\n\nPara gestionar esa concurrencia (que varios actúen a la vez) hay dos estrategias: pesimista y optimista.",
+          "check": "sbd-ud02-q243"
         },
         {
-          "title": "Sharding con replicación",
-          "body": "Sharding y replicación pueden **funcionar a la vez**. Cada shard se **replica en varios nodos** y así se consigue tolerancia a fallos, disponibilidad y escalabilidad. Un nodo puede guardar **réplicas de varios shards**.\n- **Maestro-esclavo**: un maestro por shard, que es **punto único de fallo de ese shard**.\n- **Par a par**: réplicas al mismo nivel, **sin punto único de fallo**."
+          "title": "Pesimista y optimista",
+          "body": "- **Pesimista**: usa **bloqueos** para asegurar que un registro no se modifica a la vez en dos nodos. Evita inconsistencias, pero **disminuye la disponibilidad** mientras dura el bloqueo.\n- **Optimista**: **sin bloqueos**. Permite inconsistencias durante el tiempo que tardan en propagarse las escrituras, pero la base de datos **está siempre disponible**.\n\nAnalogía: pesimista es poner un cartel de ocupado en la puerta del baño antes de entrar. Optimista es entrar sin avisar y arreglar los choques luego.\n\nY una pregunta de los apuntes: con par a par optimista, ¿se puede perder información? Sí. La siguiente tarjeta muestra cómo.",
+          "check": "sbd-ud02-q246"
+        },
+        {
+          "title": "Una escritura perdida",
+          "body": "Quedan 10 entradas en cada nodo. Ana compra 3 en el nodo A y, a la vez, Beto compra 4 en el nodo B. Cada nodo solo ve su propia compra. Cuando se propagan, uno de los valores prevalece. Aquí suponemos que gana la última escritura (los apuntes no dicen qué criterio se usa).\n\nResultado: los dos nodos dicen 6, pero se han vendido 7 entradas y deberían quedar 3. La compra de Ana se ha perdido. Es exactamente el ejemplo de los apuntes: un cliente escribe basándose en una lectura vieja, sin saber que otro cliente ha modificado el dato en otro nodo.",
+          "code": "nodo_a = {\"entradas\": 10}\nnodo_b = {\"entradas\": 10}\n\n# Ana compra 3 en el nodo A; Beto compra 4 en el nodo B, a la vez\nnodo_a[\"entradas\"] = nodo_a[\"entradas\"] - 3\nnodo_b[\"entradas\"] = nodo_b[\"entradas\"] - 4\nprint(\"A:\", nodo_a[\"entradas\"], \"B:\", nodo_b[\"entradas\"])\n\n# se propagan las escrituras: suponemos que la de Beto llega la última\nnodo_a[\"entradas\"] = nodo_b[\"entradas\"]\nprint(\"A:\", nodo_a[\"entradas\"], \"B:\", nodo_b[\"entradas\"])",
+          "run": true,
+          "output": "A: 7 B: 6\nA: 6 B: 6",
+          "check": "sbd-ud02-q245"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Sharding** = dividir: cada nodo guarda datos distintos. Da más capacidad y reparto de carga, con tolerancia solo parcial a fallos.\n- **Replicación** = copiar: cada nodo guarda lo mismo. Da disponibilidad y tolerancia a fallos, pero no más capacidad.\n- Maestro-esclavo: escrituras en el maestro (punto único de fallo), bueno para lectura intensiva.\n- Par a par: sin maestro, se escribe en cualquiera; **pesimista** bloquea y **optimista** no, y por eso puede perder escrituras.",
+          "check": "sbd-ud02-q238"
         }
       ]
     },
@@ -334,6 +515,47 @@
       ]
     },
     {
+      "id": "sbd-ud02-l30",
+      "kind": "read",
+      "title": "Sharding con replicación",
+      "section": "2.1.3. Sharding con replicación",
+      "cards": [
+        {
+          "title": "Combinar las dos",
+          "body": "Una base de datos distribuida puede usar **sharding y replicación a la vez**. Primero se divide el conjunto de datos en shards, y después cada shard se **replica en varios nodos**. No es cuestión de orden ni son intercambiables: resuelven problemas distintos.\n\nCon eso se consiguen las tres cosas juntas: **escalabilidad** (los datos se reparten), **disponibilidad** y **tolerancia a fallos** (cada shard tiene copias).\n\nVolviendo a la biblioteca: repartes los mil libros en tres lotes y cada lote lo guardas en dos sucursales distintas. Cabe más, y si una sucursal cierra, todos los libros siguen en alguna parte.\n\nToca «replica en varios nodos» (subrayado) para verlo con tres shards y tres nodos.",
+          "check": "sbd-ud02-q249"
+        },
+        {
+          "title": "Un nodo, varios shards",
+          "body": "Detalle fácil de pasar por alto: en un mismo nodo se puede guardar **más de una réplica de shard**. Por ejemplo, un nodo puede contener la réplica que hace de **maestro del shard 1** y una de las **réplicas esclavo del shard 2**.\n\nEs decir, los nodos no se dedican a un solo shard. Cada nodo guarda un poco de varios, y cada shard está repartido por varios nodos.",
+          "check": "sbd-ud02-q250"
+        },
+        {
+          "title": "Si cae un nodo",
+          "body": "Vemos la diferencia con Python. En el primer reparto hay solo sharding (cada shard en un nodo). En el segundo, cada shard está en dos nodos.\n\n`shards_vivos` devuelve los shards que siguen en algún nodo que no sea el caído. `any(...)` es verdadero si al menos un elemento cumple la condición.\n\nSin replicación, al caer N1 se pierde el acceso a S1. Con ella, siguen los tres.",
+          "code": "sin_replica = {\"S1\": [\"N1\"], \"S2\": [\"N2\"], \"S3\": [\"N3\"]}\ncon_replica = {\"S1\": [\"N1\", \"N2\"], \"S2\": [\"N2\", \"N3\"], \"S3\": [\"N3\", \"N1\"]}\n\ndef shards_vivos(reparto, caido):\n    return [s for s, nodos in reparto.items() if any(n != caido for n in nodos)]\n\nprint(\"solo sharding, cae N1:\", shards_vivos(sin_replica, \"N1\"))\nprint(\"sharding + replicación, cae N1:\", shards_vivos(con_replica, \"N1\"))",
+          "run": true,
+          "output": "solo sharding, cae N1: ['S2', 'S3']\nsharding + replicación, cae N1: ['S1', 'S2', 'S3']",
+          "check": "sbd-ud02-q251"
+        },
+        {
+          "title": "Dos variantes",
+          "body": "Como la replicación tiene dos estrategias, al añadir sharding salen dos posibilidades:\n\n**Sharding con replicación maestro-esclavo**\n- Cada shard tiene un maestro y varios esclavos.\n- El nodo que tiene el maestro de un shard es un **punto único de fallo para ese shard**.\n- Las escrituras de un shard van a su maestro y luego se propagan.\n\n**Sharding con replicación par a par**\n- Cada shard tiene varias réplicas al mismo nivel.\n- **No hay maestros, no hay punto único de fallo**.\n- Se lee y escribe en cualquier réplica del shard, con los mismos problemas de concurrencia de la replicación par a par.",
+          "check": "sbd-ud02-q252"
+        },
+        {
+          "title": "Qué necesito yo",
+          "body": "Para decidir, pregúntate cuál es el problema:\n\n- **Los datos no caben** en un nodo: **sharding**.\n- **No puedes perder datos ni quedarte sin servicio** si cae un nodo: **replicación**.\n- Las dos cosas: **sharding con replicación**.\n\nY en la replicación, ¿maestro-esclavo o par a par? Maestro-esclavo si lees mucho y escribes poco y puedes aceptar un maestro como punto débil. Par a par si no quieres puntos únicos de fallo y toleras posibles inconsistencias.",
+          "check": "sbd-ud02-q247"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Sharding y replicación **se combinan**: cada shard se replica en varios nodos.\n- Sharding da capacidad y reparto; replicación da disponibilidad y tolerancia a fallos.\n- Un nodo puede guardar réplicas de varios shards.\n- Maestro-esclavo: un maestro por shard (punto único de fallo de ese shard). Par a par: sin maestros.",
+          "check": "sbd-ud02-q248"
+        }
+      ]
+    },
+    {
       "id": "sbd-ud02-l22",
       "kind": "practice",
       "title": "Sharding con replicación",
@@ -353,28 +575,61 @@
       "section": "2.2, 2.2.1 y 2.2.2. Tipos de NoSQL: documentales y clave-valor",
       "cards": [
         {
-          "title": "Cuatro familias",
-          "body": "Cada base NoSQL resuelve un tipo de problema, pero casi todas caen en **4 familias**:\n- **Documentales**: pares clave-documento, normalmente en **JSON**.\n- **Clave-valor**: pares clave-valor; el valor puede ser de un carácter a un objeto complejo.\n- **Columnares**: guardan por **columnas** en vez de por filas.\n- **Orientadas a grafo**: **nodos y relaciones**, ambos con propiedades."
+          "title": "Cuatro familias, cuatro formas de guardar",
+          "body": "Hay muchísimos usos y necesidades al guardar información, y por eso hay muchos diseños de base no relacional. Aun así, la mayoría de bases NoSQL caen en **4 familias**. Con un ejemplo de tienda online para cada una:\n\n- **Documentales**: la ficha completa de cada cliente, con los campos que tenga, en JSON (un formato de texto para datos).\n- **Clave-valor**: la sesión de un usuario, que se busca solo por su identificador.\n- **Columnares**: millones de ventas, para sumar rápido solo la columna del importe.\n- **Orientadas a grafo**: qué cliente conoce a cuál, para recomendar amistades.\n\nEsta lección ve las dos primeras. La siguiente, las otras dos, y después una comparativa."
         },
         {
           "title": "Documentales",
-          "body": "Para cada clave guardan un **documento completo**, normalmente en **JSON**, sin cumplir un esquema previo: son **schema-on-read**. No hay tablas, pero sí **colecciones**, que agrupan documentos de tipo parecido. Ejemplos: **MongoDB** y **Apache CouchDB**."
+          "body": "Una base **documental** guarda, para cada **clave**, un **documento completo**, normalmente en formato **JSON**, sin cumplir ningún esquema previo: son **schema-on-read**.\n\nNo hay tablas. Hay **colecciones**, dentro de las cuales guardas documentos de tipo similar, y que hacen el papel organizativo de las tablas.\n\nEl código es una colección en Python: el diccionario `coleccion` tiene como clave el identificador y como valor un documento. Un triángulo tiene 3 vértices con `x` e `y`; un cuadrado tiene 4 con `coords`. Los dos conviven sin problema, aunque sus campos sean distintos. Ejemplos: **MongoDB** y **Apache CouchDB**.",
+          "code": "coleccion = {\n    \"893852383254\": {\"Tipo\": \"Triángulo\", \"Vértices\": [{\"x\": 7.2, \"y\": 9.4}, {\"x\": 8.1, \"y\": 6.9}, {\"x\": 2.2, \"y\": 4.4}]},\n    \"349345394352\": {\"Tipo\": \"Cuadrado\", \"Vértices\": [{\"coords\": \"(0.0,0.0)\"}, {\"coords\": \"(0.0,1.0)\"}, {\"coords\": \"(1.0,1.0)\"}, {\"coords\": \"(1.0,0.0)\"}]},\n}\nfor clave, doc in coleccion.items():\n    print(clave, doc[\"Tipo\"], len(doc[\"Vértices\"]), \"vértices\")",
+          "run": true,
+          "output": "893852383254 Triángulo 3 vértices\n349345394352 Cuadrado 4 vértices",
+          "check": "sbd-ud02-q260"
         },
         {
-          "title": "Ventajas documentales",
-          "body": "- Gran **flexibilidad**: los documentos pueden ser heterogéneos.\n- Van muy bien con **sharding y replicación**.\n- Admiten **índices** sobre partes de los documentos.\n- Guardar información desnormalizada evita muchas veces el **JOIN**.\n- Algunas cumplen ACID en ciertos casos. Los apuntes dicen que **MongoDB** lo hace en **un único documento**, no en transacciones multidocumento."
+          "title": "Ventajas de las documentales",
+          "body": "- **Flexibilidad**: al ser schema-on-read no hace falta saber desde el principio cómo serán los datos, y los documentos pueden ser distintos entre sí.\n- Funcionan muy bien con **sharding y replicación**: escalabilidad, tolerancia a fallos y alta disponibilidad.\n- Permiten crear **índices** sobre partes de los documentos (como el índice de un libro: te llevan directo a lo que buscas) para acelerar las búsquedas.\n- Al guardar mucha información de una misma entidad en el mismo documento (**información desnormalizada**), muchas veces se evita el equivalente a un **JOIN** de SQL, que cruza dos tablas para juntar sus datos.\n- Según la base y su uso, pueden cumplir **ACID**. Mira el aviso de la tarjeta siguiente.",
+          "check": "sbd-ud02-q256"
         },
         {
-          "title": "Inconvenientes documentales",
-          "body": "No son totalmente **ACID**: se quedan en **BASE**. Sin JOIN, si necesitas datos de varias colecciones es **la aplicación** la que hace varios accesos y combina. Aunque no haya esquema fijo, hay que **planificar qué guardar** según las consultas más típicas. Los apuntes prefieren decir **schema-on-read** en vez de schemaless."
+          "title": "Aviso: MongoDB y ACID",
+          "body": "Los apuntes dicen: «MongoDB permite transacciones ACID cuando se afecta a **un único documento** (no soportando transacciones ACID multidocumento)».\n\n**En los apuntes pone eso, pero en realidad** ya no es así: MongoDB admite transacciones multidocumento desde la versión 4.0 en conjuntos de réplicas (varios servidores con copias de los mismos datos) y desde la 4.2 también en clústeres con sharding. Cuestan más rendimiento que escribir un solo documento, así que la documentación recomienda no depender de ellas si un buen diseño de los documentos lo evita. Mira la versión que uses.\n\nPara el examen: si preguntan según los apuntes, la respuesta es «un único documento».\n\n**ACID**: garantías de una transacción, un grupo de operaciones que se hace entero o no se hace (como una transferencia bancaria). **BASE**, que menciona la tarjeta siguiente, es una opción más relajada: prioriza que la base esté disponible, aunque durante un rato los datos no coincidan en todos los nodos.",
+          "check": "sbd-ud02-q254"
+        },
+        {
+          "title": "Inconvenientes y JOIN",
+          "body": "- **No son totalmente ACID**: se limitan a cumplir **BASE**.\n- Al no ser relacionales ni tener esquema, se pierde el **JOIN** de SQL. Si necesitas datos de varias colecciones, es **la aplicación** la que hace varios accesos y combina el resultado.\n- Aunque sean «schemaless», hay que **planificar qué se guarda** en cada documento según las consultas más típicas.\n\nEl código lo muestra: para saber el curso de Ana hay que hacer dos accesos, uno a `alumnos` y otro a `cursos`. Si el nombre del curso estuviera dentro del documento de Ana, bastaría uno.",
+          "code": "alumnos = {\"a1\": {\"nombre\": \"Ana\", \"curso\": \"c1\"}}\ncursos = {\"c1\": {\"titulo\": \"SBD\"}}\nalumno = alumnos[\"a1\"]            # primer acceso\ncurso = cursos[alumno[\"curso\"]]   # segundo acceso\nprint(alumno[\"nombre\"], \"estudia\", curso[\"titulo\"])",
+          "run": true,
+          "output": "Ana estudia SBD",
+          "check": "sbd-ud02-q253"
+        },
+        {
+          "title": "Schemaless o schema-on-read",
+          "body": "El término **schemaless** es prácticamente equivalente a schema-on-read: la base no requiere un esquema predefinido, como en las relacionales.\n\nPero eso no significa que no puedas usar un esquema al leer los datos, para interpretarlos o filtrarlos. Por eso los apuntes consideran que schemaless puede llevar a confusión y usan **schema-on-read**.",
+          "check": "sbd-ud02-q255"
         },
         {
           "title": "Clave-valor",
-          "body": "Guardan un **valor arbitrario** al que se accede **solo por su clave**, como una tabla hash o un array asociativo. La clave es cualquier cadena. El valor suele ser un **BLOB** (serie de bytes) y lo interpreta **la aplicación cliente**. Ejemplos: **Redis**, Memcached, MemcacheDB, Berkeley DB y Voldemort."
+          "body": "Una base **clave-valor** guarda un **valor totalmente arbitrario**, que se identifica y se accede **únicamente a través de una clave**. Funciona como una tabla hash o un array asociativo (en Python, un diccionario).\n\nLa clave puede ser cualquier cadena de texto, y la pones tú al insertar. Los apuntes ponen ejemplos: `imagen_1415.png` con los bytes de la imagen, una URL con el HTML de la página, una ruta con un PDF, un identificador con un texto. Hasta una consulta SQL puede ser clave, con la lista de resultados como valor (la consulta de los apuntes trae `FORM`, errata de `FROM`).\n\nEl valor suele ser un **BLOB**, una serie de bytes. La base es agnóstica: **la aplicación cliente** interpreta lo que lee.",
+          "code": "almacen = {}\nalmacen[\"imagen_1415.png\"] = b\"\\x89PNG...\"\nalmacen[\"3a893c30e91ca469\"] = \"Cierto texto.\"\nprint(almacen[\"3a893c30e91ca469\"])\nprint(type(almacen[\"imagen_1415.png\"]))\n[k for k in almacen if k.endswith(\".png\")]",
+          "run": true,
+          "output": "Cierto texto.\n<class 'bytes'>\n['imagen_1415.png']",
+          "check": "sbd-ud02-q257"
         },
         {
-          "title": "Pros y contras clave-valor",
-          "body": "Ventajas: mucha **flexibilidad** y van muy bien con **sharding y replicación**.\n\nInconvenientes: **sin JOIN** y **sin indexación** para buscar, porque todo acceso es por clave. Algunas permiten seleccionar claves con **expresiones regulares**."
+          "title": "Ventajas e inconvenientes de clave-valor",
+          "body": "**Ventajas**: gran **flexibilidad** y muy buen comportamiento con **sharding y replicación**.\n\n**Inconvenientes**: sin JOIN y **sin indexación** para buscar por el valor, porque la base no sabe qué hay dentro. Todo acceso se hace por clave. Algunas permiten seleccionar claves con **expresiones regulares** (patrones de texto, como «acaba en .png»). En el código anterior, la última línea busca claves que acaban en `.png`: es la idea.\n\nErrata: los apuntes dicen en la lista de ventajas que «se necesita saber cómo serán los datos desde un principio». Es lo contrario: **no** hace falta saberlo, por eso hay flexibilidad.\n\nEjemplos: **Redis**, Memcached, MemcacheDB, Berkeley DB y Voldemort."
+        },
+        {
+          "title": "Documentales frente a clave-valor",
+          "body": "En ambas, accedes a un valor a través de una clave. Las documentales son como las clave-valor con dos diferencias:\n\n- En lugar de un BLOB, guardan un **documento** (normalmente JSON).\n- La base **conoce el contenido** del documento, y por eso puede **indexarlo**: buscas por la clave y también por lo que el documento contiene.\n\nEn clave-valor el valor es una caja cerrada. En documental, la caja es transparente.",
+          "check": "sbd-ud02-q258"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Cuatro familias NoSQL: **documentales, clave-valor, columnares y grafos**.\n- **Documental**: clave + documento JSON, schema-on-read, colecciones, índices, evita JOIN con datos desnormalizados. Ejemplos: MongoDB y CouchDB.\n- Inconvenientes de documental: solo BASE, sin JOIN, hay que planificar los documentos.\n- **Clave-valor**: clave + BLOB, solo se accede por clave, sin indexar el valor. Ejemplos: Redis, Memcached.\n- Aviso: los apuntes dicen que MongoDB solo hace ACID en un documento, pero hoy admite transacciones multidocumento (desde la 4.0 en réplicas, desde la 4.2 con sharding).",
+          "check": "sbd-ud02-q259"
         }
       ]
     },
@@ -403,24 +658,82 @@
       "section": "2.2.3 y 2.2.4. Columnares y orientadas a grafos",
       "cards": [
         {
-          "title": "Columnares",
-          "body": "También llamadas **orientadas a columna** o **tabulares**, se inspiran en **BigTable**, de Google. Una relacional guarda y lee **por filas**; una columnar guarda **por columnas**: primero todos los ids, luego todos los nombres, y así. Ejemplos: **Google BigTable, HBase y Apache Cassandra**."
+          "title": "Columnares: qué son",
+          "body": "Esta lección cuenta las otras dos familias NoSQL: las columnares y las orientadas a grafos.\n\nLas bases **columnares** (también llamadas **orientadas a columna** o **tabulares**) se inspiran en **BigTable**, de Google. Una relacional guarda y accede a los datos **por filas**: un registro entero tras otro. Una columnar guarda **por columnas**: primero todos los valores de la columna 1, luego todos los de la 2, y así. Si te imaginas una hoja de cálculo, es como guardarla en vertical.\n\nEjemplos: **Google BigTable**, **HBase** y **Apache Cassandra**.\n\nToca «por columnas» (subrayado) para ver la tabla guardada de las dos formas.",
+          "check": "sbd-ud02-q262"
         },
         {
-          "title": "Ventajas columnares",
-          "body": "- **Ahorran mucho espacio** cuando hay muchos campos vacíos.\n- Escalan para **grandes volúmenes** de datos.\n- Leen solo las columnas necesarias, sin recorrer filas completas: **lecturas muy rápidas**.\n- Son válidas para sistemas **OLAP**."
+          "title": "El ejemplo de los apuntes",
+          "body": "Los apuntes usan una tabla de alumnos con `IdAlumno`, `Nombre`, `Apellido` y `Edad`. Algunas celdas están vacías: Ana no tiene edad e Irene no tiene apellido.\n\nPor filas se guarda `A3,Ana,Fernández,` y después `B1,Luís,Cantador,32`, etc. Por columnas, primero los ids (`A3,B1,F8,F9`), luego los nombres, los apellidos y las edades.\n\nEn el código, `zip(*filas)` da la vuelta a la tabla y convierte las filas en columnas. Para calcular la edad media solo necesitamos la cuarta columna, sin tocar el resto: eso es lo que hace rápidas las lecturas columnares. Los vacíos (`None`) se ignoran.",
+          "code": "filas = [\n    (\"A3\", \"Ana\", \"Fernández\", None),\n    (\"B1\", \"Luís\", \"Cantador\", 32),\n    (\"F8\", \"Irene\", None, 37),\n    (\"F9\", \"Carlos\", \"Tejedor\", 45),\n]\ncolumnas = list(zip(*filas))\nprint(columnas[1])\nprint(columnas[3])\nsum(e for e in columnas[3] if e is not None) / 3",
+          "run": true,
+          "output": "('Ana', 'Luís', 'Irene', 'Carlos')\n(None, 32, 37, 45)\n38.0",
+          "check": "sbd-ud02-q261"
         },
         {
-          "title": "Inconvenientes columnares",
-          "body": "- Poco eficientes en **accesos por fila**, así que **no son buena opción para OLTP**.\n- Poco eficientes si vas **añadiendo datos sobre la marcha**: modificar una celda puede obligar a **escanear una columna completa**."
+          "title": "Ventajas y desventajas de columnares",
+          "body": "**Ventajas**\n- **Ahorran mucho espacio** cuando hay muchos campos vacíos.\n- Escalan para **grandes volúmenes** de datos.\n- Leen **solo las columnas necesarias**, sin recorrer filas completas: lecturas muy rápidas.\n- Son una opción válida para sistemas **OLAP**: los que analizan muchísimos datos.\n\n**Inconvenientes**\n- Poco eficientes en accesos **a nivel de fila**, por lo que **no son buena opción para OLTP**: muchas operaciones pequeñas sobre filas sueltas, como registrar cada venta de una tienda.\n- Poco eficientes si vas **añadiendo datos sobre la marcha**: modificar una celda puede obligar a escanear una columna completa.",
+          "check": "sbd-ud02-q263"
         },
         {
           "title": "Orientadas a grafos",
-          "body": "Son las que **más se diferencian de las relacionales**: no acceden a valores por clave ni tienen forma de tabla. Guardan **nodos** conectados por **relaciones**, y **tanto nodos como relaciones** pueden tener propiedades. Se recorren con **lenguajes específicos**. Ejemplos: **AllegroGraph** y **Neo4j**."
+          "body": "Son las que **más se diferencian de las relacionales**: ni guardan valores accesibles por clave, ni tienen forma de tabla. Guardan la información como un **grafo**: **nodos** conectados por **relaciones**. Tanto los nodos como las relaciones pueden tener **propiedades** (atributos).\n\nUna red social: cada persona es un nodo con su nombre y edad; «es amiga de» es una relación, que puede tener la fecha desde la que son amigos.\n\nComo los datos son grafos, se usan **lenguajes específicos** para recorrerlos. Ejemplos: **AllegroGraph** y **Neo4j**.",
+          "check": "sbd-ud02-q265"
         },
         {
-          "title": "Pros y contras de los grafos",
-          "body": "Ventajas: muy buenas con **relaciones complejas**, como motores basados en reglas o **redes sociales**, y pueden soportar **ACID**.\n\nInconvenientes: un grafo es difícil o imposible de partir entre nodos, así que **el grafo más grande debe caber en un único nodo**. Y recorrer grafos es **ineficiente si no hay relaciones complejas**."
+          "title": "Recorrer un grafo",
+          "body": "El código es una red social. Cada persona tiene su lista de amigos. Para encontrar los amigos de amigos de Ana: por cada amigo de Ana, miramos los amigos de ese amigo, y nos quedamos con los que no son Ana ni ya amigos suyos. Sale Marta.\n\nEn una base de grafos esto es natural: es seguir las relaciones. En una relacional serían varios JOIN encadenados, mucho más pesados.\n\n`set()` es un conjunto: una colección sin repetidos. `.add` añade un elemento.",
+          "code": "amigos = {\n    \"Ana\": [\"Luis\", \"Eva\"],\n    \"Luis\": [\"Ana\", \"Marta\"],\n    \"Eva\": [\"Ana\"],\n    \"Marta\": [\"Luis\"],\n}\namigos_de_amigos = set()\nfor amigo in amigos[\"Ana\"]:\n    for otro in amigos[amigo]:\n        if otro != \"Ana\" and otro not in amigos[\"Ana\"]:\n            amigos_de_amigos.add(otro)\namigos_de_amigos",
+          "run": true,
+          "output": "{'Marta'}",
+          "check": "sbd-ud02-q264"
+        },
+        {
+          "title": "Ventajas y desventajas de los grafos",
+          "body": "**Ventajas**\n- Funcionan muy bien cuando los datos se organizan en **relaciones complejas**: motores basados en reglas, o sistemas que analizan deprisa estructuras de red, como las **redes sociales**.\n- Pueden soportar transacciones **ACID**.\n\n**Inconvenientes**\n- La naturaleza de los grafos hace difícil, o imposible, **partirlos entre varios nodos**. El grafo más grande que puedes tratar debe caber en el almacenamiento o la memoria de **un único nodo**.\n- Los mecanismos de recorrido son **ineficientes si no hay relaciones complejas**: para datos simples, no merece la pena.",
+          "check": "sbd-ud02-q266"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- **Columnares**: guardan por columnas, inspiradas en BigTable. Buenas para OLAP y lecturas de pocas columnas, malas para OLTP y para modificar celdas. Ejemplos: BigTable, HBase, Cassandra.\n- **Grafos**: nodos y relaciones, ambos con propiedades. Buenas con relaciones complejas y redes sociales, con ACID. Límite: el grafo debe caber en un nodo. Ejemplos: Neo4j, AllegroGraph."
+        }
+      ]
+    },
+    {
+      "id": "sbd-ud02-l31",
+      "kind": "read",
+      "title": "Los cuatro tipos de NoSQL, de un vistazo",
+      "section": "2.2. Los cuatro tipos de NoSQL, de un vistazo",
+      "cards": [
+        {
+          "title": "La idea en una frase cada una",
+          "body": "Cada familia NoSQL guarda los datos a su manera, y por eso sirve para cosas distintas.\n\n- **Documental**: un documento JSON completo por clave. Ejemplo: MongoDB. Piensa en una **ficha** de cliente.\n- **Clave-valor**: un valor opaco por clave. Ejemplo: Redis. Piensa en un **diccionario** o en una taquilla con número.\n- **Columnar**: los datos por columnas. Ejemplo: Cassandra. Piensa en una **hoja de cálculo guardada en vertical**.\n- **Grafo**: nodos y relaciones. Ejemplo: Neo4j. Piensa en un **mapa de metro** con estaciones y conexiones.",
+          "check": "sbd-ud02-q272"
+        },
+        {
+          "title": "Qué guarda y cómo lo encuentras",
+          "body": "- **Documental**: clave a documento. Buscas por clave o por contenido, porque se pueden crear índices.\n- **Clave-valor**: clave a BLOB. Solo buscas por clave. La base no sabe qué hay dentro.\n- **Columnar**: tabla guardada por columnas. Lees solo las columnas que necesitas.\n- **Grafo**: nodos con propiedades y relaciones con propiedades. Recorres las relaciones con un lenguaje específico.\n\nLa pista para el examen: ¿cómo se accede a los datos? Por clave y documento, solo por clave, por columnas o por relaciones.",
+          "check": "sbd-ud02-q271"
+        },
+        {
+          "title": "Cuándo uso cada una (1)",
+          "body": "**Documental**: información heterogénea de cada entidad que quieres tener junta. Los apuntes proponen el caso de una asociación que guarda de cada niño pruebas, tratamientos y actividades muy distintas: un documento por niño, recuperable por su identificador.\n\n**Clave-valor**: acceso muy rápido por una clave conocida, sin buscar por contenido. Por ejemplo, la sesión de un usuario, imágenes por su nombre de fichero o páginas HTML por su URL, como en los ejemplos de los apuntes.",
+          "check": "sbd-ud02-q268"
+        },
+        {
+          "title": "Cuándo uso cada una (2)",
+          "body": "**Columnar**: análisis de muchos registros leyendo pocas columnas (OLAP), con muchos campos vacíos. No sirve para muchas operaciones pequeñas sobre filas sueltas (OLTP).\n\n**Grafo**: los datos son sobre todo relaciones: redes sociales, motores de reglas. Su límite es que el grafo tiene que caber en un nodo.\n\nMira el caso del principio de la unidad: personas con cientos de profesiones, relacionadas entre sí por amistad. Un documental guardaría a cada persona con sus profesiones; un grafo, además, permitiría recorrer las amistades.",
+          "check": "sbd-ud02-q270"
+        },
+        {
+          "title": "Ventajas e inconvenientes, de un vistazo",
+          "body": "- **Documental**: flexible, con índices, evita JOIN; pero sin JOIN real, solo BASE y hay que planificar los documentos.\n- **Clave-valor**: flexible y escala bien; pero sin JOIN y sin indexar el valor.\n- **Columnar**: ahorra espacio y lee rápido por columnas; pero mal con filas y con modificaciones.\n- **Grafo**: excelente con relaciones y ACID; pero no se parte entre nodos y es ineficiente sin relaciones complejas.\n\nDocumentales y clave-valor funcionan muy bien con sharding y replicación, según los apuntes. Los grafos son el caso difícil: no se pueden partir entre nodos.",
+          "check": "sbd-ud02-q267"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- Documental: clave a documento JSON (MongoDB, CouchDB).\n- Clave-valor: clave a BLOB (Redis, Memcached).\n- Columnar: datos por columnas (BigTable, HBase, Cassandra).\n- Grafo: nodos y relaciones con propiedades (Neo4j, AllegroGraph).\n- Elige por cómo vas a acceder a los datos, no por moda.",
+          "check": "sbd-ud02-q269"
         }
       ]
     },
@@ -450,23 +763,55 @@
       "cards": [
         {
           "title": "Por qué MongoDB",
-          "body": "Es una de las bases de datos **NoSQL más conocidas y usadas**, y es **documental**. Encaja cuando la información de cada entidad es **muy heterogénea** y quieres guardarla **toda junta en un documento**, para recuperarla entera por su identificador."
+          "body": "Una asociación para niños con enfermedades raras quiere guardar de cada niño sus peculiaridades, los tratamientos que ha probado y cómo respondió, los resultados de sus pruebas y sus actividades. Con tablas, necesitarían mil tablas y conocer los campos de antemano. Lo ideal sería guardar todo lo de cada niño **junto, como un único documento**, y que al acceder por su identificador salga todo.\n\nEso es lo que hace **MongoDB**, una de las bases de datos **NoSQL más conocidas y usadas**. Es **documental**, como las de la lección anterior.",
+          "check": "sbd-ud02-q273"
         },
         {
           "title": "Librerías o intérprete",
-          "body": "Casi todos los lenguajes tienen **una librería** para trabajar con MongoDB: si estás programando, ese es el modo. El **intérprete de comandos** facilita la **administración desde un terminal** sin crear ningún programa, y es una forma sencilla de aprender. Los apuntes siguen el **tutorial oficial** (Getting Started)."
+          "body": "Casi todos los lenguajes principales tienen al menos una **librería** para MongoDB. Si estás programando, ese es el modo de trabajar con ella.\n\nPero el **intérprete de comandos** (`mongosh`) tiene sus usos: permite administrar la base de datos desde un terminal sin crear un programa, y es una forma muy sencilla de aprender.\n\nLos apuntes siguen el **tutorial oficial** de MongoDB (apartado Getting Started), que da lo necesario para la tarea de la unidad. Aquí tienes sus comandos básicos explicados, más algún comando sencillo que completa el CRUD (insertar, actualizar, borrar). Los ejemplos no se pueden ejecutar aquí, porque necesitan una base de datos real. Lo que devuelven va descrito en el texto."
         },
         {
           "title": "CRUD",
-          "body": "Las operaciones básicas se agrupan en **CRUD**:\n- **Insert** documents: la **C** de create.\n- **Query** documents: la **R** de read.\n- **Update** documents: la **U** de update.\n- **Delete** documents: la **D** de delete."
+          "body": "Las operaciones básicas de cualquier base de datos se resumen en **CRUD**, y en MongoDB se corresponden con estas secciones de la documentación:\n\n- **Insert** documents: la **C** de create (crear).\n- **Query** documents: la **R** de read (leer).\n- **Update** documents: la **U** de update (actualizar).\n- **Delete** documents: la **D** de delete (borrar).\n\nEn las tarjetas siguientes verás consultas (R), inserciones (C), actualizaciones (U) y el borrado de colecciones y bases de datos."
         },
         {
-          "title": "Comandos básicos",
-          "body": "- `use <base_de_datos>` **cambia de base de datos**.\n- `db.<colección>.find({...})` **busca documentos** en una colección.\n- `{ $gt: 100 }` significa **mayor que 100**.\n- Con un punto entras en un campo que está dentro de otro: `\"premios.victorias\"` es el campo victorias **dentro de** premios."
+          "title": "Un documento y cómo se usa",
+          "body": "Un documento es un objeto de pares campo-valor, muy parecido a un diccionario de Python. Los documentos se guardan en una **colección**, y las colecciones en una **base de datos**.\n\nEl código muestra las bases con `show dbs`, cambia de base con `use` y muestra las colecciones con `show collections`. Después, `db.movies.find({ year: 1999 })` busca en la colección `movies` los documentos cuyo campo `year` valga 1999. `db` es la base de datos actual, `movies` la colección, `find` la operación y lo de entre llaves el filtro.\n\nLa base de datos de los ejemplos, `sample_mflix`, es la de películas de ejemplo de MongoDB.",
+          "code": "show dbs\nuse sample_mflix\nshow collections\ndb.movies.find({ year: 1999 })",
+          "check": "sbd-ud02-q278"
         },
         {
-          "title": "Más comandos",
-          "body": "- `{ $lt: 1930 }`: **menor que** 1930.\n- `$or: [ {...}, {...} ]`: cumple **alguna** de las condiciones.\n- `$regex` con `$options: \"i\"`: busca texto **sin distinguir mayúsculas**.\n- `insertOne` e `insertMany`: insertan uno o varios documentos.\n- `updateOne(filtro, { $set: {...} })`: cambia campos.\n- `drop()` borra la colección y `dropDatabase()`, la base de datos en uso."
+          "title": "Condiciones: mayor y menor que",
+          "body": "Las condiciones se escriben con operadores que empiezan por `$`. La instrucción de los apuntes es:\n\n`db.movies.find( { \"awards.wins\": { $gt: 100 } } )`\n\nSignifica: en la colección `movies` de la base de datos actual, busca los documentos cuyo campo `wins`, dentro del campo `awards`, tenga un valor **mayor que 100**. `{ $gt: 100 }` es «mayor que 100» (**g**reater **t**han). Con `$lt` sería «menor que» (**l**ess **t**han).\n\nY el punto: `\"awards.wins\"` entra en un campo que está **dentro de otro**. Va entre comillas.\n\nToca los términos subrayados para verlos con ejemplos.",
+          "code": "db.movies.find({ \"awards.wins\": { $gt: 100 } })",
+          "check": "sbd-ud02-q274"
+        },
+        {
+          "title": "O, regex y contar",
+          "body": "`$or: [ {...}, {...} ]` recibe una lista de condiciones, y devuelve los documentos que cumplen **al menos una**.\n\n`$regex` busca texto por patrón. Con `$options: \"i\"` no distingue mayúsculas de minúsculas. En el primer ejemplo, `{ title: 1, _id: 0 }` es el segundo argumento de `find`: indica qué campos mostrar (1 sí, 0 no).\n\n`countDocuments(filtro)` no devuelve los documentos, sino **cuántos son**: un número. En el segundo ejemplo, devuelve cuántas películas duran menos de 60 o más de 180 minutos.",
+          "code": "db.movies.find({ title: { $regex: \"ocean\", $options: \"i\" } }, { title: 1, _id: 0 })\ndb.movies.countDocuments({ $or: [ { runtime: { $lt: 60 } }, { runtime: { $gt: 180 } } ] })",
+          "check": "sbd-ud02-q275"
+        },
+        {
+          "title": "Ordenar y limitar",
+          "body": "Puedes encadenar operaciones sobre el resultado de un `find`:\n\n- `sort({ runtime: -1 })` ordena por `runtime`: 1 es de menor a mayor, -1 de mayor a menor.\n- `limit(5)` se queda solo con los cinco primeros.\n\nEl ejemplo busca las películas de más de 500 minutos, las ordena de la más larga a la más corta y se queda con las cinco primeras. Como la proyección es `{ title: 1, runtime: 1, _id: 0 }`, de cada una enseña solo el título y la duración.",
+          "code": "db.movies.find({ runtime: { $gt: 500 } }, { title: 1, runtime: 1, _id: 0 }).sort({ runtime: -1 }).limit(5)",
+          "check": "sbd-ud02-q277"
+        },
+        {
+          "title": "Insertar documentos",
+          "body": "Para la **C** de CRUD:\n\n- `insertOne(documento)` inserta un documento.\n- `insertMany([doc1, doc2])` inserta varios de golpe, en una lista.\n\nSi la base de datos o la colección no existen, MongoDB las crea al insertar. Cada documento recibe un campo `_id` único si no lo pones tú. La respuesta incluye `acknowledged: true` y el `_id` o los `_id` insertados.\n\nLos documentos de una colección no tienen que tener los mismos campos.",
+          "code": "use pruebas\ndb.notas.insertOne({ alumno: \"Luis\", nota: 7 })\ndb.cursos.insertMany([\n  { nombre: \"SBD\", inicio: new Date(\"2024-09-16\") },\n  { nombre: \"BDA\", inicio: new Date(\"2024-09-17\") }\n])"
+        },
+        {
+          "title": "Actualizar y borrar",
+          "body": "Para la **U**: `updateOne(filtro, { $set: {...} })`. Busca un documento con el filtro y cambia solo los campos de `$set`: si el campo existe, lo sobrescribe; si no, lo crea. El resto del documento no se toca. La respuesta indica `matchedCount` (cuántos encontró) y `modifiedCount` (cuántos cambió).\n\nPara la **D**: `deleteOne(filtro)` borra el primer documento que cumpla el filtro y responde con `deletedCount`.\n\nPara borrar a lo grande: `db.<colección>.drop()` elimina una colección entera y `db.dropDatabase()` elimina la base de datos que estés usando. Úsalos con cuidado: no hay papelera.",
+          "code": "use pruebas\ndb.notas.updateOne({ alumno: \"Luis\" }, { $set: { nota: 8 } })\ndb.notas.deleteOne({ alumno: \"Luis\" })\ndb.notas.drop()\ndb.dropDatabase()",
+          "check": "sbd-ud02-q276"
+        },
+        {
+          "title": "Lo clave",
+          "body": "- MongoDB es una base **documental** NoSQL muy usada. Si programas, usa su librería; el intérprete sirve para administrar y aprender.\n- CRUD: insert (C), query (R), update (U), delete (D).\n- `show dbs` lista las bases; `use <db>` cambia de base; `db.<colección>.find({...})` busca.\n- Condiciones: `$gt`, `$lt`, `$or`, `$regex` con `$options: \"i\"`; el punto entra en campos anidados.\n- `insertOne` / `insertMany`, `updateOne` con `$set`, `deleteOne`, `drop()` y `dropDatabase()`."
         }
       ]
     },
@@ -2188,6 +2533,1153 @@
       "explanation": "sort({ runtime: -1 }) ordena de mayor a menor duración y limit(5) se queda con los cinco primeros.",
       "source": "SBD UD2, apartado 3 (tarea con Atlas y mongosh)",
       "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q200",
+      "type": "choice",
+      "prompt": "¿Para qué sirve el árbol de directorios de un sistema de ficheros?",
+      "options": [
+        "Para repartir cada fichero entre varios discos",
+        "Para copiar los ficheros solos a otro equipo de la red",
+        "Para ordenar los ficheros en carpetas según su uso",
+        "Para que el sistema operativo funcione sin sistema de ficheros"
+      ],
+      "answer": 2,
+      "explanation": "El árbol de directorios organiza los ficheros en carpetas por su significado o uso. Repartir entre discos es cosa de RAID, y el sistema operativo siempre necesita un sistema de ficheros para guardar y leer datos.",
+      "source": "SBD UD2, apartado 1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q201",
+      "type": "choice",
+      "prompt": "Montas dos discos de 2 TB en RAID. El sistema de ficheros ve una sola unidad de 4 TB. ¿Qué papel tiene RAID aquí?",
+      "options": [
+        "Un sistema de ficheros nuevo que sustituye a NTFS",
+        "Un programa que comprime los datos a la mitad",
+        "Un tipo de memoria compartida entre los dos discos",
+        "Una capa por debajo del sistema de ficheros"
+      ],
+      "answer": 3,
+      "explanation": "RAID no es un sistema de ficheros: es una capa por debajo. El sistema de ficheros (NTFS, EXT4...) se pone encima y solo ve la unidad virtual de 4 TB.",
+      "source": "SBD UD2, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q202",
+      "type": "choice",
+      "prompt": "Tienes 4 discos de 1 TB en RAID 5. ¿Qué capacidad ve el sistema?",
+      "options": [
+        "4 TB, y aguanta que fallen dos discos",
+        "3 TB, y aguanta que falle un disco",
+        "2 TB, porque RAID 5 siempre usa la mitad",
+        "1 TB, porque RAID 5 es un espejo"
+      ],
+      "answer": 1,
+      "explanation": "En RAID 5 la capacidad de un disco se gasta en paridad: con 4 discos de 1 TB quedan 3 TB útiles. Con 3 discos de 1 TB eran 2 TB, como dicen los apuntes.",
+      "source": "SBD UD2, apartado 1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q203",
+      "type": "truefalse",
+      "prompt": "En RAID 0 puedes seguir trabajando con normalidad si se rompe uno de los dos discos.",
+      "answer": false,
+      "explanation": "RAID 0 reparte los trozos entre los discos y no guarda copias. Si uno falla, falta la mitad de los trozos de cada fichero. Solo gana capacidad y velocidad.",
+      "source": "SBD UD2, apartado 1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q204",
+      "type": "fill",
+      "prompt": "Completa con el nivel de RAID que exige un mínimo de tres discos.",
+      "code": "RAID ___ necesita al menos 3 discos",
+      "answer": [
+        "5"
+      ],
+      "explanation": "RAID 5, conjunto dividido con paridad distribuida, necesita mínimo 3 discos: datos más un trozo de paridad por franja.",
+      "source": "SBD UD2, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q205",
+      "type": "choice",
+      "prompt": "¿Para qué sirve la paridad en RAID 5?",
+      "options": [
+        "Para duplicar la velocidad de escritura",
+        "Para guardar una copia completa de cada fichero",
+        "Para poder reconstruir los datos de un disco que falla",
+        "Para ver una unidad más grande que la suma de los discos"
+      ],
+      "answer": 2,
+      "explanation": "La paridad es un dato de control calculado a partir de los demás. Si un disco falla, se reconstruye lo que tenía con los otros discos y la paridad.",
+      "source": "SBD UD2, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q206",
+      "type": "match",
+      "prompt": "Con discos de 1 TB cada uno, relaciona la configuración con lo que ve el sistema.",
+      "pairs": [
+        [
+          "RAID 0 con 2 discos",
+          "2 TB sin copia"
+        ],
+        [
+          "RAID 1 con 2 discos",
+          "1 TB con copia"
+        ],
+        [
+          "RAID 5 con 3 discos",
+          "2 TB con copia"
+        ],
+        [
+          "RAID 5 con 4 discos",
+          "3 TB con copia"
+        ]
+      ],
+      "explanation": "RAID 0 suma todo y no copia; RAID 1 solo da la capacidad de un disco; RAID 5 pierde la capacidad de un disco en paridad.",
+      "source": "SBD UD2, apartado 1.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q207",
+      "type": "choice",
+      "prompt": "¿Qué sale por pantalla?",
+      "code": "def capacidad(nivel, discos, tb):\n    if nivel == 0:\n        return discos * tb\n    if nivel == 1:\n        return tb\n    if nivel == 5:\n        return (discos - 1) * tb\n\ncapacidad(5, 4, 2)",
+      "options": [
+        "8",
+        "4",
+        "2",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "RAID 5 con 4 discos de 2 TB: (4 - 1) * 2 = 6 TB. El valor de la última línea se muestra solo.",
+      "source": "SBD UD2, apartado 1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q208",
+      "type": "truefalse",
+      "prompt": "Un sistema de ficheros distribuido con índice de replicación 1 ya ofrece redundancia.",
+      "answer": false,
+      "explanation": "Con índice 1 cada bloque está en un solo nodo y no hay copia. El índice tiene que ser como mínimo 2 para que haya replicación.",
+      "source": "SBD UD2, apartado 1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q209",
+      "type": "choice",
+      "prompt": "En este reparto, ¿en cuántos nodos queda cada bloque?",
+      "code": "nodos = [\"N1\", \"N2\", \"N3\", \"N4\"]\nreplicas = 2\nreparto = {}\nfor b in range(4):\n    reparto[\"B\" + str(b + 1)] = [nodos[(b + r) % 4] for r in range(replicas)]\nreparto",
+      "options": [
+        "En 1",
+        "En 2",
+        "En 4",
+        "En todos los nodos"
+      ],
+      "answer": 1,
+      "explanation": "Con replicas = 2, cada bloque se escribe en dos nodos distintos. Por eso, si cae un nodo, cada bloque sigue en otro.",
+      "source": "SBD UD2, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q210",
+      "type": "fill",
+      "prompt": "Completa: cuando las fuentes envían muchos ficheros pequeños, se combinan en ficheros grandes durante el proceso de ___.",
+      "code": "proceso de ___",
+      "answer": [
+        "ETL"
+      ],
+      "explanation": "Los bloques son muy grandes, así que se agrupan los ficheros pequeños en el ETL antes de guardarlos.",
+      "source": "SBD UD2, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q211",
+      "type": "match",
+      "prompt": "Relaciona cada sistema con su origen o ámbito.",
+      "pairs": [
+        [
+          "HDFS",
+          "Apache Hadoop"
+        ],
+        [
+          "GFS",
+          "Google"
+        ],
+        [
+          "Amazon S3",
+          "Nube de Amazon"
+        ],
+        [
+          "Azure Blob Storage",
+          "Nube de Microsoft"
+        ]
+      ],
+      "explanation": "HDFS es de Apache Hadoop y tiene como precursor a GFS, de Google. S3, Google Cloud Storage y Azure Blob Storage son los ejemplos en la nube.",
+      "source": "SBD UD2, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q212",
+      "type": "choice",
+      "prompt": "Un fichero se reparte en bloques entre 4 nodos. ¿Por qué se puede leer más deprisa que desde un solo disco?",
+      "options": [
+        "Porque los bloques se comprimen al repartirlos",
+        "Porque cada nodo guarda el fichero completo",
+        "Porque RAID 5 lo acelera dentro de cada nodo",
+        "Porque cada nodo lee su parte a la vez"
+      ],
+      "answer": 3,
+      "explanation": "La lectura y la escritura se hacen en paralelo entre varios nodos, y así se evita el cuello de botella de una única unidad física.",
+      "source": "SBD UD2, apartado 1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q213",
+      "type": "choice",
+      "prompt": "Leer 1 MB seguido tarda unos 20 ms en disco y unos 0,2 ms en RAM. ¿Cuántas veces es más rápida la RAM?",
+      "options": [
+        "10 veces",
+        "1000 veces",
+        "100 veces",
+        "2 veces"
+      ],
+      "answer": 2,
+      "explanation": "20 / 0,2 = 100. Los apuntes avisan de que depende del disco y de la memoria concretos.",
+      "source": "SBD UD2, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q214",
+      "type": "truefalse",
+      "prompt": "El procesamiento por lotes es un caso en el que conviene un almacenamiento distribuido en memoria.",
+      "answer": false,
+      "explanation": "Los apuntes lo ponen entre los casos no adecuados, junto con grandes cantidades de datos, persistencia inmediata y presupuesto limitado.",
+      "source": "SBD UD2, apartado 1.2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q215",
+      "type": "choice",
+      "prompt": "Los datos de un almacenamiento en memoria suelen venir copiados de otro sitio. ¿Por qué?",
+      "options": [
+        "Porque la RAM es más lenta que el disco",
+        "Porque la RAM se vacía al apagar la máquina",
+        "Porque la RAM no sabe leer ficheros de texto",
+        "Porque el sistema HDFS lo exige siempre"
+      ],
+      "answer": 1,
+      "explanation": "Si se apaga la máquina, la memoria se pierde. Por eso se copian desde un almacenamiento persistente y se usan para analítica.",
+      "source": "SBD UD2, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q216",
+      "type": "fill",
+      "prompt": "Completa: para tener más memoria hay que añadir ___ al clúster.",
+      "code": "Escalado horizontal: añadir ___",
+      "answer": [
+        "nodos"
+      ],
+      "explanation": "Cuando los nodos ya tienen toda la RAM que admiten, solo queda añadir nodos completos, y eso es caro.",
+      "source": "SBD UD2, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q217",
+      "type": "choice",
+      "prompt": "Recorres muchas veces el mismo conjunto de datos en un análisis exploratorio. ¿Qué almacenamiento encaja?",
+      "options": [
+        "En memoria, para no recargarlo del disco cada vez",
+        "Una cinta, porque es más barata que la RAM",
+        "RAID 0, porque suma la velocidad de los discos",
+        "Ninguno, porque ese caso no tiene solución"
+      ],
+      "answer": 0,
+      "explanation": "El acceso iterativo al mismo conjunto de datos es uno de los casos apropiados que dan los apuntes.",
+      "source": "SBD UD2, apartado 1.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q218",
+      "type": "truefalse",
+      "prompt": "Commodity hardware significa que los nodos de HDFS son las máquinas más baratas que se encuentren.",
+      "answer": false,
+      "explanation": "Los apuntes insisten en que no equivale a máquinas baratas: es hardware no especializado, que puede comprar cualquier cliente, pero con buenas prestaciones.",
+      "source": "SBD UD2, apartado 1.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q219",
+      "type": "fill",
+      "prompt": "Completa: HDFS se basa en un artículo científico que Google publicó en el año ___.",
+      "code": "Artículo de Google sobre GFS, año ___",
+      "answer": [
+        "2003"
+      ],
+      "explanation": "HDFS es una versión de código abierto de GFS, descrita en un artículo de Google de 2003.",
+      "source": "SBD UD2, apartado 1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q220",
+      "type": "choice",
+      "prompt": "¿Dónde mantiene HDFS el directorio de ficheros para que el acceso sea rápido?",
+      "options": [
+        "En un fichero de cada Datanode, en su disco",
+        "En la nube, dentro de Amazon S3 y Azure",
+        "En cada cliente, en su propia memoria",
+        "En la memoria de un nodo: el Namenode"
+      ],
+      "answer": 3,
+      "explanation": "El directorio vive en la memoria RAM del Namenode. Por eso millones de ficheros pequeños exigirían muchísima RAM.",
+      "source": "SBD UD2, apartado 1.3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q221",
+      "type": "choice",
+      "prompt": "¿Cuántos bloques ocupa un fichero de 1000 MB con bloques de 128 MB, y cuánto ocupa el último?",
+      "code": "import math\nbloque = 128\nfichero = 1000\nn = math.ceil(fichero / bloque)\nultimo = fichero - (n - 1) * bloque\nprint(n, ultimo)",
+      "options": [
+        "8 bloques; el último ocupa 104 MB",
+        "7 bloques; el último ocupa 128 MB",
+        "8 bloques; el último ocupa 128 MB",
+        "7 bloques; el último ocupa 104 MB"
+      ],
+      "answer": 0,
+      "explanation": "1000 / 128 = 7,8, y se redondea hacia arriba: 8 bloques. Siete completos son 896 MB, así que al último le quedan 104 MB, y solo ocupa eso en disco.",
+      "source": "SBD UD2, apartado 1.3.1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q222",
+      "type": "truefalse",
+      "prompt": "En la rack awareness de HDFS lo importante es el switch al que se conecta cada nodo, no tanto el rack físico.",
+      "answer": true,
+      "explanation": "Normalmente rack y switch coinciden, pero lo que cuenta para repartir el trabajo y reducir saltos es el switch.",
+      "source": "SBD UD2, apartado 1.3.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q223",
+      "type": "choice",
+      "prompt": "Hadoop se pensó para analítica por lotes. ¿Qué consecuencia tiene para HDFS?",
+      "options": [
+        "Favorece responder consultas sueltas en el menor tiempo posible",
+        "No puede leer más de un bloque a la vez",
+        "Favorece mover mucho dato por segundo, no responder rápido",
+        "Solo funciona bien con ficheros muy pequeños"
+      ],
+      "answer": 2,
+      "explanation": "Los bloques enormes minimizan búsquedas en disco y permiten leer a la velocidad de transferencia. Eso favorece trabajos grandes, no respuestas instantáneas.",
+      "source": "SBD UD2, apartado 1.3.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q224",
+      "type": "choice",
+      "prompt": "Llegan datos de muchas fuentes y aún no sabes cómo los analizarás. ¿Qué hace habitual HDFS?",
+      "options": [
+        "Definir antes una tabla con todos los campos y sus tipos",
+        "Guardarlos tal cual llegan y ya los interpretarás",
+        "Rechazar los que no cumplan un esquema fijo",
+        "Guardarlos solo en la memoria RAM de los nodos"
+      ],
+      "answer": 1,
+      "explanation": "HDFS es schema-on-read: no exige esquema al escribir. Se guarda todo lo que pueda tener valor y se interpreta al leer.",
+      "source": "SBD UD2, apartado 1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q225",
+      "type": "choice",
+      "prompt": "¿Qué comando baja un fichero de HDFS a tu disco local?",
+      "options": [
+        "hadoop fs -copyFromLocal",
+        "hadoop fs -mv",
+        "hadoop fs -ls",
+        "hadoop fs -copyToLocal"
+      ],
+      "answer": 3,
+      "explanation": "copyToLocal va de HDFS al disco local. copyFromLocal hace el camino contrario, y mv mueve dentro de HDFS.",
+      "source": "SBD UD2, apartado 1.3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q226",
+      "type": "fill",
+      "prompt": "Completa para borrar la carpeta /tmp/viejo con todo su contenido.",
+      "code": "hadoop fs -rm ___ /tmp/viejo",
+      "answer": [
+        "-r"
+      ],
+      "explanation": "Con -r, rm borra de forma recursiva dentro de los directorios.",
+      "source": "SBD UD2, apartado 1.3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q227",
+      "type": "truefalse",
+      "prompt": "Además de hadoop fs también se puede usar hdfs dfs para interactuar con HDFS.",
+      "answer": true,
+      "explanation": "Es la otra forma de llamarlo, según los apuntes.",
+      "source": "SBD UD2, apartado 1.3.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q228",
+      "type": "match",
+      "prompt": "Relaciona el comando de Unix/Linux con su equivalente en HDFS.",
+      "pairs": [
+        [
+          "ls -l",
+          "hadoop fs -ls"
+        ],
+        [
+          "mkdir",
+          "hadoop fs -mkdir"
+        ],
+        [
+          "cp",
+          "hadoop fs -cp"
+        ],
+        [
+          "rm",
+          "hadoop fs -rm"
+        ]
+      ],
+      "explanation": "El acceso es muy parecido al de Unix/Linux: se antepone hadoop fs y el nombre del comando va con un guion.",
+      "source": "SBD UD2, apartado 1.3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q229",
+      "type": "choice",
+      "prompt": "¿Cómo se puede acceder a HDFS?",
+      "options": [
+        "De dos formas: comandos o librerías de un lenguaje",
+        "Solo escribiendo comandos en una consola",
+        "Solo desde un lenguaje de programación con librerías",
+        "No se accede a él: funciona por su cuenta"
+      ],
+      "answer": 0,
+      "explanation": "Se puede de las dos formas. La librería da una interacción más rica que los comandos.",
+      "source": "SBD UD2, apartado 1.3.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q230",
+      "type": "choice",
+      "prompt": "¿Qué protocolo implementa Snakebite para hablar con el Namenode?",
+      "options": [
+        "SSH, el de las conexiones seguras",
+        "FTP, el de enviar ficheros",
+        "Hadoop RPC, propio de Hadoop",
+        "HTTP, el de las páginas web"
+      ],
+      "answer": 2,
+      "explanation": "Así habla con el Namenode sin llamar a hadoop fs ni a hdfs dfs.",
+      "source": "SBD UD2, apartado 1.3.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q231",
+      "type": "choice",
+      "prompt": "Si /input/input.txt contiene tres líneas (blanco, negro, azul), ¿qué hace este script y qué muestra?",
+      "code": "from snakebite.client import Client\n\nclient = Client('localhost', 9000)\nfor l in client.text(['/input/input.txt']):\n    print(l)",
+      "options": [
+        "Copia el fichero al disco local de la máquina",
+        "Lee el fichero y muestra sus tres líneas",
+        "Borra el fichero de HDFS y confirma el borrado",
+        "Muestra los permisos y el dueño del fichero"
+      ],
+      "answer": 1,
+      "explanation": "text lee el contenido del fichero de HDFS y devuelve sus líneas, que se imprimen una a una.",
+      "source": "SBD UD2, apartado 1.3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q232",
+      "type": "order",
+      "prompt": "Ordena las líneas de un script Snakebite que crea /foo/bar y muestra el resultado.",
+      "steps": [
+        "from snakebite.client import Client",
+        "client = Client('localhost', 9000)",
+        "for p in client.mkdir(['/foo/bar'], create_parent=True):",
+        "    print(p)"
+      ],
+      "explanation": "Primero se importa la clase, luego se crea el cliente que se conecta al Namenode, y por último el bucle recorre los resultados de mkdir.",
+      "source": "SBD UD2, apartado 1.3.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q233",
+      "type": "choice",
+      "prompt": "Antes de insertar el primer registro en una base relacional (schema-on-write), ¿qué tienes que haber definido?",
+      "options": [
+        "Los atributos del registro y el tipo de cada uno",
+        "Cuántos nodos tendrá el clúster que lo guarde",
+        "En qué lenguaje se escribirá la aplicación cliente",
+        "Cuántas copias tendrá cada dato en el clúster"
+      ],
+      "answer": 0,
+      "explanation": "Schema-on-write significa que el esquema se fija antes de escribir: atributos y tipos. En schema-on-read cada documento se interpreta al leerlo.",
+      "source": "SBD UD2, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q234",
+      "type": "fill",
+      "prompt": "Completa: las bases de datos relacionales son schema-on-___.",
+      "code": "schema-on-___",
+      "answer": [
+        "write"
+      ],
+      "explanation": "Las relacionales exigen conocer el formato al escribir (write). HDFS y las documentales son schema-on-read.",
+      "source": "SBD UD2, apartado 2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q235",
+      "type": "choice",
+      "prompt": "Estos tres documentos conviven en la misma lista. ¿Qué indica?",
+      "code": "personas = [\n    {\"nombre\": \"Ana\", \"profesion\": \"actriz\", \"peliculas\": 12},\n    {\"nombre\": \"Luis\", \"profesion\": \"piloto\", \"horas_de_vuelo\": 3400},\n    {\"nombre\": \"Eva\", \"profesiones\": [\"cantante\", \"actriz\"]},\n]",
+      "options": [
+        "Que hay un error porque todos deben tener los mismos campos",
+        "Que Python obliga a rellenar los campos que faltan",
+        "Que los tres documentos ocupan el mismo espacio",
+        "Que cada documento puede traer campos distintos"
+      ],
+      "answer": 3,
+      "explanation": "En una base schema-on-read, cada documento aporta sus propios campos. Quien lee decide cómo interpretarlos.",
+      "source": "SBD UD2, apartado 2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q236",
+      "type": "choice",
+      "prompt": "Un clúster de 3 nodos guarda un tercio distinto de los datos en cada nodo, sin copias. ¿Qué técnica es?",
+      "options": [
+        "Replicación",
+        "Sharding",
+        "Sharding con replicación",
+        "RAID 1"
+      ],
+      "answer": 1,
+      "explanation": "Dividir los datos en trozos distintos y repartirlos es sharding. Si cada nodo tuviera copia de lo mismo, sería replicación.",
+      "source": "SBD UD2, apartado 2.1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q237",
+      "type": "choice",
+      "prompt": "Cada nodo de un clúster de 3 guarda una copia completa de los mismos datos. ¿Qué técnica es?",
+      "options": [
+        "Sharding",
+        "Particionamiento horizontal",
+        "Replicación",
+        "Sharding con replicación"
+      ],
+      "answer": 2,
+      "explanation": "Copias del mismo conjunto de datos en distintos nodos es replicación. El sharding reparte datos distintos.",
+      "source": "SBD UD2, apartado 2.1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q238",
+      "type": "match",
+      "prompt": "Relaciona cada técnica con lo que consigue.",
+      "pairs": [
+        [
+          "Sharding",
+          "Tratar más datos de los que caben en un nodo"
+        ],
+        [
+          "Replicación",
+          "Tolerancia a fallos y más disponibilidad"
+        ],
+        [
+          "Maestro-esclavo",
+          "Todas las escrituras entran por un nodo"
+        ],
+        [
+          "Par a par",
+          "No hay punto único de fallo"
+        ]
+      ],
+      "explanation": "El sharding resuelve el tamaño; la replicación resuelve los fallos. Maestro-esclavo y par a par son dos formas de organizar la replicación.",
+      "source": "SBD UD2, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q239",
+      "type": "truefalse",
+      "prompt": "Con sharding y sin replicación, si un nodo cae, solo queda afectada la fracción de datos que tenía.",
+      "answer": true,
+      "explanation": "Es la tolerancia parcial a fallos del sharding: el resto de los shards sigue funcionando. Pero esos datos no se pueden leer hasta que el nodo vuelva.",
+      "source": "SBD UD2, apartado 2.1.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q240",
+      "type": "choice",
+      "prompt": "Con este reparto por id, ¿cuántos nodos responden con clientes de Sevilla?",
+      "code": "clientes = [(1, \"Sevilla\"), (2, \"Cádiz\"), (3, \"Sevilla\"), (4, \"Jaén\"), (5, \"Sevilla\"), (6, \"Cádiz\")]\nnodos = {0: [], 1: [], 2: []}\nfor id_cliente, ciudad in clientes:\n    nodos[id_cliente % 3].append((id_cliente, ciudad))\n[n for n, datos in nodos.items() if any(c[1] == \"Sevilla\" for c in datos)]",
+      "options": [
+        "Los tres nodos, el 0, el 1 y el 2",
+        "Solo uno, el nodo 0, que tiene los ids 3 y 6",
+        "Ninguno, porque se reparte por id y no por ciudad",
+        "Solo dos: los nodos 1 y 2"
+      ],
+      "answer": 0,
+      "explanation": "Se reparte por id, no por ciudad, así que los de Sevilla están repartidos por todos los nodos y la consulta tiene que ir a todos.",
+      "source": "SBD UD2, apartado 2.1.1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q241",
+      "type": "fill",
+      "prompt": "Completa: en la replicación maestro-esclavo, todas las escrituras entran por el ___.",
+      "code": "Escrituras -> ___",
+      "answer": [
+        "maestro"
+      ],
+      "explanation": "Las escrituras (inserciones, actualizaciones y borrados) van al maestro y luego se copian a los esclavos.",
+      "source": "SBD UD2, apartado 2.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q242",
+      "type": "choice",
+      "prompt": "En este código, ¿qué imprime la primera línea de print?",
+      "code": "maestro = {\"x\": 1}\nesclavo2 = {\"x\": 1}\nmaestro[\"x\"] = 2\nprint(esclavo2[\"x\"])\nesclavo2[\"x\"] = maestro[\"x\"]\nprint(esclavo2[\"x\"])",
+      "options": [
+        "2",
+        "Un error",
+        "None",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "El esclavo 2 aún no ha recibido el cambio que se hizo en el maestro. Es una lectura no consistente: en esta replicación puede pasar.",
+      "source": "SBD UD2, apartado 2.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q243",
+      "type": "truefalse",
+      "prompt": "En la replicación maestro-esclavo el maestro es un punto único de fallo.",
+      "answer": true,
+      "explanation": "Si cae el maestro, nadie acepta escrituras. En par a par no hay maestro y por eso no hay punto único de fallo.",
+      "source": "SBD UD2, apartado 2.1.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q244",
+      "type": "choice",
+      "prompt": "Tu aplicación hace muchas lecturas y pocas escrituras. ¿Qué replicación encaja mejor?",
+      "options": [
+        "Maestro-esclavo: el maestro reparte la escritura entre todos",
+        "Maestro-esclavo: añades esclavos para escalar la lectura",
+        "Ninguna, la replicación no mejora la lectura",
+        "Par a par, porque no admite lecturas"
+      ],
+      "answer": 1,
+      "explanation": "La lectura se escala en horizontal añadiendo esclavos, y la poca escritura la absorbe el único maestro.",
+      "source": "SBD UD2, apartado 2.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q245",
+      "type": "choice",
+      "prompt": "En par a par con gestión optimista, dos clientes modifican a la vez el mismo dato en nodos distintos. ¿Qué puede pasar?",
+      "options": [
+        "Que se bloquee el registro y ninguno de los dos pueda escribir",
+        "Que el maestro rechace una de las dos escrituras",
+        "Que haya inconsistencias un rato y que se pierda una escritura",
+        "Nada: las dos se aplican siempre bien en todos los nodos"
+      ],
+      "answer": 2,
+      "explanation": "La gestión optimista no bloquea: da disponibilidad pero permite inconsistencias y puede perder escrituras.",
+      "source": "SBD UD2, apartado 2.1.2",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q246",
+      "type": "choice",
+      "prompt": "En par a par con gestión pesimista, ¿qué se paga a cambio de evitar inconsistencias?",
+      "options": [
+        "Menos disponibilidad mientras dura el bloqueo",
+        "Hay que añadir un nodo maestro que decida",
+        "Se pierde la tolerancia a fallos de todo el clúster",
+        "Las lecturas dejan de funcionar para siempre"
+      ],
+      "answer": 0,
+      "explanation": "Los bloqueos impiden que un registro se modifique a la vez en dos nodos, pero la base de datos está menos disponible mientras dura el bloqueo.",
+      "source": "SBD UD2, apartado 2.1.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q247",
+      "type": "choice",
+      "prompt": "Tienes una tabla de 50 TB que no cabe en ningún servidor y casi no te importa que algún servidor falle de vez en cuando. ¿Qué necesitas?",
+      "options": [
+        "Replicación",
+        "RAID 1 en cada servidor",
+        "Solo más memoria RAM",
+        "Sharding"
+      ],
+      "answer": 3,
+      "explanation": "El problema es el tamaño: hay que dividir los datos entre nodos. La replicación no hace que quepa más.",
+      "source": "SBD UD2, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q248",
+      "type": "choice",
+      "prompt": "Tus datos caben en un solo servidor, pero no puedes perderlos si ese servidor se rompe. ¿Qué necesitas?",
+      "options": [
+        "Sharding",
+        "Replicación",
+        "Sharding sin replicación",
+        "Aumentar el bloque a 128 MB"
+      ],
+      "answer": 1,
+      "explanation": "El problema es la tolerancia a fallos, no el tamaño. Copiar los datos en otros nodos lo resuelve. Si repartes sin copiar, perderías la parte del nodo caído.",
+      "source": "SBD UD2, apartado 2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q249",
+      "type": "choice",
+      "prompt": "Datos enormes que además no pueden dejar de estar disponibles si cae un nodo. ¿Qué necesitas?",
+      "options": [
+        "Solo sharding",
+        "Solo replicación",
+        "Sharding con replicación",
+        "Un único servidor muy potente"
+      ],
+      "answer": 2,
+      "explanation": "Sharding para que quepan y se repartan, y replicación para que cada shard siga existiendo si cae un nodo.",
+      "source": "SBD UD2, apartado 2.1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q250",
+      "type": "truefalse",
+      "prompt": "En sharding con replicación, un mismo nodo puede ser maestro del shard 1 y esclavo del shard 2.",
+      "answer": true,
+      "explanation": "Cada nodo puede guardar más de una réplica de shard, con funciones distintas en cada una.",
+      "source": "SBD UD2, apartado 2.1.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q251",
+      "type": "choice",
+      "prompt": "Con este reparto, ¿qué shards siguen disponibles si cae N1 en la configuración con replicación?",
+      "code": "con_replica = {\"S1\": [\"N1\", \"N2\"], \"S2\": [\"N2\", \"N3\"], \"S3\": [\"N3\", \"N1\"]}\ncaido = \"N1\"\n[s for s, nodos in con_replica.items() if any(n != caido for n in nodos)]",
+      "options": [
+        "S1, S2 y S3",
+        "Solo S2 y S3",
+        "Solo S1",
+        "Ninguno"
+      ],
+      "answer": 0,
+      "explanation": "Cada shard tiene copia en otro nodo: S1 está en N2, S3 en N3 y S2 en N2 y N3. Sin replicación se perdería S1.",
+      "source": "SBD UD2, apartado 2.1.3",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q252",
+      "type": "choice",
+      "prompt": "En sharding con replicación par a par, ¿qué ventaja tiene frente a maestro-esclavo?",
+      "options": [
+        "Nunca hay inconsistencias, porque todas las réplicas se bloquean",
+        "Solo se escribe en una réplica de cada shard",
+        "No necesita replicar los datos entre nodos",
+        "No hay maestros, así que no hay punto único de fallo"
+      ],
+      "answer": 3,
+      "explanation": "Al no haber maestros no hay punto único de fallo, pero se mantienen los problemas de concurrencia de la replicación par a par.",
+      "source": "SBD UD2, apartado 2.1.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q253",
+      "type": "choice",
+      "prompt": "En este código, ¿por qué hace falta acceder dos veces para saber el curso de Ana?",
+      "code": "alumnos = {\"a1\": {\"nombre\": \"Ana\", \"curso\": \"c1\"}}\ncursos = {\"c1\": {\"titulo\": \"SBD\"}}\nalumno = alumnos[\"a1\"]\ncurso = cursos[alumno[\"curso\"]]\nprint(alumno[\"nombre\"], \"estudia\", curso[\"titulo\"])",
+      "options": [
+        "Porque Python no permite acceder a un diccionario una sola vez",
+        "Porque están en dos colecciones y no hay JOIN",
+        "Porque el campo curso está cifrado en la colección",
+        "Porque Ana no tiene todavía ningún curso asignado"
+      ],
+      "answer": 1,
+      "explanation": "Sin JOIN, si los datos residen en colecciones distintas debe ser la aplicación quien haga varios accesos. Para evitarlo se guarda la información junta, desnormalizada.",
+      "source": "SBD UD2, apartado 2.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q254",
+      "type": "choice",
+      "prompt": "Los apuntes dicen que MongoDB solo cumple ACID en un único documento. ¿Qué es cierto en las versiones actuales?",
+      "options": [
+        "Sigue sin admitir ninguna transacción multidocumento",
+        "Solo las admite con sharding, nunca en conjuntos de réplicas",
+        "Las admite desde la 4.0 en conjuntos de réplicas",
+        "Las admite únicamente sobre colecciones vacías"
+      ],
+      "answer": 2,
+      "explanation": "El dato de los apuntes está desfasado: MongoDB admite transacciones multidocumento desde la 4.0 en conjuntos de réplicas y desde la 4.2 en clústeres con sharding. Las opciones que dicen lo contrario o invierten el orden son falsas. Aun así, si el examen pregunta según los apuntes, la respuesta es la de los apuntes (solo un documento).",
+      "source": "SBD UD2, apartado 2.2.1",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q255",
+      "type": "truefalse",
+      "prompt": "En este curso se prefiere decir schema-on-read en lugar de schemaless, porque schemaless puede llevar a confusión.",
+      "answer": true,
+      "explanation": "Schemaless es casi lo mismo, pero da a entender que nunca hay esquema. Se puede aplicar un esquema al leer los datos para interpretarlos o filtrarlos.",
+      "source": "SBD UD2, apartado 2.2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q256",
+      "type": "choice",
+      "prompt": "¿Qué es guardar información desnormalizada en un documento?",
+      "options": [
+        "Meter en un documento lo que SQL repartiría en tablas",
+        "Cifrar los datos del documento para protegerlos",
+        "Borrar los campos que se repiten entre varios documentos",
+        "Guardar solo la clave y dejar el contenido fuera"
+      ],
+      "answer": 0,
+      "explanation": "Al meter en un documento todo lo de la entidad, muchas veces se evita el equivalente a un JOIN.",
+      "source": "SBD UD2, apartado 2.2.1",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q257",
+      "type": "choice",
+      "prompt": "¿Qué imprime este código?",
+      "code": "almacen = {}\nalmacen[\"3a893c30e91ca469\"] = \"Cierto texto.\"\nprint(almacen[\"3a893c30e91ca469\"])",
+      "options": [
+        "3a893c30e91ca469",
+        "None",
+        "Un error de clave",
+        "Cierto texto."
+      ],
+      "answer": 3,
+      "explanation": "Se accede al valor únicamente a través de su clave. Aquí la clave es la cadena 3a893c30e91ca469 y el valor, «Cierto texto.».",
+      "source": "SBD UD2, apartado 2.2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q258",
+      "type": "choice",
+      "prompt": "¿Qué puede hacer una base documental que una clave-valor no?",
+      "options": [
+        "Guardar valores de cualquier tipo, incluso binarios",
+        "Indexar el contenido y buscar por él",
+        "Acceder a un valor a través de una clave",
+        "Funcionar con sharding y con replicación"
+      ],
+      "answer": 1,
+      "explanation": "La clave-valor es agnóstica al valor, así que solo busca por clave. La documental conoce el contenido (JSON) y permite indexarlo.",
+      "source": "SBD UD2, apartado 2.2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q259",
+      "type": "fill",
+      "prompt": "Completa: en clave-valor, el valor suele ser un ___, una serie de bytes que interpreta la aplicación cliente.",
+      "code": "valor = ___",
+      "answer": [
+        "BLOB"
+      ],
+      "explanation": "El BLOB es una serie de bytes. La base de datos no sabe qué contiene.",
+      "source": "SBD UD2, apartado 2.2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q260",
+      "type": "choice",
+      "prompt": "En una base documental, ¿qué cumple la función organizativa de las tablas?",
+      "options": [
+        "El shard de cada nodo",
+        "La clave de cada documento",
+        "La colección de documentos",
+        "El índice de cada campo"
+      ],
+      "answer": 2,
+      "explanation": "Una colección agrupa documentos de tipo similar, aunque no obliga a un esquema.",
+      "source": "SBD UD2, apartado 2.2.1",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q261",
+      "type": "choice",
+      "prompt": "¿Qué muestra la segunda línea de print en este código?",
+      "code": "filas = [(\"A3\", \"Ana\", \"Fernández\", None), (\"B1\", \"Luís\", \"Cantador\", 32), (\"F8\", \"Irene\", None, 37), (\"F9\", \"Carlos\", \"Tejedor\", 45)]\ncolumnas = list(zip(*filas))\nprint(columnas[1])\nprint(columnas[3])",
+      "options": [
+        "(None, 32, 37, 45)",
+        "(\"A3\", \"B1\", \"F8\", \"F9\")",
+        "(32, 37, 45)",
+        "(\"Ana\", \"Luís\", \"Irene\", \"Carlos\")"
+      ],
+      "answer": 0,
+      "explanation": "zip(*filas) da la vuelta a la tabla: cada elemento pasa a ser una columna entera. La cuarta columna es la edad, y Ana no tiene.",
+      "source": "SBD UD2, apartado 2.2.3",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q262",
+      "type": "fill",
+      "prompt": "Completa: las bases de datos columnares se inspiran en BigTable, de ___.",
+      "code": "BigTable, de ___",
+      "answer": [
+        "Google"
+      ],
+      "explanation": "BigTable es de Google. Ejemplos de columnares: Google BigTable, HBase y Apache Cassandra.",
+      "source": "SBD UD2, apartado 2.2.3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q263",
+      "type": "truefalse",
+      "prompt": "Las bases de datos columnares son una buena elección para sistemas OLTP, con muchos accesos a filas sueltas.",
+      "answer": false,
+      "explanation": "Son poco eficientes en accesos a nivel de fila. Brillan en OLAP, donde se leen pocas columnas de muchísimos registros.",
+      "source": "SBD UD2, apartado 2.2.3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q264",
+      "type": "choice",
+      "prompt": "¿Qué contiene amigos_de_amigos al final?",
+      "code": "amigos = {\"Ana\": [\"Luis\", \"Eva\"], \"Luis\": [\"Ana\", \"Marta\"], \"Eva\": [\"Ana\"], \"Marta\": [\"Luis\"]}\namigos_de_amigos = set()\nfor amigo in amigos[\"Ana\"]:\n    for otro in amigos[amigo]:\n        if otro != \"Ana\" and otro not in amigos[\"Ana\"]:\n            amigos_de_amigos.add(otro)\namigos_de_amigos",
+      "options": [
+        "{'Luis', 'Eva'}",
+        "{'Ana'}",
+        "set()",
+        "{'Marta'}"
+      ],
+      "answer": 3,
+      "explanation": "Los amigos de Ana son Luis y Eva. Los amigos de Luis son Ana y Marta; de ellos, Ana es ella misma y Marta no es amiga directa. Eva solo conoce a Ana.",
+      "source": "SBD UD2, apartado 2.2.4",
+      "difficulty": 3
+    },
+    {
+      "id": "sbd-ud02-q265",
+      "type": "truefalse",
+      "prompt": "En una base orientada a grafos, solo los nodos pueden tener propiedades; las relaciones no.",
+      "answer": false,
+      "explanation": "Tanto los nodos como las relaciones pueden contener propiedades o atributos.",
+      "source": "SBD UD2, apartado 2.2.4",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q266",
+      "type": "choice",
+      "prompt": "¿Cuál es el gran límite de las bases de datos de grafos al escalar?",
+      "options": [
+        "Que no admiten propiedades en las relaciones",
+        "Que el grafo debe caber en un solo nodo",
+        "Que no pueden usar transacciones ACID",
+        "Que solo pueden guardar datos de tipo texto"
+      ],
+      "answer": 1,
+      "explanation": "Los grafos son muy difíciles de partir entre nodos, así que el mayor grafo tratable es el que cabe en el almacenamiento o memoria de un nodo.",
+      "source": "SBD UD2, apartado 2.2.4",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q267",
+      "type": "choice",
+      "prompt": "Guardas la sesión de cada usuario de una web. La buscas siempre por su identificador de sesión, muy deprisa, y nunca por lo que contiene. ¿Qué familia encaja?",
+      "options": [
+        "Columnar, como Cassandra",
+        "Orientada a grafos, como Neo4j",
+        "Clave-valor, como Redis",
+        "Documental, como MongoDB"
+      ],
+      "answer": 2,
+      "explanation": "Solo accedes por clave y no necesitas buscar por el contenido: es el caso clave-valor.",
+      "source": "SBD UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q268",
+      "type": "choice",
+      "prompt": "Guardas el perfil de cada cliente, cada uno con campos distintos, y quieres poder buscar también por lo que contienen. ¿Qué familia encaja?",
+      "options": [
+        "Documental, como MongoDB",
+        "Clave-valor, como Redis",
+        "Columnar, como HBase",
+        "Grafos, como Neo4j"
+      ],
+      "answer": 0,
+      "explanation": "Un documento JSON por cliente, sin esquema fijo. Es el caso de MongoDB.",
+      "source": "SBD UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q269",
+      "type": "choice",
+      "prompt": "Quieres sumar la columna importe de 500 millones de ventas, sin leer el resto de columnas. ¿Qué familia encaja?",
+      "options": [
+        "Documental, como CouchDB",
+        "Orientada a grafos, como Neo4j",
+        "Clave-valor, como Memcached",
+        "Columnar, como HBase"
+      ],
+      "answer": 3,
+      "explanation": "Leer solo las columnas necesarias, sin filas completas, es la ventaja de las columnares (OLAP).",
+      "source": "SBD UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q270",
+      "type": "choice",
+      "prompt": "Quieres recomendar personas que podrías conocer: amigos de amigos en una red social. ¿Qué familia encaja?",
+      "options": [
+        "Clave-valor, como Redis o Memcached",
+        "Orientada a grafos, como Neo4j",
+        "Columnar, como Cassandra",
+        "Documental, como MongoDB"
+      ],
+      "answer": 1,
+      "explanation": "Recorrer relaciones es el punto fuerte de los grafos.",
+      "source": "SBD UD2, apartado 2.2",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q271",
+      "type": "match",
+      "prompt": "Relaciona cada base de datos con su familia.",
+      "pairs": [
+        [
+          "Redis",
+          "Clave-valor"
+        ],
+        [
+          "MongoDB",
+          "Documental"
+        ],
+        [
+          "Cassandra",
+          "Columnar"
+        ],
+        [
+          "Neo4j",
+          "Orientada a grafos"
+        ]
+      ],
+      "explanation": "Redis es clave-valor, MongoDB y CouchDB son documentales, BigTable, HBase y Cassandra son columnares, y Neo4j y AllegroGraph son de grafos.",
+      "source": "SBD UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q272",
+      "type": "choice",
+      "prompt": "¿Cuál de las cuatro familias es la que mejor trata relaciones complejas entre datos?",
+      "options": [
+        "Clave-valor, como Redis",
+        "Columnar, como HBase",
+        "Orientada a grafos",
+        "Documental, como MongoDB"
+      ],
+      "answer": 2,
+      "explanation": "Las relaciones son ciudadanos de primera en un grafo y se recorren directamente.",
+      "source": "SBD UD2, apartado 2.2",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q273",
+      "type": "choice",
+      "prompt": "¿Qué comando cambia de base de datos en el intérprete de MongoDB?",
+      "options": [
+        "change_to <db>",
+        "open <db>",
+        "init <db>",
+        "use <db>"
+      ],
+      "answer": 3,
+      "explanation": "Es use. Los demás comandos no existen en mongosh.",
+      "source": "SBD UD2, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q274",
+      "type": "choice",
+      "prompt": "¿Qué consulta busca películas con más de 100 premios ganados, sabiendo que el campo wins está dentro del campo awards?",
+      "options": [
+        "db.movies.find({ \"wins\": { $gt: 100 } })",
+        "db.movies.find({ \"awards.wins\": { $gt: 100 } })",
+        "db.movies.find({ \"awards.wins\": { $lt: 100 } })",
+        "db.movies.find({ \"awards.wins\": 100 })"
+      ],
+      "answer": 1,
+      "explanation": "El punto entra en el campo anidado (wins está dentro de awards), y $gt significa mayor que. Con $lt serían menos de 100, y sin operador solo las que tienen exactamente 100.",
+      "source": "SBD UD2, apartado 3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q275",
+      "type": "choice",
+      "prompt": "En $regex, ¿qué hace $options: \"i\"?",
+      "options": [
+        "Ignora los dígitos del texto buscado",
+        "Ordena el resultado por orden alfabético",
+        "No distingue mayúsculas de minúsculas",
+        "Cuenta cuántos documentos coinciden"
+      ],
+      "answer": 2,
+      "explanation": "La opción i hace el patrón insensible a mayúsculas.",
+      "source": "SBD UD2, apartado 3",
+      "difficulty": 1
+    },
+    {
+      "id": "sbd-ud02-q276",
+      "type": "truefalse",
+      "prompt": "updateOne con $set sustituye el documento entero por el que le pases.",
+      "answer": false,
+      "explanation": "$set solo cambia o añade los campos que indiques. El resto del documento no se toca.",
+      "source": "SBD UD2, apartado 3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q277",
+      "type": "choice",
+      "prompt": "¿Qué cuenta esta instrucción?",
+      "code": "db.movies.countDocuments({ $or: [ { year: { $lt: 1930 } }, { year: { $gt: 2016 } } ] })",
+      "options": [
+        "Las películas anteriores a 1930 o posteriores a 2016",
+        "Las que son anteriores a 1930 y a la vez posteriores a 2016",
+        "Solo las de 1930",
+        "Las que tienen año nulo"
+      ],
+      "answer": 0,
+      "explanation": "$or recibe una lista de condiciones y basta que se cumpla una. Es imposible ser anterior a 1930 y posterior a 2016 a la vez.",
+      "source": "SBD UD2, apartado 3",
+      "difficulty": 2
+    },
+    {
+      "id": "sbd-ud02-q278",
+      "type": "choice",
+      "prompt": "¿Qué diferencia hay entre find y countDocuments con el mismo filtro?",
+      "options": [
+        "find cuenta los documentos y countDocuments los enseña",
+        "find solo devuelve el primero que encuentra",
+        "Ninguna: los dos hacen exactamente lo mismo",
+        "find enseña los documentos; countDocuments, cuántos son"
+      ],
+      "answer": 3,
+      "explanation": "Con el mismo filtro, find enseña los documentos y countDocuments solo el número.",
+      "source": "SBD UD2, apartado 3",
+      "difficulty": 2
     }
   ],
   "explain": [
@@ -2550,36 +4042,6 @@
       ]
     },
     {
-      "term": "\"premios.victorias\"",
-      "what": "El punto entra en un documento anidado: mira el campo `victorias` que está dentro de `premios`. Se escribe entre comillas.",
-      "example": "// colección equipos\n{ nombre: \"Rojos\", premios: { victorias: 12, nominaciones: 3 } }\n{ nombre: \"Azules\", premios: { victorias: 2, nominaciones: 5 } }\n\ndb.equipos.find({ \"premios.victorias\": { $gt: 5 } })",
-      "steps": [
-        {
-          "say": "Rojos tiene `premios.victorias` = 12. Es mayor que 5: entra.",
-          "boxes": [
-            "Rojos: 12",
-            "Azules: 2"
-          ],
-          "mark": [
-            0
-          ]
-        },
-        {
-          "say": "Azules tiene `premios.victorias` = 2. No es mayor que 5: no entra.",
-          "boxes": [
-            "Rojos: 12",
-            "Azules: 2"
-          ],
-          "mark": [
-            1
-          ]
-        },
-        {
-          "say": "Devuelve el documento completo de Rojos, no solo el campo de victorias."
-        }
-      ]
-    },
-    {
       "term": "$or: [ {...}, {...} ]",
       "what": "Devuelve los documentos que cumplen alguna de las condiciones de la lista: basta con una.",
       "example": "// colección peliculas\n{ titulo: \"Aurora\", year: 1925 }\n{ titulo: \"Brisa\", year: 1950 }\n{ titulo: \"Cenit\", year: 2018 }\n\ndb.peliculas.find({ $or: [ { year: { $lt: 1930 } }, { year: { $gt: 2016 } } ] })",
@@ -2638,6 +4100,164 @@
         },
         {
           "say": "Después: `{ nombre: \"Ana\", curso: 1, nota: 7 }`. mongosh responde con `matchedCount: 1` y `modifiedCount: 1`."
+        }
+      ]
+    },
+    {
+      "term": "RAID 1, conjunto en espejo",
+      "what": "Escribe lo mismo en los dos discos a la vez. Ves un solo disco con la capacidad de uno, pero si se rompe uno, el otro tiene todo.",
+      "example": "Dos discos de 1 TB -> RAID 1 -> una unidad de 1 TB",
+      "steps": [
+        {
+          "say": "Se guardan cuatro trozos: A1, A2, A3 y A4.",
+          "boxes": [
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ]
+        },
+        {
+          "say": "Los dos discos reciben los mismos trozos.",
+          "boxes": [
+            "D1: A1 A2 A3 A4",
+            "D2: A1 A2 A3 A4"
+          ]
+        },
+        {
+          "say": "Se rompe el disco 1: el disco 2 lo tiene todo y sigue funcionando.",
+          "boxes": [
+            "D1: roto",
+            "D2: A1 A2 A3 A4"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "A cambio, de 2 TB comprados solo ves 1 TB."
+        }
+      ]
+    },
+    {
+      "term": "-copyFromLocal",
+      "what": "Sube un fichero de tu disco a HDFS. El original se queda donde está: es una copia. Para traer algo de HDFS a tu disco se usa `-copyToLocal`.",
+      "example": "hadoop fs -mkdir /datos\nhadoop fs -copyFromLocal ventas.csv /datos\nhadoop fs -ls /datos",
+      "steps": [
+        {
+          "say": "Antes: ventas.csv está solo en tu disco local y /datos está vacío en HDFS.",
+          "boxes": [
+            "Local: ventas.csv",
+            "HDFS /datos: vacío"
+          ]
+        },
+        {
+          "say": "`-copyFromLocal ventas.csv /datos` lee el fichero del disco local y lo sube a HDFS.",
+          "boxes": [
+            "Local: ventas.csv",
+            "HDFS /datos: ventas.csv"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "El original sigue en tu disco. Ahora el fichero está en las dos partes."
+        }
+      ]
+    },
+    {
+      "term": "Optimista",
+      "what": "En par a par optimista no hay bloqueos: cada nodo acepta escrituras y se ponen de acuerdo después. La base de datos siempre está disponible, pero puede haber inconsistencias y perderse alguna escritura.",
+      "steps": [
+        {
+          "say": "Quedan 10 entradas en los dos nodos.",
+          "boxes": [
+            "Nodo A: 10",
+            "Nodo B: 10"
+          ]
+        },
+        {
+          "say": "Ana compra 3 en A y Beto compra 4 en B a la vez. Ningún nodo sabe lo del otro.",
+          "boxes": [
+            "Nodo A: 7",
+            "Nodo B: 6"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Se propagan las escrituras. Si gana la de Beto, A acaba con 6.",
+          "boxes": [
+            "Nodo A: 6",
+            "Nodo B: 6"
+          ]
+        },
+        {
+          "say": "Se han vendido 7 entradas pero solo se restan 4: la compra de Ana se ha perdido."
+        }
+      ]
+    },
+    {
+      "term": "información desnormalizada",
+      "what": "Guardar en un mismo documento todo lo que se consulta junto, aunque esté repetido, para no tener que cruzar colecciones.",
+      "example": "// normalizado: dos colecciones\n{ alumno: \"Ana\", curso: \"c1\" }\n{ id: \"c1\", titulo: \"SBD\" }\n\n// desnormalizado: un documento\n{ alumno: \"Ana\", curso: { titulo: \"SBD\" } }",
+      "steps": [
+        {
+          "say": "Normalizado: el alumno solo guarda el id del curso, `c1`.",
+          "boxes": [
+            "Alumno: Ana, curso c1",
+            "Curso c1: SBD"
+          ]
+        },
+        {
+          "say": "Para saber el nombre del curso hay que hacer dos accesos.",
+          "boxes": [
+            "Alumno: Ana, curso c1",
+            "Curso c1: SBD"
+          ],
+          "mark": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "Desnormalizado: el curso va dentro del documento de Ana. Un solo acceso, sin JOIN.",
+          "boxes": [
+            "Ana + curso SBD"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "\"awards.wins\"",
+      "what": "El punto entra en un documento anidado: mira el campo `wins` que está dentro de `awards`. Se escribe entre comillas.",
+      "example": "// colección movies\n{ title: \"Alfa\", awards: { wins: 120, nominations: 40 } }\n{ title: \"Beta\", awards: { wins: 3, nominations: 9 } }\n\ndb.movies.find({ \"awards.wins\": { $gt: 100 } })",
+      "steps": [
+        {
+          "say": "Alfa tiene `awards.wins` = 120. Es mayor que 100: entra.",
+          "boxes": [
+            "Alfa: 120",
+            "Beta: 3"
+          ],
+          "mark": [
+            0
+          ]
+        },
+        {
+          "say": "Beta tiene `awards.wins` = 3. No es mayor que 100: no entra.",
+          "boxes": [
+            "Alfa: 120",
+            "Beta: 3"
+          ],
+          "mark": [
+            1
+          ]
+        },
+        {
+          "say": "Devuelve el documento completo de Alfa, no solo el campo wins."
         }
       ]
     }
