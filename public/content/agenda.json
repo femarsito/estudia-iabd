@@ -405,8 +405,9 @@
         "date": "2027-01-09",
         "items": [
           {
-            "t": "MIA UD3: léela en Moodle (aún no está en la app), lo justo para la tarea",
-            "min": 90
+            "t": "App, MIA UD3: las lecciones que pida el enunciado de la T3 (la unidad entera es larga; el resto, si da tiempo)",
+            "min": 90,
+            "go": "/unidad/mia-ud03"
           }
         ],
         "free": true

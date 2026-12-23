@@ -78,6 +78,13 @@
           "title": "Utilización de los modelos de Inteligencia Artificial",
           "file": "mia/ud02.json",
           "exam": "feb"
+        },
+        {
+          "id": "mia-ud03",
+          "number": 3,
+          "title": "Sistemas expertos",
+          "file": "mia/ud03.json",
+          "exam": "feb"
         }
       ]
     },
