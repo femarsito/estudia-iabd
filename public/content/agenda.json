@@ -188,7 +188,7 @@
         "date": "2026-12-23",
         "items": [
           {
-            "t": "App, PIA UD3: de «NumPy» a «Librerías y NumPy» (4 lecciones)",
+            "t": "App, PIA UD3: de «NumPy» a «Librerías y NumPy (práctica)» (4 lecciones)",
             "min": 95,
             "go": "/unidad/pia-ud03"
           }
@@ -225,7 +225,7 @@
         "date": "2026-12-27",
         "items": [
           {
-            "t": "App, PIA UD3: de «OpenCV: los ejercicios» a «OpenCV» (3 lecciones)",
+            "t": "App, PIA UD3: de «OpenCV: los ejercicios» a «OpenCV (práctica)» (3 lecciones)",
             "min": 35,
             "go": "/unidad/pia-ud03"
           },
@@ -246,7 +246,7 @@
         "date": "2026-12-28",
         "items": [
           {
-            "t": "App, MIA UD2: de «Agentes por tablas, reactivos y basados en modelos» a «Agentes por objetivos, por utilidad y que aprenden» (3 lecciones)",
+            "t": "App, MIA UD2: de «Agentes por tablas, reactivos y basados en modelos (práctica)» a «Agentes por objetivos, por utilidad y que aprenden (práctica)» (3 lecciones)",
             "min": 55,
             "go": "/unidad/mia-ud02"
           },
@@ -280,7 +280,7 @@
         "date": "2026-12-30",
         "items": [
           {
-            "t": "App, PIA UD4: de «Tipos de aprendizaje y tareas» a «ColumnTransformer, Pipeline y SelectKBest» (9 lecciones)",
+            "t": "App, PIA UD4: de «Tipos de aprendizaje y tareas (práctica)» a «ColumnTransformer, Pipeline y SelectKBest (práctica)» (9 lecciones)",
             "min": 190,
             "go": "/unidad/pia-ud04"
           }
@@ -291,7 +291,7 @@
         "date": "2026-12-31",
         "items": [
           {
-            "t": "App, PIA UD4: de «Elección, entrenamiento y evaluación del modelo» a «Modelos y métricas» (3 lecciones)",
+            "t": "App, PIA UD4: de «Elección, entrenamiento y evaluación del modelo» a «Modelos y métricas (práctica)» (3 lecciones)",
             "min": 80,
             "go": "/unidad/pia-ud04"
           }
@@ -307,7 +307,7 @@
         "date": "2027-01-02",
         "items": [
           {
-            "t": "App, PIA UD4: de «Validación y búsqueda de hiperparámetros» a «Actividades 3 y 4» (9 lecciones)",
+            "t": "App, PIA UD4: de «Validación y búsqueda de hiperparámetros» a «Actividades 3 y 4 (práctica)» (9 lecciones)",
             "min": 120,
             "go": "/unidad/pia-ud04"
           },
@@ -346,7 +346,7 @@
         "date": "2027-01-04",
         "items": [
           {
-            "t": "App, SAA UD3: de «Supervisado y no supervisado» a «Algoritmo de las k-medias» (7 lecciones)",
+            "t": "App, SAA UD3: de «Supervisado y no supervisado (práctica)» a «Algoritmo de las k-medias (práctica)» (7 lecciones)",
             "min": 115,
             "go": "/unidad/saa-ud03"
           }
@@ -377,7 +377,7 @@
         "date": "2027-01-07",
         "items": [
           {
-            "t": "App, SAA UD3: de «Clustering jerárquico y dendograma» a «Algoritmos jerárquicos en Python» (2 lecciones)",
+            "t": "App, SAA UD3: de «Clustering jerárquico y dendograma» a «Algoritmos jerárquicos en Python (práctica)» (2 lecciones)",
             "min": 15,
             "go": "/unidad/saa-ud03"
           },
@@ -430,7 +430,7 @@
         "date": "2027-01-11",
         "items": [
           {
-            "t": "App, PIA UD1: de «Programar y el buen programador» a «Clasificación de los lenguajes» (4 lecciones)",
+            "t": "App, PIA UD1: de «Programar y el buen programador» a «Clasificación de los lenguajes (práctica)» (4 lecciones)",
             "min": 95,
             "go": "/unidad/pia-ud01"
           }
@@ -450,7 +450,7 @@
         "date": "2027-01-13",
         "items": [
           {
-            "t": "App, PIA UD1: de «Problemas típicos de la IA» a «Lenguajes de marcas en IA» (5 lecciones)",
+            "t": "App, PIA UD1: de «Problemas típicos de la IA (práctica)» a «Lenguajes de marcas en IA (práctica)» (5 lecciones)",
             "min": 85,
             "go": "/unidad/pia-ud01"
           }
@@ -460,7 +460,7 @@
         "date": "2027-01-14",
         "items": [
           {
-            "t": "App, PIA UD1: de «La nube y las plataformas de IA» a «Perfiles profesionales y promoción» (5 lecciones)",
+            "t": "App, PIA UD1: de «La nube y las plataformas de IA» a «Perfiles profesionales y promoción (práctica)» (5 lecciones)",
             "min": 110,
             "go": "/unidad/pia-ud01"
           }
@@ -474,7 +474,7 @@
             "min": 10
           },
           {
-            "t": "App, PIA UD1: de «Implicaciones éticas, legales y sociales» a «Ley de IA de la UE» (6 lecciones)",
+            "t": "App, PIA UD1: de «Implicaciones éticas, legales y sociales» a «Ley de IA de la UE (práctica)» (6 lecciones)",
             "min": 105,
             "go": "/unidad/pia-ud01"
           }
@@ -489,7 +489,7 @@
             "go": "/quiz/exam/pia-ud01"
           },
           {
-            "t": "App, PIA UD2: de «R y los lenguajes de IA» a «Variables, tipos y comentarios» (8 lecciones)",
+            "t": "App, PIA UD2: de «R y los lenguajes de IA» a «Variables, tipos y comentarios (práctica)» (8 lecciones)",
             "min": 175,
             "go": "/unidad/pia-ud02"
           }
@@ -500,7 +500,7 @@
         "date": "2027-01-17",
         "items": [
           {
-            "t": "App, PIA UD2: de «Operaciones y conversión de tipos» a «Mensajes por consola» (9 lecciones)",
+            "t": "App, PIA UD2: de «Operaciones y conversión de tipos» a «Mensajes por consola (práctica)» (9 lecciones)",
             "min": 185,
             "go": "/unidad/pia-ud02"
           }
@@ -521,7 +521,7 @@
         "date": "2027-01-19",
         "items": [
           {
-            "t": "App, PIA UD2: de «En RStudio: vectores y which()» a «Matrices» (5 lecciones)",
+            "t": "App, PIA UD2: de «En RStudio: vectores y which()» a «Matrices (práctica)» (5 lecciones)",
             "min": 90,
             "go": "/unidad/pia-ud02"
           }
@@ -541,7 +541,7 @@
         "date": "2027-01-21",
         "items": [
           {
-            "t": "App, PIA UD2: de «Funciones» a «Funciones» (4 lecciones)",
+            "t": "App, PIA UD2: de «Funciones» a «Funciones (práctica)» (4 lecciones)",
             "min": 60,
             "go": "/unidad/pia-ud02"
           },
@@ -570,7 +570,7 @@
         "date": "2027-01-23",
         "items": [
           {
-            "t": "App, BDA UD1: de «Motivación y origen» a «Distribuciones y Hadoop en la nube» (10 lecciones)",
+            "t": "App, BDA UD1: de «Motivación y origen (práctica)» a «Distribuciones y Hadoop en la nube (práctica)» (10 lecciones)",
             "min": 190,
             "go": "/unidad/bda-ud01"
           }
@@ -602,7 +602,7 @@
         "date": "2027-01-25",
         "items": [
           {
-            "t": "App, BDA UD2: de «Qué es HDFS» a «Arquitectura de HDFS» (5 lecciones)",
+            "t": "App, BDA UD2: de «Qué es HDFS (práctica)» a «Arquitectura de HDFS (práctica)» (5 lecciones)",
             "min": 105,
             "go": "/unidad/bda-ud02"
           }
@@ -632,7 +632,7 @@
         "date": "2027-01-28",
         "items": [
           {
-            "t": "App, BDA UD2: de «Servicios de YARN» a «MapReduce: introducción» (6 lecciones)",
+            "t": "App, BDA UD2: de «Servicios de YARN» a «MapReduce: introducción (práctica)» (6 lecciones)",
             "min": 105,
             "go": "/unidad/bda-ud02"
           }

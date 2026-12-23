@@ -5,9 +5,9 @@ import { Icon } from '../../../shared/icon';
 import { QUESTION_STYLES } from './question-styles';
 import { Answer, startTimer } from './answer';
 
-/** Sin espacios y con un solo tipo de comilla: `df[ "a" ]` vale lo mismo que `df['a']`. */
+/** Sin espacios, sin tildes y con un solo tipo de comilla: `df[ "a" ]` vale lo mismo que `df['a']`, «debil» lo mismo que «débil». */
 export function normalizeCode(s: string): string {
-  return s.replace(/\s+/g, '').replace(/["`]/g, "'");
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '').replace(/["`]/g, "'");
 }
 
 /** Completa el código: se escribe lo que falta en el hueco. */

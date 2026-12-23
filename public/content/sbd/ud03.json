@@ -267,7 +267,7 @@
         {
           "title": "Muchas bases de datos y ninguna vista común",
           "body": "Arendis Consultores lleva 26 años creciendo. Tienen varias bases de datos, para distintas ubicaciones, usos y clientes. Muchas las hicieron empresas externas, así que cada una usa un motor distinto y una forma distinta de entender cada dato.\n\nLo ideal sería unir todo en una base central. Pero están en producción, atendiendo a programas de clientes que se conectan a todas horas, y no se pueden parar. Piensa en reorganizar el almacén de un supermercado sin cerrarlo.\n\nLa solución que encuentran es una técnica llamada **integración de datos**. Es un proceso con objetivos parecidos a los de ETL, y por eso se confunden. Esta lección explica qué es y qué técnicas hay.",
-          "check": "sbd-ud03-q228"
+          "check": "sbd-ud03-q026"
         },
         {
           "title": "Integración frente a ETL",
@@ -277,7 +277,7 @@
         {
           "title": "Esquema mediado y wrappers",
           "body": "Los dos conceptos clave de la integración virtual:\n\n- **Esquema mediado**: la forma en que queremos ver los datos. Por ejemplo: «un cliente con su nombre y su número de incidencias».\n- **Envoltorios de intermediación (wrappers)**: un envoltorio por cada origen, que sabe hablar con él, le pide su parte y la devuelve en el formato del esquema mediado.\n\nLos **envoltorios de intermediación (wrappers)** hacen de traductores. Imagina un turista con un guía por país: tú le preguntas a la guía y ella pregunta a cada país en su idioma y te lo cuenta todo en el tuyo.\n\nLos datos nunca se mueven. Lo único que viaja es la consulta y su respuesta.",
-          "check": "sbd-ud03-q230"
+          "check": "sbd-ud03-q029"
         },
         {
           "title": "Una vista virtual en Python",
@@ -289,7 +289,7 @@
         {
           "title": "Las cuatro técnicas",
           "body": "En la práctica se usan varias técnicas para conseguir esa visión unificada, o algo parecido. Los apuntes las ordenan por **nivel de automatización** (cuanto más abajo en la lista, más automatizada):\n\n1. **Integración manual**.\n2. **Integración basada en aplicación**.\n3. **Integración basada en middleware**.\n4. **Integración virtual** (o acceso uniforme a los datos).\n\nMnemotecnia: de «lo hago yo a mano» a «ya me lo da todo hecho». Para quedarte con el orden, piensa en dónde va estando la lógica de unir los datos: en la persona, en una aplicación, en una capa intermedia y, por último, en una vista virtual.",
-          "check": "sbd-ud03-q231"
+          "check": "sbd-ud03-q033"
         },
         {
           "title": "Manual y basada en aplicación",
@@ -304,7 +304,7 @@
         {
           "title": "Integración virtual: pros y contras",
           "body": "La **integración virtual** (o acceso uniforme a los datos) deja los datos en los orígenes y permite acceder a ellos con una vista unificada. Accedes a una base de datos virtual y las consultas se encaminan a los orígenes mediante wrappers.\n\n**Ventaja**: no hay **latencia** (retraso) en la vista final. Si un dato se añade o se modifica en el origen, la vista lo muestra en el acto.\n\n**Inconvenientes**:\n- Carga los orígenes cada vez que se hace una consulta.\n- Se pierde la capacidad de gestionar histórico o versiones de los datos, porque no hay almacenamiento propio.\n\nLos dos inconvenientes se ven con el ETL como contraste: un almacén propio sí guarda el histórico y no molesta a los orígenes en cada consulta.",
-          "check": "sbd-ud03-q234"
+          "check": "sbd-ud03-q030"
         },
         {
           "title": "Lo clave",
@@ -367,7 +367,7 @@
         {
           "title": "Delegado de protección de datos",
           "body": "El **delegado de protección de datos (Data Protection Officer o DPO)** es, según los apuntes, uno de los elementos clave del RGPD y un garante del cumplimiento de la normativa de protección de datos en las organizaciones.\n\nNo sustituye las funciones que desarrollan las **Autoridades de Control**: los organismos públicos que vigilan desde fuera. El DPO vigila desde dentro de la organización.\n\nComparación sencilla: en una comunidad de vecinos, el DPO sería el vecino encargado de que se cumplan las normas del edificio a diario; la Autoridad de Control, la inspección municipal que puede pasarse a revisar. El primero no hace de segunda.\n\nMás adelante, en gobierno y rendición de cuentas, se ve cuándo es obligatorio designar uno.",
-          "check": "sbd-ud03-q241"
+          "check": "sbd-ud03-q040"
         },
         {
           "title": "Tratamiento",
@@ -421,7 +421,7 @@
         {
           "title": "La base principal: el consentimiento",
           "body": "Los artículos **6 al 8** del RGPD fijan las **bases legales**: las razones que hacen legal tratar datos personales. Imagina que quieres entrar a un edificio: necesitas una llave, y cada base legal es una llave distinta.\n\nLa condición básica es el **consentimiento** del interesado. Si el responsable se apoya en él, debe ser capaz de **demostrar** que se dio libremente, y la solicitud de consentimiento debe ser **claramente perceptible**.\n\nEjemplo diario: cuando una app te pregunta «¿Quieres recibir notificaciones personalizadas?» y tú pulsas «Sí». La pregunta se ve, es clara y la respuesta la has dado tú.\n\nSi hubiera una reclamación, la empresa tendría que poder enseñar que dijiste que sí.",
-          "check": "sbd-ud03-q247"
+          "check": "sbd-ud03-q042"
         },
         {
           "title": "Cuando no hace falta consentimiento",
@@ -591,7 +591,7 @@
         {
           "title": "Gobierno frente a Gestión",
           "body": "Se parecen y se confunden mucho, así que los apuntes los separan.\n\n- **Gestión de Datos**: se realiza para asegurar que la organización **obtiene valor** de los datos.\n- **Gobierno de Datos**: se realiza para **supervisar** la Gestión de Datos y asegurarse de que es la correcta: cómo se toman las decisiones y cómo se comportan personas y procesos en relación con los datos.\n\nEn un restaurante, el equipo de cocina gestiona los ingredientes para sacar platos (valor). Quien define las normas de higiene, comprueba que se cumplen y decide quién puede entrar en la cámara frigorífica, gobierna.\n\nFrase redonda: la gestión hace, el gobierno vigila. Ninguna está dentro de la otra y no son equivalentes.",
-          "check": "sbd-ud03-q267"
+          "check": "sbd-ud03-q059"
         },
         {
           "title": "Objetivos generales",
@@ -1826,9 +1826,10 @@
       "prompt": "Completa el filtro para quedarte solo con las filas que tienen importe (rechazamos las que lo tienen vacío).",
       "code": "validos = datos[datos[\"importe\"].___()]",
       "answer": [
-        "notna"
+        "notna",
+        "notnull"
       ],
-      "explanation": "`notna()` devuelve True en cada fila donde el valor existe. Usarla como filtro deja solo las filas válidas, que es la validación previa de la extracción.",
+      "explanation": "`notna()` devuelve True en cada fila donde el valor existe. Usarla como filtro deja solo las filas válidas, que es la validación previa de la extracción. `notnull()` es un alias y también vale.",
       "source": "SBD UD3, apartado 1.1.1",
       "difficulty": 2
     },
@@ -2083,21 +2084,6 @@
       "difficulty": 2
     },
     {
-      "id": "sbd-ud03-q228",
-      "type": "choice",
-      "prompt": "¿Qué busca el proceso de integración de datos?",
-      "options": [
-        "Llevar siempre los datos de un origen a un único destino haciendo una copia modificada",
-        "Hacer una copia modificada de las fuentes en un almacén propio",
-        "Sustituir las bases de datos antiguas por una base de datos nueva",
-        "Entregar una visión unificada de los datos a quienes los vayan a usar"
-      ],
-      "answer": 3,
-      "explanation": "ETL lleva datos de un origen a un destino. La integración busca una visión unificada, y no solo se consigue copiando.",
-      "source": "SBD UD3, apartado 2",
-      "difficulty": 1
-    },
-    {
       "id": "sbd-ud03-q229",
       "type": "truefalse",
       "prompt": "En una base de datos virtual de una integración, los datos están copiados en la propia base virtual.",
@@ -2105,35 +2091,6 @@
       "explanation": "La base virtual es una construcción conceptual: los datos siguen en las bases de origen, a las que se accede con wrappers cada vez que se consulta.",
       "source": "SBD UD3, apartado 2",
       "difficulty": 1
-    },
-    {
-      "id": "sbd-ud03-q230",
-      "type": "choice",
-      "prompt": "¿Qué define el esquema mediado de una base de datos virtual?",
-      "options": [
-        "Dónde se guarda físicamente cada dato",
-        "Quién puede borrar los datos de origen",
-        "Cómo queremos ver los datos",
-        "Qué datos se eliminan del origen"
-      ],
-      "answer": 2,
-      "explanation": "El esquema mediado es la vista que quieres ofrecer, no la forma en que los datos están guardados en cada origen. Los wrappers traducen entre una y otra.",
-      "source": "SBD UD3, apartado 2",
-      "difficulty": 1
-    },
-    {
-      "id": "sbd-ud03-q231",
-      "type": "order",
-      "prompt": "Ordena las técnicas de integración de menos a más automatizada.",
-      "steps": [
-        "Integración manual",
-        "Integración basada en aplicación",
-        "Integración basada en middleware",
-        "Integración virtual"
-      ],
-      "explanation": "El listado de los apuntes va de menos a más automatización: manual, basada en aplicación, basada en middleware y virtual.",
-      "source": "SBD UD3, apartado 2.1",
-      "difficulty": 2
     },
     {
       "id": "sbd-ud03-q232",
@@ -2164,21 +2121,6 @@
       "explanation": "Con middleware la lógica está en la capa intermedia, pero normalmente las aplicaciones aún intervienen. Por eso no es una visión unificada completa.",
       "source": "SBD UD3, apartado 2.1",
       "difficulty": 2
-    },
-    {
-      "id": "sbd-ud03-q234",
-      "type": "choice",
-      "prompt": "¿Cuál es una ventaja de la integración virtual?",
-      "options": [
-        "No hay latencia: cuando un dato cambia en el origen, la vista ya lo refleja",
-        "Guarda un histórico de versiones de los datos del origen",
-        "No carga los orígenes cuando se hace una consulta, porque trabaja con copias",
-        "Es la técnica que menos esfuerzo de diseño necesita de todas"
-      ],
-      "answer": 0,
-      "explanation": "Como no hay copia, la vista siempre está al día. Los inconvenientes son justo los otros dos: carga los orígenes y no tiene histórico.",
-      "source": "SBD UD3, apartado 2.1",
-      "difficulty": 1
     },
     {
       "id": "sbd-ud03-q235",
@@ -2259,21 +2201,6 @@
       "difficulty": 2
     },
     {
-      "id": "sbd-ud03-q241",
-      "type": "choice",
-      "prompt": "¿Cuál es la función del delegado de protección de datos (DPO)?",
-      "options": [
-        "Sustituir a la Autoridad de Control de su país en todas sus funciones de vigilancia y sanción",
-        "Decidir los fines del tratamiento en lugar del responsable",
-        "Prestar servicio de tratamiento de datos por cuenta del responsable",
-        "Ser garante del cumplimiento de la normativa en la organización, sin sustituir a las Autoridades de Control"
-      ],
-      "answer": 3,
-      "explanation": "El DPO es un elemento clave del RGPD y vigila que la organización cumpla la normativa, pero no hace las funciones de las Autoridades de Control.",
-      "source": "SBD UD3, apartado 3.1",
-      "difficulty": 1
-    },
-    {
       "id": "sbd-ud03-q242",
       "type": "truefalse",
       "prompt": "Guardar los datos de clientes en un archivador de papel no es tratamiento, porque el RGPD solo habla de procedimientos automatizados.",
@@ -2344,21 +2271,6 @@
       "prompt": "Una tienda online establecida fuera de la UE que vende a clientes en la UE puede estar sujeta al RGPD.",
       "answer": true,
       "explanation": "El ámbito territorial también alcanza a responsables o encargados no establecidos en la UE si el tratamiento se destina a ofrecer bienes o servicios a interesados que están en la UE, o a controlar su comportamiento.",
-      "source": "SBD UD3, apartado 3.2",
-      "difficulty": 1
-    },
-    {
-      "id": "sbd-ud03-q247",
-      "type": "choice",
-      "prompt": "¿Cuál es la condición básica para poder tratar datos personales?",
-      "options": [
-        "Que el interesado dé su consentimiento",
-        "Que el responsable pague al interesado",
-        "Que el interesado viva en el mismo país",
-        "Que el tratamiento no sea automatizado"
-      ],
-      "answer": 0,
-      "explanation": "Es la base principal según los apuntes (en el texto real es una de seis bases legales de igual rango). El responsable debe poder demostrar que el consentimiento se dio libremente, y la solicitud debe ser claramente perceptible.",
       "source": "SBD UD3, apartado 3.2",
       "difficulty": 1
     },
@@ -2643,21 +2555,6 @@
       "answer": false,
       "explanation": "Nada de impuestos: el RGPD cubre códigos de conducta, transferencias internacionales, supervisión, recursos y sanciones, entre otras cosas.",
       "source": "SBD UD3, apartado 3.7",
-      "difficulty": 1
-    },
-    {
-      "id": "sbd-ud03-q267",
-      "type": "choice",
-      "prompt": "¿Qué relación hay entre Gobierno de Datos y Gestión de Datos?",
-      "options": [
-        "La Gestión de Datos supervisa el Gobierno de Datos",
-        "Son lo mismo con distinto nombre",
-        "El Gobierno de Datos es una tarea dentro de la Gestión de Datos",
-        "El Gobierno de Datos supervisa la Gestión de Datos"
-      ],
-      "answer": 3,
-      "explanation": "La gestión se hace para que la organización obtenga valor de los datos. El gobierno vigila que esa gestión sea correcta: cómo se toman las decisiones y cómo se comportan personas y procesos.",
-      "source": "SBD UD3, apartado 4",
       "difficulty": 1
     },
     {

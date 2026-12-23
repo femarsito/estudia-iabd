@@ -60,4 +60,8 @@ describe('FillQuestion', () => {
   it('normaliza comillas y espacios', () => {
     expect(normalizeCode('df[ "edad" ]')).toBe(normalizeCode("df['edad']"));
   });
+
+  it('no distingue tildes', () => {
+    expect(normalizeCode('debil')).toBe(normalizeCode('débil'));
+  });
 });

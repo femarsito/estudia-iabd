@@ -2591,7 +2591,7 @@
     {
       "id": "sbd-ud02-q204",
       "type": "fill",
-      "prompt": "Completa con el nivel de RAID que exige un mínimo de tres discos.",
+      "prompt": "Completa con el nivel de RAID (entre los que ves: 0, 1 y 5) que exige un mínimo de tres discos.",
       "code": "RAID ___ necesita al menos 3 discos",
       "answer": [
         "5"
@@ -2688,7 +2688,8 @@
       "prompt": "Completa: cuando las fuentes envían muchos ficheros pequeños, se combinan en ficheros grandes durante el proceso de ___.",
       "code": "proceso de ___",
       "answer": [
-        "ETL"
+        "ETL",
+        "etl"
       ],
       "explanation": "Los bloques son muy grandes, así que se agrupan los ficheros pequeños en el ETL antes de guardarlos.",
       "source": "SBD UD2, apartado 1.2",
@@ -2780,7 +2781,8 @@
       "prompt": "Completa: para tener más memoria hay que añadir ___ al clúster.",
       "code": "Escalado horizontal: añadir ___",
       "answer": [
-        "nodos"
+        "nodos",
+        "Nodos"
       ],
       "explanation": "Cuando los nodos ya tienen toda la RAM que admiten, solo queda añadir nodos completos, y eso es caro.",
       "source": "SBD UD2, apartado 1.2.1",
@@ -3144,7 +3146,8 @@
       "prompt": "Completa: en la replicación maestro-esclavo, todas las escrituras entran por el ___.",
       "code": "Escrituras -> ___",
       "answer": [
-        "maestro"
+        "maestro",
+        "Maestro"
       ],
       "explanation": "Las escrituras (inserciones, actualizaciones y borrados) van al maestro y luego se copian a los esclavos.",
       "source": "SBD UD2, apartado 2.1.2",
@@ -3397,7 +3400,9 @@
       "prompt": "Completa: en clave-valor, el valor suele ser un ___, una serie de bytes que interpreta la aplicación cliente.",
       "code": "valor = ___",
       "answer": [
-        "BLOB"
+        "BLOB",
+        "blob",
+        "Blob"
       ],
       "explanation": "El BLOB es una serie de bytes. La base de datos no sabe qué contiene.",
       "source": "SBD UD2, apartado 2.2.2",
@@ -3440,7 +3445,8 @@
       "prompt": "Completa: las bases de datos columnares se inspiran en BigTable, de ___.",
       "code": "BigTable, de ___",
       "answer": [
-        "Google"
+        "Google",
+        "google"
       ],
       "explanation": "BigTable es de Google. Ejemplos de columnares: Google BigTable, HBase y Apache Cassandra.",
       "source": "SBD UD2, apartado 2.2.3",
@@ -3828,7 +3834,7 @@
           ]
         },
         {
-          "say": "Consulta: clientes de Sevilla. Son el 2 y el 5, pero el reparto es por id y no por ciudad, así que no se sabe en qué nodo están.",
+          "say": "Consulta: clientes de Sevilla. Son el 1, el 3 y el 5, pero el reparto es por id y no por ciudad, así que no se sabe en qué nodo están.",
           "boxes": [
             "Nodo A: 1,2",
             "Nodo B: 3,4",
@@ -3836,7 +3842,7 @@
           ]
         },
         {
-          "say": "La consulta va a los tres nodos. A devuelve el 2, B no devuelve nada y C devuelve el 5.",
+          "say": "La consulta va a los tres nodos. A devuelve el 1, B devuelve el 3 y C devuelve el 5.",
           "boxes": [
             "Nodo A: 1,2",
             "Nodo B: 3,4",
@@ -3849,7 +3855,7 @@
           ]
         },
         {
-          "say": "Se fusionan las respuestas: 2 y 5. Si cayera el nodo B, solo quedarían sin dar los clientes 3 y 4."
+          "say": "Se fusionan las respuestas: 1, 3 y 5. Si cayera el nodo B, solo quedarían sin dar los clientes 3 y 4."
         }
       ]
     },

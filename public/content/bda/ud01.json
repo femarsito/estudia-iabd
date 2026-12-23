@@ -235,7 +235,7 @@
         },
         {
           "title": "Los componentes core",
-          "body": "El núcleo de Hadoop son tres piezas:\n- **HDFS**: el sistema de ficheros, la capa de almacenamiento. Organiza los datos en directorios y subdirectorios (los apuntes los llaman espacios de nombres), como las carpetas de tu ordenador, pero repartidos por muchos servidores.\n- **YARN**: el gestor de recursos, la capa de procesamiento. Permite ejecutar aplicaciones sobre los datos guardados en HDFS.\n- **MapReduce**: un sistema de procesamiento masivo de datos. Se puede usar directamente, programando sobre su API (el conjunto de funciones que ofrece), o indirectamente, con aplicaciones que lo usan por debajo sin que lo notes.\n\nLos tres se ven a fondo en la UD2. Ahora quédate con el reparto: HDFS guarda, YARN reparte los recursos para ejecutar, MapReduce procesa."
+          "body": "El núcleo de Hadoop son tres piezas:\n- **HDFS**: el sistema de ficheros, la capa de almacenamiento. Organiza los datos en directorios y subdirectorios (los apuntes los llaman espacios de nombres), como las carpetas de tu ordenador, pero repartidos por muchos servidores.\n- **YARN**: el gestor de recursos, la capa de procesamiento. Permite ejecutar aplicaciones sobre los datos guardados en HDFS.\n- **MapReduce**: un sistema de procesamiento masivo de datos. Se puede usar directamente, programando sobre su API (el conjunto de funciones que ofrece), o indirectamente, con aplicaciones que lo usan por debajo sin que lo notes.\n\nOjo: la frase de los apuntes dice que los componentes core principales son HDFS y YARN, y justo después lista también MapReduce; por eso en la recomendación sobre lo más usado solo aparecen HDFS y YARN como core. Los tres se ven a fondo en la UD2. Ahora quédate con el reparto: HDFS guarda, YARN reparte los recursos para ejecutar, MapReduce procesa."
         },
         {
           "title": "Qué es el ecosistema",
@@ -1828,7 +1828,7 @@
     {
       "id": "bda-ud01-q078",
       "type": "match",
-      "prompt": "Relaciona cada problema del enfoque distribuido con su descripción.",
+      "prompt": "Relaciona cada problema de Hadoop que citan los apuntes con su descripción.",
       "pairs": [
         [
           "Administración",
@@ -1847,7 +1847,7 @@
           "Unos 10 años de uso frente a décadas de las relacionales"
         ]
       ],
-      "explanation": "Son los cuatro problemas que los apuntes atribuyen al enfoque distribuido de Hadoop.",
+      "explanation": "Administración, consumo y eficiencia son los tres problemas del enfoque distribuido. La madurez es un problema aparte: Hadoop lleva unos 10 años de uso y las relacionales, décadas.",
       "source": "BDA UD1, apartado 2.4",
       "difficulty": 2
     },

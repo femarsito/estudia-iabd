@@ -2609,7 +2609,8 @@
       "prompt": "Completa el modo en el que el nodo devuelve un error porque no puede asegurar que su dato sea el último.",
       "code": "if modo == \"___\" and red_cortada:\n    return \"ERROR: no puedo asegurar que sea lo último\"",
       "answer": [
-        "C+P"
+        "C+P",
+        "c+p"
       ],
       "explanation": "Con consistencia y tolerancia al particionamiento (C+P), un nodo que no puede asegurar que tiene lo último prefiere fallar a devolver un dato desfasado.",
       "source": "SBD UD1, apartado 3.5",
@@ -2761,7 +2762,8 @@
       "prompt": "Completa la acción de OLTP que borra un registro:",
       "code": "___ FROM reservas WHERE id = 1",
       "answer": [
-        "DELETE"
+        "DELETE",
+        "delete"
       ],
       "explanation": "Las acciones sencillas de OLTP son INSERT (insertar), SELECT (seleccionar), UPDATE (actualizar) y DELETE (eliminar). Esta última borra registros.",
       "source": "SBD UD1, apartado 4.4",
@@ -2914,7 +2916,9 @@
       "code": "# Capa de ___: todo al mismo formato\ndatos = []\nfor p in json.loads(fuente_tienda):\n    datos.append({\"producto\": p[\"producto\"], \"importe\": p[\"importe\"]})",
       "answer": [
         "colección",
-        "coleccion"
+        "coleccion",
+        "Colección",
+        "Coleccion"
       ],
       "explanation": "La capa de colección integra los datos obtenidos de fuentes de formatos muy distintos y los representa como un único conjunto con sentido propio.",
       "source": "SBD UD1, apartado 5",

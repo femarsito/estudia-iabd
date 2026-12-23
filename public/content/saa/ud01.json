@@ -1059,7 +1059,7 @@
       "cards": [
         {
           "title": "Datos de prueba para cazar outliers",
-          "body": "Ahora pasas a código lo que viste en el apartado 4. Para probar un detector de outliers hace falta saber dónde están, así que se inventan unos datos y se les cuelan dos valores absurdos. Primero se generan **100 datos aleatorios** con `np.random.normal(media, sigma, 100)`, que devuelve un **array** (como una lista, pero de NumPy y pensada para números): se reparten alrededor de la media 100, con una dispersión (desviación típica, lo que se alejan de la media) de 10.\n\n`np.random.seed(1)` fija el punto de partida del azar para que salgan siempre los mismos números; los apuntes no lo ponen, así que allí cada ejecución da datos distintos. Cambia el 1 por otro número y mira cómo cambia la media.",
+          "body": "Ahora pasas a código lo que viste en el apartado 4. Para probar un detector de outliers hace falta saber dónde están, así que se inventan unos datos y se les cuelan dos valores absurdos. Primero se generan **100 datos aleatorios** con `np.random.normal(media, sigma, 100)`, que devuelve un **array** (como una lista, pero de NumPy y pensada para números): se reparten alrededor de la media 100, con una dispersión (desviación típica, lo que se alejan de la media) de 10. Ojo: el comentario de los apuntes dice «desviación típica 20», pero el código usa `sigma = 10`, y eso es lo que cuenta.\n\n`np.random.seed(1)` fija el punto de partida del azar para que salgan siempre los mismos números; los apuntes no lo ponen, así que allí cada ejecución da datos distintos. Cambia el 1 por otro número y mira cómo cambia la media.",
           "code": "import numpy as np\n\nnp.random.seed(1)\nmedia = 100\nsigma = 10\ndatos = np.random.normal(media, sigma, 100)\nprint(len(datos), round(datos.mean(), 2))",
           "output": "100 100.61",
           "run": true
@@ -2805,7 +2805,8 @@
       "prompt": "Completa sobre el coche autónomo.",
       "code": "Cada parte de un coche autónomo es una IA ___, y otra del mismo tipo las coordina.",
       "answer": [
-        "débil"
+        "débil",
+        "debil"
       ],
       "explanation": "Aunque el coche haga muchas cosas, cada sistema hace una y está coordinado por un módulo de control que también es una IA débil. Por eso no es IA fuerte.",
       "source": "SAA UD1, apartado 1.1",
@@ -2955,7 +2956,8 @@
       "prompt": "Completa.",
       "code": "Si la variable a predecir es continua, el problema es de ___.",
       "answer": [
-        "regresión"
+        "regresión",
+        "regresion"
       ],
       "explanation": "Regresión: variable continua (como el precio de un piso). Clasificación: variable cualitativa.",
       "source": "SAA UD1, apartado 2",

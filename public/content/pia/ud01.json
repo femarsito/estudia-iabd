@@ -271,7 +271,7 @@
         {
           "title": "Despliegue, monitorización y MLOps",
           "body": "En el **despliegue y monitorización** se pone el sistema en marcha garantizando seguridad, disponibilidad (que funcione cuando se necesite) y rendimiento. Monitorizar es vigilar cómo se comporta el modelo una vez en marcha. Además se registra la actividad del modelo, es decir, se guarda lo que hace para poder revisarlo luego.\n\nEn «Para saber más», los apuntes presentan **MLOps**, abreviatura de «Machine Learning Operations». Es un conjunto de buenas prácticas para facilitar la implementación, el despliegue, la monitorización y el mantenimiento continuo de modelos de aprendizaje automático en entornos de producción. Ayuda a mejorar la eficiencia, la escalabilidad, la calidad y la fiabilidad de los sistemas de ML.\n\nMLOps no es un algoritmo ni un programa: son prácticas, algo parecido a un manual de buen hacer para tener los modelos funcionando.",
-          "check": "pia-ud01-q223"
+          "check": "pia-ud01-q033"
         },
         {
           "title": "Lo clave",
@@ -761,7 +761,7 @@
         {
           "title": "Cómo se clasifica cada cosa",
           "body": "Un resumen para no mezclarlas, tal y como las colocan los apuntes:\n\n- **Éticas**: privacidad, transparencia y seguridad.\n- **Legales**: responsabilidad, propiedad intelectual y privacidad.\n- **Sociales**: automatización y discriminación.\n\nLos apuntes terminan diciendo que hay que abordar estos problemas para tener una IA ética y justa que beneficie a toda la sociedad. Eso puede requerir cambios en la legislación, la política y la educación, y un diálogo abierto y continuo entre los creadores de IA, los usuarios y la sociedad.",
-          "check": "pia-ud01-q296"
+          "check": "pia-ud01-q075"
         },
         {
           "title": "Lo clave",
@@ -2797,21 +2797,6 @@
       "difficulty": 1
     },
     {
-      "id": "pia-ud01-q223",
-      "type": "choice",
-      "prompt": "¿Qué es MLOps?",
-      "options": [
-        "Un algoritmo de clasificación que agrupa los datos parecidos",
-        "Un tipo de datos que sirve para validar el modelo entrenado",
-        "La tarea que trata los valores perdidos de los datos de entrada",
-        "Buenas prácticas para desplegar y mantener modelos en producción"
-      ],
-      "answer": 3,
-      "explanation": "MLOps (Machine Learning Operations) son buenas prácticas para implementar, desplegar, monitorizar y mantener modelos en producción.",
-      "source": "PIA UD1, apartado 1.2.1",
-      "difficulty": 1
-    },
-    {
       "id": "pia-ud01-q240",
       "type": "truefalse",
       "prompt": "Según los apuntes, el reconocimiento de voz de los asistentes virtuales es un ejemplo de clasificación y reconocimiento de patrones.",
@@ -3349,28 +3334,6 @@
       "explanation": "La IA puede crear productos nuevos, pero cuesta saber de quién son: fabricante, usuario o el propio sistema.",
       "source": "PIA UD1, apartado 4",
       "difficulty": 1
-    },
-    {
-      "id": "pia-ud01-q296",
-      "type": "match",
-      "prompt": "Relaciona cada preocupación con su tipo de implicación.",
-      "pairs": [
-        [
-          "Transparencia de los algoritmos",
-          "Ética"
-        ],
-        [
-          "Propiedad intelectual",
-          "Legal"
-        ],
-        [
-          "Pérdida de empleos por automatización",
-          "Social"
-        ]
-      ],
-      "explanation": "Transparencia de los algoritmos: ética. Propiedad intelectual: legal. Pérdida de empleos por la automatización: social. La privacidad sale en los apuntes como ética y como legal.",
-      "source": "PIA UD1, apartado 4",
-      "difficulty": 2
     },
     {
       "id": "pia-ud01-q297",

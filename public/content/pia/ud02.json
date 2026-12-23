@@ -250,7 +250,7 @@
         },
         {
           "title": "Tipado fuerte",
-          "body": "**Fuerte** quiere decir que R **no mezcla tipos incompatibles**. Si intentas sumar un número y un texto, no adivina lo que querías hacer: da un error. Para operar, primero conviertes el valor con una función explícita (de ellas hablaremos en 1.3.3).\n\nOtros lenguajes son **débiles** y convierten sin avisar, lo que da flexibilidad pero también sorpresas. R no es así.\n\nEl error sale en el idioma de tu RStudio: en español será algo como `argumento no numérico para un operador binario`; en inglés, `non-numeric argument to binary operator`. Y como la línea falla, **no se crea ninguna variable**.",
+          "body": "**Fuerte** quiere decir que R **no mezcla tipos incompatibles**. Si intentas sumar un número y un texto, no adivina lo que querías hacer: da un error. Para operar, primero conviertes el valor con una función explícita (de ellas hablaremos en 1.3.3).\n\nOtros lenguajes son **débiles** y convierten sin avisar, lo que da flexibilidad pero también sorpresas. R no es así.\n\nEl error sale en el idioma de tu RStudio: en español será algo como `argumento no-numérico para operador binario`; en inglés, `non-numeric argument to binary operator`. Y como la línea falla, **no se crea ninguna variable**.",
           "code": "5 + as.numeric(\"3\")\n#> [1] 8\n5 + \"hola\"\n#> Error in 5 + \"hola\" : non-numeric argument to binary operator",
           "check": "pia-ud02-q210"
         },
@@ -2837,9 +2837,10 @@
       "prompt": "Completa para quedarte con los caracteres del 6 al 10 del texto.",
       "code": "texto <- \"Hola Mundo!\"\nsub_texto <- ___(texto, 6, 10)",
       "answer": [
-        "substr"
+        "substr",
+        "substring"
       ],
-      "explanation": "substr() recibe el texto, la posición de inicio y la de fin, ambas incluidas, y devuelve ese trozo.",
+      "explanation": "substr() recibe el texto, la posición de inicio y la de fin, ambas incluidas, y devuelve ese trozo. También vale substring(), que hace lo mismo.",
       "source": "PIA UD02, apartado 1.3.4",
       "difficulty": 2
     },
