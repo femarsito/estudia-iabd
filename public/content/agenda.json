@@ -172,14 +172,14 @@
     }
   ],
   "plan": {
-    "note": "Plan rehecho el 26 de diciembre desde donde lo dejaste (lección 24 de PIA UD3), con tu ritmo real (unas 2.000 palabras por hora). Primero van las tareas y PIA; después BDA; SAA y MIA solo si vas por delante, y SBD queda para junio. Lo que no llegues a hacer antes del 29 de enero se deja para junio. Entre semana son unas dos horas; los días libres, unas tres horas y media. Si vas por delante, sigue con lo del día siguiente. Si algo no llega, se cae el estudio, nunca una entrega.",
+    "note": "Una hora al día y nada más. En febrero vas a PIA y, si llegas, a BDA. MIA, SAA y SBD, a junio. Empiezas donde lo dejaste (lección 24 de PIA UD3). Las tareas las haces con Claude el día que pone y no cuentan en tu hora. Si un día no puedes, no pasa nada: al día siguiente sigues por donde ibas, sin intentar recuperar.",
     "days": [
       {
         "date": "2026-12-26",
         "items": [
           {
-            "t": "App, PIA UD3: de «Funciones: parámetros indeterminados, salidas y recursividad» a «Librerías y NumPy (práctica)» (9 lecciones)",
-            "min": 190,
+            "t": "App, PIA UD3: «Funciones: parámetros indeterminados, salidas y recursividad» (1 lección)",
+            "min": 35,
             "go": "/unidad/pia-ud03"
           }
         ],
@@ -189,8 +189,8 @@
         "date": "2026-12-27",
         "items": [
           {
-            "t": "App, PIA UD3: de «Matplotlib» a «Pandas: estadísticas, columnas, filas y orden» (7 lecciones)",
-            "min": 185,
+            "t": "App, PIA UD3: de «Funciones: generadoras, lambda y docstring» a «Funciones (práctica)» (3 lecciones)",
+            "min": 45,
             "go": "/unidad/pia-ud03"
           }
         ],
@@ -200,19 +200,9 @@
         "date": "2026-12-28",
         "items": [
           {
-            "t": "App, PIA UD3: de «Pandas: unir tablas y dibujar» a «OpenCV (práctica)» (8 lecciones)",
-            "min": 145,
-            "go": "/unidad/pia-ud03"
-          },
-          {
-            "t": "Examen de PIA UD3 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
-            "min": 10,
-            "go": "/quiz/exam/pia-ud03"
-          },
-          {
-            "t": "App, MIA UD2: de «Agentes racionales y entornos de trabajo» a «Agentes racionales y entornos de trabajo (práctica)» (2 lecciones)",
+            "t": "App, PIA UD3: de «Librerías para la IA» a «NumPy» (2 lecciones)",
             "min": 50,
-            "go": "/unidad/mia-ud02"
+            "go": "/unidad/pia-ud03"
           }
         ],
         "free": true
@@ -221,9 +211,13 @@
         "date": "2026-12-29",
         "items": [
           {
-            "t": "App, MIA UD2: de «Tipos de problemas y programas agente» a «Agentes por objetivos, por utilidad y que aprenden (práctica)» (7 lecciones)",
-            "min": 160,
-            "go": "/unidad/mia-ud02"
+            "t": "App, PIA UD3: de «NumPy: modificar y calcular» a «Librerías y NumPy (práctica)» (3 lecciones)",
+            "min": 60,
+            "go": "/unidad/pia-ud03"
+          },
+          {
+            "t": "MIA T2 con Claude: vídeo de la actividad 1 (audio y pantalla, sin cara, con tu usuario de Moodle), n8n y la respuesta del apartado 5 en el Foro 2. Entrégala hoy; el límite es el 4 de enero",
+            "min": 240
           }
         ],
         "free": true
@@ -232,12 +226,9 @@
         "date": "2026-12-30",
         "items": [
           {
-            "t": "MIA T2: lee el enunciado entero y graba el vídeo de la actividad 1 (audio y pantalla, sin cara, con tu usuario de Moodle a la vista)",
-            "min": 90
-          },
-          {
-            "t": "MIA T2: parte 3 con n8n (lo mínimo del enunciado; si sobra tiempo, lo de los vídeos de las sesiones)",
-            "min": 120
+            "t": "App, PIA UD3: de «Matplotlib» a «Matplotlib: subgráficos, guardar y otras librerías» (2 lecciones)",
+            "min": 55,
+            "go": "/unidad/pia-ud03"
           }
         ],
         "free": true
@@ -246,17 +237,9 @@
         "date": "2026-12-31",
         "items": [
           {
-            "t": "MIA T2: apartado 5, escribe tu respuesta en el Foro 2, hilo «Respuesta apartado 5 Tarea» (aún no está)",
-            "min": 20
-          },
-          {
-            "t": "MIA T2: repásala y entrégala. Tiene que quedar «Enviado para calificar» antes del 4 de enero a las 23:55",
-            "min": 30
-          },
-          {
-            "t": "App, PIA UD4: de «Qué es el aprendizaje automático y sus tipos» a «Tipos de aprendizaje y tareas (práctica)» (3 lecciones)",
-            "min": 65,
-            "go": "/unidad/pia-ud04"
+            "t": "App, PIA UD3: de «En Colab: Matplotlib» a «Pandas: qué es, Series y DataFrames» (3 lecciones)",
+            "min": 40,
+            "go": "/unidad/pia-ud03"
           }
         ]
       },
@@ -270,9 +253,9 @@
         "date": "2027-01-02",
         "items": [
           {
-            "t": "App, PIA UD4: de «Flujo de trabajo en Machine Learning» a «ColumnTransformer, Pipeline y SelectKBest (práctica)» (8 lecciones)",
-            "min": 185,
-            "go": "/unidad/pia-ud04"
+            "t": "App, PIA UD3: «Pandas: seleccionar con loc e iloc» (1 lección)",
+            "min": 40,
+            "go": "/unidad/pia-ud03"
           }
         ],
         "free": true
@@ -281,14 +264,9 @@
         "date": "2027-01-03",
         "items": [
           {
-            "t": "App, PIA UD4: de «Elección, entrenamiento y evaluación del modelo» a «Actividades 3 y 4 (práctica)» (12 lecciones)",
-            "min": 200,
-            "go": "/unidad/pia-ud04"
-          },
-          {
-            "t": "Examen de PIA UD4 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
-            "min": 10,
-            "go": "/quiz/exam/pia-ud04"
+            "t": "App, PIA UD3: «Pandas: estadísticas, columnas, filas y orden» (1 lección)",
+            "min": 55,
+            "go": "/unidad/pia-ud03"
           }
         ],
         "free": true
@@ -297,8 +275,9 @@
         "date": "2027-01-04",
         "items": [
           {
-            "t": "PIA T4: lee el enunciado y prepara el cuaderno en Colab",
-            "min": 60
+            "t": "App, PIA UD3: de «Pandas: unir tablas y dibujar» a «Pandas (práctica)» (3 lecciones)",
+            "min": 55,
+            "go": "/unidad/pia-ud03"
           }
         ]
       },
@@ -306,8 +285,9 @@
         "date": "2027-01-05",
         "items": [
           {
-            "t": "PIA T4: hazla entera, ejecutando cada celda",
-            "min": 150
+            "t": "App, PIA UD3: de «Pandas: loc, orden y resumen (práctica)» a «OpenCV: imágenes, color y tamaño» (2 lecciones)",
+            "min": 55,
+            "go": "/unidad/pia-ud03"
           }
         ]
       },
@@ -315,13 +295,19 @@
         "date": "2027-01-06",
         "items": [
           {
-            "t": "PIA T4: ejecuta todo de arriba abajo y entrégala con el enlace del cuaderno. Mejor antes del 11 (fecha óptima)",
-            "min": 30
+            "t": "App, PIA UD3: de «OpenCV: los ejercicios» a «OpenCV (práctica)» (3 lecciones)",
+            "min": 35,
+            "go": "/unidad/pia-ud03"
           },
           {
-            "t": "App, SAA UD3: de «Supervisado frente a no supervisado» a «Algoritmos jerárquicos» (9 lecciones)",
-            "min": 180,
-            "go": "/unidad/saa-ud03"
+            "t": "Examen de PIA UD3 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
+            "min": 10,
+            "go": "/quiz/exam/pia-ud03"
+          },
+          {
+            "t": "App, PIA UD4: «Qué es el aprendizaje automático y sus tipos» (1 lección)",
+            "min": 30,
+            "go": "/unidad/pia-ud04"
           }
         ],
         "free": true
@@ -330,9 +316,9 @@
         "date": "2027-01-07",
         "items": [
           {
-            "t": "App, SAA UD3: de «Los 5 clientes hasta el final» a «k-means con datos generados (práctica)» (6 lecciones)",
-            "min": 115,
-            "go": "/unidad/saa-ud03"
+            "t": "App, PIA UD4: de «Tareas del aprendizaje automático» a «Tipos de aprendizaje y tareas (práctica)» (2 lecciones)",
+            "min": 35,
+            "go": "/unidad/pia-ud04"
           }
         ]
       },
@@ -340,9 +326,9 @@
         "date": "2027-01-08",
         "items": [
           {
-            "t": "App, SAA UD3: de «Segmentación de clientes: datos y escalado» a «Segmentación de clientes (práctica)» (4 lecciones)",
-            "min": 95,
-            "go": "/unidad/saa-ud03"
+            "t": "App, PIA UD4: de «Flujo de trabajo en Machine Learning» a «El flujo de trabajo (práctica)» (2 lecciones)",
+            "min": 55,
+            "go": "/unidad/pia-ud04"
           }
         ]
       },
@@ -350,18 +336,13 @@
         "date": "2027-01-09",
         "items": [
           {
-            "t": "App, SAA UD3: de «Clustering jerárquico: linkage, dendrograma y fcluster» a «Algoritmos jerárquicos en Python (práctica)» (3 lecciones)",
-            "min": 65,
-            "go": "/unidad/saa-ud03"
+            "t": "App, PIA UD4: «Scikit-learn: estructura de trabajo» (1 lección)",
+            "min": 25,
+            "go": "/unidad/pia-ud04"
           },
           {
-            "t": "Examen de SAA UD3 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
-            "min": 10,
-            "go": "/quiz/exam/saa-ud03"
-          },
-          {
-            "t": "SAA T3: lee el enunciado y monta el cuaderno de Colab",
-            "min": 60
+            "t": "PIA T4 con Claude: cuaderno en Colab ejecutado entero y entregado con el enlace (óptima el 11)",
+            "min": 240
           }
         ],
         "free": true
@@ -370,13 +351,9 @@
         "date": "2027-01-10",
         "items": [
           {
-            "t": "SAA T3: hazla y entrégala con el enlace de Colab en el comentario",
-            "min": 150
-          },
-          {
-            "t": "App, PIA UD1: de «Programar y el buen programador» a «Programar y el buen programador (práctica)» (2 lecciones)",
-            "min": 40,
-            "go": "/unidad/pia-ud01"
+            "t": "App, PIA UD4: de «Carga y preprocesamiento de datos» a «Scikit-learn y carga de datos (práctica)» (2 lecciones)",
+            "min": 55,
+            "go": "/unidad/pia-ud04"
           }
         ],
         "free": true
@@ -385,9 +362,9 @@
         "date": "2027-01-11",
         "items": [
           {
-            "t": "App, PIA UD1: de «Clasificación de los lenguajes» a «Ciclo de desarrollo del software (práctica)» (4 lecciones)",
-            "min": 105,
-            "go": "/unidad/pia-ud01"
+            "t": "App, PIA UD4: de «Preprocesamiento de datos (práctica)» a «ColumnTransformer, Pipeline y SelectKBest (práctica)» (3 lecciones)",
+            "min": 45,
+            "go": "/unidad/pia-ud04"
           }
         ]
       },
@@ -395,9 +372,9 @@
         "date": "2027-01-12",
         "items": [
           {
-            "t": "App, PIA UD1: de «Machine Learning» a «Lenguajes de programación para IA (práctica)» (6 lecciones)",
-            "min": 115,
-            "go": "/unidad/pia-ud01"
+            "t": "App, PIA UD4: «Elección, entrenamiento y evaluación del modelo» (1 lección)",
+            "min": 30,
+            "go": "/unidad/pia-ud04"
           }
         ]
       },
@@ -405,9 +382,9 @@
         "date": "2027-01-13",
         "items": [
           {
-            "t": "App, PIA UD1: de «Lenguajes de marcas en IA» a «La nube y las plataformas de IA (práctica)» (4 lecciones)",
-            "min": 90,
-            "go": "/unidad/pia-ud01"
+            "t": "App, PIA UD4: de «Métricas de clasificación» a «Modelos y métricas (práctica)» (2 lecciones)",
+            "min": 50,
+            "go": "/unidad/pia-ud04"
           }
         ]
       },
@@ -415,9 +392,9 @@
         "date": "2027-01-14",
         "items": [
           {
-            "t": "App, PIA UD1: de «Perfiles profesionales en IA» a «Marco normativo en España» (6 lecciones)",
-            "min": 120,
-            "go": "/unidad/pia-ud01"
+            "t": "App, PIA UD4: «Validación y búsqueda de hiperparámetros» (1 lección)",
+            "min": 40,
+            "go": "/unidad/pia-ud04"
           }
         ]
       },
@@ -429,14 +406,9 @@
             "min": 10
           },
           {
-            "t": "App, PIA UD1: de «Marco normativo en España (práctica)» a «Ley de IA de la UE (práctica)» (3 lecciones)",
-            "min": 50,
-            "go": "/unidad/pia-ud01"
-          },
-          {
-            "t": "Examen de PIA UD1 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
-            "min": 10,
-            "go": "/quiz/exam/pia-ud01"
+            "t": "App, PIA UD4: de «Puesta en producción» a «En Colab: tipos de entregas» (4 lecciones)",
+            "min": 45,
+            "go": "/unidad/pia-ud04"
           }
         ]
       },
@@ -444,9 +416,23 @@
         "date": "2027-01-16",
         "items": [
           {
-            "t": "App, MIA UD3: las lecciones que pida el enunciado de la T3 (la unidad entera es larga; el resto, si da tiempo)",
-            "min": 90,
-            "go": "/unidad/mia-ud03"
+            "t": "App, PIA UD4: de «En Colab: preparación de datos» a «Actividades 3 y 4 (práctica)» (4 lecciones)",
+            "min": 35,
+            "go": "/unidad/pia-ud04"
+          },
+          {
+            "t": "Examen de PIA UD4 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
+            "min": 10,
+            "go": "/quiz/exam/pia-ud04"
+          },
+          {
+            "t": "App, PIA UD1: «Programar y el buen programador» (1 lección)",
+            "min": 30,
+            "go": "/unidad/pia-ud01"
+          },
+          {
+            "t": "SAA T3 con Claude: cuaderno de Colab y entrega con el enlace en el comentario (óptima el 18)",
+            "min": 240
           }
         ],
         "free": true
@@ -455,12 +441,13 @@
         "date": "2027-01-17",
         "items": [
           {
-            "t": "MIA T3: lee el enunciado y hazla. La modificación individual del apartado 3 está sin aclarar en el Foro 3: mira si la profesora ha contestado",
-            "min": 150
+            "t": "App, PIA UD1: de «Programar y el buen programador (práctica)» a «Clasificación de los lenguajes» (2 lecciones)",
+            "min": 55,
+            "go": "/unidad/pia-ud01"
           },
           {
-            "t": "MIA T3: termínala y entrégala",
-            "min": 60
+            "t": "MIA T3 con Claude (abrió el 11). Mira antes si la profesora aclaró la modificación individual del apartado 3 en el Foro 3",
+            "min": 240
           }
         ],
         "free": true
@@ -469,9 +456,9 @@
         "date": "2027-01-18",
         "items": [
           {
-            "t": "App, PIA UD2: de «R y los lenguajes de IA» a «Instalar R y RStudio» (5 lecciones)",
-            "min": 115,
-            "go": "/unidad/pia-ud02"
+            "t": "App, PIA UD1: de «Clasificación de los lenguajes (práctica)» a «Ciclo de desarrollo del software (práctica)» (3 lecciones)",
+            "min": 55,
+            "go": "/unidad/pia-ud01"
           }
         ]
       },
@@ -479,9 +466,9 @@
         "date": "2027-01-19",
         "items": [
           {
-            "t": "App, PIA UD2: de «El entorno RStudio (práctica)» a «Operaciones y conversión de tipos (práctica)» (5 lecciones)",
-            "min": 115,
-            "go": "/unidad/pia-ud02"
+            "t": "App, PIA UD1: de «Machine Learning» a «Machine Learning (práctica)» (2 lecciones)",
+            "min": 40,
+            "go": "/unidad/pia-ud01"
           }
         ]
       },
@@ -489,9 +476,9 @@
         "date": "2027-01-20",
         "items": [
           {
-            "t": "App, PIA UD2: de «Operaciones con cadenas» a «Fechas y horas (práctica)» (5 lecciones)",
-            "min": 85,
-            "go": "/unidad/pia-ud02"
+            "t": "App, PIA UD1: de «Problemas típicos de la IA» a «Problemas típicos de la IA (práctica)» (2 lecciones)",
+            "min": 40,
+            "go": "/unidad/pia-ud01"
           }
         ]
       },
@@ -499,9 +486,9 @@
         "date": "2027-01-21",
         "items": [
           {
-            "t": "App, PIA UD2: de «Mensajes por consola» a «Estructuras, secuencias y c() (práctica)» (4 lecciones)",
-            "min": 105,
-            "go": "/unidad/pia-ud02"
+            "t": "App, PIA UD1: de «Lenguajes de programación para IA» a «Lenguajes de programación para IA (práctica)» (2 lecciones)",
+            "min": 40,
+            "go": "/unidad/pia-ud01"
           }
         ]
       },
@@ -509,9 +496,9 @@
         "date": "2027-01-22",
         "items": [
           {
-            "t": "App, PIA UD2: de «Vectores y which()» a «Vectores y which() (práctica)» (3 lecciones)",
-            "min": 80,
-            "go": "/unidad/pia-ud02"
+            "t": "App, PIA UD1: de «Lenguajes de marcas en IA» a «Lenguajes de marcas en IA (práctica)» (2 lecciones)",
+            "min": 40,
+            "go": "/unidad/pia-ud01"
           }
         ]
       },
@@ -519,9 +506,13 @@
         "date": "2027-01-23",
         "items": [
           {
-            "t": "App, PIA UD2: de «Matrices» a «Control de flujo» (7 lecciones)",
-            "min": 185,
-            "go": "/unidad/pia-ud02"
+            "t": "App, PIA UD1: de «La nube y las plataformas de IA» a «La nube y las plataformas de IA (práctica)» (2 lecciones)",
+            "min": 50,
+            "go": "/unidad/pia-ud01"
+          },
+          {
+            "t": "SBD T3 con Claude: entrégala ya y te la quitas de encima (límite el 7 de febrero)",
+            "min": 240
           }
         ],
         "free": true
@@ -530,23 +521,8 @@
         "date": "2027-01-24",
         "items": [
           {
-            "t": "App, PIA UD2: de «Funciones» a «Funciones (práctica)» (4 lecciones)",
-            "min": 60,
-            "go": "/unidad/pia-ud02"
-          },
-          {
-            "t": "Examen de PIA UD2 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
-            "min": 10,
-            "go": "/quiz/exam/pia-ud02"
-          },
-          {
-            "t": "Examen de Pandas de 2024 (carpeta PIA-practica-examen-pandas del escritorio): 90 minutos, sin mirar soluciones ni usar IA",
+            "t": "Examen de Pandas de 2024 (PruebaPandas2024.zip, en el hilo «Ejercicios para practicar» del foro de PIA; en el portátil ya está en el escritorio): 90 minutos, sin mirar soluciones ni usar IA",
             "min": 90
-          },
-          {
-            "t": "App, BDA UD1: de «Motivación y origen» a «Motivación y origen (práctica)» (2 lecciones)",
-            "min": 45,
-            "go": "/unidad/bda-ud01"
           }
         ],
         "free": true
@@ -555,9 +531,9 @@
         "date": "2027-01-25",
         "items": [
           {
-            "t": "App, BDA UD1: de «¿Qué es Apache Hadoop?» a «Ecosistema Hadoop» (5 lecciones)",
-            "min": 120,
-            "go": "/unidad/bda-ud01"
+            "t": "App, PIA UD1: de «Perfiles profesionales en IA» a «Promoción profesional en IA» (2 lecciones)",
+            "min": 55,
+            "go": "/unidad/pia-ud01"
           }
         ]
       },
@@ -565,9 +541,9 @@
         "date": "2027-01-26",
         "items": [
           {
-            "t": "App, BDA UD1: de «Ecosistema Hadoop (práctica)» a «Arquitectura y tipos de nodos (práctica)» (6 lecciones)",
-            "min": 110,
-            "go": "/unidad/bda-ud01"
+            "t": "App, PIA UD1: de «Perfiles profesionales y promoción (práctica)» a «Implicaciones de la IA (práctica)» (3 lecciones)",
+            "min": 45,
+            "go": "/unidad/pia-ud01"
           }
         ]
       },
@@ -575,9 +551,9 @@
         "date": "2027-01-27",
         "items": [
           {
-            "t": "App, BDA UD1: de «Hardware y coste de un clúster» a «Por qué se usa Hadoop (práctica)» (4 lecciones)",
-            "min": 95,
-            "go": "/unidad/bda-ud01"
+            "t": "App, PIA UD1: de «Marco normativo en España» a «Marco normativo en España (práctica)» (2 lecciones)",
+            "min": 30,
+            "go": "/unidad/pia-ud01"
           }
         ]
       },
@@ -585,19 +561,19 @@
         "date": "2027-01-28",
         "items": [
           {
-            "t": "App, BDA UD1: de «Problemas y cuándo usar Hadoop» a «Acceso al entorno Proxmox VE» (3 lecciones)",
-            "min": 60,
-            "go": "/unidad/bda-ud01"
+            "t": "App, PIA UD1: de «Ley de IA de la UE» a «Ley de IA de la UE (práctica)» (2 lecciones)",
+            "min": 40,
+            "go": "/unidad/pia-ud01"
           },
           {
-            "t": "Examen de BDA UD1 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
+            "t": "Examen de PIA UD1 en la app (10 preguntas). Si sacas menos de 7, repasa lo fallado",
             "min": 10,
-            "go": "/quiz/exam/bda-ud01"
+            "go": "/quiz/exam/pia-ud01"
           },
           {
-            "t": "App, BDA UD2: de «Qué es HDFS» a «Qué es HDFS (práctica)» (2 lecciones)",
-            "min": 45,
-            "go": "/unidad/bda-ud02"
+            "t": "App, PIA UD2: «R y los lenguajes de IA» (1 lección)",
+            "min": 35,
+            "go": "/unidad/pia-ud02"
           }
         ]
       },
@@ -610,9 +586,9 @@
             "go": "/quiz/sim/pia"
           },
           {
-            "t": "Simulacro de BDA (25 preguntas de todo el módulo, con tiempo)",
-            "min": 30,
-            "go": "/quiz/sim/bda"
+            "t": "Mis fallos de PIA: repite hasta que no quede ninguna",
+            "min": 20,
+            "go": "/quiz/misses/pia"
           }
         ]
       },
@@ -620,14 +596,9 @@
         "date": "2027-01-30",
         "items": [
           {
-            "t": "Mis fallos de PIA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/pia"
-          },
-          {
-            "t": "Mis fallos de BDA: repite hasta que no quede ninguna",
-            "min": 20,
-            "go": "/quiz/misses/bda"
+            "t": "Simulacro de PIA (25 preguntas de todo el módulo, con tiempo)",
+            "min": 30,
+            "go": "/quiz/sim/pia"
           },
           {
             "t": "Repasa la hoja de fallos",
@@ -649,50 +620,6 @@
           }
         ],
         "free": true
-      },
-      {
-        "date": "2027-02-01",
-        "items": []
-      },
-      {
-        "date": "2027-02-02",
-        "items": []
-      },
-      {
-        "date": "2027-02-03",
-        "items": []
-      },
-      {
-        "date": "2027-02-04",
-        "items": []
-      },
-      {
-        "date": "2027-02-05",
-        "items": [
-          {
-            "t": "App, SBD UD3: las lecciones que pida el enunciado de la SBD T3",
-            "min": 90,
-            "go": "/unidad/sbd-ud03"
-          }
-        ]
-      },
-      {
-        "date": "2027-02-06",
-        "items": [
-          {
-            "t": "SBD T3: lee el enunciado y hazla",
-            "min": 180
-          }
-        ]
-      },
-      {
-        "date": "2027-02-07",
-        "items": [
-          {
-            "t": "SBD T3: repásala y entrégala antes de las 23:55. Es la última fecha",
-            "min": 30
-          }
-        ]
       }
     ]
   }
